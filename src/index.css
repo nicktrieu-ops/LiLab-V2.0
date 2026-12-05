@@ -21,6 +21,9 @@
   --color-sun: #FFD41D;
   --color-lotus: #E61E64;
   --color-lagoon: #1F9A92;
+  --color-lagoon-soft: #56BEB8;
+  /* Pale ink tint for program-card footers, selected rows and quiet panels */
+  --color-mist: #EAF0FB;
 }
 
 @layer base {

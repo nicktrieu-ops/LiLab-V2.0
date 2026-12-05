@@ -626,11 +626,11 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
     if (!active || !payload || payload.length === 0) return null;
     const bucket = monthlyData.find((m) => m.label === label);
     return (
-      <div className="bg-[#172154] text-white p-3.5 rounded-xl border border-white/15 shadow-xl text-xs space-y-2 min-w-[220px]">
+      <div className="bg-ink text-white p-3.5 rounded-xl border border-white/15 shadow-xl text-xs space-y-2 min-w-[220px]">
         <div className="font-bold text-sm border-b border-white/15 pb-1 flex items-center justify-between">
           <span>{label}</span>
           {bucket && (
-            <span className="px-1.5 py-0.5 rounded bg-[#56BEB8]/20 text-[#56BEB8] text-[10px] font-bold">
+            <span className="px-1.5 py-0.5 rounded bg-lagoon-soft/20 text-lagoon-soft text-[10px] font-bold">
               {bucket.collectionRate}% {biText(lang, 'Collected', 'Đã thu')}
             </span>
           )}
@@ -652,7 +652,7 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
         {bucket && (
           <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-white/70">
             <span>{biText(lang, 'Total Invoiced:', 'Tổng phát hành:')}</span>
-            <span className="font-extrabold text-[#FFD41D]">{formatVnd(bucket.totalInvoicedVnd)}</span>
+            <span className="font-extrabold text-sun">{formatVnd(bucket.totalInvoicedVnd)}</span>
           </div>
         )}
       </div>
@@ -670,7 +670,7 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
     if (!active || !payload || payload.length === 0) return null;
     const item = payload[0].payload;
     return (
-      <div className="bg-[#172154] text-white p-3 rounded-xl border border-white/15 shadow-xl text-xs space-y-1 min-w-[190px]">
+      <div className="bg-ink text-white p-3 rounded-xl border border-white/15 shadow-xl text-xs space-y-1 min-w-[190px]">
         <div className="flex items-center gap-2 font-bold text-sm">
           <span
             className="w-3 h-3 rounded-full inline-block shrink-0"
@@ -685,7 +685,7 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
           <span>
             {item.count} {biText(lang, 'invoices', 'hóa đơn')}
           </span>
-          <span className="font-bold text-[#FFD41D]">{item.percentage}% share</span>
+          <span className="font-bold text-sun">{item.percentage}% share</span>
         </div>
       </div>
     );
@@ -694,10 +694,10 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
   return (
     <div className="space-y-6">
       {/* EXECUTIVE HEADER & CONTROLS */}
-      <div className="bg-gradient-to-r from-[#172154] via-[#2D3E99] to-[#172154] rounded-2xl p-6 text-white shadow-md space-y-5">
+      <div className="bg-gradient-to-r from-ink via-ink-soft to-ink rounded-2xl p-6 text-white shadow-md space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#FFD41D] text-[#172154] text-xs font-extrabold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-sun text-ink text-xs font-extrabold uppercase tracking-wider">
               <TrendingUp className="w-4 h-4" />
               <span>{biText(lang, 'Recharts Financial Intelligence', 'Phân tích Tài chính Recharts')}</span>
             </div>
@@ -737,7 +737,7 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
             <button
               type="button"
               onClick={handleExportCsv}
-              className="px-3.5 py-2 rounded-xl bg-[#56BEB8] hover:bg-[#48aaa4] text-[#172154] text-xs font-extrabold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
+              className="px-3.5 py-2 rounded-xl bg-lagoon-soft hover:bg-[#48aaa4] text-ink text-xs font-extrabold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
             >
               <Download className="w-3.5 h-3.5" />
               <span>{biText(lang, 'Export CSV', 'Xuất CSV')}</span>
@@ -749,7 +749,7 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
         <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/15">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-semibold text-white/75 flex items-center gap-1">
-              <Calendar className="w-3.5 h-3.5 text-[#FFD41D]" />
+              <Calendar className="w-3.5 h-3.5 text-sun" />
               {biText(lang, 'Time Horizon:', 'Kỳ phân tích:')}
             </span>
             <div className="inline-flex rounded-lg bg-black/20 p-1 border border-white/10">
@@ -767,7 +767,7 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
                   onClick={() => setTimeRange(opt.id)}
                   className={`px-3 py-1 text-xs font-bold rounded-md transition-all cursor-pointer ${
                     timeRange === opt.id
-                      ? 'bg-[#FFD41D] text-[#172154] shadow-sm'
+                      ? 'bg-sun text-ink shadow-sm'
                       : 'text-white/70 hover:text-white hover:bg-white/10'
                   }`}
                 >
@@ -779,19 +779,19 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
 
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-semibold text-white/75 flex items-center gap-1">
-              <Filter className="w-3.5 h-3.5 text-[#56BEB8]" />
+              <Filter className="w-3.5 h-3.5 text-lagoon-soft" />
               {biText(lang, 'Program Filter:', 'Khóa học:')}
             </span>
             <select
               value={selectedProgramFilter}
               onChange={(e) => setSelectedProgramFilter(e.target.value)}
-              className="px-3 py-1.5 rounded-lg bg-white/15 border border-white/20 text-xs font-semibold text-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FFD41D]"
+              className="px-3 py-1.5 rounded-lg bg-white/15 border border-white/20 text-xs font-semibold text-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-sun"
             >
-              <option value="all" className="bg-[#172154] text-white">
+              <option value="all" className="bg-ink text-white">
                 {biText(lang, 'All Programs & Courses', 'Tất cả Chương trình')}
               </option>
               {programs.map((p) => (
-                <option key={p.id} value={p.id} className="bg-[#172154] text-white">
+                <option key={p.id} value={p.id} className="bg-ink text-white">
                   {lang === 'vi' ? p.titleVi : p.titleEn}
                 </option>
               ))}
@@ -819,12 +819,12 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
           <div className="bg-white/10 border border-white/15 rounded-xl p-3.5">
             <div className="text-[11px] font-semibold text-white/75 flex items-center justify-between">
               <span>{biText(lang, 'Collected Revenue', 'Đã Thực thu')}</span>
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#56BEB8]" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-lagoon-soft" />
             </div>
-            <div className="font-display text-lg sm:text-xl font-extrabold text-[#56BEB8] mt-1 tabular-nums">
+            <div className="font-display text-lg sm:text-xl font-extrabold text-lagoon-soft mt-1 tabular-nums">
               {formatVnd(summaryKpis.collectedVnd)}
             </div>
-            <div className="text-[11px] text-[#56BEB8]/90 font-bold mt-0.5 flex items-center gap-1">
+            <div className="text-[11px] text-lagoon-soft/90 font-bold mt-0.5 flex items-center gap-1">
               <ArrowUpRight className="w-3 h-3" />
               <span>{summaryKpis.collectionRate}% {biText(lang, 'collection efficiency', 'hiệu suất thu')}</span>
             </div>
@@ -834,9 +834,9 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
           <div className="bg-white/10 border border-white/15 rounded-xl p-3.5">
             <div className="text-[11px] font-semibold text-white/75 flex items-center justify-between">
               <span>{biText(lang, 'Pending Receivables', 'Chờ Thu hồi')}</span>
-              <Clock className="w-3.5 h-3.5 text-[#FFD41D]" />
+              <Clock className="w-3.5 h-3.5 text-sun" />
             </div>
-            <div className="font-display text-lg sm:text-xl font-extrabold text-[#FFD41D] mt-1 tabular-nums">
+            <div className="font-display text-lg sm:text-xl font-extrabold text-sun mt-1 tabular-nums">
               {formatVnd(summaryKpis.pendingVnd)}
             </div>
             <div className="text-[11px] text-white/70 mt-0.5">
@@ -848,12 +848,12 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
           <div className="bg-white/10 border border-white/15 rounded-xl p-3.5">
             <div className="text-[11px] font-semibold text-white/75 flex items-center justify-between">
               <span>{biText(lang, 'Overdue Exposure', 'Nợ Quá hạn')}</span>
-              <AlertTriangle className="w-3.5 h-3.5 text-[#E61E64]" />
+              <AlertTriangle className="w-3.5 h-3.5 text-lotus" />
             </div>
-            <div className="font-display text-lg sm:text-xl font-extrabold text-[#E61E64] mt-1 tabular-nums">
+            <div className="font-display text-lg sm:text-xl font-extrabold text-lotus mt-1 tabular-nums">
               {formatVnd(summaryKpis.overdueVnd)}
             </div>
-            <div className="text-[11px] text-[#E61E64]/90 font-bold mt-0.5">
+            <div className="text-[11px] text-lotus/90 font-bold mt-0.5">
               {summaryKpis.overdueCount} {biText(lang, 'overdue invoices', 'hóa đơn quá hạn')}
             </div>
           </div>
@@ -862,7 +862,7 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
           <div className="bg-white/10 border border-white/15 rounded-xl p-3.5 col-span-2 md:col-span-1">
             <div className="text-[11px] font-semibold text-white/75 flex items-center justify-between">
               <span>{biText(lang, 'VietQR Digital Share', 'Tỷ trọng VietQR')}</span>
-              <QrCode className="w-3.5 h-3.5 text-[#56BEB8]" />
+              <QrCode className="w-3.5 h-3.5 text-lagoon-soft" />
             </div>
             <div className="font-display text-lg sm:text-xl font-extrabold text-white mt-1 tabular-nums">
               {summaryKpis.qrAdoptionRate}%
@@ -875,16 +875,16 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
       </div>
 
       {/* SECTION 1: MONTHLY REVENUE TRENDS (RECHARTS AREA / BAR / COMPOSED) */}
-      <div className="bg-white border border-[#2D3E99]/15 rounded-2xl p-6 shadow-sm space-y-4">
+      <div className="bg-white border border-ink-soft/15 rounded-2xl p-6 shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-5 h-5 text-[#2D3E99]" />
-              <h3 className="font-display text-lg font-extrabold text-[#172154]">
+              <TrendingUp className="w-5 h-5 text-ink-soft" />
+              <h3 className="font-display text-lg font-extrabold text-ink">
                 {biText(lang, 'Monthly Revenue & Collection Trends', 'Xu hướng Doanh thu & Hiệu suất Thu tiền')}
               </h3>
             </div>
-            <p className="text-xs text-[#172154]/70">
+            <p className="text-xs text-ink/70">
               {biText(
                 lang,
                 'Comparison of collected tuition vs. pending receivables and overdue balances over time.',
@@ -894,14 +894,14 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
           </div>
 
           {/* Chart Type Selector */}
-          <div className="flex items-center gap-1.5 p-1 bg-[#FDF9EE] border border-[#2D3E99]/15 rounded-xl">
+          <div className="flex items-center gap-1.5 p-1 bg-paper border border-ink-soft/15 rounded-xl">
             <button
               type="button"
               onClick={() => setMonthlyChartType('area')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
                 monthlyChartType === 'area'
-                  ? 'bg-[#2D3E99] text-white shadow-sm'
-                  : 'text-[#172154]/70 hover:text-[#2D3E99]'
+                  ? 'bg-ink-soft text-white shadow-sm'
+                  : 'text-ink/70 hover:text-ink-soft'
               }`}
             >
               <TrendingUp className="w-3.5 h-3.5" />
@@ -912,8 +912,8 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
               onClick={() => setMonthlyChartType('bar')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
                 monthlyChartType === 'bar'
-                  ? 'bg-[#2D3E99] text-white shadow-sm'
-                  : 'text-[#172154]/70 hover:text-[#2D3E99]'
+                  ? 'bg-ink-soft text-white shadow-sm'
+                  : 'text-ink/70 hover:text-ink-soft'
               }`}
             >
               <BarChart2 className="w-3.5 h-3.5" />
@@ -924,8 +924,8 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
               onClick={() => setMonthlyChartType('composed')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
                 monthlyChartType === 'composed'
-                  ? 'bg-[#2D3E99] text-white shadow-sm'
-                  : 'text-[#172154]/70 hover:text-[#2D3E99]'
+                  ? 'bg-ink-soft text-white shadow-sm'
+                  : 'text-ink/70 hover:text-ink-soft'
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
@@ -1110,14 +1110,14 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
       {/* SECTION 2: 2-COLUMN GRID FOR PAYMENT STATUS & PAYMENT METHODS */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* CHART 2A: PAYMENT STATUS DISTRIBUTION (RECHARTS DONUT) */}
-        <div className="bg-white border border-[#2D3E99]/15 rounded-2xl p-6 shadow-sm space-y-4">
+        <div className="bg-white border border-ink-soft/15 rounded-2xl p-6 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
-              <h3 className="font-display text-base font-extrabold text-[#172154] flex items-center gap-2">
-                <PieChartIcon className="w-4 h-4 text-[#E61E64]" />
+              <h3 className="font-display text-base font-extrabold text-ink flex items-center gap-2">
+                <PieChartIcon className="w-4 h-4 text-lotus" />
                 {biText(lang, 'Payment Status Distribution', 'Phân bổ Trạng thái Thanh toán')}
               </h3>
-              <p className="text-xs text-[#172154]/70">
+              <p className="text-xs text-ink/70">
                 {biText(
                   lang,
                   'Proportion of completed receipts vs pending and overdue balances.',
@@ -1125,7 +1125,7 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
                 )}
               </p>
             </div>
-            <span className="px-2.5 py-1 rounded-full bg-[#2D3E99]/10 text-[#2D3E99] font-mono text-xs font-bold">
+            <span className="px-2.5 py-1 rounded-full bg-ink-soft/10 text-ink-soft font-mono text-xs font-bold">
               {summaryKpis.totalCount} {biText(lang, 'total', 'tổng số')}
             </span>
           </div>
@@ -1155,10 +1155,10 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
               </ResponsiveContainer>
               {/* Donut Center Display */}
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <div className="text-[11px] font-semibold text-[#172154]/65">
+                <div className="text-[11px] font-semibold text-ink/65">
                   {biText(lang, 'Efficiency', 'Hiệu suất')}
                 </div>
-                <div className="font-display text-xl font-extrabold text-[#56BEB8]">
+                <div className="font-display text-xl font-extrabold text-lagoon-soft">
                   {summaryKpis.collectionRate}%
                 </div>
               </div>
@@ -1173,8 +1173,8 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
                   onMouseLeave={() => setStatusHoverIndex(null)}
                   className={`flex items-center justify-between p-2 rounded-xl border transition-all cursor-pointer ${
                     statusHoverIndex === idx
-                      ? 'border-[#2D3E99] bg-[#FDF9EE] shadow-sm ring-1 ring-[#2D3E99]/30'
-                      : 'border-[#2D3E99]/10 hover:bg-[#FDF9EE]'
+                      ? 'border-ink-soft bg-paper shadow-sm ring-1 ring-ink-soft/30'
+                      : 'border-ink-soft/10 hover:bg-paper'
                   }`}
                 >
                   <div className="flex items-center gap-2">
@@ -1183,16 +1183,16 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
                       style={{ backgroundColor: slice.color }}
                     />
                     <div>
-                      <div className="text-xs font-bold text-[#172154]">
+                      <div className="text-xs font-bold text-ink">
                         {lang === 'vi' ? slice.nameVi : slice.name}
                       </div>
-                      <div className="text-[10px] text-[#172154]/65">
+                      <div className="text-[10px] text-ink/65">
                         {slice.count} {biText(lang, 'invoices', 'hóa đơn')} · {slice.percentage}%
                       </div>
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="font-mono text-xs font-bold text-[#172154]">
+                    <div className="font-mono text-xs font-bold text-ink">
                       {formatVnd(slice.valueVnd)}
                     </div>
                   </div>
@@ -1203,14 +1203,14 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
         </div>
 
         {/* CHART 2B: PAYMENT METHOD CHANNELS (RECHARTS BAR) */}
-        <div className="bg-white border border-[#2D3E99]/15 rounded-2xl p-6 shadow-sm space-y-4">
+        <div className="bg-white border border-ink-soft/15 rounded-2xl p-6 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
-              <h3 className="font-display text-base font-extrabold text-[#172154] flex items-center gap-2">
-                <QrCode className="w-4 h-4 text-[#56BEB8]" />
+              <h3 className="font-display text-base font-extrabold text-ink flex items-center gap-2">
+                <QrCode className="w-4 h-4 text-lagoon-soft" />
                 {biText(lang, 'Settlement Channels & Adoption', 'Kênh Thanh toán & Tỷ lệ Sử dụng')}
               </h3>
-              <p className="text-xs text-[#172154]/70">
+              <p className="text-xs text-ink/70">
                 {biText(
                   lang,
                   'Adoption of VietQR instant settlement vs Auto-Pay and direct methods.',
@@ -1218,7 +1218,7 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
                 )}
               </p>
             </div>
-            <span className="px-2.5 py-1 rounded-full bg-[#56BEB8]/15 text-[#56BEB8] font-mono text-xs font-bold">
+            <span className="px-2.5 py-1 rounded-full bg-lagoon-soft/15 text-lagoon-soft font-mono text-xs font-bold">
               {summaryKpis.qrAdoptionRate}% VietQR
             </span>
           </div>
@@ -1248,7 +1248,7 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
                 />
                 <Tooltip
                   formatter={(val?: unknown) => [formatVnd(Number(val) || 0), biText(lang, 'Volume', 'Giá trị')]}
-                  labelStyle={{ fontWeight: 'bold', color: '#172154' }}
+                  labelStyle={{ fontWeight: 'bold', color: '#1A2462' }}
                 />
                 <Bar dataKey="valueVnd" radius={[0, 4, 4, 0]}>
                   {paymentMethodDistribution.map((entry) => (
@@ -1262,14 +1262,14 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
       </div>
 
       {/* SECTION 3: COURSE & PROGRAM REVENUE PERFORMANCE */}
-      <div className="bg-white border border-[#2D3E99]/15 rounded-2xl p-6 shadow-sm space-y-4">
+      <div className="bg-white border border-ink-soft/15 rounded-2xl p-6 shadow-sm space-y-4">
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
-            <h3 className="font-display text-base font-extrabold text-[#172154] flex items-center gap-2">
-              <GraduationCap className="w-5 h-5 text-[#2D3E99]" />
+            <h3 className="font-display text-base font-extrabold text-ink flex items-center gap-2">
+              <GraduationCap className="w-5 h-5 text-ink-soft" />
               {biText(lang, 'Program & Course Revenue Performance', 'Hiệu suất Doanh thu theo Khóa học')}
             </h3>
-            <p className="text-xs text-[#172154]/70">
+            <p className="text-xs text-ink/70">
               {biText(
                 lang,
                 'Tuition collected vs pending balances categorized by LiLab educational programs.',
@@ -1277,13 +1277,13 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
               )}
             </p>
           </div>
-          <span className="text-xs text-[#172154]/60 font-semibold">
+          <span className="text-xs text-ink/60 font-semibold">
             {programRevenues.length} {biText(lang, 'programs tracked', 'khóa học được ghi nhận')}
           </span>
         </div>
 
         {programRevenues.length === 0 ? (
-          <div className="p-8 text-center bg-[#FDF9EE] rounded-xl text-xs text-[#172154]/60">
+          <div className="p-8 text-center bg-paper rounded-xl text-xs text-ink/60">
             {biText(lang, 'No program revenue records found.', 'Chưa có dữ liệu doanh thu khóa học.')}
           </div>
         ) : (
@@ -1291,37 +1291,37 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
             {programRevenues.slice(0, 6).map((prog) => (
               <div
                 key={prog.programTitle}
-                className="p-3.5 rounded-xl border border-[#2D3E99]/10 bg-[#FDF9EE]/40 space-y-2"
+                className="p-3.5 rounded-xl border border-ink-soft/10 bg-paper/40 space-y-2"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="font-bold text-xs text-[#172154] flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#2D3E99]" />
+                  <div className="font-bold text-xs text-ink flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-ink-soft" />
                     <span>{prog.programTitle}</span>
                   </div>
                   <div className="flex items-center gap-3 text-xs">
-                    <span className="font-semibold text-[#56BEB8]">
+                    <span className="font-semibold text-lagoon-soft">
                       {formatVnd(prog.collectedVnd)} {biText(lang, 'collected', 'đã thu')}
                     </span>
                     {prog.pendingVnd > 0 && (
-                      <span className="font-semibold text-[#FFD41D] bg-[#172154] px-2 py-0.5 rounded text-[11px]">
+                      <span className="font-semibold text-sun bg-ink px-2 py-0.5 rounded text-[11px]">
                         {formatVnd(prog.pendingVnd)} {biText(lang, 'pending', 'chờ thu')}
                       </span>
                     )}
-                    <span className="font-extrabold font-mono text-[#172154] bg-white px-2 py-0.5 rounded border border-[#2D3E99]/15">
+                    <span className="font-extrabold font-mono text-ink bg-white px-2 py-0.5 rounded border border-ink-soft/15">
                       {prog.collectionRate}%
                     </span>
                   </div>
                 </div>
 
                 {/* Progress Bar */}
-                <div className="w-full bg-[#2D3E99]/10 rounded-full h-2 overflow-hidden flex">
+                <div className="w-full bg-ink-soft/10 rounded-full h-2 overflow-hidden flex">
                   <div
-                    className="bg-[#56BEB8] h-full transition-all duration-500"
+                    className="bg-lagoon-soft h-full transition-all duration-500"
                     style={{ width: `${prog.collectionRate}%` }}
                     title={`Collected: ${prog.collectionRate}%`}
                   />
                   <div
-                    className="bg-[#FFD41D] h-full transition-all duration-500"
+                    className="bg-sun h-full transition-all duration-500"
                     style={{ width: `${100 - prog.collectionRate}%` }}
                     title={`Pending: ${100 - prog.collectionRate}%`}
                   />
@@ -1333,14 +1333,14 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
       </div>
 
       {/* SECTION 4: DETAILED MONTHLY LEDGER BREAKDOWN TABLE */}
-      <div className="bg-white border border-[#2D3E99]/15 rounded-2xl p-6 shadow-sm space-y-4">
+      <div className="bg-white border border-ink-soft/15 rounded-2xl p-6 shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-0.5">
-            <h3 className="font-display text-base font-extrabold text-[#172154] flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[#2D3E99]" />
+            <h3 className="font-display text-base font-extrabold text-ink flex items-center gap-2">
+              <Calendar className="w-4 h-4 text-ink-soft" />
               {biText(lang, 'Monthly Ledger Breakdown Summary', 'Bảng Tổng hợp Sổ cái Hàng tháng')}
             </h3>
-            <p className="text-xs text-[#172154]/70">
+            <p className="text-xs text-ink/70">
               {biText(
                 lang,
                 'Tabular audit of invoices, collected cashflow, pending balances, and efficiency ratios.',
@@ -1351,16 +1351,16 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
           <button
             type="button"
             onClick={handleExportCsv}
-            className="px-3 py-1.5 rounded-lg border border-[#2D3E99]/20 hover:bg-[#FDF9EE] text-[#2D3E99] text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg border border-ink-soft/20 hover:bg-paper text-ink-soft text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>{biText(lang, 'Download Table CSV', 'Tải Bảng CSV')}</span>
           </button>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-[#2D3E99]/15">
+        <div className="overflow-x-auto rounded-xl border border-ink-soft/15">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#FDF9EE] text-[#172154] font-extrabold border-b border-[#2D3E99]/15">
+            <thead className="bg-paper text-ink font-extrabold border-b border-ink-soft/15">
               <tr>
                 <th className="px-4 py-3">{biText(lang, 'Month', 'Tháng')}</th>
                 <th className="px-4 py-3">{biText(lang, 'Total Invoiced', 'Tổng Phát hành')}</th>
@@ -1371,24 +1371,24 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
                 <th className="px-4 py-3 text-right">{biText(lang, 'Collection Rate', 'Hiệu suất')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#2D3E99]/10">
+            <tbody className="divide-y divide-ink-soft/10">
               {monthlyData.map((m) => (
-                <tr key={m.key} className="hover:bg-[#FDF9EE]/50 transition-colors">
-                  <td className="px-4 py-3 font-bold text-[#172154]">{m.label}</td>
-                  <td className="px-4 py-3 font-mono font-semibold text-[#172154]">
+                <tr key={m.key} className="hover:bg-paper/50 transition-colors">
+                  <td className="px-4 py-3 font-bold text-ink">{m.label}</td>
+                  <td className="px-4 py-3 font-mono font-semibold text-ink">
                     {formatVnd(m.totalInvoicedVnd)}
                   </td>
-                  <td className="px-4 py-3 font-mono font-bold text-[#56BEB8]">
+                  <td className="px-4 py-3 font-mono font-bold text-lagoon-soft">
                     {formatVnd(m.collectedVnd)}
                   </td>
-                  <td className="px-4 py-3 font-mono font-semibold text-[#FFD41D] text-[#172154]">
+                  <td className="px-4 py-3 font-mono font-semibold text-sun text-ink">
                     {formatVnd(m.pendingVnd)}
                   </td>
-                  <td className="px-4 py-3 font-mono font-semibold text-[#E61E64]">
+                  <td className="px-4 py-3 font-mono font-semibold text-lotus">
                     {formatVnd(m.overdueVnd)}
                   </td>
                   <td className="px-4 py-3 text-center font-mono">
-                    <span className="text-[#56BEB8] font-bold">{m.paidCount}</span>
+                    <span className="text-lagoon-soft font-bold">{m.paidCount}</span>
                     <span className="text-gray-400"> / </span>
                     <span>{m.totalCount}</span>
                   </td>
@@ -1396,10 +1396,10 @@ export const AdminBankingAnalyticsDashboard: React.FC<AdminBankingAnalyticsDashb
                     <span
                       className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                         m.collectionRate >= 75
-                          ? 'bg-[#56BEB8]/20 text-[#56BEB8]'
+                          ? 'bg-lagoon-soft/20 text-lagoon-soft'
                           : m.collectionRate >= 40
-                            ? 'bg-[#FFD41D]/20 text-[#172154]'
-                            : 'bg-[#E61E64]/15 text-[#E61E64]'
+                            ? 'bg-sun/20 text-ink'
+                            : 'bg-lotus/15 text-lotus'
                       }`}
                     >
                       {m.collectionRate}%

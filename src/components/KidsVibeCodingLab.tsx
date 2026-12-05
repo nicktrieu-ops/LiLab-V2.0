@@ -98,7 +98,7 @@ const VIBE_THEMES: Array<{
     labelVi: 'Nắng Vàng',
     bg: '#FFFBEB',
     card: '#FFFFFF',
-    ink: '#172154',
+    ink: '#1A2462',
     accent: '#FF6B00',
     accentSoft: '#FFEDD5',
   },
@@ -482,7 +482,7 @@ const STARTER_APPS: StarterAppTemplate[] = [
     <button class="warn" id="clearBtn">Clear Grid</button>
   </div>
 <script>
-  const colors = ['#ff6b00','#ffd41d','#10b981','#0284c7','#6366f1','#e61e64','#172154','#ffffff'];
+  const colors = ['#ff6b00','#ffd41d','#10b981','#0284c7','#6366f1','#e61e64','#1A2462','#ffffff'];
   let activeColor = colors[0], painting = false, mirror = false;
   const pal = document.getElementById('palette');
   const grid = document.getElementById('grid');
@@ -1339,20 +1339,20 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
   return (
     <div className="space-y-6">
       {/* Studio Top Bar */}
-      <section className="bg-white border border-[#172154]/10 rounded-3xl p-5 sm:p-6">
+      <section className="bg-white border border-ink/10 rounded-3xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="text-xs font-bold tracking-wider uppercase text-[#FF6B00]">
+            <div className="text-xs font-bold tracking-wider uppercase text-lantern">
               {biText(lang, 'LiLab Young Creators · Vibe Coding Lab', 'Phòng Sáng tạo LiLab · Lập Trình Vibe')}
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#172154] leading-tight">
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-ink leading-tight">
               {biText(
                 lang,
                 'Imagine It. Describe It. Build Real Apps.',
                 'Tưởng tượng. Mô tả. Tự tay tạo Ứng dụng Thật.'
               )}
             </h1>
-            <p className="text-sm text-[#525E80] max-w-2xl">
+            <p className="text-sm text-muted max-w-2xl">
               {biText(
                 lang,
                 'Pick a starter game or type your own idea in English or Vietnamese—watch your real interactive app come alive, peek inside the code, and download it to share.',
@@ -1362,14 +1362,14 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
           </div>
 
           {/* 4-Mode Segmented Control */}
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-[#F2F4F8] rounded-xl border border-[#172154]/8 shrink-0">
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-chalk rounded-xl border border-ink/8 shrink-0">
             <button
               type="button"
               onClick={() => setViewMode('studio')}
               className={`px-3.5 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 viewMode === 'studio'
-                  ? 'bg-[#FF6B00] text-white'
-                  : 'text-[#525E80] hover:text-[#172154]'
+                  ? 'bg-lantern text-white'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               <Wand2 className="w-3.5 h-3.5" />
@@ -1380,8 +1380,8 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
               onClick={() => setViewMode('challenges')}
               className={`px-3.5 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 viewMode === 'challenges'
-                  ? 'bg-[#FF6B00] text-white'
-                  : 'text-[#525E80] hover:text-[#172154]'
+                  ? 'bg-lantern text-white'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               <Trophy className="w-3.5 h-3.5" />
@@ -1396,8 +1396,8 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
               onClick={() => setViewMode('explore')}
               className={`px-3.5 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 viewMode === 'explore'
-                  ? 'bg-[#FF6B00] text-white'
-                  : 'text-[#525E80] hover:text-[#172154]'
+                  ? 'bg-lantern text-white'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
@@ -1408,8 +1408,8 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
               onClick={() => setViewMode('gallery')}
               className={`px-3.5 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 viewMode === 'gallery'
-                  ? 'bg-[#FF6B00] text-white'
-                  : 'text-[#525E80] hover:text-[#172154]'
+                  ? 'bg-lantern text-white'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               <FolderHeart className="w-3.5 h-3.5" />
@@ -1419,15 +1419,15 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
         </div>
 
         {/* Clean Unboxed XP & Digital Badges Status Strip */}
-        <div className="mt-4 pt-3.5 border-t border-[#172154]/8 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#525E80]">
-            <span className="font-bold text-[#172154] inline-flex items-center gap-1.5">
-              <Award className="w-4 h-4 text-[#FF6B00]" />
+        <div className="mt-4 pt-3.5 border-t border-ink/8 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+            <span className="font-bold text-ink inline-flex items-center gap-1.5">
+              <Award className="w-4 h-4 text-lantern" />
               {biText(lang, `Level ${coderRank.level}`, `Cấp ${coderRank.level}`)} ·{' '}
               {biText(lang, coderRank.titleEn, coderRank.titleVi)}
             </span>
             <span aria-hidden="true">·</span>
-            <span className="font-bold text-[#FF6B00] tabular-nums">{codeProgress.xpPoints} XP</span>
+            <span className="font-bold text-lantern tabular-nums">{codeProgress.xpPoints} XP</span>
             <span aria-hidden="true">·</span>
             <span className="tabular-nums">
               {biText(
@@ -1441,7 +1441,7 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
             <button
               type="button"
               onClick={() => setViewMode('challenges')}
-              className="text-xs font-bold text-[#FF6B00] hover:underline inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+              className="text-xs font-bold text-lantern hover:underline inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
             >
               <Trophy className="w-3.5 h-3.5" />
               {biText(lang, 'Earn XP & Badges in Code Challenges →', 'Chinh phục Thử Thách Code để nhận XP & Huy Hiệu →')}
@@ -1483,17 +1483,17 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* LEFT DECK (5 cols): Vibe Prompt, Mode Toggle, Magic Remixes & Theme Switcher */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="bg-white border border-[#172154]/10 rounded-2xl p-5 space-y-4">
+            <div className="bg-white border border-ink/10 rounded-2xl p-5 space-y-4">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="font-display text-base font-bold text-[#172154]">
+                <h2 className="font-display text-base font-bold text-ink">
                   {biText(lang, '1. Describe Your Vibe', '1. Mô tả Ý tưởng của Em')}
                 </h2>
-                <div className="flex items-center gap-1 p-0.5 bg-[#F2F4F8] rounded-lg">
+                <div className="flex items-center gap-1 p-0.5 bg-chalk rounded-lg">
                   <button
                     type="button"
                     onClick={() => setBuildMode('remix')}
                     className={`px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-colors ${
-                      buildMode === 'remix' ? 'bg-white text-[#172154] shadow-xs' : 'text-[#525E80]'
+                      buildMode === 'remix' ? 'bg-white text-ink shadow-xs' : 'text-muted'
                     }`}
                   >
                     {biText(lang, 'Upgrade Current', 'Nâng cấp')}
@@ -1502,7 +1502,7 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
                     type="button"
                     onClick={() => setBuildMode('fresh')}
                     className={`px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-colors ${
-                      buildMode === 'fresh' ? 'bg-white text-[#172154] shadow-xs' : 'text-[#525E80]'
+                      buildMode === 'fresh' ? 'bg-white text-ink shadow-xs' : 'text-muted'
                     }`}
                   >
                     {biText(lang, 'Brand New', 'Tạo Mới')}
@@ -1534,14 +1534,14 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
                         'Ví dụ: "Tạo trò chơi tên lửa giải toán có hiệu ứng âm thanh cổ vũ!"'
                       )
                 }
-                className="w-full rounded-xl border border-[#172154]/15 bg-[#F8FAFC] focus:bg-white focus:border-[#FF6B00] focus:outline-none p-3.5 text-sm text-[#172154] resize-none"
+                className="w-full rounded-xl border border-ink/15 bg-paper focus:bg-white focus:border-lantern focus:outline-none p-3.5 text-sm text-ink resize-none"
               />
 
               <button
                 type="button"
                 disabled={isGenerating || !promptInput.trim()}
                 onClick={() => void handleGenerateVibeApp()}
-                className="w-full py-3 px-4 rounded-xl bg-[#FF6B00] hover:bg-[#E05A00] disabled:opacity-50 text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl bg-lantern hover:bg-lantern-deep disabled:opacity-50 text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 {isGenerating
@@ -1552,14 +1552,14 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
               </button>
 
               {statusNotice && (
-                <div className="rounded-xl bg-[#F0FDFA] border border-[#0D9488]/25 px-3.5 py-2.5 text-xs font-medium text-[#0F766E]">
+                <div className="rounded-xl bg-[#F0FDFA] border border-lagoon/25 px-3.5 py-2.5 text-xs font-medium text-lagoon">
                   {statusNotice}
                 </div>
               )}
 
               {/* Contextual Remix Suggestions for current app */}
-              <div className="space-y-2 pt-2 border-t border-[#172154]/8">
-                <div className="text-xs font-bold text-[#525E80]">
+              <div className="space-y-2 pt-2 border-t border-ink/8">
+                <div className="text-xs font-bold text-muted">
                   {biText(lang, 'Try a 1-Tap Remix Idea:', 'Thử 1 chạm để nâng cấp ngay:')}
                 </div>
                 <div className="space-y-1.5">
@@ -1569,7 +1569,7 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
                       type="button"
                       disabled={isGenerating}
                       onClick={() => void handleGenerateVibeApp(idea, false)}
-                      className="w-full text-left px-3 py-2 rounded-xl bg-[#FFF5EE] hover:bg-[#FFEDD5] border border-[#FF6B00]/15 text-xs font-semibold text-[#172154] transition-colors cursor-pointer"
+                      className="w-full text-left px-3 py-2 rounded-xl bg-[#FFF5EE] hover:bg-[#FFEDD5] border border-lantern/15 text-xs font-semibold text-ink transition-colors cursor-pointer"
                     >
                       + {idea}
                     </button>
@@ -1579,10 +1579,10 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
             </div>
 
             {/* Visual Theme & Quick Power-Ups */}
-            <div className="bg-white border border-[#172154]/10 rounded-2xl p-5 space-y-4">
+            <div className="bg-white border border-ink/10 rounded-2xl p-5 space-y-4">
               <div className="space-y-2.5">
-                <h3 className="font-display text-sm font-bold text-[#172154] flex items-center gap-2">
-                  <Palette className="w-4 h-4 text-[#FF6B00]" />
+                <h3 className="font-display text-sm font-bold text-ink flex items-center gap-2">
+                  <Palette className="w-4 h-4 text-lantern" />
                   {biText(lang, '2. Instant Color Mood', '2. Đổi Bảng Màu Tức Thì')}
                 </h3>
                 <div className="grid grid-cols-2 gap-2">
@@ -1595,15 +1595,15 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
                         onClick={() => handleApplyTheme(th.id)}
                         className={`px-3 py-2.5 rounded-xl border text-left flex items-center gap-2.5 transition-colors cursor-pointer ${
                           isActive
-                            ? 'border-[#FF6B00] bg-[#FFF5EE]'
-                            : 'border-[#172154]/10 bg-white hover:bg-[#F8FAFC]'
+                            ? 'border-lantern bg-[#FFF5EE]'
+                            : 'border-ink/10 bg-white hover:bg-paper'
                         }`}
                       >
                         <span
                           className="w-5 h-5 rounded-full border border-black/10 shrink-0"
                           style={{ background: `linear-gradient(135deg, ${th.bg} 45%, ${th.accent} 45%)` }}
                         />
-                        <span className="text-xs font-bold text-[#172154] truncate">
+                        <span className="text-xs font-bold text-ink truncate">
                           {biText(lang, th.labelEn, th.labelVi)}
                         </span>
                       </button>
@@ -1612,8 +1612,8 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
                 </div>
               </div>
 
-              <div className="space-y-2 pt-3 border-t border-[#172154]/8">
-                <div className="text-xs font-bold text-[#525E80]">
+              <div className="space-y-2 pt-3 border-t border-ink/8">
+                <div className="text-xs font-bold text-muted">
                   {biText(lang, 'Quick Feature Power-Ups:', 'Thêm Tính Năng Nhanh:')}
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -1623,7 +1623,7 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
                       type="button"
                       disabled={isGenerating}
                       onClick={() => void handleGenerateVibeApp(u.prompt, false)}
-                      className="px-3 py-2 rounded-xl border border-[#172154]/12 bg-[#F8FAFC] hover:bg-[#EFF6FF] hover:border-[#2563EB]/30 text-xs font-semibold text-[#172154] text-left transition-colors cursor-pointer"
+                      className="px-3 py-2 rounded-xl border border-ink/12 bg-paper hover:bg-mist hover:border-ink-soft/30 text-xs font-semibold text-ink text-left transition-colors cursor-pointer"
                     >
                       {biText(lang, u.en, u.vi)}
                     </button>
@@ -1632,14 +1632,14 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
               </div>
 
               {/* Learning Takeaway */}
-              <div className="pt-3 border-t border-[#172154]/8 space-y-1.5">
-                <div className="text-xs font-bold text-[#0D9488]">
+              <div className="pt-3 border-t border-ink/8 space-y-1.5">
+                <div className="text-xs font-bold text-lagoon">
                   {biText(lang, 'What You Are Learning Inside This App', 'Kiến thức Lập trình Trong Ứng Dụng Này')}
                 </div>
-                <p className="text-xs text-[#525E80] leading-relaxed">
+                <p className="text-xs text-muted leading-relaxed">
                   {biText(lang, appSummaryEn, appSummaryVi)}
                 </p>
-                <div className="text-xs font-semibold text-[#172154] pt-1">
+                <div className="text-xs font-semibold text-ink pt-1">
                   {codeConcepts.join(' · ')}
                 </div>
               </div>
@@ -1648,27 +1648,27 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
 
           {/* RIGHT STAGE (7 cols): Live Sandboxed Real App Preview + Peek Inside Code */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="bg-white border border-[#172154]/10 rounded-2xl overflow-hidden">
+            <div className="bg-white border border-ink/10 rounded-2xl overflow-hidden">
               {/* Preview Toolbar */}
-              <div className="px-4 py-3 border-b border-[#172154]/10 bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-2">
+              <div className="px-4 py-3 border-b border-ink/10 bg-paper flex flex-wrap items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="font-display text-sm font-bold text-[#172154] truncate">
+                  <div className="font-display text-sm font-bold text-ink truncate">
                     {biText(lang, appTitleEn, appTitleVi)}
                   </div>
-                  <div className="text-[11px] text-[#525E80]">
+                  <div className="text-[11px] text-muted">
                     {biText(lang, 'Live Interactive App Sandbox', 'Màn hình Chạy Thử Ứng Dụng Thật')}
                   </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5">
                   {/* Device Preview Switch */}
-                  <div className="flex items-center p-0.5 bg-white border border-[#172154]/10 rounded-lg">
+                  <div className="flex items-center p-0.5 bg-white border border-ink/10 rounded-lg">
                     <button
                       type="button"
                       onClick={() => setPreviewDevice('desktop')}
                       title={biText(lang, 'Desktop View', 'Màn hình Máy tính')}
                       className={`p-1.5 rounded-md cursor-pointer ${
-                        previewDevice === 'desktop' ? 'bg-[#172154] text-white' : 'text-[#525E80]'
+                        previewDevice === 'desktop' ? 'bg-ink text-white' : 'text-muted'
                       }`}
                     >
                       <Monitor className="w-3.5 h-3.5" />
@@ -1678,7 +1678,7 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
                       onClick={() => setPreviewDevice('tablet')}
                       title={biText(lang, 'Tablet View', 'Màn hình Máy tính bảng')}
                       className={`p-1.5 rounded-md cursor-pointer ${
-                        previewDevice === 'tablet' ? 'bg-[#172154] text-white' : 'text-[#525E80]'
+                        previewDevice === 'tablet' ? 'bg-ink text-white' : 'text-muted'
                       }`}
                     >
                       <Tablet className="w-3.5 h-3.5" />
@@ -1688,7 +1688,7 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
                       onClick={() => setPreviewDevice('phone')}
                       title={biText(lang, 'Phone View', 'Màn hình Điện thoại')}
                       className={`p-1.5 rounded-md cursor-pointer ${
-                        previewDevice === 'phone' ? 'bg-[#172154] text-white' : 'text-[#525E80]'
+                        previewDevice === 'phone' ? 'bg-ink text-white' : 'text-muted'
                       }`}
                     >
                       <Smartphone className="w-3.5 h-3.5" />
@@ -1698,7 +1698,7 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
                   <button
                     type="button"
                     onClick={() => setIframeRevision((r) => r + 1)}
-                    className="px-2.5 py-1.5 rounded-lg border border-[#172154]/12 bg-white hover:bg-[#F2F4F8] text-xs font-semibold text-[#172154] inline-flex items-center gap-1 cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-lg border border-ink/12 bg-white hover:bg-chalk text-xs font-semibold text-ink inline-flex items-center gap-1 cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     {biText(lang, 'Restart', 'Chạy lại')}
@@ -1709,8 +1709,8 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
                     onClick={() => setShowCodeEditor((v) => !v)}
                     className={`px-2.5 py-1.5 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors ${
                       showCodeEditor
-                        ? 'bg-[#172154] text-white border-[#172154]'
-                        : 'bg-white text-[#172154] border-[#172154]/12 hover:bg-[#F2F4F8]'
+                        ? 'bg-ink text-white border-ink'
+                        : 'bg-white text-ink border-ink/12 hover:bg-chalk'
                     }`}
                   >
                     <Code2 className="w-3.5 h-3.5" />
@@ -1720,7 +1720,7 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
                   <button
                     type="button"
                     onClick={() => setFullscreenOpen(true)}
-                    className="p-1.5 rounded-lg border border-[#172154]/12 bg-white hover:bg-[#F2F4F8] text-[#172154] cursor-pointer"
+                    className="p-1.5 rounded-lg border border-ink/12 bg-white hover:bg-chalk text-ink cursor-pointer"
                     title={biText(lang, 'Play Fullscreen', 'Toàn màn hình')}
                   >
                     <Maximize2 className="w-3.5 h-3.5" />
@@ -1731,7 +1731,7 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
               {/* Sandboxed Live Preview Stage (strictly sandbox="allow-scripts" — never allow-same-origin) */}
               <div className="bg-[#EEF2F7] p-3 sm:p-4 flex justify-center">
                 <div
-                  className={`w-full ${previewWidthClass} transition-all duration-200 bg-white rounded-2xl overflow-hidden border border-[#172154]/12 shadow-sm`}
+                  className={`w-full ${previewWidthClass} transition-all duration-200 bg-white rounded-2xl overflow-hidden border border-ink/12 shadow-sm`}
                 >
                   <iframe
                     key={`vibe-stage-${iframeRevision}`}
@@ -1744,8 +1744,8 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
               </div>
 
               {/* Save & Export Footer */}
-              <div className="px-4 py-3 border-t border-[#172154]/10 bg-white flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs text-[#525E80]">
+              <div className="px-4 py-3 border-t border-ink/10 bg-white flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs text-muted">
                   {biText(
                     lang,
                     'Safe Kid Sandbox · Download as a real standalone .html file anytime',
@@ -1756,15 +1756,15 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
                   <button
                     type="button"
                     onClick={handleSaveCurrentApp}
-                    className="px-3.5 py-2 rounded-xl border border-[#172154]/15 bg-white hover:bg-[#FFF5EE] text-xs font-bold text-[#172154] inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-2 rounded-xl border border-ink/15 bg-white hover:bg-[#FFF5EE] text-xs font-bold text-ink inline-flex items-center gap-1.5 cursor-pointer"
                   >
-                    <Save className="w-3.5 h-3.5 text-[#FF6B00]" />
+                    <Save className="w-3.5 h-3.5 text-lantern" />
                     {biText(lang, 'Save to My Apps', 'Lưu Ứng Dụng')}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDownloadHtml()}
-                    className="px-3.5 py-2 rounded-xl bg-[#172154] hover:bg-[#243273] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-2 rounded-xl bg-ink hover:bg-[#243273] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     {biText(lang, 'Download .HTML App', 'Tải File .HTML')}
@@ -1778,7 +1778,7 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
               <div className="bg-[#0F172A] text-slate-100 rounded-2xl p-4 space-y-3 border border-slate-800">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="text-xs font-bold text-[#FFD41D]">
+                    <div className="text-xs font-bold text-sun">
                       {biText(lang, 'Inside Your App Code (HTML + CSS + JavaScript)', 'Bên Trong Mã Nguồn Của Em (HTML + CSS + JavaScript)')}
                     </div>
                     <p className="text-[11px] text-slate-300 mt-0.5">
@@ -1792,7 +1792,7 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
                   <button
                     type="button"
                     onClick={handleRunEditedCode}
-                    className="px-3.5 py-1.5 rounded-lg bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-lg bg-lantern hover:bg-lantern-deep text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Play className="w-3.5 h-3.5" />
                     {biText(lang, 'Run My Code', 'Chạy Mã Của Em')}
@@ -1803,7 +1803,7 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
                   onChange={(e) => setEditorDraftHtml(e.target.value)}
                   spellCheck={false}
                   rows={14}
-                  className="w-full rounded-xl bg-[#020617] border border-slate-700 p-3 font-mono text-xs leading-relaxed text-emerald-300 focus:outline-none focus:border-[#FF6B00]"
+                  className="w-full rounded-xl bg-[#020617] border border-slate-700 p-3 font-mono text-xs leading-relaxed text-emerald-300 focus:outline-none focus:border-lantern"
                 />
               </div>
             )}
@@ -1817,11 +1817,11 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
           {STARTER_APPS.map((tpl) => (
             <div
               key={tpl.id}
-              className="bg-white border border-[#172154]/10 rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#FF6B00]/40 transition-colors"
+              className="bg-white border border-ink/10 rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-lantern/40 transition-colors"
             >
               <div className="space-y-3">
                 <div
-                  className="h-36 rounded-xl border border-[#172154]/8 overflow-hidden relative"
+                  className="h-36 rounded-xl border border-ink/8 overflow-hidden relative"
                   style={{ backgroundColor: tpl.surfaceBg }}
                 >
                   <iframe
@@ -1835,14 +1835,14 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
                   <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: tpl.accentHex }}>
                     {biText(lang, tpl.categoryEn, tpl.categoryVi)}
                   </div>
-                  <h3 className="font-display text-lg font-bold text-[#172154] mt-0.5">
+                  <h3 className="font-display text-lg font-bold text-ink mt-0.5">
                     {biText(lang, tpl.titleEn, tpl.titleVi)}
                   </h3>
-                  <p className="text-xs text-[#525E80] mt-1 leading-relaxed">
+                  <p className="text-xs text-muted mt-1 leading-relaxed">
                     {biText(lang, tpl.summaryEn, tpl.summaryVi)}
                   </p>
                 </div>
-                <div className="text-[11px] font-semibold text-[#525E80]">
+                <div className="text-[11px] font-semibold text-muted">
                   {tpl.concepts.join(' · ')}
                 </div>
               </div>
@@ -1850,7 +1850,7 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
               <button
                 type="button"
                 onClick={() => loadTemplate(tpl)}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#172154] hover:bg-[#FF6B00] text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl bg-ink hover:bg-lantern text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5" />
                 {biText(lang, 'Play & Remix This App', 'Chơi & Tùy Biến Ứng Dụng')}
@@ -1862,13 +1862,13 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
 
       {/* MODE 3: MY SAVED APPS GALLERY */}
       {viewMode === 'gallery' && (
-        <div className="bg-white border border-[#172154]/10 rounded-2xl p-6">
+        <div className="bg-white border border-ink/10 rounded-2xl p-6">
           {savedApps.length === 0 ? (
             <div className="text-center py-12 space-y-3">
-              <div className="font-display text-lg font-bold text-[#172154]">
+              <div className="font-display text-lg font-bold text-ink">
                 {biText(lang, 'Your App Shelf is Ready!', 'Kệ Ứng Dụng Của Em Đã Sẵn Sàng!')}
               </div>
-              <p className="text-sm text-[#525E80] max-w-md mx-auto">
+              <p className="text-sm text-muted max-w-md mx-auto">
                 {biText(
                   lang,
                   'Create or remix any app in the App Builder and click "Save to My Apps" to keep your personal collection here.',
@@ -1878,7 +1878,7 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
               <button
                 type="button"
                 onClick={() => setViewMode('studio')}
-                className="px-4 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-bold cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-lantern hover:bg-lantern-deep text-white text-xs font-bold cursor-pointer"
               >
                 {biText(lang, 'Open App Builder', 'Mở Xưởng Tạo Ứng Dụng')}
               </button>
@@ -1888,10 +1888,10 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
               {savedApps.map((app) => (
                 <div
                   key={app.id}
-                  className="border border-[#172154]/10 rounded-2xl p-4 flex flex-col justify-between gap-3 bg-[#F8FAFC]"
+                  className="border border-ink/10 rounded-2xl p-4 flex flex-col justify-between gap-3 bg-paper"
                 >
                   <div className="space-y-2">
-                    <div className="h-32 rounded-xl overflow-hidden border border-[#172154]/10 bg-white">
+                    <div className="h-32 rounded-xl overflow-hidden border border-ink/10 bg-white">
                       <iframe
                         title={app.titleEn}
                         sandbox="allow-scripts"
@@ -1899,19 +1899,19 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
                         className="w-[200%] h-[200%] border-0 pointer-events-none origin-top-left scale-50"
                       />
                     </div>
-                    <h3 className="font-display text-base font-bold text-[#172154] truncate">
+                    <h3 className="font-display text-base font-bold text-ink truncate">
                       {biText(lang, app.titleEn, app.titleVi)}
                     </h3>
-                    <p className="text-xs text-[#525E80] line-clamp-2">
+                    <p className="text-xs text-muted line-clamp-2">
                       {biText(lang, app.summaryEn, app.summaryVi)}
                     </p>
-                    <div className="text-[11px] text-[#525E80]">
+                    <div className="text-[11px] text-muted">
                       {new Date(app.savedAt).toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-GB')}
                       {' · '}
                       {app.concepts.join(' / ')}
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 pt-2 border-t border-[#172154]/8">
+                  <div className="flex items-center gap-2 pt-2 border-t border-ink/8">
                     <button
                       type="button"
                       onClick={() => {
@@ -1926,14 +1926,14 @@ export const KidsVibeCodingLab: React.FC<KidsVibeCodingLabProps> = ({
                         setIframeRevision((r) => r + 1);
                         setViewMode('studio');
                       }}
-                      className="flex-1 py-2 px-3 rounded-lg bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-bold cursor-pointer"
+                      className="flex-1 py-2 px-3 rounded-lg bg-lantern hover:bg-lantern-deep text-white text-xs font-bold cursor-pointer"
                     >
                       {biText(lang, 'Open & Edit', 'Mở & Sửa')}
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDownloadHtml(app.html, app.titleEn)}
-                      className="p-2 rounded-lg bg-white border border-[#172154]/15 text-[#172154] hover:bg-[#F2F4F8] cursor-pointer"
+                      className="p-2 rounded-lg bg-white border border-ink/15 text-ink hover:bg-chalk cursor-pointer"
                       title={biText(lang, 'Download .HTML', 'Tải .HTML')}
                     >
                       <Download className="w-3.5 h-3.5" />

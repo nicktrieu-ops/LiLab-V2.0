@@ -388,16 +388,16 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
   return (
     <section
       aria-label="PCE-Kids Interactive Learning Journey Dashboard"
-      className="bg-white border border-[#2D3E99]/15 rounded-2xl shadow-xs overflow-hidden no-print"
+      className="bg-white border border-ink-soft/15 rounded-2xl shadow-xs overflow-hidden no-print"
     >
       {/* ===================================================================== */}
       {/* 1. LILAB SIGNATURE HERO HEADER & LIVE POSITION KPI BAR                */}
       {/* ===================================================================== */}
-      <div className="bg-gradient-to-r from-[#172154] via-[#2D3E99] to-[#1E3A8A] text-white p-6 sm:p-7 relative overflow-hidden">
+      <div className="bg-gradient-to-r from-ink via-ink-soft to-[#1E3A8A] text-white p-6 sm:p-7 relative overflow-hidden">
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           {/* Left: Student Position Summary & Pedagogical Framing */}
           <div className="lg:col-span-7 space-y-3">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-wide uppercase text-[#FFD41D]">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-wide uppercase text-sun">
               <Compass className="w-4 h-4" />
               <span>
                 {biText(
@@ -431,7 +431,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
             </p>
 
             {/* Static metadata line (Zero-pill discipline: clean middle-dot separated text) */}
-            <div className="pt-1 text-xs font-medium text-[#FFD41D]/95">
+            <div className="pt-1 text-xs font-medium text-sun/95">
               {biText(lang, currentCourse.divisionNameEn, currentCourse.divisionNameVi)} ·{' '}
               {biText(lang, currentCourse.ageRangeEn, currentCourse.ageRangeVi)} ·{' '}
               {currentCourse.cefrBand} ·{' '}
@@ -447,7 +447,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
               <button
                 type="button"
                 onClick={() => setPdfPreviewLang('vi')}
-                className="px-3.5 py-2 rounded-xl bg-[#FFD41D] text-[#172154] text-xs font-bold hover:bg-[#f2c60f] transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-sun text-ink text-xs font-bold hover:bg-[#f2c60f] transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <FileText className="w-3.5 h-3.5" />
                 {biText(
@@ -461,7 +461,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                 onClick={() => setPdfPreviewLang('en')}
                 className="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <BookOpen className="w-3.5 h-3.5 text-[#FFD41D]" />
+                <BookOpen className="w-3.5 h-3.5 text-sun" />
                 {biText(
                   lang,
                   'View PCE-Kids Proposal (EN PDF)',
@@ -473,7 +473,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
 
           {/* Right: LiLab Beret Character Showcase & 4 Tabular Numerals KPIs */}
           <div className="lg:col-span-5 bg-white/10 backdrop-blur-xs border border-white/20 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
-            <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-[#FDF9EE] p-2 shrink-0 flex items-center justify-center shadow-md border-2 border-[#FFD41D]">
+            <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-paper p-2 shrink-0 flex items-center justify-center shadow-md border-2 border-sun">
               <img
                 src={currentCourse.lilabCharacterImg}
                 alt={currentCourse.titleEn}
@@ -482,7 +482,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
             </div>
 
             <div className="flex-1 w-full space-y-2.5">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#FFD41D]">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-sun">
                 {biText(
                   lang,
                   `CURRENT LEVEL ${currentCourse.levelNumber} OF 13`,
@@ -494,26 +494,26 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
               </div>
 
               <div className="grid grid-cols-2 gap-2 pt-1">
-                <div className="bg-[#172154]/60 border border-white/15 rounded-xl px-3 py-2">
+                <div className="bg-ink/60 border border-white/15 rounded-xl px-3 py-2">
                   <div className="text-[10px] text-white/70">
                     {biText(lang, 'Active Week', 'Tuần hiện tại')}
                   </div>
-                  <div className="font-mono text-sm sm:text-base font-bold text-[#FFD41D] tabular-nums">
+                  <div className="font-mono text-sm sm:text-base font-bold text-sun tabular-nums">
                     W{currentWeek} / {currentCourse.durationWeeks} ({levelProgressPercent}%)
                   </div>
                 </div>
-                <div className="bg-[#172154]/60 border border-white/15 rounded-xl px-3 py-2">
+                <div className="bg-ink/60 border border-white/15 rounded-xl px-3 py-2">
                   <div className="text-[10px] text-white/70">
                     {biText(lang, 'Cumulative Hours', 'Giờ học tích lũy')}
                   </div>
-                  <div className="font-mono text-sm sm:text-base font-bold text-[#56BEB8] tabular-nums">
+                  <div className="font-mono text-sm sm:text-base font-bold text-lagoon-soft tabular-nums">
                     {liveCumulativeHours} / 780h
                   </div>
                 </div>
               </div>
 
               <div className="text-[11px] text-white/85 font-medium">
-                <strong className="text-[#FFD41D]">
+                <strong className="text-sun">
                   {biText(lang, 'Next Level:', 'Cấp tiếp theo:')}
                 </strong>{' '}
                 {nextCourse
@@ -536,7 +536,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
       {/* ===================================================================== */}
       {/* 2. INTERACTIVE SUB-NAVIGATION TABS & POSITION SIMULATOR               */}
       {/* ===================================================================== */}
-      <div className="bg-[#FDF9EE] border-b border-[#2D3E99]/12 px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-paper border-b border-ink-soft/12 px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-1.5">
           {[
             {
@@ -582,8 +582,8 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
               onClick={() => setActiveSubView(tab.id)}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
                 activeSubView === tab.id
-                  ? 'bg-[#2D3E99] text-white shadow-xs'
-                  : 'bg-white text-[#172154]/80 border border-[#2D3E99]/15 hover:border-[#2D3E99]/40'
+                  ? 'bg-ink-soft text-white shadow-xs'
+                  : 'bg-white text-ink/80 border border-ink-soft/15 hover:border-ink-soft/40'
               }`}
             >
               {tab.icon}
@@ -594,7 +594,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
 
         {/* Interactive Level & Week Control Bar */}
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-bold text-[#2D3E99]">
+          <span className="font-bold text-ink-soft">
             {biText(lang, 'Current Stage:', 'Đang học:')}
           </span>
           <select
@@ -603,7 +603,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
             onChange={(e) =>
               void handleUpdateCurrentPosition(parseInt(e.target.value, 10), 1)
             }
-            className="px-2.5 py-1.5 rounded-lg border border-[#2D3E99]/25 bg-white font-semibold text-[#172154] text-xs cursor-pointer"
+            className="px-2.5 py-1.5 rounded-lg border border-ink-soft/25 bg-white font-semibold text-ink text-xs cursor-pointer"
           >
             {PCE_KIDS_CURRICULUM.map((lvl) => (
               <option key={lvl.code} value={lvl.levelNumber}>
@@ -612,19 +612,19 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
             ))}
           </select>
 
-          <div className="flex items-center gap-1 bg-white border border-[#2D3E99]/25 rounded-lg px-1.5 py-1">
+          <div className="flex items-center gap-1 bg-white border border-ink-soft/25 rounded-lg px-1.5 py-1">
             <button
               type="button"
               onClick={() =>
                 void handleUpdateCurrentPosition(currentCourse.levelNumber, currentWeek - 1)
               }
               disabled={currentWeek <= 1}
-              className="p-1 rounded hover:bg-[#FDF9EE] disabled:opacity-40 cursor-pointer"
+              className="p-1 rounded hover:bg-paper disabled:opacity-40 cursor-pointer"
               title={biText(lang, 'Previous Week', 'Tuần trước')}
             >
-              <ChevronLeft className="w-3.5 h-3.5 text-[#2D3E99]" />
+              <ChevronLeft className="w-3.5 h-3.5 text-ink-soft" />
             </button>
-            <span className="font-mono font-bold text-[#E61E64] px-1.5 tabular-nums whitespace-nowrap">
+            <span className="font-mono font-bold text-lotus px-1.5 tabular-nums whitespace-nowrap">
               {biText(lang, `Week ${currentWeek}/${currentCourse.durationWeeks}`, `Tuần ${currentWeek}/${currentCourse.durationWeeks}`)}
             </span>
             <button
@@ -633,17 +633,17 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                 void handleUpdateCurrentPosition(currentCourse.levelNumber, currentWeek + 1)
               }
               disabled={currentWeek >= currentCourse.durationWeeks}
-              className="p-1 rounded hover:bg-[#FDF9EE] disabled:opacity-40 cursor-pointer"
+              className="p-1 rounded hover:bg-paper disabled:opacity-40 cursor-pointer"
               title={biText(lang, 'Next Week', 'Tuần tiếp')}
             >
-              <ChevronRight className="w-3.5 h-3.5 text-[#2D3E99]" />
+              <ChevronRight className="w-3.5 h-3.5 text-ink-soft" />
             </button>
           </div>
         </div>
       </div>
 
       {statusToast && (
-        <div className="mx-6 mt-4 px-4 py-2.5 rounded-xl bg-[#0F766E]/10 border border-[#0F766E]/30 text-xs font-bold text-[#0F766E] flex items-center gap-2">
+        <div className="mx-6 mt-4 px-4 py-2.5 rounded-xl bg-lagoon/10 border border-lagoon/30 text-xs font-bold text-lagoon flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{statusToast}</span>
         </div>
@@ -658,14 +658,14 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="font-display text-lg font-extrabold text-[#2D3E99]">
+                <h3 className="font-display text-lg font-extrabold text-ink-soft">
                   {biText(
                     lang,
                     '13-Level Cradle-to-College Progression Map (Ages 3–16 · Pre-A1 to C1)',
                     'Bản Đồ Lộ Trình 13 Cấp Độ Xuyên Suốt (3–16 Tuổi · Từ Pre-A1 Đến C1 / IELTS 6.5+)'
                   )}
                 </h3>
-                <p className="text-xs text-[#172154]/70">
+                <p className="text-xs text-ink/70">
                   {biText(
                     lang,
                     'Click any of the 13 LiLab level cards below to inspect its syllabus, textbooks, and milestones, or click "Set as Current Level" to update position.',
@@ -673,7 +673,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                   )}
                 </p>
               </div>
-              <div className="font-mono text-xs font-bold text-[#2D3E99] bg-[#FDF9EE] border border-[#2D3E99]/15 px-3 py-1.5 rounded-lg tabular-nums">
+              <div className="font-mono text-xs font-bold text-ink-soft bg-paper border border-ink-soft/15 px-3 py-1.5 rounded-lg tabular-nums">
                 {biText(
                   lang,
                   `Overall Academy Journey: ${overall13LevelPercent}% (${liveCumulativeHours}/780 hrs)`,
@@ -697,14 +697,14 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                     onClick={() => setInspectedLevelNum(lvl.levelNumber)}
                     className={`p-2 rounded-xl border text-left transition-all flex flex-col justify-between cursor-pointer relative ${
                       isCurrent
-                        ? 'bg-[#2D3E99] text-white border-[#E61E64] ring-2 ring-[#E61E64]'
+                        ? 'bg-ink-soft text-white border-lotus ring-2 ring-lotus'
                         : isInspected
-                          ? 'bg-[#FDF9EE] text-[#172154] border-[#2D3E99] ring-2 ring-[#2D3E99]'
+                          ? 'bg-paper text-ink border-ink-soft ring-2 ring-ink-soft'
                           : isCompleted
-                            ? 'bg-[#0F766E]/10 text-[#172154] border-[#0F766E]/35 hover:bg-[#0F766E]/15'
+                            ? 'bg-lagoon/10 text-ink border-lagoon/35 hover:bg-lagoon/15'
                             : isNext
-                              ? 'bg-[#FFD41D]/20 text-[#172154] border-[#D97706]/50 hover:bg-[#FFD41D]/30'
-                              : 'bg-white text-[#172154]/80 border-slate-200 hover:border-[#2D3E99]/40'
+                              ? 'bg-sun/20 text-ink border-[#D97706]/50 hover:bg-sun/30'
+                              : 'bg-white text-ink/80 border-slate-200 hover:border-ink-soft/40'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1">
@@ -712,9 +712,9 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                         L{lvl.levelNumber}
                       </span>
                       {isCurrent ? (
-                        <span className="w-2 h-2 rounded-full bg-[#FFD41D]" title="Current Level" />
+                        <span className="w-2 h-2 rounded-full bg-sun" title="Current Level" />
                       ) : isCompleted ? (
-                        <CheckCircle2 className="w-3 h-3 text-[#0F766E]" />
+                        <CheckCircle2 className="w-3 h-3 text-lagoon" />
                       ) : isNext ? (
                         <ArrowRight className="w-3 h-3 text-[#D97706]" />
                       ) : null}
@@ -732,7 +732,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                       <div className="text-[10px] font-extrabold truncate">{lvl.code.replace('PCE-', '')}</div>
                       <div
                         className={`text-[9px] font-mono truncate tabular-nums ${
-                          isCurrent ? 'text-[#FFD41D]' : 'text-[#172154]/65'
+                          isCurrent ? 'text-sun' : 'text-ink/65'
                         }`}
                       >
                         {lvl.cumulativeHours}h
@@ -747,16 +747,16 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
           {/* Detailed Spotlight of the Selected/Current Level + Week Scrubber */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Left 7 Cols: Active / Inspected Level Deep Dive & Week-by-Week Timeline */}
-            <div className="lg:col-span-7 bg-[#FDF9EE]/70 border border-[#2D3E99]/15 rounded-2xl p-5 space-y-4">
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#2D3E99]/10 pb-3.5">
+            <div className="lg:col-span-7 bg-paper/70 border border-ink-soft/15 rounded-2xl p-5 space-y-4">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-ink-soft/10 pb-3.5">
                 <div className="flex items-center gap-3.5">
                   <img
                     src={inspectedCourse.lilabCharacterImg}
                     alt={inspectedCourse.titleEn}
-                    className="w-16 h-16 rounded-xl bg-white p-1.5 border border-[#2D3E99]/15 object-contain shrink-0"
+                    className="w-16 h-16 rounded-xl bg-white p-1.5 border border-ink-soft/15 object-contain shrink-0"
                   />
                   <div>
-                    <div className="text-xs font-bold text-[#E61E64]">
+                    <div className="text-xs font-bold text-lotus">
                       {inspectedCourse.levelNumber === currentCourse.levelNumber
                         ? biText(lang, '● CURRENT ACTIVE LEVEL', '● CẤP ĐỘ ĐANG THEO HỌC')
                         : inspectedCourse.levelNumber < currentCourse.levelNumber
@@ -764,10 +764,10 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                           : biText(lang, '→ UPCOMING TARGET LEVEL', '→ CẤP ĐỘ MỤC TIÊU TIẾP THEO')}{' '}
                       · {inspectedCourse.code}
                     </div>
-                    <h4 className="font-display text-lg sm:text-xl font-extrabold text-[#2D3E99]">
+                    <h4 className="font-display text-lg sm:text-xl font-extrabold text-ink-soft">
                       {biText(lang, inspectedCourse.titleEn, inspectedCourse.titleVi)}
                     </h4>
-                    <div className="text-xs text-[#172154]/70 mt-0.5">
+                    <div className="text-xs text-ink/70 mt-0.5">
                       {biText(lang, inspectedCourse.ageRangeEn, inspectedCourse.ageRangeVi)} ·{' '}
                       {inspectedCourse.durationWeeks} {biText(lang, 'weeks', 'tuần')} ({inspectedCourse.hoursPerLevel}h) ·{' '}
                       {biText(lang, inspectedCourse.cambridgeMilestoneEn, inspectedCourse.cambridgeMilestoneVi)}
@@ -779,7 +779,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                   <button
                     type="button"
                     onClick={() => void handleUpdateCurrentPosition(inspectedCourse.levelNumber, 1)}
-                    className="px-3 py-1.5 rounded-lg bg-[#2D3E99] text-white text-xs font-semibold hover:bg-[#1e2b70] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-ink-soft text-white text-xs font-semibold hover:bg-[#1e2b70] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {biText(lang, 'Set as Current Level', 'Chọn làm Cấp độ Hiện tại')}
                   </button>
@@ -788,16 +788,16 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
 
               {/* Interactive Week Slider when viewing Current Level */}
               {inspectedCourse.levelNumber === currentCourse.levelNumber && (
-                <div className="bg-white border border-[#2D3E99]/15 rounded-xl p-4 space-y-2.5">
+                <div className="bg-white border border-ink-soft/15 rounded-xl p-4 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-bold text-[#2D3E99]">
+                    <span className="font-bold text-ink-soft">
                       {biText(
                         lang,
                         `Interactive Week Scrubber: Week ${currentWeek} of ${currentCourse.durationWeeks}`,
                         `Thanh trượt Tuần học Hiện tại: Tuần ${currentWeek} / ${currentCourse.durationWeeks}`
                       )}
                     </span>
-                    <span className="font-mono font-bold text-[#E61E64] tabular-nums">
+                    <span className="font-mono font-bold text-lotus tabular-nums">
                       {currentUnit.unitCode} ({currentUnit.weeks})
                     </span>
                   </div>
@@ -812,9 +812,9 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                         parseInt(e.target.value, 10)
                       )
                     }
-                    className="w-full accent-[#E61E64] cursor-pointer"
+                    className="w-full accent-lotus cursor-pointer"
                   />
-                  <div className="flex justify-between text-[11px] font-mono text-[#172154]/60 tabular-nums">
+                  <div className="flex justify-between text-[11px] font-mono text-ink/60 tabular-nums">
                     <span>Week 1 (Start)</span>
                     <span>Week 9 (Mid-Level Test)</span>
                     <span>Week {currentCourse.durationWeeks} (Cambridge Mock)</span>
@@ -824,7 +824,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
 
               {/* Syllabus Units List for the Inspected Course */}
               <div className="space-y-2">
-                <div className="text-xs font-bold text-[#172154]/75 uppercase tracking-wider">
+                <div className="text-xs font-bold text-ink/75 uppercase tracking-wider">
                   {biText(
                     lang,
                     `Week-by-Week Syllabus (${inspectedCourse.syllabus.length} Modules · ${inspectedCourse.durationWeeks} Weeks)`,
@@ -852,17 +852,17 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                         }}
                         className={`p-3.5 rounded-xl border transition-colors cursor-pointer ${
                           isActiveUnit
-                            ? 'bg-white border-[#E61E64] ring-1 ring-[#E61E64]'
-                            : 'bg-white/80 border-[#2D3E99]/10 hover:border-[#2D3E99]/35'
+                            ? 'bg-white border-lotus ring-1 ring-lotus'
+                            : 'bg-white/80 border-ink-soft/10 hover:border-ink-soft/35'
                         }`}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <span className="font-mono text-xs font-extrabold text-[#2D3E99] tabular-nums">
+                            <span className="font-mono text-xs font-extrabold text-ink-soft tabular-nums">
                               {unit.weeks} · {unit.unitCode}
                             </span>
                             {isActiveUnit && (
-                              <span className="text-[11px] font-bold text-[#E61E64]">
+                              <span className="text-[11px] font-bold text-lotus">
                                 {biText(lang, '● CURRENT WEEK FOCUS', '● BÀI ĐANG HỌC TUẦN NÀY')}
                               </span>
                             )}
@@ -873,21 +873,21 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                               e.stopPropagation();
                               openQuizModal(inspectedCourse, unit);
                             }}
-                            className="text-[11px] font-bold text-[#2D3E99] hover:text-[#E61E64] flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+                            className="text-[11px] font-bold text-ink-soft hover:text-lotus flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
                           >
                             <Play className="w-3 h-3" />
                             {biText(lang, 'Practice Quiz', 'Làm thử Bài tập')}
                           </button>
                         </div>
 
-                        <div className="font-display text-sm font-bold text-[#172154] mt-1">
+                        <div className="font-display text-sm font-bold text-ink mt-1">
                           {biText(lang, unit.titleEn, unit.titleVi)}
                         </div>
-                        <p className="text-xs text-[#172154]/75 mt-1 leading-relaxed">
+                        <p className="text-xs text-ink/75 mt-1 leading-relaxed">
                           <strong>{biText(lang, 'Focus:', 'Trọng tâm:')}</strong>{' '}
                           {biText(lang, unit.languageFocusEn, unit.languageFocusVi)}
                         </p>
-                        <p className="text-[11px] text-[#0F766E] font-medium mt-1">
+                        <p className="text-[11px] text-lagoon font-medium mt-1">
                           <strong>{biText(lang, 'Project / Activity:', 'Dự án / Hoạt động:')}</strong>{' '}
                           {biText(lang, unit.activitiesAndProjectsEn, unit.activitiesAndProjectsVi)}
                         </p>
@@ -901,11 +901,11 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
             {/* Right 5 Cols: What They Have To Do Quick Summary + Next Level Unlock Preview */}
             <div className="lg:col-span-5 space-y-4">
               {/* Quick Action Card: What to do in Current Week */}
-              <div className="bg-white border border-[#2D3E99]/15 rounded-2xl p-5 space-y-3.5">
+              <div className="bg-white border border-ink-soft/15 rounded-2xl p-5 space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <Target className="w-4 h-4 text-[#E61E64]" />
-                    <h4 className="font-display text-base font-extrabold text-[#2D3E99]">
+                    <Target className="w-4 h-4 text-lotus" />
+                    <h4 className="font-display text-base font-extrabold text-ink-soft">
                       {biText(
                         lang,
                         `This Week’s Mission (Week ${currentWeek})`,
@@ -913,14 +913,14 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                       )}
                     </h4>
                   </div>
-                  <span className="font-mono text-xs font-bold text-[#0F766E] tabular-nums">
+                  <span className="font-mono text-xs font-bold text-lagoon tabular-nums">
                     {completedWeekCount}/{weeklyActionItems.length} ({weekTaskPercent}%)
                   </span>
                 </div>
 
                 <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-[#2D3E99] via-[#E61E64] to-[#FFD41D] transition-all duration-300"
+                    className="h-full bg-gradient-to-r from-ink-soft via-lotus to-sun transition-all duration-300"
                     style={{ width: `${Math.max(8, weekTaskPercent)}%` }}
                   />
                 </div>
@@ -933,8 +933,8 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                         key={item.id}
                         className={`p-3 rounded-xl border transition-colors ${
                           isDone
-                            ? 'bg-[#0F766E]/10 border-[#0F766E]/30'
-                            : 'bg-[#FDF9EE]/60 border-[#2D3E99]/12'
+                            ? 'bg-lagoon/10 border-lagoon/30'
+                            : 'bg-paper/60 border-ink-soft/12'
                         }`}
                       >
                         <div className="flex items-start gap-2.5">
@@ -945,22 +945,22 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                             className="mt-1 rounded cursor-pointer"
                           />
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#E61E64]">
+                            <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-lotus">
                               <span>{biText(lang, item.categoryEn, item.categoryVi)}</span>
-                              <span className="font-mono text-[#172154]/60 tabular-nums">
+                              <span className="font-mono text-ink/60 tabular-nums">
                                 {item.timeBadge}
                               </span>
                             </div>
-                            <div className="text-xs font-bold text-[#172154] mt-0.5">
+                            <div className="text-xs font-bold text-ink mt-0.5">
                               {biText(lang, item.titleEn, item.titleVi)}
                             </div>
                             {item.hasQuiz && (
                               <button
                                 type="button"
                                 onClick={() => openQuizModal(currentCourse, currentUnit)}
-                                className="mt-1.5 px-2.5 py-1 rounded-lg bg-[#2D3E99] text-white text-[11px] font-semibold hover:bg-[#1f2c73] inline-flex items-center gap-1 cursor-pointer"
+                                className="mt-1.5 px-2.5 py-1 rounded-lg bg-ink-soft text-white text-[11px] font-semibold hover:bg-ink inline-flex items-center gap-1 cursor-pointer"
                               >
-                                <Play className="w-3 h-3 text-[#FFD41D]" />
+                                <Play className="w-3 h-3 text-sun" />
                                 {biText(
                                   lang,
                                   'Start Digital Homework Exercise',
@@ -978,7 +978,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                 <button
                   type="button"
                   onClick={() => setActiveSubView('todo')}
-                  className="w-full py-2 px-3 rounded-xl bg-[#FDF9EE] border border-[#2D3E99]/20 text-xs font-bold text-[#2D3E99] hover:bg-[#2D3E99] hover:text-white transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full py-2 px-3 rounded-xl bg-paper border border-ink-soft/20 text-xs font-bold text-ink-soft hover:bg-ink-soft hover:text-white transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <span>
                     {biText(
@@ -992,43 +992,43 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
               </div>
 
               {/* Next Level Unlock Card */}
-              <div className="bg-[#FDF9EE] border border-[#2D3E99]/20 rounded-2xl p-5 space-y-3.5">
+              <div className="bg-paper border border-ink-soft/20 rounded-2xl p-5 space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="text-xs font-bold text-[#E61E64] uppercase tracking-wider">
+                  <div className="text-xs font-bold text-lotus uppercase tracking-wider">
                     {biText(
                       lang,
                       'Next-Level Pathway Unlock',
                       'Lộ Trình Mở Khóa Cấp Độ Tiếp Theo'
                     )}
                   </div>
-                  <span className="font-mono text-xs font-bold text-[#2D3E99] tabular-nums">
+                  <span className="font-mono text-xs font-bold text-ink-soft tabular-nums">
                     {weeksRemainingToNextLevel}w · {hoursRemainingToNextLevel}h {biText(lang, 'remaining', 'còn lại')}
                   </span>
                 </div>
 
                 {nextCourse ? (
                   <>
-                    <div className="flex items-center gap-3 bg-white p-3 rounded-xl border border-[#2D3E99]/12">
+                    <div className="flex items-center gap-3 bg-white p-3 rounded-xl border border-ink-soft/12">
                       <img
                         src={nextCourse.lilabCharacterImg}
                         alt={nextCourse.titleEn}
-                        className="w-14 h-14 rounded-lg bg-[#FDF9EE] p-1 object-contain shrink-0"
+                        className="w-14 h-14 rounded-lg bg-paper p-1 object-contain shrink-0"
                       />
                       <div className="min-w-0 flex-1">
-                        <div className="text-[11px] font-mono font-bold text-[#0F766E]">
+                        <div className="text-[11px] font-mono font-bold text-lagoon">
                           NEXT: LEVEL {nextCourse.levelNumber} · {nextCourse.code} ({nextCourse.cefrBand})
                         </div>
-                        <div className="font-display text-sm font-extrabold text-[#2D3E99] truncate">
+                        <div className="font-display text-sm font-extrabold text-ink-soft truncate">
                           {biText(lang, nextCourse.titleEn, nextCourse.titleVi)}
                         </div>
-                        <div className="text-[11px] text-[#172154]/70 truncate">
+                        <div className="text-[11px] text-ink/70 truncate">
                           {biText(lang, nextCourse.cambridgeMilestoneEn, nextCourse.cambridgeMilestoneVi)}
                         </div>
                       </div>
                     </div>
 
                     <div className="space-y-1.5">
-                      <div className="text-[11px] font-bold text-[#172154]/75">
+                      <div className="text-[11px] font-bold text-ink/75">
                         {biText(
                           lang,
                           `Requirements to Graduate from ${currentCourse.code}:`,
@@ -1039,8 +1039,8 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                         ? currentCourse.nextLevelUnlockCriteriaVi
                         : currentCourse.nextLevelUnlockCriteriaEn
                       ).map((req, idx) => (
-                        <div key={idx} className="flex items-start gap-2 text-xs text-[#172154]/85">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#2D3E99] shrink-0 mt-0.5" />
+                        <div key={idx} className="flex items-start gap-2 text-xs text-ink/85">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-ink-soft shrink-0 mt-0.5" />
                           <span>{req}</span>
                         </div>
                       ))}
@@ -1049,9 +1049,9 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                     <button
                       type="button"
                       onClick={() => setActiveSubView('next_courses')}
-                      className="w-full py-2.5 px-4 rounded-xl bg-[#2D3E99] text-white text-xs font-bold hover:bg-[#1f2c73] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full py-2.5 px-4 rounded-xl bg-ink-soft text-white text-xs font-bold hover:bg-ink transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                      <GraduationCap className="w-4 h-4 text-[#FFD41D]" />
+                      <GraduationCap className="w-4 h-4 text-sun" />
                       <span>
                         {biText(
                           lang,
@@ -1062,8 +1062,8 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                     </button>
                   </>
                 ) : (
-                  <div className="text-xs text-[#172154]/85 space-y-2">
-                    <p className="font-bold text-[#0F766E]">
+                  <div className="text-xs text-ink/85 space-y-2">
+                    <p className="font-bold text-lagoon">
                       {biText(
                         lang,
                         'You are in the highest Senior Capstone Level (Level 13 · Future Leaders 5 · C1 / IELTS 6.5+)!',
@@ -1088,14 +1088,14 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
             <div className="lg:col-span-7 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 className="font-display text-lg font-extrabold text-[#2D3E99]">
+                  <h3 className="font-display text-lg font-extrabold text-ink-soft">
                     {biText(
                       lang,
                       `Weekly Action Checklist · ${currentCourse.code} Week ${currentWeek}`,
                       `Nhiệm Vụ Học Tập Tuần ${currentWeek} · Cấp Độ ${currentCourse.code}`
                     )}
                   </h3>
-                  <p className="text-xs text-[#172154]/70">
+                  <p className="text-xs text-ink/70">
                     {biText(
                       lang,
                       'Check off each task as you complete your classwork, digital homework, and experiential project.',
@@ -1103,7 +1103,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                     )}
                   </p>
                 </div>
-                <span className="font-mono text-xs font-extrabold text-[#E61E64] bg-[#FDF9EE] px-3 py-1.5 rounded-lg border border-[#E61E64]/25 tabular-nums">
+                <span className="font-mono text-xs font-extrabold text-lotus bg-paper px-3 py-1.5 rounded-lg border border-lotus/25 tabular-nums">
                   {completedWeekCount} / {weeklyActionItems.length}{' '}
                   {biText(lang, 'Completed', 'Hoàn thành')}
                 </span>
@@ -1117,8 +1117,8 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                       key={item.id}
                       className={`p-4 rounded-2xl border transition-all ${
                         isDone
-                          ? 'bg-[#0F766E]/10 border-[#0F766E]/40'
-                          : 'bg-white border-[#2D3E99]/15 hover:border-[#2D3E99]/35'
+                          ? 'bg-lagoon/10 border-lagoon/40'
+                          : 'bg-white border-ink-soft/15 hover:border-ink-soft/35'
                       }`}
                     >
                       <div className="flex items-start gap-3.5">
@@ -1130,18 +1130,18 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                         />
                         <div className="flex-1 space-y-1.5">
                           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                            <span className="font-bold text-[#E61E64]">
+                            <span className="font-bold text-lotus">
                               {biText(lang, item.categoryEn, item.categoryVi)} ·{' '}
                               {biText(lang, item.pillarBadgeEn, item.pillarBadgeVi)}
                             </span>
-                            <span className="font-mono font-bold text-[#2D3E99] tabular-nums">
+                            <span className="font-mono font-bold text-ink-soft tabular-nums">
                               {item.timeBadge}
                             </span>
                           </div>
-                          <h4 className="font-display text-sm sm:text-base font-bold text-[#172154]">
+                          <h4 className="font-display text-sm sm:text-base font-bold text-ink">
                             {biText(lang, item.titleEn, item.titleVi)}
                           </h4>
-                          <p className="text-xs text-[#172154]/75 leading-relaxed">
+                          <p className="text-xs text-ink/75 leading-relaxed">
                             {biText(lang, item.detailEn, item.detailVi)}
                           </p>
                           {item.hasQuiz && (
@@ -1149,9 +1149,9 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                               <button
                                 type="button"
                                 onClick={() => openQuizModal(currentCourse, currentUnit)}
-                                className="px-3.5 py-2 rounded-xl bg-[#2D3E99] text-white text-xs font-bold hover:bg-[#1f2c73] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                                className="px-3.5 py-2 rounded-xl bg-ink-soft text-white text-xs font-bold hover:bg-ink transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                               >
-                                <Play className="w-3.5 h-3.5 text-[#FFD41D]" />
+                                <Play className="w-3.5 h-3.5 text-sun" />
                                 {biText(
                                   lang,
                                   'Launch Interactive Homework Quiz',
@@ -1168,9 +1168,9 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
               </div>
 
               {/* Required Textbooks for Current Level */}
-              <div className="bg-[#FDF9EE] border border-[#2D3E99]/15 rounded-2xl p-5 space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#2D3E99] uppercase tracking-wider">
-                  <BookOpen className="w-4 h-4 text-[#E61E64]" />
+              <div className="bg-paper border border-ink-soft/15 rounded-2xl p-5 space-y-3">
+                <div className="flex items-center gap-2 text-xs font-bold text-ink-soft uppercase tracking-wider">
+                  <BookOpen className="w-4 h-4 text-lotus" />
                   <span>
                     {biText(
                       lang,
@@ -1183,13 +1183,13 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                   {currentCourse.textbooks.map((tb, idx) => (
                     <div
                       key={idx}
-                      className="bg-white border border-[#2D3E99]/12 rounded-xl p-3.5 space-y-1"
+                      className="bg-white border border-ink-soft/12 rounded-xl p-3.5 space-y-1"
                     >
-                      <div className="text-[11px] font-bold text-[#E61E64]">{tb.publisher}</div>
-                      <div className="font-display text-xs sm:text-sm font-extrabold text-[#2D3E99]">
+                      <div className="text-[11px] font-bold text-lotus">{tb.publisher}</div>
+                      <div className="font-display text-xs sm:text-sm font-extrabold text-ink-soft">
                         {tb.title}
                       </div>
-                      <p className="text-xs text-[#172154]/75 leading-relaxed">
+                      <p className="text-xs text-ink/75 leading-relaxed">
                         {biText(lang, tb.roleEn, tb.roleVi)}
                       </p>
                     </div>
@@ -1200,16 +1200,16 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
 
             {/* Right 5 Cols: Official Division Assessment Weights & LiLab Folklore Companion */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="bg-[#FDF9EE]/80 border border-[#2D3E99]/15 rounded-2xl p-5 space-y-4">
+              <div className="bg-paper/80 border border-ink-soft/15 rounded-2xl p-5 space-y-4">
                 <div>
-                  <div className="text-xs font-bold text-[#E61E64] uppercase tracking-wider">
+                  <div className="text-xs font-bold text-lotus uppercase tracking-wider">
                     {biText(
                       lang,
                       'Official PCE-Kids Assessment Architecture',
                       'Cơ Cấu Điểm Đánh Giá Chính Thức Khung PCE-Kids'
                     )}
                   </div>
-                  <h4 className="font-display text-base font-extrabold text-[#2D3E99] mt-0.5">
+                  <h4 className="font-display text-base font-extrabold text-ink-soft mt-0.5">
                     {biText(lang, currentCourse.divisionNameEn, currentCourse.divisionNameVi)}
                   </h4>
                 </div>
@@ -1218,23 +1218,23 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                   {currentCourse.assessmentWeights.map((aw, idx) => (
                     <div
                       key={idx}
-                      className="bg-white border border-[#2D3E99]/10 rounded-xl p-3 space-y-1.5"
+                      className="bg-white border border-ink-soft/10 rounded-xl p-3 space-y-1.5"
                     >
                       <div className="flex items-center justify-between text-xs font-bold">
-                        <span className="text-[#172154]">
+                        <span className="text-ink">
                           {biText(lang, aw.componentEn, aw.componentVi)}
                         </span>
-                        <span className="font-mono text-[#E61E64] tabular-nums">
+                        <span className="font-mono text-lotus tabular-nums">
                           {aw.weightPercent}%
                         </span>
                       </div>
                       <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
                         <div
-                          className="h-full bg-[#2D3E99] rounded-full"
+                          className="h-full bg-ink-soft rounded-full"
                           style={{ width: `${aw.weightPercent}%` }}
                         />
                       </div>
-                      <p className="text-[11px] text-[#172154]/70 leading-relaxed">
+                      <p className="text-[11px] text-ink/70 leading-relaxed">
                         {biText(lang, aw.descriptionEn, aw.descriptionVi)}
                       </p>
                     </div>
@@ -1243,17 +1243,17 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
               </div>
 
               {/* LiLab Cultural Storytelling Card */}
-              <div className="bg-white border border-[#2D3E99]/15 rounded-2xl p-4 flex items-center gap-4">
+              <div className="bg-white border border-ink-soft/15 rounded-2xl p-4 flex items-center gap-4">
                 <img
                   src={currentCourse.lilabFolkloreImg}
                   alt="LiLab Cultural Illustration"
-                  className="w-20 h-20 rounded-xl bg-[#FDF9EE] p-1.5 border border-[#2D3E99]/15 object-contain shrink-0"
+                  className="w-20 h-20 rounded-xl bg-paper p-1.5 border border-ink-soft/15 object-contain shrink-0"
                 />
                 <div className="space-y-1">
-                  <div className="text-[11px] font-bold text-[#E61E64]">
+                  <div className="text-[11px] font-bold text-lotus">
                     {biText(lang, 'LiLab Visual & Cultural Companion', 'Biểu Tượng Văn Hóa LiLab')}
                   </div>
-                  <div className="font-display text-xs sm:text-sm font-bold text-[#2D3E99]">
+                  <div className="font-display text-xs sm:text-sm font-bold text-ink-soft">
                     {biText(
                       lang,
                       currentCourse.lilabMascotCaptionEn,
@@ -1264,7 +1264,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                     <button
                       type="button"
                       onClick={() => onNavigateTab('resources')}
-                      className="text-xs font-bold text-[#2D3E99] hover:text-[#E61E64] inline-flex items-center gap-1 pt-0.5 cursor-pointer"
+                      className="text-xs font-bold text-ink-soft hover:text-lotus inline-flex items-center gap-1 pt-0.5 cursor-pointer"
                     >
                       <span>
                         {biText(
@@ -1291,14 +1291,14 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
           {/* Top Filter Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h3 className="font-display text-lg font-extrabold text-[#2D3E99]">
+              <h3 className="font-display text-lg font-extrabold text-ink-soft">
                 {biText(
                   lang,
                   'Courses to Reach the Next Level & Full 13-Level PCE-Kids Curriculum',
                   'Các Khóa Học Để Lên Cấp Tiếp Theo & Toàn Bộ 13 Cấp Độ PCE-Kids'
                 )}
               </h3>
-              <p className="text-xs text-[#172154]/70">
+              <p className="text-xs text-ink/70">
                 {biText(
                   lang,
                   'Inspect required courses, textbooks, and week-by-week syllabi to advance from your current level to C1 / IELTS 6.5+.',
@@ -1336,8 +1336,8 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                   onClick={() => setCatalogFilter(f.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     catalogFilter === f.id
-                      ? 'bg-[#E61E64] text-white'
-                      : 'bg-[#FDF9EE] text-[#172154]/80 border border-[#2D3E99]/15 hover:border-[#2D3E99]/40'
+                      ? 'bg-lotus text-white'
+                      : 'bg-paper text-ink/80 border border-ink-soft/15 hover:border-ink-soft/40'
                   }`}
                 >
                   {f.label}
@@ -1359,16 +1359,16 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                   key={course.code}
                   className={`rounded-2xl border transition-all overflow-hidden ${
                     isImmediateNext
-                      ? 'bg-[#FDF9EE]/90 border-[#E61E64] ring-1 ring-[#E61E64]'
+                      ? 'bg-paper/90 border-lotus ring-1 ring-lotus'
                       : isCurrent
-                        ? 'bg-white border-[#2D3E99] ring-1 ring-[#2D3E99]'
-                        : 'bg-white border-[#2D3E99]/15'
+                        ? 'bg-white border-ink-soft ring-1 ring-ink-soft'
+                        : 'bg-white border-ink-soft/15'
                   }`}
                 >
                   <div className="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
                     {/* Col 1–2: LiLab Character Artwork */}
                     <div className="lg:col-span-2 flex items-center justify-center">
-                      <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#FDF9EE] border border-[#2D3E99]/15 p-2 flex items-center justify-center">
+                      <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-paper border border-ink-soft/15 p-2 flex items-center justify-center">
                         <img
                           src={course.lilabCharacterImg}
                           alt={course.titleEn}
@@ -1380,17 +1380,17 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                     {/* Col 3–8: Course Metadata, Textbooks & Unlock Criteria */}
                     <div className="lg:col-span-7 space-y-2">
                       <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-                        <span className="text-[#E61E64]">
+                        <span className="text-lotus">
                           LEVEL {course.levelNumber}/13 · {course.code}
                         </span>
                         <span>·</span>
-                        <span className="text-[#2D3E99]">{course.cefrBand}</span>
+                        <span className="text-ink-soft">{course.cefrBand}</span>
                         <span>·</span>
-                        <span className="text-[#172154]/70">
+                        <span className="text-ink/70">
                           {biText(lang, course.ageRangeEn, course.ageRangeVi)}
                         </span>
                         {isCurrent && (
-                          <span className="text-[#0F766E] font-extrabold">
+                          <span className="text-lagoon font-extrabold">
                             · {biText(lang, '● CURRENT ENROLLED LEVEL', '● CẤP ĐỘ HIỆN TẠI')}
                           </span>
                         )}
@@ -1401,15 +1401,15 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                         )}
                       </div>
 
-                      <h4 className="font-display text-lg sm:text-xl font-extrabold text-[#2D3E99]">
+                      <h4 className="font-display text-lg sm:text-xl font-extrabold text-ink-soft">
                         {biText(lang, course.titleEn, course.titleVi)}
                       </h4>
 
-                      <p className="text-xs text-[#172154]/80 leading-relaxed">
+                      <p className="text-xs text-ink/80 leading-relaxed">
                         {biText(lang, course.summaryEn, course.summaryVi)}
                       </p>
 
-                      <div className="text-xs text-[#172154]/75 font-mono tabular-nums pt-0.5">
+                      <div className="text-xs text-ink/75 font-mono tabular-nums pt-0.5">
                         <strong>{biText(lang, 'Duration:', 'Thời lượng:')}</strong>{' '}
                         {course.durationWeeks} {biText(lang, 'weeks', 'tuần')} ({course.hoursPerLevel}h ·{' '}
                         {course.cumulativeHours}h {biText(lang, 'cumulative', 'tích lũy')}) ·{' '}
@@ -1417,7 +1417,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                         {biText(lang, course.cambridgeMilestoneEn, course.cambridgeMilestoneVi)}
                       </div>
 
-                      <div className="text-xs text-[#2D3E99] font-medium">
+                      <div className="text-xs text-ink-soft font-medium">
                         <strong>{biText(lang, 'Textbooks:', 'Giáo trình:')}</strong>{' '}
                         {course.textbooks.map((t) => `${t.title} (${t.publisher})`).join(' + ')}
                       </div>
@@ -1427,16 +1427,16 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                     <div className="lg:col-span-3 flex flex-col gap-2.5 justify-end">
                       {portalRole === 'parent' ? (
                         <div className="space-y-2">
-                          <div className="text-right font-mono text-sm font-extrabold text-[#2D3E99] tabular-nums">
+                          <div className="text-right font-mono text-sm font-extrabold text-ink-soft tabular-nums">
                             {formatVnd(course.tuitionVnd)}{' '}
-                            <span className="text-[11px] font-normal text-[#172154]/60">
+                            <span className="text-[11px] font-normal text-ink/60">
                               / {course.durationWeeks}w
                             </span>
                           </div>
                           <button
                             type="button"
                             onClick={() => handleTriggerEnroll(course)}
-                            className="w-full py-2.5 px-4 rounded-xl bg-[#E61E64] hover:bg-[#c81655] text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+                            className="w-full py-2.5 px-4 rounded-xl bg-lotus hover:bg-lotus text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
                           >
                             <GraduationCap className="w-4 h-4" />
                             <span>
@@ -1452,8 +1452,8 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                           onClick={() => toggleGoalCourse(course.code)}
                           className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
                             isGoal
-                              ? 'bg-[#0F766E] text-white'
-                              : 'bg-[#FFD41D] text-[#172154] hover:bg-[#f2c60f]'
+                              ? 'bg-lagoon text-white'
+                              : 'bg-sun text-ink hover:bg-[#f2c60f]'
                           }`}
                         >
                           <Flag className="w-3.5 h-3.5" />
@@ -1470,7 +1470,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                         onClick={() =>
                           setExpandedSyllabusCode(isExpanded ? null : course.code)
                         }
-                        className="w-full py-2 px-3 rounded-xl bg-[#FDF9EE] border border-[#2D3E99]/20 text-xs font-bold text-[#2D3E99] hover:bg-[#2D3E99] hover:text-white transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+                        className="w-full py-2 px-3 rounded-xl bg-paper border border-ink-soft/20 text-xs font-bold text-ink-soft hover:bg-ink-soft hover:text-white transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
                       >
                         <span>
                           {isExpanded
@@ -1492,16 +1492,16 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
 
                   {/* Expanded Week-by-Week Syllabus Table */}
                   {isExpanded && (
-                    <div className="bg-[#FDF9EE]/60 border-t border-[#2D3E99]/12 p-5 space-y-4">
+                    <div className="bg-paper/60 border-t border-ink-soft/12 p-5 space-y-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h5 className="font-display text-sm font-extrabold text-[#2D3E99]">
+                        <h5 className="font-display text-sm font-extrabold text-ink-soft">
                           {biText(
                             lang,
                             `${course.code} Complete Week-by-Week Curriculum & Assessment Plan`,
                             `Đề Cương Chi Tiết Từng Tuần & Kế Hoạch Đánh Giá — ${course.code}`
                           )}
                         </h5>
-                        <span className="text-xs font-medium text-[#172154]/70">
+                        <span className="text-xs font-medium text-ink/70">
                           {biText(lang, course.digitalHomeworkEn, course.digitalHomeworkVi)}
                         </span>
                       </div>
@@ -1509,7 +1509,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                       <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse text-xs">
                           <thead>
-                            <tr className="border-b border-[#2D3E99]/15 text-[#2D3E99] font-bold">
+                            <tr className="border-b border-ink-soft/15 text-ink-soft font-bold">
                               <th className="py-2 pr-3 whitespace-nowrap">
                                 {biText(lang, 'Weeks / Unit', 'Tuần / Bài')}
                               </th>
@@ -1527,24 +1527,24 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                               </th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-[#2D3E99]/10">
+                          <tbody className="divide-y divide-ink-soft/10">
                             {course.syllabus.map((u) => (
                               <tr key={u.unitCode} className="hover:bg-white/80">
-                                <td className="py-2.5 pr-3 font-mono font-bold text-[#E61E64] whitespace-nowrap tabular-nums align-top">
+                                <td className="py-2.5 pr-3 font-mono font-bold text-lotus whitespace-nowrap tabular-nums align-top">
                                   <div>{u.weeks}</div>
-                                  <div className="text-[11px] text-[#2D3E99]">{u.unitCode}</div>
+                                  <div className="text-[11px] text-ink-soft">{u.unitCode}</div>
                                 </td>
-                                <td className="py-2.5 px-3 font-bold text-[#172154] align-top">
+                                <td className="py-2.5 px-3 font-bold text-ink align-top">
                                   {biText(lang, u.titleEn, u.titleVi)}
                                 </td>
-                                <td className="py-2.5 px-3 text-[#172154]/80 align-top">
+                                <td className="py-2.5 px-3 text-ink/80 align-top">
                                   {biText(lang, u.languageFocusEn, u.languageFocusVi)}
                                 </td>
-                                <td className="py-2.5 px-3 text-[#172154]/80 align-top">
-                                  <div className="text-[#0F766E] font-medium">
+                                <td className="py-2.5 px-3 text-ink/80 align-top">
+                                  <div className="text-lagoon font-medium">
                                     {biText(lang, u.activitiesAndProjectsEn, u.activitiesAndProjectsVi)}
                                   </div>
-                                  <div className="text-[11px] text-[#172154]/60 mt-0.5">
+                                  <div className="text-[11px] text-ink/60 mt-0.5">
                                     {biText(lang, u.assessmentEn, u.assessmentVi)}
                                   </div>
                                 </td>
@@ -1552,9 +1552,9 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                                   <button
                                     type="button"
                                     onClick={() => openQuizModal(course, u)}
-                                    className="px-2.5 py-1 rounded-lg bg-[#2D3E99] text-white text-[11px] font-semibold hover:bg-[#E61E64] transition-colors inline-flex items-center gap-1 cursor-pointer"
+                                    className="px-2.5 py-1 rounded-lg bg-ink-soft text-white text-[11px] font-semibold hover:bg-lotus transition-colors inline-flex items-center gap-1 cursor-pointer"
                                   >
-                                    <Play className="w-3 h-3 text-[#FFD41D]" />
+                                    <Play className="w-3 h-3 text-sun" />
                                     {biText(lang, 'Try Quiz', 'Làm thử')}
                                   </button>
                                 </td>
@@ -1579,7 +1579,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
         <div className="p-6 space-y-6">
           {/* 3 Pedagogical Pillars */}
           <div className="space-y-3">
-            <h3 className="font-display text-lg font-extrabold text-[#2D3E99]">
+            <h3 className="font-display text-lg font-extrabold text-ink-soft">
               {biText(
                 lang,
                 'The Three Pillars of PCE-Kids (Personalized · Communicative · Experiential)',
@@ -1590,10 +1590,10 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
               {PCE_PEDAGOGICAL_PILLARS.map((pillar) => (
                 <div
                   key={pillar.id}
-                  className="bg-[#FDF9EE]/80 border border-[#2D3E99]/15 rounded-2xl p-5 flex flex-col justify-between space-y-4"
+                  className="bg-paper/80 border border-ink-soft/15 rounded-2xl p-5 flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-3">
-                    <div className="h-36 w-full rounded-xl bg-white border border-[#2D3E99]/10 p-3 flex items-center justify-center">
+                    <div className="h-36 w-full rounded-xl bg-white border border-ink-soft/10 p-3 flex items-center justify-center">
                       <img
                         src={pillar.illustrationImg}
                         alt={pillar.titleEn}
@@ -1601,17 +1601,17 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                       />
                     </div>
                     <div>
-                      <h4 className="font-display text-base font-extrabold text-[#2D3E99]">
+                      <h4 className="font-display text-base font-extrabold text-ink-soft">
                         {biText(lang, pillar.titleEn, pillar.titleVi)}
                       </h4>
-                      <p className="text-xs font-semibold text-[#E61E64] mt-0.5">
+                      <p className="text-xs font-semibold text-lotus mt-0.5">
                         {biText(lang, pillar.subtitleEn, pillar.subtitleVi)}
                       </p>
                     </div>
-                    <ul className="space-y-1.5 text-xs text-[#172154]/85">
+                    <ul className="space-y-1.5 text-xs text-ink/85">
                       {(lang === 'vi' ? pillar.featuresVi : pillar.featuresEn).map((feat, i) => (
                         <li key={i} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#0F766E] shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-lagoon shrink-0 mt-0.5" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -1623,17 +1623,17 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
           </div>
 
           {/* LiLab Cultural & Folklore Storytelling Gallery */}
-          <div className="space-y-3 pt-2 border-t border-[#2D3E99]/12">
+          <div className="space-y-3 pt-2 border-t border-ink-soft/12">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="font-display text-lg font-extrabold text-[#2D3E99]">
+                <h3 className="font-display text-lg font-extrabold text-ink-soft">
                   {biText(
                     lang,
                     'LiLab Cultural Heritage & Storytelling Illustrations',
                     'Bộ Minh Họa Văn Hóa Dân Gian & Nhân Vật Đặc Trưng LiLab'
                   )}
                 </h3>
-                <p className="text-xs text-[#172154]/70">
+                <p className="text-xs text-ink/70">
                   {biText(
                     lang,
                     'Students bring Vietnamese cultural stories into English role-plays, Show & Tell, and global projects.',
@@ -1647,9 +1647,9 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
               {LILAB_FOLKLORE_GALLERY.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-white border border-[#2D3E99]/15 rounded-2xl p-4 space-y-3 flex flex-col justify-between"
+                  className="bg-white border border-ink-soft/15 rounded-2xl p-4 space-y-3 flex flex-col justify-between"
                 >
-                  <div className="h-44 w-full rounded-xl bg-[#FDF9EE] p-2 flex items-center justify-center border border-[#2D3E99]/10">
+                  <div className="h-44 w-full rounded-xl bg-paper p-2 flex items-center justify-center border border-ink-soft/10">
                     <img
                       src={item.image}
                       alt={item.titleEn}
@@ -1657,10 +1657,10 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                     />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="font-display text-sm font-extrabold text-[#2D3E99]">
+                    <h4 className="font-display text-sm font-extrabold text-ink-soft">
                       {biText(lang, item.titleEn, item.titleVi)}
                     </h4>
-                    <p className="text-xs text-[#172154]/75 leading-relaxed">
+                    <p className="text-xs text-ink/75 leading-relaxed">
                       {biText(lang, item.storyEn, item.storyVi)}
                     </p>
                   </div>
@@ -1675,20 +1675,20 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
       {/* MODAL 1: INTERACTIVE DIGITAL HOMEWORK & UNIT PRACTICE QUIZ            */}
       {/* ===================================================================== */}
       {quizModalUnit && (
-        <div className="fixed inset-0 z-50 bg-[#172154]/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border-2 border-[#2D3E99] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl">
-            <div className="flex items-start justify-between gap-3 border-b border-[#2D3E99]/12 pb-3">
+        <div className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white border-2 border-ink-soft rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl">
+            <div className="flex items-start justify-between gap-3 border-b border-ink-soft/12 pb-3">
               <div className="flex items-center gap-3">
                 <img
                   src={quizModalUnit.course.lilabCharacterImg}
                   alt={quizModalUnit.course.code}
-                  className="w-12 h-12 rounded-xl bg-[#FDF9EE] p-1 border border-[#2D3E99]/15 object-contain"
+                  className="w-12 h-12 rounded-xl bg-paper p-1 border border-ink-soft/15 object-contain"
                 />
                 <div>
-                  <div className="text-xs font-bold text-[#E61E64]">
+                  <div className="text-xs font-bold text-lotus">
                     {quizModalUnit.course.code} · {quizModalUnit.unit.weeks} ({quizModalUnit.unit.unitCode})
                   </div>
-                  <h4 className="font-display text-base font-extrabold text-[#2D3E99]">
+                  <h4 className="font-display text-base font-extrabold text-ink-soft">
                     {biText(lang, quizModalUnit.unit.titleEn, quizModalUnit.unit.titleVi)}
                   </h4>
                 </div>
@@ -1696,18 +1696,18 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
               <button
                 type="button"
                 onClick={() => setQuizModalUnit(null)}
-                className="p-1.5 rounded-lg hover:bg-slate-100 text-[#172154]/70 cursor-pointer"
+                className="p-1.5 rounded-lg hover:bg-slate-100 text-ink/70 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <form onSubmit={handleSubmitQuiz} className="space-y-4">
-              <div className="p-3.5 rounded-xl bg-[#FDF9EE] border border-[#2D3E99]/15 space-y-1">
-                <div className="text-[11px] font-bold text-[#2D3E99] uppercase">
+              <div className="p-3.5 rounded-xl bg-paper border border-ink-soft/15 space-y-1">
+                <div className="text-[11px] font-bold text-ink-soft uppercase">
                   {biText(lang, 'Language & Grammar Focus:', 'Trọng tâm Ngôn ngữ & Ngữ pháp:')}
                 </div>
-                <p className="text-xs text-[#172154]/85">
+                <p className="text-xs text-ink/85">
                   {biText(
                     lang,
                     quizModalUnit.unit.languageFocusEn,
@@ -1717,7 +1717,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
               </div>
 
               <div className="space-y-2">
-                <label className="block text-xs font-bold text-[#172154]">
+                <label className="block text-xs font-bold text-ink">
                   {biText(
                     lang,
                     quizModalUnit.unit.quizQuestionEn,
@@ -1730,8 +1730,8 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                       key={idx}
                       className={`flex items-center gap-2.5 p-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
                         selectedQuizOption === idx
-                          ? 'bg-[#2D3E99]/10 border-[#2D3E99] text-[#2D3E99]'
-                          : 'bg-white border-slate-200 text-[#172154]'
+                          ? 'bg-ink-soft/10 border-ink-soft text-ink-soft'
+                          : 'bg-white border-slate-200 text-ink'
                       }`}
                     >
                       <input
@@ -1747,7 +1747,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#172154] mb-1">
+                <label className="block text-xs font-bold text-ink mb-1">
                   {biText(
                     lang,
                     'Write your own English sentence or speaking note for this unit:',
@@ -1763,7 +1763,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                     'Type your English practice sentence...',
                     'Nhập câu tiếng Anh thực hành của em...'
                   )}
-                  className="w-full px-3 py-2 rounded-xl border border-[#2D3E99]/25 text-xs"
+                  className="w-full px-3 py-2 rounded-xl border border-ink-soft/25 text-xs"
                 />
               </div>
 
@@ -1771,8 +1771,8 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                 <div
                   className={`p-3.5 rounded-xl border text-xs font-bold ${
                     selectedQuizOption === quizModalUnit.unit.quizAnswerIndex
-                      ? 'bg-[#0F766E]/10 border-[#0F766E] text-[#0F766E]'
-                      : 'bg-[#E61E64]/10 border-[#E61E64] text-[#E61E64]'
+                      ? 'bg-lagoon/10 border-lagoon text-lagoon'
+                      : 'bg-lotus/10 border-lotus text-lotus'
                   }`}
                 >
                   {selectedQuizOption === quizModalUnit.unit.quizAnswerIndex
@@ -1793,14 +1793,14 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                 <button
                   type="button"
                   onClick={() => setQuizModalUnit(null)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-[#172154] cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-ink cursor-pointer"
                 >
                   {biText(lang, 'Close', 'Đóng')}
                 </button>
                 <button
                   type="submit"
                   disabled={selectedQuizOption === null}
-                  className="px-4 py-2 rounded-xl bg-[#E61E64] text-white text-xs font-bold disabled:opacity-45 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-lotus text-white text-xs font-bold disabled:opacity-45 cursor-pointer"
                 >
                   {biText(lang, 'Check Answer & Complete', 'Kiểm Tra Đáp Án & Hoàn Thành')}
                 </button>
@@ -1814,11 +1814,11 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
       {/* MODAL 2: EMBEDDED PCE-KIDS CURRICULUM PDF PROPOSAL VIEWER             */}
       {/* ===================================================================== */}
       {pdfPreviewLang && (
-        <div className="fixed inset-0 z-50 bg-[#172154]/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border-2 border-[#2D3E99] rounded-2xl max-w-5xl w-full h-[85vh] flex flex-col overflow-hidden shadow-2xl">
-            <div className="px-5 py-3.5 bg-[#172154] text-white flex items-center justify-between gap-4">
+        <div className="fixed inset-0 z-50 bg-ink/70 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white border-2 border-ink-soft rounded-2xl max-w-5xl w-full h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+            <div className="px-5 py-3.5 bg-ink text-white flex items-center justify-between gap-4">
               <div className="flex items-center gap-2.5">
-                <FileText className="w-4 h-4 text-[#FFD41D]" />
+                <FileText className="w-4 h-4 text-sun" />
                 <span className="font-display text-sm font-bold">
                   {pdfPreviewLang === 'vi'
                     ? 'Đề Xuất Chương Trình Giảng Dạy: Khung PCE-Kids (13 Cấp Độ · 3–16 Tuổi)'
@@ -1830,7 +1830,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                   type="button"
                   onClick={() => setPdfPreviewLang('vi')}
                   className={`px-2.5 py-1 rounded text-xs font-bold cursor-pointer ${
-                    pdfPreviewLang === 'vi' ? 'bg-[#FFD41D] text-[#172154]' : 'bg-white/15 text-white'
+                    pdfPreviewLang === 'vi' ? 'bg-sun text-ink' : 'bg-white/15 text-white'
                   }`}
                 >
                   Bản Tiếng Việt
@@ -1839,7 +1839,7 @@ export const PceInteractiveDashboard: React.FC<PceInteractiveDashboardProps> = (
                   type="button"
                   onClick={() => setPdfPreviewLang('en')}
                   className={`px-2.5 py-1 rounded text-xs font-bold cursor-pointer ${
-                    pdfPreviewLang === 'en' ? 'bg-[#FFD41D] text-[#172154]' : 'bg-white/15 text-white'
+                    pdfPreviewLang === 'en' ? 'bg-sun text-ink' : 'bg-white/15 text-white'
                   }`}
                 >
                   English Version

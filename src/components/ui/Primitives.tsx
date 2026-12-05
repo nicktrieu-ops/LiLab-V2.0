@@ -46,15 +46,15 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
   <div className={`flex flex-wrap items-start justify-between gap-4 ${className}`}>
     <div className="space-y-1 max-w-2xl">
       {meta && (
-        <div className="text-xs font-semibold text-[#525E80] tracking-tight">
+        <div className="text-xs font-semibold text-muted tracking-tight">
           {meta}
         </div>
       )}
-      <h2 className="font-display text-xl sm:text-2xl font-bold text-[#172154] tracking-tight">
+      <h2 className="font-display text-xl sm:text-2xl font-bold text-ink tracking-tight">
         {title}
       </h2>
       {subtitle && (
-        <p className="text-sm text-[#525E80] leading-relaxed">
+        <p className="text-sm text-muted leading-relaxed">
           {subtitle}
         </p>
       )}
@@ -76,19 +76,19 @@ export const PortalLoader: React.FC<PortalLoaderProps> = ({
   <div
     role="status"
     aria-live="polite"
-    className={`bg-white border border-[#172154]/10 rounded-2xl ${
+    className={`bg-white border border-ink/10 rounded-2xl ${
       compact ? 'p-6' : 'p-8 sm:p-10'
     } space-y-4`}
   >
     <div className="flex items-center gap-3">
-      <div className="w-5 h-5 rounded-full border-2 border-[#172154]/15 border-t-lantern animate-spin shrink-0" />
-      <span className="text-xs font-semibold text-[#525E80]">{label}</span>
+      <div className="w-5 h-5 rounded-full border-2 border-ink/15 border-t-lantern animate-spin shrink-0" />
+      <span className="text-xs font-semibold text-muted">{label}</span>
     </div>
     {!compact && (
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
-        <div className="h-20 rounded-xl bg-[#F2F4F8] animate-pulse" />
-        <div className="h-20 rounded-xl bg-[#F2F4F8] animate-pulse" />
-        <div className="h-20 rounded-xl bg-[#F2F4F8] animate-pulse" />
+        <div className="h-20 rounded-xl bg-chalk animate-pulse" />
+        <div className="h-20 rounded-xl bg-chalk animate-pulse" />
+        <div className="h-20 rounded-xl bg-chalk animate-pulse" />
       </div>
     )}
   </div>
@@ -108,13 +108,13 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   action,
   icon,
 }) => (
-  <div className="bg-white border border-[#172154]/10 rounded-2xl p-8 sm:p-10 text-center space-y-3">
-    <div className="w-10 h-10 rounded-xl bg-[#F2F4F8] text-[#525E80] flex items-center justify-center mx-auto">
+  <div className="bg-white border border-ink/10 rounded-2xl p-8 sm:p-10 text-center space-y-3">
+    <div className="w-10 h-10 rounded-xl bg-chalk text-muted flex items-center justify-center mx-auto">
       {icon || <Inbox className="w-5 h-5" />}
     </div>
     <div className="space-y-1 max-w-md mx-auto">
-      <h3 className="font-display text-base font-bold text-[#172154]">{title}</h3>
-      <p className="text-sm text-[#525E80] leading-relaxed">{description}</p>
+      <h3 className="font-display text-base font-bold text-ink">{title}</h3>
+      <p className="text-sm text-muted leading-relaxed">{description}</p>
     </div>
     {action && <div className="pt-2 flex justify-center">{action}</div>}
   </div>
@@ -131,7 +131,7 @@ export interface StatusTextProps {
 export const StatusText: React.FC<StatusTextProps> = ({ tone, label }) => {
   const styles: Record<StatusTone, { cls: string; icon: React.ReactNode }> = {
     success: {
-      cls: 'text-[#0F766E]',
+      cls: 'text-lagoon',
       icon: <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />,
     },
     warning: {
@@ -143,7 +143,7 @@ export const StatusText: React.FC<StatusTextProps> = ({ tone, label }) => {
       icon: <AlertCircle className="w-3.5 h-3.5 shrink-0" />,
     },
     neutral: {
-      cls: 'text-[#525E80]',
+      cls: 'text-muted',
       icon: <Clock className="w-3.5 h-3.5 shrink-0" />,
     },
   };

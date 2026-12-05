@@ -748,8 +748,8 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
       {/* Slim contextual child / report selector bar (portal navigation lives in the unified top header) */}
       {(students.length > 1 ||
         (effectiveViewRole === 'parent' && studentAssessments.length > 1 && activeTab === 'dashboard' && !compareMode)) && (
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#172154]/10 no-print">
-          <div className="text-xs font-semibold text-[#525E80]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-ink/10 no-print">
+          <div className="text-xs font-semibold text-muted">
             {biText(lang, 'Family Workspace', 'Không gian Gia đình')}
             {activeStudent ? ` · ${activeStudent.fullName}` : ''}
           </div>
@@ -763,7 +763,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                   setCompareFromId('');
                   setCompareToId('');
                 }}
-                className="px-3 py-1.5 rounded-lg border border-[#172154]/15 bg-white text-xs font-semibold text-[#172154]"
+                className="px-3 py-1.5 rounded-lg border border-ink/15 bg-white text-xs font-semibold text-ink"
               >
                 {students.map((st) => (
                   <option key={st.id} value={st.id}>
@@ -776,7 +776,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
               <select
                 value={latestReport?.id || ''}
                 onChange={(e) => setSelectedAssessmentId(e.target.value)}
-                className="px-3 py-1.5 rounded-lg border border-[#172154]/15 bg-white text-xs font-semibold text-[#172154]"
+                className="px-3 py-1.5 rounded-lg border border-ink/15 bg-white text-xs font-semibold text-ink"
               >
                 {studentAssessments.map((a) => (
                   <option key={a.id} value={a.id}>
@@ -790,8 +790,8 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
       )}
 
       {banner && (
-        <div className="p-3.5 rounded-xl bg-[#56BEB8]/12 border border-[#56BEB8]/40 text-sm font-medium text-[#172154] flex items-center gap-2 no-print">
-          <CheckCircle2 className="w-4 h-4 text-[#0F766E]" />
+        <div className="p-3.5 rounded-xl bg-ink-soft/12 border border-ink-soft-soft/40 text-sm font-medium text-ink flex items-center gap-2 no-print">
+          <CheckCircle2 className="w-4 h-4 text-ink-soft" />
           <span>{banner}</span>
         </div>
       )}
@@ -810,28 +810,28 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
         >
       {/* STUDENT VIEW HERO BANNER (No formal Assessment Reports shown in Student View) */}
       {effectiveViewRole === 'student' && (
-        <div className="bg-white border border-[#2D3E99]/12 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-6 no-print">
+        <div className="bg-white border border-ink-soft/12 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-6 no-print">
           <div className="flex items-center gap-5">
             <ProfileAvatar
               src={activeStudent?.photoUrl}
               fallbackSrc={activeStudent?.gender === 'boy' ? '/assets/lila_boy.png' : '/assets/lila_girl.png'}
               name={activeStudent ? activeStudent.fullName : currentUser.displayName}
               size="2xl"
-              className="shadow-md ring-4 ring-[#FFD41D]/40"
+              className="shadow-md ring-4 ring-sun/40"
             />
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#FFD41D]/25 text-[#172154] text-xs font-bold">
-                <BookOpen className="w-3.5 h-3.5 text-[#2D3E99]" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-sun/25 text-ink text-xs font-bold">
+                <BookOpen className="w-3.5 h-3.5 text-ink-soft" />
                 {biText(
                   lang,
                   'STUDENT VIEW · HOMEWORK & CLASS MATERIALS',
                   'CỔNG HỌC VIÊN · BÀI TẬP & TÀI LIỆU LỚP HỌC'
                 )}
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#2D3E99] tracking-tight">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-ink-soft tracking-tight">
                 {activeStudent ? activeStudent.fullName : currentUser.displayName}
               </h2>
-              <div className="text-xs sm:text-sm font-medium text-[#172154]/75">
+              <div className="text-xs sm:text-sm font-medium text-ink/75">
                 {activeStudent
                   ? `${biText(lang, 'Student Email:', 'Email Học viên:')} ${activeStudent.studentEmail || currentUser.email} · ${biText(lang, 'Assigned Teacher:', 'Giáo viên phụ trách:')} ${activeStudent.assignedTeacherEmails?.join(', ') || 'LiLab Faculty'}`
                   : currentUser.email}
@@ -840,9 +840,9 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="px-4 py-2.5 rounded-xl bg-[#FDF9EE] border border-[#2D3E99]/15 text-center">
-              <div className="text-[11px] text-[#172154]/65">{t.cefrFramework}</div>
-              <div className="font-mono-num text-base font-bold text-[#E61E64] mt-0.5">
+            <div className="px-4 py-2.5 rounded-xl bg-paper border border-ink-soft/15 text-center">
+              <div className="text-[11px] text-ink/65">{t.cefrFramework}</div>
+              <div className="font-mono-num text-base font-bold text-lotus mt-0.5">
                 {activeStudent
                   ? formatCefrLabel(activeStudent.cefrLevel, activeStudent.cefrModifier)
                   : 'Pre-A1 Starters'}
@@ -857,7 +857,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                   fallbackTitle: biText(lang, 'Week 01 Workbook · Kindness', 'Giáo trình Tuần 01 · Lòng Tốt'),
                 })
               }
-              className="px-4 py-2.5 rounded-xl bg-[#FFD41D] text-[#172154] text-xs font-bold flex items-center gap-1.5 hover:bg-[#f2c60f] cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-sun text-ink text-xs font-bold flex items-center gap-1.5 hover:bg-[#f2c60f] cursor-pointer"
             >
               <Lock className="w-3.5 h-3.5" />
               {biText(lang, 'Open Class Workbook (Read-Only)', 'Mở Giáo trình Lớp học (Chỉ đọc)')}
@@ -870,23 +870,23 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
       {effectiveViewRole === 'parent' && activeTab === 'dashboard' && (
         <div className="space-y-6">
           {/* Clean Executive Student Header Strip */}
-          <div className="bg-white border border-[#172154]/10 rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 no-print">
+          <div className="bg-white border border-ink/10 rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 no-print">
             <div className="flex items-center gap-4 min-w-0">
               <ProfileAvatar
                 src={activeStudent?.photoUrl}
                 fallbackSrc={activeStudent?.gender === 'boy' ? '/assets/media/lila_boy.webp' : '/assets/media/lila_girl.webp'}
                 name={activeStudent ? activeStudent.fullName : currentUser.displayName}
                 size="xl"
-                className="report-student-avatar ring-2 ring-[#0D9488]/20"
+                className="report-student-avatar ring-2 ring-ink-soft/20"
               />
               <div className="min-w-0 space-y-1">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#0D9488]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-ink-soft">
                   {biText(lang, 'Family Executive Overview', 'Tổng quan Gia đình LiLab')}
                 </div>
-                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#172154] tracking-tight truncate report-student-name">
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-ink tracking-tight truncate report-student-name">
                   {activeStudent ? activeStudent.fullName : currentUser.displayName}
                 </h2>
-                <div className="text-xs sm:text-sm text-[#525E80] font-mono-num">
+                <div className="text-xs sm:text-sm text-muted font-mono-num">
                   {activeStudent
                     ? `${activeStudent.age} yrs · ${formatCefrLabel(
                         latestReport?.cefrLevel || activeStudent.cefrLevel,
@@ -901,15 +901,15 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab('certificates')}
-                className="px-3.5 py-2.5 rounded-lg border border-[#172154]/15 bg-white hover:bg-[#F8F9FB] text-[#172154] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+                className="px-3.5 py-2.5 rounded-lg border border-ink/15 bg-white hover:bg-paper text-ink text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
               >
-                <Award className="w-3.5 h-3.5 text-[#0D9488]" />
+                <Award className="w-3.5 h-3.5 text-ink-soft" />
                 {biText(lang, 'Certificates', 'Chứng nhận')}
               </button>
               <button
                 type="button"
                 onClick={() => void handlePrintPdfReport()}
-                className="px-4 py-2.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+                className="px-4 py-2.5 rounded-lg bg-ink hover:bg-ink text-white text-xs font-semibold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
               >
                 <Printer className="w-4 h-4" />
                 {t.printReport}
@@ -918,13 +918,13 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
           </div>
 
           {/* WEEKLY WINS & HOME PROMPT — Calm 3-Column Executive Summary */}
-          <section className="bg-white border border-[#172154]/10 rounded-2xl p-6 space-y-4 no-print">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#172154]/8">
+          <section className="bg-white border border-ink/10 rounded-2xl p-6 space-y-4 no-print">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-ink/8">
               <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#0D9488]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-ink-soft">
                   {biText(lang, 'Weekly Wins & Home Prompt', 'Điểm sáng Tuần này & Gợi ý Tại nhà')}
                 </div>
-                <p className="text-xs text-[#525E80] mt-0.5">
+                <p className="text-xs text-muted mt-0.5">
                   {biText(
                     lang,
                     'A calm 30-second snapshot of progress, next class, and one joyful 5-minute activity at home.',
@@ -936,7 +936,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveTab('billing')}
-                  className="text-xs font-semibold text-[#0D9488] hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-ink-soft hover:underline cursor-pointer"
                 >
                   {unpaidInvoicesCount}{' '}
                   {biText(lang, 'pending invoice — Review Billing →', 'hóa đơn chờ thanh toán — Xem Học phí →')}
@@ -946,19 +946,19 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Column 1: Recent CEFR / Learning Progress */}
-              <div className="rounded-xl bg-[#F8F9FB] border border-[#172154]/8 p-4 flex flex-col justify-between gap-3">
+              <div className="rounded-xl bg-paper border border-ink/8 p-4 flex flex-col justify-between gap-3">
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#525E80]">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-muted">
                     {biText(lang, '1 · Recent Learning Win', '1 · Tiến bộ CEFR Gần nhất')}
                   </div>
-                  <div className="font-display text-lg font-extrabold text-[#172154] font-mono-num">
+                  <div className="font-display text-lg font-extrabold text-ink font-mono-num">
                     {latestReport
                       ? formatCefrLabel(latestReport.cefrLevel, latestReport.cefrModifier)
                       : activeStudent
                         ? formatCefrLabel(activeStudent.cefrLevel, activeStudent.cefrModifier)
                         : 'Pre-A1 Starters'}
                   </div>
-                  <p className="text-xs text-[#525E80] leading-relaxed">
+                  <p className="text-xs text-muted leading-relaxed">
                     {latestReport
                       ? biText(
                           lang,
@@ -975,35 +975,35 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                 <button
                   type="button"
                   onClick={() => setOverviewSection('analytics')}
-                  className="text-xs font-semibold text-[#0D9488] hover:text-[#0F766E] text-left cursor-pointer"
+                  className="text-xs font-semibold text-ink-soft hover:text-ink-soft text-left cursor-pointer"
                 >
                   {biText(lang, 'View visual analytics →', 'Xem biểu đồ phân tích →')}
                 </button>
               </div>
 
               {/* Column 2: Next Upcoming Class / Event */}
-              <div className="rounded-xl bg-[#F8F9FB] border border-[#172154]/8 p-4 flex flex-col justify-between gap-3">
+              <div className="rounded-xl bg-paper border border-ink/8 p-4 flex flex-col justify-between gap-3">
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#525E80]">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-muted">
                     {biText(lang, '2 · Next Upcoming Class', '2 · Buổi học / Sự kiện Kế tiếp')}
                   </div>
                   {nextUpcomingEvent ? (
                     <>
-                      <div className="font-display text-base font-bold text-[#172154] leading-snug">
+                      <div className="font-display text-base font-bold text-ink leading-snug">
                         {lang === 'vi'
                           ? nextUpcomingEvent.titleVi || nextUpcomingEvent.titleEn
                           : nextUpcomingEvent.titleEn || nextUpcomingEvent.titleVi}
                       </div>
-                      <div className="inline-flex items-center gap-1.5 text-xs font-mono-num font-semibold text-[#0F766E] bg-[#F0FDFA] border border-[#0D9488]/20 px-2.5 py-1 rounded-md">
+                      <div className="inline-flex items-center gap-1.5 text-xs font-mono-num font-semibold text-ink-soft bg-mist border border-ink-soft/20 px-2.5 py-1 rounded-md">
                         <Calendar className="w-3.5 h-3.5" />
                         {nextUpcomingEvent.eventDate} · {nextUpcomingEvent.startTime}–{nextUpcomingEvent.endTime}
                       </div>
                       {nextUpcomingEvent.location && (
-                        <div className="text-xs text-[#525E80]">{nextUpcomingEvent.location}</div>
+                        <div className="text-xs text-muted">{nextUpcomingEvent.location}</div>
                       )}
                     </>
                   ) : (
-                    <p className="text-xs text-[#525E80] leading-relaxed">
+                    <p className="text-xs text-muted leading-relaxed">
                       {biText(
                         lang,
                         'Check the Schedule tab for upcoming weekly sessions, parent workshops, and CEFR assessment dates.',
@@ -1015,27 +1015,27 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveTab('calendar')}
-                  className="text-xs font-semibold text-[#0D9488] hover:text-[#0F766E] text-left cursor-pointer"
+                  className="text-xs font-semibold text-ink-soft hover:text-ink-soft text-left cursor-pointer"
                 >
                   {biText(lang, 'Open full schedule →', 'Mở lịch học đầy đủ →')}
                 </button>
               </div>
 
               {/* Column 3: Quick 5-Minute Home Activity */}
-              <div className="rounded-xl bg-[#F0FDFA] border border-[#0D9488]/20 p-4 flex flex-col justify-between gap-3">
+              <div className="rounded-xl bg-mist border border-ink-soft/20 p-4 flex flex-col justify-between gap-3">
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-ink-soft">
                     {biText(lang, '3 · 5-Minute Home Activity', '3 · Hoạt động 5 Phút Tại nhà')}
                   </div>
-                  <p className="text-xs text-[#172154]/85 leading-relaxed">{homeActivityPrompt}</p>
+                  <p className="text-xs text-ink/85 leading-relaxed">{homeActivityPrompt}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setHomePromptDone((prev) => !prev)}
                   className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     homePromptDone
-                      ? 'bg-[#0D9488] text-white'
-                      : 'bg-white border border-[#0D9488]/30 text-[#0F766E] hover:bg-[#0D9488]/10'
+                      ? 'bg-ink text-white'
+                      : 'bg-white border border-ink-soft/30 text-ink-soft hover:bg-ink/10'
                   }`}
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
@@ -1049,7 +1049,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
 
           {/* Calm Segmented Sub-View Switcher inside Parent Overview */}
           <div className="flex flex-wrap items-center justify-between gap-3 no-print">
-            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#F2F4F8] border border-[#172154]/8">
+            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-chalk border border-ink/8">
               {[
                 {
                   id: 'pathway' as const,
@@ -1070,8 +1070,8 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                   onClick={() => setOverviewSection(seg.id)}
                   className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     overviewSection === seg.id
-                      ? 'bg-[#0D9488] text-white'
-                      : 'text-[#525E80] hover:text-[#172154] hover:bg-white'
+                      ? 'bg-ink text-white'
+                      : 'text-muted hover:text-ink hover:bg-white'
                   }`}
                 >
                   {seg.label}
@@ -1114,18 +1114,18 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
 
           {/* SUB-VIEW 2: Visual Data Analysis Suite (Radial Map, Quadrant Map, Bar Graph) */}
           {overviewSection === 'analytics' && (
-          <div className="bg-white border border-[#172154]/10 rounded-2xl p-6 space-y-6 print-only-clean">
-            <div className="flex flex-wrap items-center justify-between gap-5 border-b border-[#172154]/10 pb-5">
+          <div className="bg-white border border-ink/10 rounded-2xl p-6 space-y-6 print-only-clean">
+            <div className="flex flex-wrap items-center justify-between gap-5 border-b border-ink/10 pb-5">
               <div className="flex items-center gap-5 min-w-0">
                 <ProfileAvatar
                   src={activeStudent?.photoUrl}
                   fallbackSrc={activeStudent?.gender === 'boy' ? '/assets/media/lila_boy.webp' : '/assets/media/lila_girl.webp'}
                   name={activeStudent ? activeStudent.fullName : currentUser.displayName}
                   size="2xl"
-                  className="report-student-avatar ring-2 ring-[#0D9488]/20"
+                  className="report-student-avatar ring-2 ring-ink-soft/20"
                 />
                 <div className="space-y-1 min-w-0">
-                  <div className="text-xs sm:text-sm font-bold text-[#56BEB8]">
+                  <div className="text-xs sm:text-sm font-bold text-ink-soft-soft">
                     {isComparingValid && compareFromReport && compareToReport
                       ? `${compareToReport.className} · ${biText(lang, 'Progression View', 'So sánh Tiến độ')}`
                       : latestReport
@@ -1136,10 +1136,10 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                             'Be Whole Tuần 01: Lòng Tốt (Sư tử & Chuột nhắt)'
                           )}
                   </div>
-                  <div className="font-display text-3xl sm:text-4xl font-extrabold text-[#2D3E99] tracking-tight truncate report-student-name">
+                  <div className="font-display text-3xl sm:text-4xl font-extrabold text-ink-soft tracking-tight truncate report-student-name">
                     {activeStudent ? activeStudent.fullName : currentUser.displayName}
                   </div>
-                  <h3 className="font-display text-base sm:text-lg font-bold text-[#172154]/80">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-ink/80">
                     {biText(
                       lang,
                       'Holistic Visual Progress Dashboard (Radial · Quadrant · Bar Graph)',
@@ -1165,7 +1165,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                   className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed no-print ${
                     compareMode
                       ? 'bg-[#D97706] text-white hover:bg-[#b45309]'
-                      : 'bg-[#FDF9EE] text-[#2D3E99] border border-[#2D3E99]/25 hover:bg-[#2D3E99]/10'
+                      : 'bg-paper text-ink-soft border border-ink-soft/25 hover:bg-ink-soft/10'
                   }`}
                 >
                   <TrendingUp className="w-4 h-4" />
@@ -1176,12 +1176,12 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                 <button
                   type="button"
                   onClick={() => void handlePrintPdfReport()}
-                  className="px-4 py-2 rounded-lg bg-[#2D3E99] hover:bg-[#22317d] text-white text-xs font-semibold flex items-center gap-2 cursor-pointer transition-colors no-print"
+                  className="px-4 py-2 rounded-lg bg-ink-soft hover:bg-ink-soft text-white text-xs font-semibold flex items-center gap-2 cursor-pointer transition-colors no-print"
                 >
                   <Printer className="w-4 h-4" />
                   {biText(lang, 'Print / Export PDF Report', 'In / Xuất PDF Báo cáo')}
                 </button>
-                <div className="font-mono-num text-lg font-bold text-[#E61E64]">
+                <div className="font-mono-num text-lg font-bold text-lotus">
                   {isComparingValid && compareToReport
                     ? formatCefrLabel(compareToReport.cefrLevel, compareToReport.cefrModifier)
                     : latestReport
@@ -1194,7 +1194,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
             </div>
 
             {studentAssessments.length < 2 && (
-              <div className="text-xs text-[#172154]/65 bg-[#FDF9EE]/80 border border-[#2D3E99]/10 rounded-lg px-3.5 py-2 no-print">
+              <div className="text-xs text-ink/65 bg-paper/80 border border-ink-soft/10 rounded-lg px-3.5 py-2 no-print">
                 {biText(
                   lang,
                   `Once 2 or more report dates are published (${studentAssessments.length}/2 available), you can overlay and track progress between dates right on these maps.`,
@@ -1204,7 +1204,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
             )}
 
             {compareMode && studentAssessments.length >= 2 && (
-              <div className="bg-[#FDF9EE] border border-[#D97706]/35 rounded-xl p-4 space-y-3 no-print">
+              <div className="bg-paper border border-[#D97706]/35 rounded-xl p-4 space-y-3 no-print">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="text-xs font-bold text-[#B45309] flex items-center gap-1.5">
                     <TrendingUp className="w-4 h-4" />
@@ -1215,7 +1215,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                     )}
                   </div>
                   {compareFromReport && compareToReport && compareFromReport.id === compareToReport.id && (
-                    <span className="text-xs font-semibold text-[#E61E64]">
+                    <span className="text-xs font-semibold text-lotus">
                       {biText(
                         lang,
                         'Select two different report dates to visualize growth.',
@@ -1233,7 +1233,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                     <select
                       value={compareFromReport?.id || ''}
                       onChange={(e) => setCompareFromId(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#D97706]/40 bg-white text-xs font-semibold text-[#172154]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#D97706]/40 bg-white text-xs font-semibold text-ink"
                     >
                       {studentAssessments.map((a) => (
                         <option key={`parent-from-${a.id}`} value={a.id}>
@@ -1244,13 +1244,13 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-[#2D3E99] mb-1">
+                    <label className="block text-[11px] font-bold text-ink-soft mb-1">
                       {biText(lang, 'To Report Date (Indigo-Teal Solid)', 'Đến Ngày Báo cáo (Xanh liền nét)')}
                     </label>
                     <select
                       value={compareToReport?.id || ''}
                       onChange={(e) => setCompareToId(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/35 bg-white text-xs font-semibold text-[#172154]"
+                      className="w-full px-3 py-2 rounded-lg border border-ink-soft/35 bg-white text-xs font-semibold text-ink"
                     >
                       {studentAssessments.map((a) => (
                         <option key={`parent-to-${a.id}`} value={a.id}>
@@ -1264,17 +1264,17 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
             )}
 
             {/* 6-Month CEFR Progress Growth Chart Widget */}
-            <div className="bg-white border border-[#2D3E99]/15 rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2D3E99]/10 pb-4">
+            <div className="bg-white border border-ink-soft/15 rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-soft/10 pb-4">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FAF5FF] text-[#6B21A8] border border-[#6B21A8]/20 text-[11px] font-bold mb-1">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-mist text-ink border border-ink/20 text-[11px] font-bold mb-1">
                     <TrendingUp className="w-3.5 h-3.5" />
                     <span>{biText(lang, '6-Month CEFR Growth Trajectory', 'Biểu Đồ Tăng Trưởng CEFR 6 Tháng')}</span>
                   </div>
-                  <h3 className="font-display text-base sm:text-lg font-bold text-[#172154]">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-ink">
                     {biText(lang, 'Student Learning Progression & Milestone Growth', 'Tiến Độ Học Tập & Cột Mốc Phát Triển Của Bé')}
                   </h3>
-                  <p className="text-xs text-[#525E80]">
+                  <p className="text-xs text-muted">
                     {biText(
                       lang,
                       'Tracking composite proficiency scores and CEFR milestones over the past 6 months.',
@@ -1283,12 +1283,12 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                   </p>
                 </div>
                 <div className="text-right">
-                  <div className="font-mono-num text-xl font-extrabold text-[#0D9488]">
+                  <div className="font-mono-num text-xl font-extrabold text-ink-soft">
                     {sixMonthGrowthData[sixMonthGrowthData.length - 1]?.compositeScore}%
                   </div>
-                  <div className="text-[11px] text-[#525E80]">
+                  <div className="text-[11px] text-muted">
                     {biText(lang, 'Latest Milestone: ', 'Cột mốc hiện tại: ')}
-                    <span className="font-bold text-[#6B21A8]">
+                    <span className="font-bold text-ink">
                       {sixMonthGrowthData[sixMonthGrowthData.length - 1]?.cefr}
                     </span>
                   </div>
@@ -1312,8 +1312,8 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                         if (active && payload && payload.length) {
                           const data = payload[0].payload;
                           return (
-                            <div className="bg-[#172154] text-white p-3 rounded-xl shadow-lg text-xs space-y-1">
-                              <div className="font-bold text-[#FFD41D]">{label} · CEFR {data.cefr}</div>
+                            <div className="bg-ink text-white p-3 rounded-xl shadow-lg text-xs space-y-1">
+                              <div className="font-bold text-sun">{label} · CEFR {data.cefr}</div>
                               <div>{biText(lang, 'Composite Score: ', 'Điểm tổng hợp: ')}<strong>{data.compositeScore}%</strong></div>
                               <div className="text-white/80 text-[10px]">
                                 Speaking: {data.speaking}% · Reading: {data.reading}% · Writing: {data.writing}%
@@ -1379,42 +1379,42 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
             {/* Teacher Comments & AI Bilingual Insights (when published) */}
             {latestReport ? (
               <>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-[#2D3E99]/12">
-                  <div className="p-5 sm:p-6 rounded-2xl bg-[#FDF9EE] border-2 border-[#2D3E99]/15 space-y-2.5 report-narrative-card">
-                    <div className="font-display text-lg sm:text-xl font-extrabold text-[#2D3E99] report-narrative-title">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-ink-soft/12">
+                  <div className="p-5 sm:p-6 rounded-2xl bg-paper border-2 border-ink-soft/15 space-y-2.5 report-narrative-card">
+                    <div className="font-display text-lg sm:text-xl font-extrabold text-ink-soft report-narrative-title">
                       Teacher Narrative
                     </div>
                     {latestReport.teacherCommentEn && (
-                      <p className="text-base sm:text-lg leading-relaxed font-medium text-[#172154] report-narrative-body">
+                      <p className="text-base sm:text-lg leading-relaxed font-medium text-ink report-narrative-body">
                         {latestReport.teacherCommentEn}
                       </p>
                     )}
                     {latestReport.teacherCommentVi && (
-                      <p className="text-base sm:text-lg leading-relaxed font-medium text-[#172154]/85 report-narrative-body">
+                      <p className="text-base sm:text-lg leading-relaxed font-medium text-ink/85 report-narrative-body">
                         {latestReport.teacherCommentVi}
                       </p>
                     )}
                   </div>
                   {(latestReport.aiInsightEn || latestReport.aiInsightVi) && (
-                    <div className="p-5 sm:p-6 rounded-2xl bg-[#56BEB8]/12 border-2 border-[#56BEB8]/45 space-y-2.5 report-narrative-card">
-                      <div className="font-display text-lg sm:text-xl font-extrabold text-[#172154] report-narrative-title">
+                    <div className="p-5 sm:p-6 rounded-2xl bg-ink-soft/12 border-2 border-ink-soft-soft/45 space-y-2.5 report-narrative-card">
+                      <div className="font-display text-lg sm:text-xl font-extrabold text-ink report-narrative-title">
                         AI Holistic Insight
                       </div>
                       {lang === 'bi' ? (
                         <>
                           {latestReport.aiInsightEn && (
-                            <p className="text-base sm:text-lg leading-relaxed font-medium text-[#172154] report-narrative-body">
+                            <p className="text-base sm:text-lg leading-relaxed font-medium text-ink report-narrative-body">
                               {latestReport.aiInsightEn}
                             </p>
                           )}
                           {latestReport.aiInsightVi && (
-                            <p className="text-base sm:text-lg leading-relaxed font-medium text-[#172154]/85 report-narrative-body">
+                            <p className="text-base sm:text-lg leading-relaxed font-medium text-ink/85 report-narrative-body">
                               {latestReport.aiInsightVi}
                             </p>
                           )}
                         </>
                       ) : (
-                        <p className="text-base sm:text-lg leading-relaxed font-medium text-[#172154] report-narrative-body">
+                        <p className="text-base sm:text-lg leading-relaxed font-medium text-ink report-narrative-body">
                           {lang === 'vi'
                             ? latestReport.aiInsightVi || latestReport.aiInsightEn
                             : latestReport.aiInsightEn || latestReport.aiInsightVi}
@@ -1425,20 +1425,20 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                 </div>
 
                 {/* Send to Email Bar */}
-                <div className="pt-4 border-t border-[#2D3E99]/10 flex flex-wrap items-center justify-between gap-3 no-print">
+                <div className="pt-4 border-t border-ink-soft/10 flex flex-wrap items-center justify-between gap-3 no-print">
                   <div className="flex flex-wrap items-center gap-2 flex-1">
                     <input
                       type="email"
                       value={emailTarget}
                       onChange={(e) => setEmailTarget(e.target.value)}
                       placeholder="parent@email.com"
-                      className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm min-w-[240px]"
+                      className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm min-w-[240px]"
                     />
                     <button
                       type="button"
                       onClick={handleSendEmailReport}
                       disabled={busy}
-                      className="px-4 py-2 rounded-lg bg-[#E61E64] text-white text-xs font-semibold flex items-center gap-2 cursor-pointer"
+                      className="px-4 py-2 rounded-lg bg-lotus text-white text-xs font-semibold flex items-center gap-2 cursor-pointer"
                     >
                       <Mail className="w-4 h-4" />
                       {t.emailReport}
@@ -1447,7 +1447,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                   {emailResult && (
                     <a
                       href={emailResult.mailtoUrl}
-                      className="text-xs font-semibold text-[#2D3E99] underline"
+                      className="text-xs font-semibold text-ink-soft underline"
                     >
                       {lang === 'vi' ? 'Mở trình gửi Email ngay' : 'Open Email Draft Now'}
                     </a>
@@ -1455,9 +1455,9 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                 </div>
               </>
             ) : (
-              <div className="p-4 rounded-xl bg-[#FDF9EE] border border-[#2D3E99]/12 flex flex-wrap items-center justify-between gap-4 no-print">
-                <div className="text-xs text-[#172154]/80 max-w-2xl">
-                  <strong className="text-[#2D3E99]">
+              <div className="p-4 rounded-xl bg-paper border border-ink-soft/12 flex flex-wrap items-center justify-between gap-4 no-print">
+                <div className="text-xs text-ink/80 max-w-2xl">
+                  <strong className="text-ink-soft">
                     {lang === 'vi' ? 'Đang chờ đánh giá đầu tiên từ Giáo viên:' : 'Awaiting First Teacher Assessment:'}
                   </strong>{' '}
                   {lang === 'vi'
@@ -1467,7 +1467,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveTab('resources')}
-                  className="px-3.5 py-2 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold cursor-pointer"
+                  className="px-3.5 py-2 rounded-lg bg-ink hover:bg-ink text-white text-xs font-semibold cursor-pointer"
                 >
                   {lang === 'vi' ? 'Mở Thư viện Học liệu & Bài tập' : 'Open Resource Library'}
                 </button>
@@ -1504,13 +1504,13 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
           />
 
           {/* Links to Class Materials & Week 01 Interactive Activities */}
-          <div className="bg-white border border-[#2D3E99]/12 rounded-2xl p-6 space-y-5">
+          <div className="bg-white border border-ink-soft/12 rounded-2xl p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="text-xs font-semibold text-[#E61E64]">
+                <div className="text-xs font-semibold text-lotus">
                   {biText(lang, 'Class Materials & Week 01 Activities', 'Tài liệu Lớp học & Hoạt động Tuần 01')}
                 </div>
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-[#2D3E99]">
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-ink-soft">
                   {lang === 'vi'
                     ? 'Liên kết Tài liệu Lớp học & Giáo trình Be Whole Tuần 01'
                     : 'Class Material Links & Week 01 Be Whole Workbook'}
@@ -1524,7 +1524,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                     fallbackTitle: biText(lang, 'Week 01 Workbook · Kindness', 'Giáo trình Tuần 01 · Lòng Tốt'),
                   })
                 }
-                className="px-4 py-2 rounded-lg bg-[#FFD41D] text-[#172154] text-xs font-bold flex items-center gap-1.5 hover:bg-[#f2c60f] cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-sun text-ink text-xs font-bold flex items-center gap-1.5 hover:bg-[#f2c60f] cursor-pointer"
               >
                 <Lock className="w-3.5 h-3.5" />
                 {lang === 'vi' ? 'Xem Giáo trình Tuần 01 (Chỉ đọc)' : 'View Week 01 Workbook (Read-Only)'}
@@ -1562,17 +1562,17 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                   }
                   className={`p-4 rounded-xl border text-left transition-colors cursor-pointer ${
                     completedChecklist[item.key]
-                      ? 'bg-[#56BEB8]/15 border-[#56BEB8]'
-                      : 'bg-[#FDF9EE]/60 border-[#2D3E99]/15'
+                      ? 'bg-ink-soft/15 border-ink-soft-soft'
+                      : 'bg-paper/60 border-ink-soft/15'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-sm text-[#2D3E99]">{item.title}</span>
-                    <span className="text-xs font-semibold text-[#E61E64]">
+                    <span className="font-bold text-sm text-ink-soft">{item.title}</span>
+                    <span className="text-xs font-semibold text-lotus">
                       {completedChecklist[item.key] ? 'Done' : 'To Do'}
                     </span>
                   </div>
-                  <p className="text-xs text-[#172154]/80 mt-1.5">{item.desc}</p>
+                  <p className="text-xs text-ink/80 mt-1.5">{item.desc}</p>
                 </button>
               ))}
             </div>
@@ -1588,36 +1588,36 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
               onDragStart={(e) => e.preventDefault()}
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="font-display text-lg font-bold text-[#2D3E99]">
+                <h3 className="font-display text-lg font-bold text-ink-soft">
                   {lang === 'vi'
                     ? 'Tài liệu Lớp học & Bài giảng Chỉ đọc (Resource Library)'
                     : 'Read-Only Class Materials & Study Guides (Resource Library)'}
                 </h3>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#2D3E99]/10 text-[#2D3E99] text-xs font-semibold">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#E61E64]" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-ink-soft/10 text-ink-soft text-xs font-semibold">
+                  <ShieldCheck className="w-3.5 h-3.5 text-lotus" />
                   {biText(lang, 'Copyright Protected · Read-Only', 'Bảo vệ Bản quyền · Chỉ đọc')}
                 </span>
               </div>
               {geminiNotes.map((note) => (
-                <div key={note.id} className="bg-white border border-[#2D3E99]/12 rounded-xl p-5 space-y-2.5">
+                <div key={note.id} className="bg-white border border-ink-soft/12 rounded-xl p-5 space-y-2.5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <div className="text-xs font-semibold text-[#E61E64]">
+                      <div className="text-xs font-semibold text-lotus">
                         Week {note.weekNumber} · {note.programTitle}
                       </div>
-                      <h4 className="font-display text-base font-bold text-[#2D3E99] mt-0.5">{note.title}</h4>
+                      <h4 className="font-display text-base font-bold text-ink-soft mt-0.5">{note.title}</h4>
                     </div>
                     <button
                       type="button"
                       onClick={() => setActiveReadOnlyNote({ noteId: note.id, note })}
-                      className="px-3 py-1.5 rounded-lg bg-[#2D3E99] text-white text-xs font-semibold hover:bg-[#23327e] flex items-center gap-1.5 cursor-pointer shrink-0"
+                      className="px-3 py-1.5 rounded-lg bg-ink-soft text-white text-xs font-semibold hover:bg-[#23327e] flex items-center gap-1.5 cursor-pointer shrink-0"
                     >
-                      <Lock className="w-3.5 h-3.5 text-[#FFD41D]" />
+                      <Lock className="w-3.5 h-3.5 text-sun" />
                       {biText(lang, 'Open Class Material (Read-Only)', 'Mở Tài liệu Lớp học (Chỉ đọc)')}
                     </button>
                   </div>
-                  <p className="text-sm text-[#172154]/85">{lang === 'vi' ? note.summaryVi : note.summaryEn}</p>
-                  <div className="text-xs text-[#172154]/70">
+                  <p className="text-sm text-ink/85">{lang === 'vi' ? note.summaryVi : note.summaryEn}</p>
+                  <div className="text-xs text-ink/70">
                     <strong>Key English:</strong> {note.keyVocabulary?.join(', ')}
                   </div>
                 </div>
@@ -1631,13 +1631,13 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
       {activeTab === 'calendar' && (
         <div className="space-y-5">
           {upcomingEvents.length > 0 && (
-            <div className="bg-white border border-[#172154]/10 rounded-2xl p-5 space-y-3 no-print">
+            <div className="bg-white border border-ink/10 rounded-2xl p-5 space-y-3 no-print">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#0D9488]">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-ink-soft">
                     {biText(lang, 'Upcoming Classes & Events', 'Buổi học & Sự kiện Sắp tới')}
                   </div>
-                  <p className="text-xs text-[#525E80] mt-0.5">
+                  <p className="text-xs text-muted mt-0.5">
                     {biText(
                       lang,
                       'Quick scannable date and time chips for your family schedule.',
@@ -1648,7 +1648,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveTab('certificates')}
-                  className="px-3 py-1.5 rounded-lg border border-[#172154]/12 text-xs font-semibold text-[#172154] hover:bg-[#F8F9FB] cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg border border-ink/12 text-xs font-semibold text-ink hover:bg-paper cursor-pointer"
                 >
                   {biText(lang, 'View Certificates', 'Xem Chứng nhận')}
                 </button>
@@ -1657,17 +1657,17 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                 {upcomingEvents.map((ev) => (
                   <div
                     key={ev.id}
-                    className="rounded-xl bg-[#F8F9FB] border border-[#172154]/8 p-3.5 space-y-1.5"
+                    className="rounded-xl bg-paper border border-ink/8 p-3.5 space-y-1.5"
                   >
-                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono-num font-semibold text-[#0F766E] bg-[#F0FDFA] border border-[#0D9488]/20 px-2 py-0.5 rounded-md">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono-num font-semibold text-ink-soft bg-mist border border-ink-soft/20 px-2 py-0.5 rounded-md">
                       <Clock className="w-3 h-3" />
                       {ev.eventDate} · {ev.startTime}
                     </div>
-                    <div className="text-sm font-bold text-[#172154] line-clamp-1">
+                    <div className="text-sm font-bold text-ink line-clamp-1">
                       {lang === 'vi' ? ev.titleVi || ev.titleEn : ev.titleEn || ev.titleVi}
                     </div>
                     {ev.location && (
-                      <div className="text-[11px] text-[#525E80] truncate">{ev.location}</div>
+                      <div className="text-[11px] text-muted truncate">{ev.location}</div>
                     )}
                   </div>
                 ))}
@@ -1690,10 +1690,10 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
       {activeTab === 'enroll' && (
         <div className="space-y-8">
           {/* Header, Category Filters & Search */}
-          <div className="bg-white border border-[#172154]/10 rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm">
+          <div className="bg-white border border-ink/10 rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <div className="text-xs font-extrabold text-[#E61E64] uppercase tracking-wider flex items-center gap-1.5">
+                <div className="text-xs font-extrabold text-lotus uppercase tracking-wider flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   {biText(
                     lang,
@@ -1701,14 +1701,14 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                     'TẤT CẢ CHƯƠNG TRÌNH & KHÓA HỌC LILAB · ĐANG MỞ TUYỂN SINH'
                   )}
                 </div>
-                <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#172154] mt-0.5">
+                <h3 className="font-display text-xl sm:text-2xl font-extrabold text-ink mt-0.5">
                   {biText(
                     lang,
                     'Explore All Programs Offered at LiLab',
                     'Khám Phá Toàn Bộ Chương Trình Học Tại LiLab'
                   )}
                 </h3>
-                <p className="text-xs text-[#525E80] mt-1">
+                <p className="text-xs text-muted mt-1">
                   {biText(
                     lang,
                     'Click any course card to open full course details, curriculum highlights, schedule, and tuition pricing.',
@@ -1719,15 +1719,15 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
 
               <div className="flex flex-wrap items-center gap-2">
                 {activeStudent && (
-                  <div className="px-3.5 py-2 rounded-xl bg-[#F0FDFA] border border-[#0D9488]/25 text-xs font-semibold text-[#172154]">
+                  <div className="px-3.5 py-2 rounded-xl bg-mist border border-ink-soft/25 text-xs font-semibold text-ink">
                     {biText(lang, 'Enrolling Student:', 'Đăng ký cho bé:')}{' '}
-                    <strong className="text-[#0F766E]">{activeStudent.fullName}</strong>
+                    <strong className="text-ink-soft">{activeStudent.fullName}</strong>
                   </div>
                 )}
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#172154]/8">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-ink/8">
               <div className="flex flex-wrap items-center gap-1.5">
                 {(
                   [
@@ -1759,8 +1759,8 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                     onClick={() => setProgramCategoryFilter(cat.id)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
                       programCategoryFilter === cat.id
-                        ? 'bg-[#0D9488] text-white shadow-sm'
-                        : 'bg-[#F8F9FB] text-[#172154]/75 border border-[#172154]/10 hover:border-[#0D9488]/40'
+                        ? 'bg-ink text-white shadow-sm'
+                        : 'bg-paper text-ink/75 border border-ink/10 hover:border-ink-soft/40'
                     }`}
                   >
                     {biText(lang, cat.labelEn, cat.labelVi)}
@@ -1769,7 +1769,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
               </div>
 
               <div className="relative min-w-[220px] flex-1 sm:flex-initial">
-                <Search className="w-3.5 h-3.5 text-[#525E80] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={programSearchQuery}
@@ -1779,7 +1779,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                     'Search Music, MC, Culture, CEFR…',
                     'Tìm Âm nhạc, MC, Văn hoá, CEFR…'
                   )}
-                  className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-[#172154]/15 bg-[#F8F9FB] focus:bg-white focus:border-[#0D9488] focus:outline-none text-xs text-[#172154]"
+                  className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-ink/15 bg-paper focus:bg-white focus:border-ink-soft focus:outline-none text-xs text-ink"
                 />
               </div>
             </div>
@@ -1815,7 +1815,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="text-xs font-extrabold text-[#FF6B00] uppercase tracking-wider">
+                    <div className="text-xs font-extrabold text-lantern uppercase tracking-wider">
                       {programCategoryFilter === 'specialty'
                         ? biText(
                             lang,
@@ -1828,7 +1828,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                             'CHƯƠNG TRÌNH TÀI NĂNG SÁNG TẠO, BIG SKILLS & LỚP ĐANG MỞ'
                           )}
                     </div>
-                    <h4 className="font-display text-lg font-extrabold text-[#172154]">
+                    <h4 className="font-display text-lg font-extrabold text-ink">
                       {biText(
                         lang,
                         `${filteredOffered.length} Courses Ready for Enrollment`,
@@ -1867,27 +1867,27 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                         }}
                         className={`bg-white rounded-2xl p-6 flex flex-col justify-between space-y-4 border-2 transition-all cursor-pointer group ${
                           isSelected
-                            ? 'border-[#E61E64] shadow-lg shadow-[#E61E64]/12 ring-2 ring-[#E61E64]/15'
-                            : 'border-[#172154]/12 hover:border-[#0D9488] hover:shadow-md'
+                            ? 'border-lotus shadow-lg shadow-lotus/12 ring-2 ring-lotus/15'
+                            : 'border-ink/12 hover:border-ink-soft hover:shadow-md'
                         }`}
                       >
                         <div className="space-y-3">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1.5 text-xs font-mono font-extrabold text-[#2D3E99] bg-[#2D3E99]/8 px-2 py-0.5 rounded-md">
-                              {isMusic && <Music className="w-3.5 h-3.5 text-[#FF6B00]" />}
-                              {isCulture && <Globe className="w-3.5 h-3.5 text-[#0D9488]" />}
-                              {isMc && <Mic className="w-3.5 h-3.5 text-[#E61E64]" />}
+                            <span className="inline-flex items-center gap-1.5 text-xs font-mono font-extrabold text-ink-soft bg-ink-soft/8 px-2 py-0.5 rounded-md">
+                              {isMusic && <Music className="w-3.5 h-3.5 text-lantern" />}
+                              {isCulture && <Globe className="w-3.5 h-3.5 text-ink-soft" />}
+                              {isMc && <Mic className="w-3.5 h-3.5 text-lotus" />}
                               <span>
                                 {prog.code} · {prog.cefrTarget}
                               </span>
                             </span>
                             {isSpecialty ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FF6B00] text-white text-[10px] font-extrabold uppercase tracking-wider">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-lantern text-white text-[10px] font-extrabold uppercase tracking-wider">
                                 <Sparkles className="w-3 h-3" />
                                 {biText(lang, 'Creative Talent', 'Tài Năng')}
                               </span>
                             ) : prog.showInPromoPopup ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#E61E64] text-white text-[10px] font-extrabold uppercase tracking-wider">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-lotus text-white text-[10px] font-extrabold uppercase tracking-wider">
                                 <Sparkles className="w-3 h-3" />
                                 {biText(lang, 'Featured', 'Nổi bật')}
                               </span>
@@ -1895,7 +1895,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                           </div>
 
                           <div>
-                            <h4 className="font-display text-lg font-extrabold text-[#172154] group-hover:text-[#0F766E] transition-colors leading-snug">
+                            <h4 className="font-display text-lg font-extrabold text-ink group-hover:text-ink-soft transition-colors leading-snug">
                               {lang === 'vi'
                                 ? prog.titleVi || prog.titleEn
                                 : lang === 'en'
@@ -1903,17 +1903,17 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                                   : `${prog.titleVi || prog.titleEn} / ${prog.titleEn}`}
                             </h4>
                             <div className="mt-1 flex items-baseline gap-2">
-                              <span className="font-display text-xl font-extrabold text-[#E61E64] tabular-nums">
+                              <span className="font-display text-xl font-extrabold text-lotus tabular-nums">
                                 {formatVnd(prog.tuitionVnd)}
                               </span>
-                              <span className="text-xs text-[#172154]/60 font-semibold">
+                              <span className="text-xs text-ink/60 font-semibold">
                                 / {prog.weeksCount} {biText(lang, 'weeks', 'tuần')}
                               </span>
                             </div>
                           </div>
 
                           {(prog.descriptionEn || prog.descriptionVi) && (
-                            <p className="text-xs sm:text-sm text-[#172154]/80 leading-relaxed line-clamp-3">
+                            <p className="text-xs sm:text-sm text-ink/80 leading-relaxed line-clamp-3">
                               {lang === 'vi'
                                 ? prog.descriptionVi || prog.descriptionEn
                                 : lang === 'en'
@@ -1923,18 +1923,18 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                           )}
 
                           {/* Detailed Course Specs */}
-                          <div className="space-y-1.5 p-3 rounded-xl bg-[#F8F9FB] border border-[#172154]/8 text-xs">
+                          <div className="space-y-1.5 p-3 rounded-xl bg-paper border border-ink/8 text-xs">
                             {prog.teacherName && (
-                              <div className="flex items-center gap-2 text-[#172154]">
-                                <GraduationCap className="w-3.5 h-3.5 text-[#2D3E99] shrink-0" />
+                              <div className="flex items-center gap-2 text-ink">
+                                <GraduationCap className="w-3.5 h-3.5 text-ink-soft shrink-0" />
                                 <span>
                                   <strong>{biText(lang, 'Teacher:', 'Giáo viên:')}</strong> {prog.teacherName}
                                 </span>
                               </div>
                             )}
                             {prog.maxClassSize && (
-                              <div className="flex items-center gap-2 text-[#172154]">
-                                <Users className="w-3.5 h-3.5 text-[#0D9488] shrink-0" />
+                              <div className="flex items-center gap-2 text-ink">
+                                <Users className="w-3.5 h-3.5 text-ink-soft shrink-0" />
                                 <span>
                                   <strong>{biText(lang, 'Class Size:', 'Sĩ số lớp:')}</strong>{' '}
                                   {biText(
@@ -1945,24 +1945,24 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                                 </span>
                               </div>
                             )}
-                            <div className="flex items-center gap-2 text-[#172154]/85">
-                              <Clock className="w-3.5 h-3.5 text-[#2D3E99] shrink-0" />
+                            <div className="flex items-center gap-2 text-ink/85">
+                              <Clock className="w-3.5 h-3.5 text-ink-soft shrink-0" />
                               <span className="line-clamp-1">
                                 {prog.ageRange}
                                 {prog.scheduleSummary ? ` · ${prog.scheduleSummary}` : ''}
                               </span>
                             </div>
                             {prog.location && (
-                              <div className="flex items-center gap-2 text-[#172154]/75">
-                                <MapPin className="w-3.5 h-3.5 text-[#E61E64] shrink-0" />
+                              <div className="flex items-center gap-2 text-ink/75">
+                                <MapPin className="w-3.5 h-3.5 text-lotus shrink-0" />
                                 <span className="truncate">{prog.location}</span>
                               </div>
                             )}
                           </div>
                         </div>
 
-                        <div className="pt-3 border-t border-[#172154]/10 space-y-2">
-                          <div className="flex items-center justify-between text-xs font-semibold text-[#0F766E]">
+                        <div className="pt-3 border-t border-ink/10 space-y-2">
+                          <div className="flex items-center justify-between text-xs font-semibold text-ink-soft">
                             <span className="inline-flex items-center gap-1">
                               <Eye className="w-3.5 h-3.5" />
                               {biText(lang, 'Click card for full details', 'Nhấp xem chi tiết khóa học')}
@@ -1970,7 +1970,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                           </div>
 
                           {existingEnrollment ? (
-                            <div className="w-full py-2.5 px-4 rounded-xl bg-[#0D9488]/12 border border-[#0D9488]/25 text-[#0D9488] text-xs font-bold flex items-center justify-center gap-1.5">
+                            <div className="w-full py-2.5 px-4 rounded-xl bg-ink/12 border border-ink-soft/25 text-ink-soft text-xs font-bold flex items-center justify-center gap-1.5">
                               <CheckCircle2 className="w-4 h-4" />
                               <span>
                                 {biText(
@@ -1990,8 +1990,8 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                               disabled={busy}
                               className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
                                 isSelected
-                                  ? 'bg-[#E61E64] hover:bg-[#c81655] text-white shadow-sm'
-                                  : 'bg-[#2D3E99] hover:bg-[#1f2c73] text-white'
+                                  ? 'bg-lotus hover:bg-lotus text-white shadow-sm'
+                                  : 'bg-ink-soft hover:bg-ink text-white'
                               }`}
                             >
                               <QrCode className="w-3.5 h-3.5" />
@@ -2029,17 +2029,17 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
             if (pceCurriculum.length > 0 && filteredPce.length === 0) return null;
 
             return (
-              <div className="space-y-4 pt-4 border-t border-[#172154]/12">
+              <div className="space-y-4 pt-4 border-t border-ink/12">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="text-xs font-bold text-[#E61E64] uppercase tracking-wider">
+                    <div className="text-xs font-bold text-lotus uppercase tracking-wider">
                       {biText(
                         lang,
                         'THE PCE-KIDS FRAMEWORK · 13-LEVEL CONTINUOUS PATHWAY (AGES 3–16)',
                         'KHUNG CHƯƠNG TRÌNH PCE-KIDS · LỘ TRÌNH 13 CẤP ĐỘ XUYÊN SUỐT (3–16 TUỔI)'
                       )}
                     </div>
-                    <h3 className="font-display text-xl font-extrabold text-[#172154]">
+                    <h3 className="font-display text-xl font-extrabold text-ink">
                       {biText(
                         lang,
                         'Enroll in Next-Level PCE-Kids Courses (Little Explorers · Young Discoverers · Future Leaders)',
@@ -2088,7 +2088,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                               openCourseDetailPopup(pceAsProgram, lvl);
                             }
                           }}
-                          className="bg-white border-2 border-[#172154]/10 hover:border-[#0D9488] hover:shadow-md rounded-xl p-5 flex flex-col justify-between space-y-4 transition-all cursor-pointer group"
+                          className="bg-white border-2 border-ink/10 hover:border-ink-soft hover:shadow-md rounded-xl p-5 flex flex-col justify-between space-y-4 transition-all cursor-pointer group"
                         >
                           <div className="space-y-3">
                             <div className="flex items-center gap-3.5">
@@ -2097,42 +2097,42 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                                 alt={lvl.titleEn}
                                 loading="lazy"
                                 decoding="async"
-                                className="w-14 h-14 aspect-square rounded-xl bg-[#F8F9FB] p-1.5 border border-[#172154]/10 object-contain shrink-0"
+                                className="w-14 h-14 aspect-square rounded-xl bg-paper p-1.5 border border-ink/10 object-contain shrink-0"
                               />
                               <div>
-                                <div className="text-[11px] font-mono font-bold text-[#FF6B00] tabular-nums">
+                                <div className="text-[11px] font-mono font-bold text-lantern tabular-nums">
                                   Lv.{lvl.levelNumber}/13 · {lvl.code} · {lvl.cefrBand}
                                 </div>
-                                <h4 className="font-display text-base font-bold text-[#172154] group-hover:text-[#0F766E] transition-colors leading-snug">
+                                <h4 className="font-display text-base font-bold text-ink group-hover:text-ink-soft transition-colors leading-snug">
                                   {biText(lang, lvl.titleEn, lvl.titleVi)}
                                 </h4>
-                                <div className="text-[11px] text-[#172154]/65">
+                                <div className="text-[11px] text-ink/65">
                                   {biText(lang, lvl.ageRangeEn, lvl.ageRangeVi)} · {lvl.durationWeeks}w ({lvl.hoursPerLevel}h · {lvl.cumulativeHours}h)
                                 </div>
                               </div>
                             </div>
 
-                            <p className="text-xs text-[#172154]/75 leading-relaxed line-clamp-2">
+                            <p className="text-xs text-ink/75 leading-relaxed line-clamp-2">
                               {biText(lang, lvl.summaryEn, lvl.summaryVi)}
                             </p>
 
-                            <div className="text-[11px] text-[#0F766E] font-semibold">
+                            <div className="text-[11px] text-ink-soft font-semibold">
                               {biText(lang, 'Textbooks:', 'Giáo trình:')}{' '}
                               {lvl.textbooks.map((t) => t.title).join(' + ')}
                             </div>
                           </div>
 
-                          <div className="pt-3 border-t border-[#2D3E99]/10 space-y-2.5">
+                          <div className="pt-3 border-t border-ink-soft/10 space-y-2.5">
                             <div className="flex items-center justify-between text-xs">
-                              <span className="text-[#172154]/65 font-medium truncate max-w-[175px]">
+                              <span className="text-ink/65 font-medium truncate max-w-[175px]">
                                 {biText(lang, lvl.cambridgeMilestoneEn, lvl.cambridgeMilestoneVi)}
                               </span>
-                              <span className="font-mono font-bold text-[#2D3E99] tabular-nums">
+                              <span className="font-mono font-bold text-ink-soft tabular-nums">
                                 {formatVnd(lvl.tuitionVnd)}
                               </span>
                             </div>
 
-                            <div className="flex items-center justify-between text-[11px] font-semibold text-[#0F766E]">
+                            <div className="flex items-center justify-between text-[11px] font-semibold text-ink-soft">
                               <span className="inline-flex items-center gap-1">
                                 <Eye className="w-3.5 h-3.5" />
                                 {biText(lang, 'Click for full syllabus & details', 'Nhấp xem giáo trình & chi tiết')}
@@ -2146,7 +2146,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                                 e.stopPropagation();
                                 handleOpenCourseCheckout(pceAsProgram);
                               }}
-                              className="w-full py-2.5 px-4 rounded-xl bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+                              className="w-full py-2.5 px-4 rounded-xl bg-lantern hover:bg-lantern-deep text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
                             >
                               <QrCode className="w-3.5 h-3.5" />
                               {biText(
@@ -2166,22 +2166,22 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
           })()}
 
           {enrollments.length > 0 && (
-            <div className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-3">
-              <h4 className="font-display text-base font-bold text-[#2D3E99]">
+            <div className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-3">
+              <h4 className="font-display text-base font-bold text-ink-soft">
                 {lang === 'vi' ? 'Đăng ký đã gửi' : 'Submitted Enrollments'}
               </h4>
-              <div className="divide-y divide-[#2D3E99]/10 text-sm">
+              <div className="divide-y divide-ink-soft/10 text-sm">
                 {enrollments.map((e) => (
                   <div key={e.id} className="py-2.5 flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <span className="font-semibold text-[#172154]">{e.studentName}</span>
-                      <span className="mx-1.5 text-[#172154]/40">·</span>
-                      <span className="text-[#2D3E99] font-medium">{e.programTitle}</span>
+                      <span className="font-semibold text-ink">{e.studentName}</span>
+                      <span className="mx-1.5 text-ink/40">·</span>
+                      <span className="text-ink-soft font-medium">{e.programTitle}</span>
                       {e.preferredSchedule && (
-                        <span className="block text-xs text-[#172154]/60">{e.preferredSchedule}</span>
+                        <span className="block text-xs text-ink/60">{e.preferredSchedule}</span>
                       )}
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-md bg-[#E61E64]/10 text-[#E61E64] text-xs font-bold uppercase">
+                    <span className="px-2.5 py-0.5 rounded-md bg-lotus/10 text-lotus text-xs font-bold uppercase">
                       {e.status}
                     </span>
                   </div>
@@ -2196,9 +2196,9 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
       {activeTab === 'billing' && (
         <div className="space-y-6">
           {/* LiLab Official Receiving Bank & QR Card (live synced from Admin Accounts & Banking) */}
-          <div className="bg-gradient-to-br from-[#172154] via-[#2D3E99] to-[#1f2e78] text-white rounded-2xl p-6 shadow-md">
+          <div className="bg-gradient-to-br from-ink via-ink-soft to-[#1f2e78] text-white rounded-2xl p-6 shadow-md">
             <div className="flex flex-col md:flex-row items-center gap-6">
-              <div className="bg-white rounded-2xl p-3 shadow-lg shrink-0 border-2 border-[#FFD41D]/80">
+              <div className="bg-white rounded-2xl p-3 shadow-lg shrink-0 border-2 border-sun/80">
                 {activeBank.qrImageDataUrl ? (
                   <img
                     src={activeBank.qrImageDataUrl}
@@ -2220,7 +2220,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
               </div>
 
               <div className="flex-1 space-y-3 text-center md:text-left">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#FFD41D] text-[#172154] text-[11px] font-extrabold uppercase tracking-wider">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-sun text-ink text-[11px] font-extrabold uppercase tracking-wider">
                   <QrCode className="w-3.5 h-3.5" />
                   <span>
                     {biText(
@@ -2242,7 +2242,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                       {biText(lang, 'Account Number', 'Số tài khoản')}
                     </div>
                     <div className="flex items-center justify-center md:justify-start gap-2 mt-0.5">
-                      <span className="font-mono font-extrabold text-base text-[#FFD41D]">
+                      <span className="font-mono font-extrabold text-base text-sun">
                         {activeBank.accountNumber}
                       </span>
                       <button
@@ -2252,7 +2252,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                         title={biText(lang, 'Copy account number', 'Chép số tài khoản')}
                       >
                         {copiedKey === 'lilab_acct' ? (
-                          <Check className="w-3.5 h-3.5 text-[#56BEB8]" />
+                          <Check className="w-3.5 h-3.5 text-ink-soft-soft" />
                         ) : (
                           <Copy className="w-3.5 h-3.5" />
                         )}
@@ -2279,7 +2279,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                   <button
                     type="button"
                     onClick={() => setActiveTab('enroll')}
-                    className="px-3.5 py-2 rounded-xl bg-[#E61E64] hover:bg-[#c81655] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-2 rounded-xl bg-lotus hover:bg-lotus text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                   >
                     <GraduationCap className="w-3.5 h-3.5" />
                     <span>{biText(lang, 'Choose a Course & Pay Now', 'Chọn Khóa Học & Thanh Toán Ngay')}</span>
@@ -2290,7 +2290,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                     rel="noopener noreferrer"
                     className="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5"
                   >
-                    <MessageCircle className="w-3.5 h-3.5 text-[#FFD41D]" />
+                    <MessageCircle className="w-3.5 h-3.5 text-sun" />
                     <span>Zalo Support: {activeBank.zaloHotline || '0707 547 187'}</span>
                     <ExternalLink className="w-3 h-3 opacity-80" />
                   </a>
@@ -2301,12 +2301,12 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Payment Methods & Parent Banking Setup */}
-            <form onSubmit={handleSavePaymentMethod} className="lg:col-span-5 bg-white border border-[#2D3E99]/12 rounded-2xl p-6 space-y-4">
+            <form onSubmit={handleSavePaymentMethod} className="lg:col-span-5 bg-white border border-ink-soft/12 rounded-2xl p-6 space-y-4">
               <div>
-                <h3 className="font-display text-lg font-bold text-[#2D3E99]">
+                <h3 className="font-display text-lg font-bold text-ink-soft">
                   {biText(lang, 'Parent Banking & Payment Setup', 'Cài đặt Ngân hàng & Thanh toán Phụ huynh')}
                 </h3>
-                <p className="text-xs text-[#172154]/65 mt-0.5">
+                <p className="text-xs text-ink/65 mt-0.5">
                   {biText(
                     lang,
                     'Saved securely to LiLab Accounts for faster course checkout & tuition verification.',
@@ -2336,8 +2336,8 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                     }}
                     className={`p-2.5 rounded-xl border text-xs font-semibold flex flex-col items-center gap-1.5 text-center cursor-pointer ${
                       methodType === m.id
-                        ? 'bg-[#2D3E99] text-white border-[#2D3E99]'
-                        : 'bg-[#FDF9EE] text-[#172154] border-[#2D3E99]/15'
+                        ? 'bg-ink-soft text-white border-ink-soft'
+                        : 'bg-paper text-ink border-ink-soft/15'
                     }`}
                   >
                     {m.icon}
@@ -2348,7 +2348,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#172154]/75 mb-1">
+                  <label className="block text-[11px] font-bold text-ink/75 mb-1">
                     {biText(lang, 'Bank / Card Issuer', 'Ngân hàng / Tổ chức thẻ')}
                   </label>
                   <input
@@ -2360,11 +2360,11 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                       setProviderLabel(e.target.value);
                     }}
                     placeholder="Vietcombank, Techcombank, MB, Visa..."
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-[#172154]/75 mb-1">
+                  <label className="block text-[11px] font-bold text-ink/75 mb-1">
                     {biText(lang, 'Account / Card Last 4 Digits', '4 số cuối TK / Thẻ')}
                   </label>
                   <input
@@ -2374,14 +2374,14 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                     value={accountLast4}
                     onChange={(e) => setAccountLast4(e.target.value)}
                     placeholder="e.g. 8899"
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono-num"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono-num"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#172154]/75 mb-1">
+                  <label className="block text-[11px] font-bold text-ink/75 mb-1">
                     {biText(lang, 'Account Holder Name', 'Tên chủ tài khoản')}
                   </label>
                   <input
@@ -2390,11 +2390,11 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                     value={accountHolder}
                     onChange={(e) => setAccountHolder(e.target.value)}
                     placeholder="NGUYEN MINH ANH"
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-[#172154]/75 mb-1">
+                  <label className="block text-[11px] font-bold text-ink/75 mb-1">
                     {biText(lang, 'Zalo / SMS Phone', 'SĐT Zalo nhận nhắc học phí')}
                   </label>
                   <input
@@ -2402,13 +2402,13 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                     value={parentBankPhone}
                     onChange={(e) => setParentBankPhone(e.target.value)}
                     placeholder="0909 123 456"
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono-num"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono-num"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-[#172154]/75 mb-1">
+                <label className="block text-[11px] font-bold text-ink/75 mb-1">
                   {biText(lang, 'Branch or Billing Notes (Optional)', 'Chi nhánh / Ghi chú (Không bắt buộc)')}
                 </label>
                 <input
@@ -2416,7 +2416,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                   value={parentBranchNotes}
                   onChange={(e) => setParentBranchNotes(e.target.value)}
                   placeholder={biText(lang, 'e.g. Monthly tuition auto-debit', 'VD: Trích nợ học phí hàng tháng')}
-                  className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                  className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                 />
               </div>
 
@@ -2433,28 +2433,28 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#E61E64] hover:bg-[#c81655] text-white text-sm font-bold transition-colors cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl bg-lotus hover:bg-lotus text-white text-sm font-bold transition-colors cursor-pointer"
               >
                 {biText(lang, 'Save Banking Information', 'Lưu Thông Tin Ngân Hàng')}
               </button>
 
               {paymentMethods.length > 0 && (
-                <div className="pt-3 border-t border-[#2D3E99]/10 space-y-2 text-xs">
-                  <div className="font-bold text-[#2D3E99]">
+                <div className="pt-3 border-t border-ink-soft/10 space-y-2 text-xs">
+                  <div className="font-bold text-ink-soft">
                     {biText(lang, 'Saved Banking & Payment Methods', 'Thông tin thanh toán đã lưu')}
                   </div>
                   {paymentMethods.map((pm) => (
-                    <div key={pm.id} className="p-2.5 rounded-xl bg-[#FDF9EE] border border-[#2D3E99]/10 flex items-center justify-between gap-2">
+                    <div key={pm.id} className="p-2.5 rounded-xl bg-paper border border-ink-soft/10 flex items-center justify-between gap-2">
                       <div>
-                        <div className="font-semibold text-[#172154]">
+                        <div className="font-semibold text-ink">
                           {pm.bankName || pm.providerLabel} ({pm.accountNumberMasked || `•••• ${pm.accountLast4}`})
                         </div>
-                        <div className="text-[11px] text-[#172154]/65">
+                        <div className="text-[11px] text-ink/65">
                           {pm.accountHolderName}
                           {pm.parentPhone ? ` · Zalo ${pm.parentPhone}` : ''}
                         </div>
                       </div>
-                      <span className="font-mono-num text-[#0D9488] font-bold shrink-0">
+                      <span className="font-mono-num text-ink-soft font-bold shrink-0">
                         {pm.autoPayEnabled ? 'Auto-Pay' : 'Manual'}
                       </span>
                     </div>
@@ -2465,22 +2465,22 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
 
             {/* Invoices & Live LiLab QR Checkout */}
             <div className="lg:col-span-7 space-y-4">
-              <div className="bg-white border border-[#2D3E99]/12 rounded-2xl p-6 space-y-4">
+              <div className="bg-white border border-ink-soft/12 rounded-2xl p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-display text-lg font-bold text-[#2D3E99]">
+                  <h3 className="font-display text-lg font-bold text-ink-soft">
                     {lang === 'vi' ? 'Hóa đơn Học phí của gia đình' : 'Family Invoices'}
                   </h3>
                   <button
                     type="button"
                     onClick={() => setActiveTab('enroll')}
-                    className="px-3 py-1.5 rounded-lg bg-[#2D3E99]/10 text-[#2D3E99] hover:bg-[#2D3E99] hover:text-white text-xs font-bold transition-colors cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-ink-soft/10 text-ink-soft hover:bg-ink-soft hover:text-white text-xs font-bold transition-colors cursor-pointer"
                   >
                     + {biText(lang, 'Enroll & Pay New Course', 'Đăng ký & Thanh toán Khóa mới')}
                   </button>
                 </div>
 
                 {invoices.length === 0 ? (
-                  <p className="text-sm text-[#172154]/65">
+                  <p className="text-sm text-ink/65">
                     {biText(
                       lang,
                       'No invoices issued yet. Choose a course in Enroll in Courses to pay right away.',
@@ -2488,29 +2488,29 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                     )}
                   </p>
                 ) : (
-                  <div className="divide-y divide-[#2D3E99]/10">
+                  <div className="divide-y divide-ink-soft/10">
                     {invoices.map((inv) => (
                       <div key={inv.id} className="py-4 flex flex-wrap items-center justify-between gap-4">
                         <div>
-                          <div className="font-mono-num font-bold text-[#2D3E99]">
+                          <div className="font-mono-num font-bold text-ink-soft">
                             {inv.invoiceNumber} · {formatVnd(inv.amountVnd)}
                           </div>
-                          <div className="text-xs text-[#172154]/70">
+                          <div className="text-xs text-ink/70">
                             {inv.studentName} · {inv.programTitle} · Due {inv.dueDate}
                           </div>
                           {inv.paymentReference && inv.status === 'paid' && (
-                            <div className="text-[11px] font-mono text-[#0D9488] mt-0.5">
+                            <div className="text-[11px] font-mono text-ink-soft mt-0.5">
                               Ref: {inv.paymentReference}
                               {inv.payerBankName ? ` · ${inv.payerBankName}` : ''}
                             </div>
                           )}
                           {inv.reminderNote && inv.status !== 'paid' && (
-                            <div className="text-xs text-[#E61E64] font-medium mt-1">{inv.reminderNote}</div>
+                            <div className="text-xs text-lotus font-medium mt-1">{inv.reminderNote}</div>
                           )}
                         </div>
 
                         {inv.status === 'paid' ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0D9488]/12 text-xs font-bold text-[#0D9488]">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-ink/12 text-xs font-bold text-ink-soft">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             {biText(lang, `Paid (${inv.paymentMethod})`, `Đã thanh toán (${inv.paymentMethod})`)}
                           </span>
@@ -2522,7 +2522,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                                 setQrInvoice(inv);
                                 setPayRefInput(`QR-${inv.invoiceNumber}`);
                               }}
-                              className="px-3 py-1.5 rounded-lg bg-[#FFD41D] hover:bg-[#f0c50c] text-[#172154] text-xs font-bold flex items-center gap-1 cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg bg-sun hover:bg-[#f0c50c] text-ink text-xs font-bold flex items-center gap-1 cursor-pointer"
                             >
                               <QrCode className="w-3.5 h-3.5" />
                               {biText(lang, 'Pay by LiLab QR', 'Thanh toán QR')}
@@ -2530,14 +2530,14 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                             <button
                               type="button"
                               onClick={() => handlePayInvoice(inv, 'direct_debit', `ACH-${inv.invoiceNumber}`)}
-                              className="px-3 py-1.5 rounded-lg bg-[#2D3E99] hover:bg-[#1f2c73] text-white text-xs font-semibold cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg bg-ink-soft hover:bg-ink text-white text-xs font-semibold cursor-pointer"
                             >
                               {biText(lang, 'Direct Debit', 'Trích nợ NH')}
                             </button>
                             <button
                               type="button"
                               onClick={() => handlePayInvoice(inv, 'credit_card', `CARD-${inv.invoiceNumber}`)}
-                              className="px-3 py-1.5 rounded-lg bg-[#E61E64] hover:bg-[#c81655] text-white text-xs font-semibold cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg bg-lotus hover:bg-lotus text-white text-xs font-semibold cursor-pointer"
                             >
                               {biText(lang, 'Pay Card', 'Thẻ tín dụng')}
                             </button>
@@ -2550,8 +2550,8 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
               </div>
 
               {qrInvoice && (
-                <div className="bg-white border-2 border-[#2D3E99]/25 rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-6 shadow-md">
-                  <div className="p-2.5 bg-white border border-[#2D3E99]/20 rounded-xl shrink-0">
+                <div className="bg-white border-2 border-ink-soft/25 rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-6 shadow-md">
+                  <div className="p-2.5 bg-white border border-ink-soft/20 rounded-xl shrink-0">
                     {activeBank.qrImageDataUrl ? (
                       <img
                         src={activeBank.qrImageDataUrl}
@@ -2574,18 +2574,18 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                   </div>
                   <div className="flex-1 space-y-3 text-sm w-full">
                     <div className="flex items-center justify-between gap-2">
-                      <div className="font-display text-base font-bold text-[#2D3E99]">
+                      <div className="font-display text-base font-bold text-ink-soft">
                         {biText(lang, 'LiLab QR Transfer', 'Chuyển khoản QR LiLab')} · {qrInvoice.invoiceNumber}
                       </div>
                       <button
                         type="button"
                         onClick={() => setQrInvoice(null)}
-                        className="text-xs text-[#172154]/60 hover:text-[#E61E64] font-semibold cursor-pointer"
+                        className="text-xs text-ink/60 hover:text-lotus font-semibold cursor-pointer"
                       >
                         {biText(lang, 'Close', 'Đóng')}
                       </button>
                     </div>
-                    <div className="text-xs text-[#172154]/85 font-mono-num space-y-1 bg-[#FDF9EE] p-3 rounded-xl border border-[#2D3E99]/10">
+                    <div className="text-xs text-ink/85 font-mono-num space-y-1 bg-paper p-3 rounded-xl border border-ink-soft/10">
                       <div>
                         <strong>Bank:</strong> {activeBank.bankName} · {activeBank.accountNumber}
                       </div>
@@ -2594,7 +2594,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                       </div>
                       <div>
                         <strong>Amount:</strong>{' '}
-                        <span className="text-[#E61E64] font-bold">{formatVnd(qrInvoice.amountVnd)}</span>
+                        <span className="text-lotus font-bold">{formatVnd(qrInvoice.amountVnd)}</span>
                       </div>
                       <div className="flex items-center justify-between gap-2">
                         <span>
@@ -2608,10 +2608,10 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                               'qr_memo'
                             )
                           }
-                          className="text-[#2D3E99] hover:text-[#E61E64] font-sans font-bold text-[11px] flex items-center gap-1 cursor-pointer shrink-0"
+                          className="text-ink-soft hover:text-lotus font-sans font-bold text-[11px] flex items-center gap-1 cursor-pointer shrink-0"
                         >
                           {copiedKey === 'qr_memo' ? (
-                            <Check className="w-3 h-3 text-[#0D9488]" />
+                            <Check className="w-3 h-3 text-ink-soft" />
                           ) : (
                             <Copy className="w-3 h-3" />
                           )}
@@ -2625,14 +2625,14 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                         value={payerBankForQr}
                         onChange={(e) => setPayerBankForQr(e.target.value)}
                         placeholder={biText(lang, 'Your Bank (e.g. VCB, Techcombank)', 'Ngân hàng chuyển (VD: VCB, TCB)')}
-                        className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-xs"
+                        className="px-3 py-2 rounded-lg border border-ink-soft/20 text-xs"
                       />
                       <input
                         type="text"
                         value={payRefInput}
                         onChange={(e) => setPayRefInput(e.target.value)}
                         placeholder={biText(lang, 'Transfer Ref (e.g. FT261234)', 'Mã giao dịch (VD: FT261234)')}
-                        className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-xs font-mono-num"
+                        className="px-3 py-2 rounded-lg border border-ink-soft/20 text-xs font-mono-num"
                       />
                     </div>
                     <button
@@ -2646,7 +2646,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                           payerBankForQr
                         )
                       }
-                      className="w-full py-2.5 px-4 rounded-xl bg-[#0D9488] hover:bg-[#0f766e] text-white text-xs font-bold cursor-pointer"
+                      className="w-full py-2.5 px-4 rounded-xl bg-ink hover:bg-ink text-white text-xs font-bold cursor-pointer"
                     >
                       {biText(lang, 'Confirm QR Payment & Notify LiLab Accounts', 'Xác nhận Đã Chuyển Khoản QR')}
                     </button>

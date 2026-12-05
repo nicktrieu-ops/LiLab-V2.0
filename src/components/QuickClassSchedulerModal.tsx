@@ -556,13 +556,13 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl max-w-5xl w-full shadow-2xl border border-[#2D3E99]/15 overflow-hidden my-auto max-h-[92vh] flex flex-col"
+        className="bg-white rounded-3xl max-w-5xl w-full shadow-2xl border border-ink-soft/15 overflow-hidden my-auto max-h-[92vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="bg-gradient-to-r from-[#172154] via-[#213075] to-[#2D3E99] text-white px-6 py-4 flex items-center justify-between gap-4 shrink-0">
+        <div className="bg-gradient-to-r from-ink via-[#213075] to-ink-soft text-white px-6 py-4 flex items-center justify-between gap-4 shrink-0">
           <div>
-            <div className="text-[11px] font-semibold text-[#FFD41D]">
+            <div className="text-[11px] font-semibold text-sun">
               {biText(
                 lang,
                 'Quick Class Scheduler · Syncs to Teacher & Student Calendars',
@@ -600,11 +600,11 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
               {/* STEP 1: PICK COURSE */}
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="text-xs font-bold text-[#2D3E99] flex items-center gap-1.5">
-                    <BookOpen className="w-4 h-4 text-[#E61E64]" />
+                  <h4 className="text-xs font-bold text-ink-soft flex items-center gap-1.5">
+                    <BookOpen className="w-4 h-4 text-lotus" />
                     <span>{biText(lang, '1. Choose Course or Program', '1. Chọn Khoá Học / Chương Trình')}</span>
                   </h4>
-                  <div className="flex items-center gap-1 p-0.5 bg-[#FDF9EE] border border-[#2D3E99]/15 rounded-lg">
+                  <div className="flex items-center gap-1 p-0.5 bg-paper border border-ink-soft/15 rounded-lg">
                     {(
                       [
                         { id: 'all', label: biText(lang, 'All', 'Tất cả') },
@@ -619,8 +619,8 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                         onClick={() => setCourseFilterTab(tab.id)}
                         className={`px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer transition-colors ${
                           courseFilterTab === tab.id
-                            ? 'bg-[#2D3E99] text-white'
-                            : 'text-[#172154]/70 hover:text-[#172154]'
+                            ? 'bg-ink-soft text-white'
+                            : 'text-ink/70 hover:text-ink'
                         }`}
                       >
                         {tab.label}
@@ -639,17 +639,17 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                         onClick={() => handleChooseCourse(course)}
                         className={`p-2.5 rounded-xl border text-left transition-colors cursor-pointer ${
                           isPicked
-                            ? 'bg-[#EEF2FF] border-[#2D3E99] ring-1 ring-[#2D3E99]'
-                            : 'bg-white border-[#2D3E99]/15 hover:bg-[#FDF9EE]'
+                            ? 'bg-mist border-ink-soft ring-1 ring-ink-soft'
+                            : 'bg-white border-ink-soft/15 hover:bg-paper'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-1.5">
-                          <div className="text-xs font-bold text-[#172154] leading-snug line-clamp-2">
+                          <div className="text-xs font-bold text-ink leading-snug line-clamp-2">
                             {lang === 'vi' ? course.titleVi : course.titleEn}
                           </div>
-                          {isPicked && <Check className="w-4 h-4 text-[#2D3E99] shrink-0 mt-0.5" />}
+                          {isPicked && <Check className="w-4 h-4 text-ink-soft shrink-0 mt-0.5" />}
                         </div>
-                        <div className="text-[11px] text-[#172154]/65 mt-1 font-mono-num tabular-nums">
+                        <div className="text-[11px] text-ink/65 mt-1 font-mono-num tabular-nums">
                           {course.cefrLevel} · {course.defaultDurationMinutes}m
                         </div>
                       </button>
@@ -660,7 +660,7 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                 {/* Editable Session Title & CEFR */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                   <div className="sm:col-span-2">
-                    <label className="block text-[11px] font-semibold text-[#172154]/70 mb-1">
+                    <label className="block text-[11px] font-semibold text-ink/70 mb-1">
                       {biText(lang, 'Class Title on Calendar *', 'Tên Lớp Hiển Thị Trên Lịch *')}
                     </label>
                     <input
@@ -673,17 +673,17 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                           setCustomTitleVi(e.target.value);
                         }
                       }}
-                      className="w-full px-3 py-2 rounded-xl border border-[#2D3E99]/20 text-xs font-semibold text-[#172154]"
+                      className="w-full px-3 py-2 rounded-xl border border-ink-soft/20 text-xs font-semibold text-ink"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-[#172154]/70 mb-1">
+                    <label className="block text-[11px] font-semibold text-ink/70 mb-1">
                       {biText(lang, 'CEFR Level', 'Trình Độ CEFR')}
                     </label>
                     <select
                       value={cefrLevel}
                       onChange={(e) => setCefrLevel(e.target.value)}
-                      className="w-full px-2.5 py-2 rounded-xl border border-[#2D3E99]/20 text-xs font-semibold text-[#172154] bg-white"
+                      className="w-full px-2.5 py-2 rounded-xl border border-ink-soft/20 text-xs font-semibold text-ink bg-white"
                     >
                       {CEFR_LEVELS.map((lvl) => (
                         <option key={lvl} value={lvl}>
@@ -696,10 +696,10 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
               </div>
 
               {/* STEP 2: PICK ONE OR MULTIPLE DATES + TIME */}
-              <div className="space-y-3 pt-4 border-t border-[#2D3E99]/10">
+              <div className="space-y-3 pt-4 border-t border-ink-soft/10">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="text-xs font-bold text-[#2D3E99] flex items-center gap-1.5">
-                    <CalendarIcon className="w-4 h-4 text-[#E61E64]" />
+                  <h4 className="text-xs font-bold text-ink-soft flex items-center gap-1.5">
+                    <CalendarIcon className="w-4 h-4 text-lotus" />
                     <span>
                       {biText(
                         lang,
@@ -713,7 +713,7 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                     <button
                       type="button"
                       onClick={() => applyWeeklyRepeat(4)}
-                      className="px-2.5 py-1 rounded-lg bg-[#FDF9EE] hover:bg-[#FFD41D]/40 border border-[#2D3E99]/18 text-[11px] font-bold text-[#2D3E99] flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-paper hover:bg-sun/40 border border-ink-soft/18 text-[11px] font-bold text-ink-soft flex items-center gap-1 cursor-pointer"
                     >
                       <Repeat className="w-3 h-3" />
                       <span>+4 {biText(lang, 'Weeks', 'Tuần')}</span>
@@ -721,7 +721,7 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                     <button
                       type="button"
                       onClick={() => applyWeeklyRepeat(8)}
-                      className="px-2.5 py-1 rounded-lg bg-[#FDF9EE] hover:bg-[#FFD41D]/40 border border-[#2D3E99]/18 text-[11px] font-bold text-[#2D3E99] flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-paper hover:bg-sun/40 border border-ink-soft/18 text-[11px] font-bold text-ink-soft flex items-center gap-1 cursor-pointer"
                     >
                       <Repeat className="w-3 h-3" />
                       <span>+8 {biText(lang, 'Weeks', 'Tuần')}</span>
@@ -740,7 +740,7 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
 
                 {/* Mini Click-to-Toggle Calendar + Time/Room Controls */}
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
-                  <div className="sm:col-span-7 bg-[#FDF9EE]/70 rounded-2xl border border-[#2D3E99]/12 p-3">
+                  <div className="sm:col-span-7 bg-paper/70 rounded-2xl border border-ink-soft/12 p-3">
                     <div className="flex items-center justify-between mb-2">
                       <button
                         type="button"
@@ -752,11 +752,11 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                             setPickerMonth((m) => m - 1);
                           }
                         }}
-                        className="p-1 rounded-lg hover:bg-white text-[#2D3E99] cursor-pointer"
+                        className="p-1 rounded-lg hover:bg-white text-ink-soft cursor-pointer"
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
-                      <span className="text-xs font-bold text-[#172154]">{monthHeading}</span>
+                      <span className="text-xs font-bold text-ink">{monthHeading}</span>
                       <button
                         type="button"
                         onClick={() => {
@@ -767,13 +767,13 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                             setPickerMonth((m) => m + 1);
                           }
                         }}
-                        className="p-1 rounded-lg hover:bg-white text-[#2D3E99] cursor-pointer"
+                        className="p-1 rounded-lg hover:bg-white text-ink-soft cursor-pointer"
                       >
                         <ChevronRight className="w-4 h-4" />
                       </button>
                     </div>
 
-                    <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-[#172154]/55 mb-1">
+                    <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-ink/55 mb-1">
                       {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
                         <div key={i}>{d}</div>
                       ))}
@@ -789,10 +789,10 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                             onClick={() => toggleDate(cell.dateStr)}
                             className={`h-8 rounded-lg text-xs font-mono-num tabular-nums font-bold transition-colors cursor-pointer ${
                               isPicked
-                                ? 'bg-[#2D3E99] text-white shadow-xs'
+                                ? 'bg-ink-soft text-white shadow-xs'
                                 : cell.inMonth
-                                  ? 'bg-white text-[#172154] hover:bg-indigo-100 border border-[#2D3E99]/10'
-                                  : 'text-[#172154]/35 hover:bg-white/70'
+                                  ? 'bg-white text-ink hover:bg-indigo-100 border border-ink-soft/10'
+                                  : 'text-ink/35 hover:bg-white/70'
                             }`}
                           >
                             {cell.day}
@@ -806,8 +806,8 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                   <div className="sm:col-span-5 space-y-3">
                     <div className="grid grid-cols-2 gap-2">
                       <div>
-                        <label className="block text-[11px] font-semibold text-[#172154]/70 mb-1">
-                          <Clock className="w-3 h-3 inline mr-1 text-[#2D3E99]" />
+                        <label className="block text-[11px] font-semibold text-ink/70 mb-1">
+                          <Clock className="w-3 h-3 inline mr-1 text-ink-soft" />
                           {biText(lang, 'Start', 'Bắt đầu')}
                         </label>
                         <input
@@ -822,25 +822,25 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                               )
                             );
                           }}
-                          className="w-full px-2.5 py-2 rounded-xl border border-[#2D3E99]/20 text-xs font-mono-num tabular-nums font-bold"
+                          className="w-full px-2.5 py-2 rounded-xl border border-ink-soft/20 text-xs font-mono-num tabular-nums font-bold"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-[#172154]/70 mb-1">
+                        <label className="block text-[11px] font-semibold text-ink/70 mb-1">
                           {biText(lang, 'End', 'Kết thúc')}
                         </label>
                         <input
                           type="time"
                           value={endTime}
                           onChange={(e) => setEndTime(e.target.value)}
-                          className="w-full px-2.5 py-2 rounded-xl border border-[#2D3E99]/20 text-xs font-mono-num tabular-nums font-bold"
+                          className="w-full px-2.5 py-2 rounded-xl border border-ink-soft/20 text-xs font-mono-num tabular-nums font-bold"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-semibold text-[#172154]/70 mb-1">
-                        <MapPin className="w-3 h-3 inline mr-1 text-[#E61E64]" />
+                      <label className="block text-[11px] font-semibold text-ink/70 mb-1">
+                        <MapPin className="w-3 h-3 inline mr-1 text-lotus" />
                         {biText(lang, 'Room / Campus', 'Phòng Học')}
                       </label>
                       <input
@@ -848,13 +848,13 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                         value={room}
                         onChange={(e) => setRoom(e.target.value)}
                         placeholder="LiLab Room A1"
-                        className="w-full px-3 py-2 rounded-xl border border-[#2D3E99]/20 text-xs font-semibold text-[#172154]"
+                        className="w-full px-3 py-2 rounded-xl border border-ink-soft/20 text-xs font-semibold text-ink"
                       />
                     </div>
 
                     {/* Selected Dates Readout */}
                     <div className="space-y-1">
-                      <div className="text-[11px] font-semibold text-[#172154]/65">
+                      <div className="text-[11px] font-semibold text-ink/65">
                         {biText(lang, 'Scheduled Dates:', 'Các Ngày Đã Chọn:')}
                       </div>
                       <div className="flex flex-wrap gap-1 max-h-24 overflow-y-auto">
@@ -863,7 +863,7 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                             key={d}
                             type="button"
                             onClick={() => toggleDate(d)}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#EEF2FF] text-[#2D3E99] text-[11px] font-mono-num tabular-nums font-bold hover:bg-rose-100 hover:text-rose-800 cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-mist text-ink-soft text-[11px] font-mono-num tabular-nums font-bold hover:bg-rose-100 hover:text-rose-800 cursor-pointer"
                             title={biText(lang, 'Click to remove date', 'Nhấp để bỏ ngày')}
                           >
                             <span>{d}</span>
@@ -878,11 +878,11 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
             </div>
 
             {/* RIGHT 5 COLS: 3. Choose Teacher + 4. Choose Students */}
-            <div className="lg:col-span-5 space-y-5 lg:border-l lg:border-[#2D3E99]/10 lg:pl-5">
+            <div className="lg:col-span-5 space-y-5 lg:border-l lg:border-ink-soft/10 lg:pl-5">
               {/* STEP 3: CHOOSE TEACHER */}
               <div className="space-y-2.5">
-                <h4 className="text-xs font-bold text-[#2D3E99] flex items-center gap-1.5">
-                  <GraduationCap className="w-4 h-4 text-[#E61E64]" />
+                <h4 className="text-xs font-bold text-ink-soft flex items-center gap-1.5">
+                  <GraduationCap className="w-4 h-4 text-lotus" />
                   <span>{biText(lang, '3. Assign Teacher', '3. Chọn Giáo Viên Phụ Trách')}</span>
                 </h4>
 
@@ -897,8 +897,8 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                           onClick={() => setSelectedTeacherId(t.id)}
                           className={`w-full p-2 rounded-xl border text-left transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                             isSelected
-                              ? 'bg-[#EEF2FF] border-[#2D3E99]'
-                              : 'bg-white border-[#2D3E99]/12 hover:bg-[#FDF9EE]'
+                              ? 'bg-mist border-ink-soft'
+                              : 'bg-white border-ink-soft/12 hover:bg-paper'
                           }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -909,15 +909,15 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                               size="sm"
                             />
                             <div className="min-w-0">
-                              <div className="text-xs font-bold text-[#172154] truncate">
+                              <div className="text-xs font-bold text-ink truncate">
                                 {t.fullName}
                               </div>
-                              <div className="text-[11px] text-[#172154]/65 truncate">
+                              <div className="text-[11px] text-ink/65 truncate">
                                 {t.teacherEmail} · {t.cefrCertification}
                               </div>
                             </div>
                           </div>
-                          {isSelected && <UserCheck className="w-4 h-4 text-[#2D3E99] shrink-0" />}
+                          {isSelected && <UserCheck className="w-4 h-4 text-ink-soft shrink-0" />}
                         </button>
                       );
                     })}
@@ -929,24 +929,24 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                       value={customTeacherName}
                       onChange={(e) => setCustomTeacherName(e.target.value)}
                       placeholder={biText(lang, 'Teacher Full Name', 'Họ tên Giáo viên')}
-                      className="w-full px-3 py-2 rounded-xl border border-[#2D3E99]/20 text-xs"
+                      className="w-full px-3 py-2 rounded-xl border border-ink-soft/20 text-xs"
                     />
                     <input
                       type="email"
                       value={customTeacherEmail}
                       onChange={(e) => setCustomTeacherEmail(e.target.value)}
                       placeholder={biText(lang, 'Teacher Email (for calendar sync)', 'Email Giáo viên (để đồng bộ lịch)')}
-                      className="w-full px-3 py-2 rounded-xl border border-[#2D3E99]/20 text-xs"
+                      className="w-full px-3 py-2 rounded-xl border border-ink-soft/20 text-xs"
                     />
                   </div>
                 )}
               </div>
 
               {/* STEP 4: CHOOSE STUDENTS */}
-              <div className="space-y-2.5 pt-4 border-t border-[#2D3E99]/10">
+              <div className="space-y-2.5 pt-4 border-t border-ink-soft/10">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="text-xs font-bold text-[#2D3E99] flex items-center gap-1.5">
-                    <Users className="w-4 h-4 text-[#E61E64]" />
+                  <h4 className="text-xs font-bold text-ink-soft flex items-center gap-1.5">
+                    <Users className="w-4 h-4 text-lotus" />
                     <span>
                       {biText(
                         lang,
@@ -960,19 +960,19 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                     <button
                       type="button"
                       onClick={handleMatchCefrStudents}
-                      className="text-[#2D3E99] hover:underline cursor-pointer"
+                      className="text-ink-soft hover:underline cursor-pointer"
                     >
                       {biText(lang, 'Match CEFR', 'Cùng CEFR')}
                     </button>
-                    <span className="text-[#172154]/30">·</span>
+                    <span className="text-ink/30">·</span>
                     <button
                       type="button"
                       onClick={() => setSelectedStudentIds(students.map((s) => s.id))}
-                      className="text-[#2D3E99] hover:underline cursor-pointer"
+                      className="text-ink-soft hover:underline cursor-pointer"
                     >
                       {biText(lang, 'All', 'Tất cả')}
                     </button>
-                    <span className="text-[#172154]/30">·</span>
+                    <span className="text-ink/30">·</span>
                     <button
                       type="button"
                       onClick={() => setSelectedStudentIds([])}
@@ -985,20 +985,20 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
 
                 {students.length > 4 && (
                   <div className="relative">
-                    <Search className="w-3.5 h-3.5 text-[#172154]/45 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Search className="w-3.5 h-3.5 text-ink/45 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       value={studentSearch}
                       onChange={(e) => setStudentSearch(e.target.value)}
                       placeholder={biText(lang, 'Search student by name or CEFR...', 'Tìm tên học viên hoặc CEFR...')}
-                      className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#2D3E99]/18 text-xs focus:outline-none focus:border-[#2D3E99]"
+                      className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-ink-soft/18 text-xs focus:outline-none focus:border-ink-soft"
                     />
                   </div>
                 )}
 
                 <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
                   {filteredStudents.length === 0 ? (
-                    <div className="p-4 rounded-xl bg-[#FDF9EE] text-xs text-[#172154]/70 text-center">
+                    <div className="p-4 rounded-xl bg-paper text-xs text-ink/70 text-center">
                       {biText(lang, 'No student profiles found.', 'Chưa tìm thấy hồ sơ học viên.')}
                     </div>
                   ) : (
@@ -1011,16 +1011,16 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                           onClick={() => toggleStudent(stu.id)}
                           className={`w-full p-2 rounded-xl border text-left transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                             checked
-                              ? 'bg-[#EEF2FF] border-[#2D3E99]'
-                              : 'bg-white border-[#2D3E99]/10 hover:bg-[#FDF9EE]'
+                              ? 'bg-mist border-ink-soft'
+                              : 'bg-white border-ink-soft/10 hover:bg-paper'
                           }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <div
                               className={`w-4 h-4 rounded flex items-center justify-center border shrink-0 ${
                                 checked
-                                  ? 'bg-[#2D3E99] border-[#2D3E99] text-white'
-                                  : 'border-[#2D3E99]/30 bg-white'
+                                  ? 'bg-ink-soft border-ink-soft text-white'
+                                  : 'border-ink-soft/30 bg-white'
                               }`}
                             >
                               {checked && <Check className="w-3 h-3" />}
@@ -1034,10 +1034,10 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
                               size="sm"
                             />
                             <div className="min-w-0">
-                              <div className="text-xs font-bold text-[#172154] truncate">
+                              <div className="text-xs font-bold text-ink truncate">
                                 {stu.fullName}
                               </div>
-                              <div className="text-[11px] text-[#172154]/65 truncate">
+                              <div className="text-[11px] text-ink/65 truncate">
                                 {formatCefrLabel(stu.cefrLevel, stu.cefrModifier)} · {stu.parentName}
                               </div>
                             </div>
@@ -1052,8 +1052,8 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
           </div>
 
           {/* Footer Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#2D3E99]/12">
-            <div className="text-xs text-[#172154]/75">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-ink-soft/12">
+            <div className="text-xs text-ink/75">
               {biText(
                 lang,
                 `Will publish ${selectedDates.length} class session(s) directly to ${
@@ -1069,14 +1069,14 @@ export const QuickClassSchedulerModal: React.FC<QuickClassSchedulerModalProps> =
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-[#172154] text-xs font-bold cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-ink text-xs font-bold cursor-pointer"
               >
                 {biText(lang, 'Cancel', 'Huỷ')}
               </button>
               <button
                 type="submit"
                 disabled={isSaving || selectedDates.length === 0}
-                className="px-5 py-2.5 rounded-xl bg-[#2D3E99] hover:bg-[#1f2d78] text-white text-xs sm:text-sm font-bold shadow-sm flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                className="px-5 py-2.5 rounded-xl bg-ink-soft hover:bg-[#1f2d78] text-white text-xs sm:text-sm font-bold shadow-sm flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <Plus className="w-4 h-4" />
                 <span>

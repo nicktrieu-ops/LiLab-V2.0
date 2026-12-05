@@ -335,14 +335,14 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#172154]/65 backdrop-blur-sm animate-fadeIn no-print"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-ink/65 backdrop-blur-sm animate-fadeIn no-print"
       role="dialog"
       aria-modal="true"
       aria-labelledby="big-skills-promo-title"
       onClick={() => onClose(false)}
     >
       <div
-        className="relative w-full max-w-4xl max-h-[92vh] bg-[#FDF9EE] rounded-3xl shadow-2xl border-2 border-[#2D3E99]/20 overflow-hidden flex flex-col"
+        className="relative w-full max-w-4xl max-h-[92vh] bg-paper rounded-3xl shadow-2xl border-2 border-ink-soft/20 overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Close Button */}
@@ -350,7 +350,7 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
           type="button"
           onClick={() => onClose(false)}
           aria-label={biText(lang, 'Close announcement', 'Đóng thông báo')}
-          className="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#172154] shadow-md border border-[#2D3E99]/15 flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
+          className="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-ink shadow-md border border-ink-soft/15 flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
@@ -358,15 +358,15 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
         {/* Scrollable Body */}
         <div className="overflow-y-auto flex-1">
           {/* Hero Header */}
-          <div className="relative bg-gradient-to-br from-[#2D3E99] via-[#263585] to-[#172154] text-white px-6 sm:px-8 pt-7 pb-6 overflow-hidden">
+          <div className="relative bg-gradient-to-br from-ink-soft via-[#263585] to-ink text-white px-6 sm:px-8 pt-7 pb-6 overflow-hidden">
             {/* Soft Decorative Accents */}
-            <div className="pointer-events-none absolute -top-12 -right-12 w-48 h-48 rounded-full bg-[#E61E64]/25 blur-2xl" />
-            <div className="pointer-events-none absolute -bottom-10 left-1/3 w-44 h-44 rounded-full bg-[#FFD41D]/20 blur-2xl" />
+            <div className="pointer-events-none absolute -top-12 -right-12 w-48 h-48 rounded-full bg-lotus/25 blur-2xl" />
+            <div className="pointer-events-none absolute -bottom-10 left-1/3 w-44 h-44 rounded-full bg-sun/20 blur-2xl" />
 
             <div className="relative flex flex-col md:flex-row items-center gap-6">
               <div className="flex-1 space-y-3 text-center md:text-left">
                 <div className="inline-flex flex-wrap items-center justify-center md:justify-start gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#E61E64] text-white text-[11px] font-bold tracking-wide uppercase shadow-sm">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-lotus text-white text-[11px] font-bold tracking-wide uppercase shadow-sm">
                     <Sparkles className="w-3.5 h-3.5" />
                     {biText(
                       lang,
@@ -374,7 +374,7 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                       'KHAI GIẢNG · CHƯƠNG TRÌNH & KHÓA HỌC LILAB'
                     )}
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FFD41D] text-[#172154] text-[11px] font-extrabold">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-sun text-ink text-[11px] font-extrabold">
                     {featuredPopupPrograms.length > 0
                       ? biText(
                           lang,
@@ -390,7 +390,7 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                   className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-white"
                 >
                   BIG SKILLS, BIG HEART{' '}
-                  <span className="text-[#FFD41D]">TẠI LILAB!</span>
+                  <span className="text-sun">TẠI LILAB!</span>
                 </h2>
 
                 <p className="text-sm sm:text-[15px] text-white/95 font-medium leading-relaxed">
@@ -412,7 +412,7 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
 
               {/* Mascot / Visual */}
               <div className="shrink-0 flex flex-col items-center">
-                <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl bg-[#FDF9EE] border-2 border-white/80 p-2.5 shadow-xl flex items-center justify-center overflow-hidden">
+                <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl bg-paper border-2 border-white/80 p-2.5 shadow-xl flex items-center justify-center overflow-hidden">
                   <img
                     src="/assets/media/lila_girl.webp"
                     alt="LiLab Creative Talent Academy Student"
@@ -427,7 +427,7 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                     className="w-full h-full object-contain drop-shadow-sm"
                   />
                 </div>
-                <span className="mt-2 text-[10px] font-bold uppercase tracking-widest text-[#56BEB8]">
+                <span className="mt-2 text-[10px] font-bold uppercase tracking-widest text-lagoon-soft">
                   LILAB ACADEMY · HCMC
                 </span>
               </div>
@@ -440,7 +440,7 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
               <div className="space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#E61E64] flex items-center gap-1.5">
+                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-lotus flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5" />
                       {biText(
                         lang,
@@ -448,7 +448,7 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                         'CHƯƠNG TRÌNH & KHÓA HỌC MỚI TẠI LILAB'
                       )}
                     </div>
-                    <h3 className="font-display text-base sm:text-lg font-extrabold text-[#2D3E99]">
+                    <h3 className="font-display text-base sm:text-lg font-extrabold text-ink-soft">
                       {biText(
                         lang,
                         'Featured LiLab Programs (Select a Course to Enroll)',
@@ -456,7 +456,7 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                       )}
                     </h3>
                   </div>
-                  <span className="text-[11px] text-[#172154]/65 font-medium">
+                  <span className="text-[11px] text-ink/65 font-medium">
                     {biText(lang, 'Live from LiLab Academy', 'Cập nhật trực tiếp từ LiLab')}
                   </span>
                 </div>
@@ -487,13 +487,13 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                         }}
                         className={`relative rounded-2xl p-5 border-2 transition-all cursor-pointer flex flex-col justify-between gap-4 ${
                           isSelected
-                            ? 'bg-white border-[#E61E64] shadow-lg shadow-[#E61E64]/15 ring-2 ring-[#E61E64]/20'
-                            : 'bg-white border-[#2D3E99]/18 hover:border-[#2D3E99]/45'
+                            ? 'bg-white border-lotus shadow-lg shadow-lotus/15 ring-2 ring-lotus/20'
+                            : 'bg-white border-ink-soft/18 hover:border-ink-soft/45'
                         }`}
                       >
                         <div className="space-y-3">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#E61E64] text-white text-[10px] font-extrabold uppercase tracking-wider">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-lotus text-white text-[10px] font-extrabold uppercase tracking-wider">
                               {isNewlyHighlighted
                                 ? biText(lang, 'JUST ADDED', 'VỪA MỞ LỚP')
                                 : biText(
@@ -502,13 +502,13 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                                     prog.promoBadgeVi || 'ĐANG TUYỂN SINH'
                                   )}
                             </span>
-                            <span className="text-[11px] font-mono font-bold text-[#2D3E99] bg-[#2D3E99]/8 px-2 py-0.5 rounded-md">
+                            <span className="text-[11px] font-mono font-bold text-ink-soft bg-ink-soft/8 px-2 py-0.5 rounded-md">
                               {prog.code} · {prog.cefrTarget}
                             </span>
                           </div>
 
                           <div>
-                            <h4 className="font-display text-lg font-extrabold text-[#2D3E99] leading-snug">
+                            <h4 className="font-display text-lg font-extrabold text-ink-soft leading-snug">
                               {lang === 'vi'
                                 ? prog.titleVi || prog.titleEn
                                 : lang === 'en'
@@ -516,17 +516,17 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                                   : `${prog.titleVi || prog.titleEn} / ${prog.titleEn}`}
                             </h4>
                             <div className="mt-1.5 flex items-baseline gap-2">
-                              <span className="font-display text-2xl font-extrabold text-[#E61E64] tabular-nums">
+                              <span className="font-display text-2xl font-extrabold text-lotus tabular-nums">
                                 {formatVnd(prog.tuitionVnd)}
                               </span>
-                              <span className="text-xs text-[#172154]/60 font-semibold">
+                              <span className="text-xs text-ink/60 font-semibold">
                                 / {prog.weeksCount} {biText(lang, 'weeks', 'tuần')}
                               </span>
                             </div>
                           </div>
 
                           {(prog.descriptionEn || prog.descriptionVi) && (
-                            <p className="text-xs text-[#172154]/80 leading-relaxed">
+                            <p className="text-xs text-ink/80 leading-relaxed">
                               {lang === 'vi'
                                 ? prog.descriptionVi || prog.descriptionEn
                                 : lang === 'en'
@@ -536,26 +536,26 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                           )}
 
                           {/* Structured Course Metadata Grid */}
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-[#2D3E99]/10 text-xs">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-ink-soft/10 text-xs">
                             {prog.teacherName && (
-                              <div className="flex items-center gap-1.5 text-[#172154]/85 font-semibold">
-                                <GraduationCap className="w-3.5 h-3.5 text-[#2D3E99] shrink-0" />
+                              <div className="flex items-center gap-1.5 text-ink/85 font-semibold">
+                                <GraduationCap className="w-3.5 h-3.5 text-ink-soft shrink-0" />
                                 <span className="truncate">
                                   {biText(lang, 'Teacher:', 'GV:')} {prog.teacherName}
                                 </span>
                               </div>
                             )}
                             {prog.enrollmentDate && (
-                              <div className="flex items-center gap-1.5 text-[#172154]/85 font-semibold">
-                                <Calendar className="w-3.5 h-3.5 text-[#E61E64] shrink-0" />
+                              <div className="flex items-center gap-1.5 text-ink/85 font-semibold">
+                                <Calendar className="w-3.5 h-3.5 text-lotus shrink-0" />
                                 <span>
                                   {biText(lang, 'Enroll by:', 'Ngày tuyển sinh:')} {prog.enrollmentDate}
                                 </span>
                               </div>
                             )}
                             {prog.maxClassSize && (
-                              <div className="flex items-center gap-1.5 text-[#172154]/85 font-semibold">
-                                <Users className="w-3.5 h-3.5 text-[#0D9488] shrink-0" />
+                              <div className="flex items-center gap-1.5 text-ink/85 font-semibold">
+                                <Users className="w-3.5 h-3.5 text-lagoon shrink-0" />
                                 <span>
                                   {biText(
                                     lang,
@@ -565,21 +565,21 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                                 </span>
                               </div>
                             )}
-                            <div className="flex items-center gap-1.5 text-[#172154]/80 font-medium">
+                            <div className="flex items-center gap-1.5 text-ink/80 font-medium">
                               <Sparkles className="w-3.5 h-3.5 text-[#D97706] shrink-0" />
                               <span>
                                 {biText(lang, 'Ages:', 'Độ tuổi:')} {prog.ageRange}
                               </span>
                             </div>
                             {prog.scheduleSummary && (
-                              <div className="flex items-center gap-1.5 text-[#172154]/80 sm:col-span-2">
-                                <Clock className="w-3.5 h-3.5 text-[#2D3E99] shrink-0" />
+                              <div className="flex items-center gap-1.5 text-ink/80 sm:col-span-2">
+                                <Clock className="w-3.5 h-3.5 text-ink-soft shrink-0" />
                                 <span>{prog.scheduleSummary}</span>
                               </div>
                             )}
                             {prog.location && (
-                              <div className="flex items-center gap-1.5 text-[#172154]/75 sm:col-span-2">
-                                <MapPin className="w-3.5 h-3.5 text-[#E61E64] shrink-0" />
+                              <div className="flex items-center gap-1.5 text-ink/75 sm:col-span-2">
+                                <MapPin className="w-3.5 h-3.5 text-lotus shrink-0" />
                                 <span>{prog.location}</span>
                               </div>
                             )}
@@ -594,7 +594,7 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                                 e.stopPropagation();
                                 onEnrollFromPopup(prog.id);
                               }}
-                              className="flex-1 py-2.5 px-3.5 rounded-xl bg-[#E61E64] hover:bg-[#c81655] text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-sm"
+                              className="flex-1 py-2.5 px-3.5 rounded-xl bg-lotus hover:bg-lotus text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-sm"
                             >
                               <span>{biText(lang, 'Select & Enroll Now', 'Chọn & Đăng Ký Ngay')}</span>
                               <ArrowRight className="w-3.5 h-3.5" />
@@ -624,8 +624,8 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
             {/* Section 1: 5 Core Learning Experiences */}
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <span className="w-2 h-5 rounded-full bg-[#E61E64]" />
-                <h3 className="font-display text-sm sm:text-base font-bold text-[#2D3E99] uppercase tracking-wide">
+                <span className="w-2 h-5 rounded-full bg-lotus" />
+                <h3 className="font-display text-sm sm:text-base font-bold text-ink-soft uppercase tracking-wide">
                   {biText(
                     lang,
                     'What Children Experience at LiLab',
@@ -639,7 +639,7 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                   return (
                     <div
                       key={item.title}
-                      className="bg-white rounded-2xl p-3.5 border border-[#2D3E99]/10 shadow-sm flex flex-col gap-2"
+                      className="bg-white rounded-2xl p-3.5 border border-ink-soft/10 shadow-sm flex flex-col gap-2"
                     >
                       <div
                         className="w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0"
@@ -647,10 +647,10 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                       >
                         <Icon className="w-4 h-4" />
                       </div>
-                      <div className="font-display text-xs font-bold text-[#172154] leading-snug">
+                      <div className="font-display text-xs font-bold text-ink leading-snug">
                         {item.title}
                       </div>
-                      <p className="text-[11px] text-[#172154]/75 leading-relaxed">
+                      <p className="text-[11px] text-ink/75 leading-relaxed">
                         {lang === 'en' ? item.en : item.vi}
                       </p>
                     </div>
@@ -663,8 +663,8 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-5 rounded-full bg-[#2D3E99]" />
-                  <h3 className="font-display text-sm sm:text-base font-bold text-[#2D3E99] uppercase tracking-wide">
+                  <span className="w-2 h-5 rounded-full bg-ink-soft" />
+                  <h3 className="font-display text-sm sm:text-base font-bold text-ink-soft uppercase tracking-wide">
                     {biText(
                       lang,
                       'Big Skills, Big Heart · Signature Tracks',
@@ -672,7 +672,7 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                     )}
                   </h3>
                 </div>
-                <span className="text-[11px] text-[#172154]/65 font-medium">
+                <span className="text-[11px] text-ink/65 font-medium">
                   {biText(
                     lang,
                     'Click a track to pre-fill your inquiry',
@@ -703,11 +703,11 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                       className={`relative rounded-2xl p-4 border-2 transition-all cursor-pointer flex flex-col justify-between gap-3 ${
                         course.featured
                           ? isSelected
-                            ? 'bg-gradient-to-b from-[#FFF9DB] to-white border-[#E61E64] shadow-lg shadow-[#E61E64]/15'
-                            : 'bg-gradient-to-b from-[#FFFBEB] to-white border-[#FFD41D] hover:border-[#E61E64]'
+                            ? 'bg-gradient-to-b from-[#FFF9DB] to-white border-lotus shadow-lg shadow-lotus/15'
+                            : 'bg-gradient-to-b from-[#FFFBEB] to-white border-sun hover:border-lotus'
                           : isSelected
-                            ? 'bg-white border-[#2D3E99] shadow-md'
-                            : 'bg-white border-[#2D3E99]/12 hover:border-[#2D3E99]/40'
+                            ? 'bg-white border-ink-soft shadow-md'
+                            : 'bg-white border-ink-soft/12 hover:border-ink-soft/40'
                       }`}
                     >
                       <div className="space-y-2.5">
@@ -715,36 +715,36 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                           <span
                             className={`text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md ${
                               course.featured
-                                ? 'bg-[#E61E64] text-white'
-                                : 'bg-[#2D3E99]/10 text-[#2D3E99]'
+                                ? 'bg-lotus text-white'
+                                : 'bg-ink-soft/10 text-ink-soft'
                             }`}
                           >
                             {lang === 'en' ? course.badgeEn : course.badgeVi}
                           </span>
                           {isSelected && (
-                            <span className="w-5 h-5 rounded-full bg-[#2D3E99] text-white flex items-center justify-center">
+                            <span className="w-5 h-5 rounded-full bg-ink-soft text-white flex items-center justify-center">
                               <Check className="w-3 h-3" />
                             </span>
                           )}
                         </div>
 
-                        <h4 className="font-display text-sm font-extrabold text-[#172154] leading-snug">
+                        <h4 className="font-display text-sm font-extrabold text-ink leading-snug">
                           {lang === 'en' ? course.titleEn : course.titleVi}
                         </h4>
 
                         <div>
                           <div className="flex items-baseline gap-2 flex-wrap">
-                            <span className="font-display text-lg font-extrabold text-[#E61E64]">
+                            <span className="font-display text-lg font-extrabold text-lotus">
                               {course.priceVi}
                             </span>
                             {course.originalPriceVi && (
-                              <span className="text-xs text-[#172154]/45 line-through font-medium">
+                              <span className="text-xs text-ink/45 line-through font-medium">
                                 {course.originalPriceVi}
                               </span>
                             )}
                           </div>
                           {course.savingsTagVi && (
-                            <div className="text-[11px] font-bold text-[#0D9488] mt-0.5">
+                            <div className="text-[11px] font-bold text-lagoon mt-0.5">
                               {lang === 'en'
                                 ? course.savingsTagEn
                                 : course.savingsTagVi}
@@ -752,14 +752,14 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                           )}
                         </div>
 
-                        <ul className="space-y-1.5 pt-1 border-t border-[#2D3E99]/10">
+                        <ul className="space-y-1.5 pt-1 border-t border-ink-soft/10">
                           {(lang === 'en' ? course.bulletsEn : course.bulletsVi).map(
                             (bullet) => (
                               <li
                                 key={bullet}
-                                className="flex items-start gap-1.5 text-xs text-[#172154]/85 leading-relaxed"
+                                className="flex items-start gap-1.5 text-xs text-ink/85 leading-relaxed"
                               >
-                                <Check className="w-3.5 h-3.5 text-[#56BEB8] shrink-0 mt-0.5" />
+                                <Check className="w-3.5 h-3.5 text-lagoon-soft shrink-0 mt-0.5" />
                                 <span>{bullet}</span>
                               </li>
                             )
@@ -775,7 +775,7 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                         className={`w-full py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
                           course.featured || isSelected
                             ? 'bg-[#0068FF] hover:bg-[#0055d4] text-white'
-                            : 'bg-[#2D3E99]/8 hover:bg-[#0068FF] text-[#2D3E99] hover:text-white'
+                            : 'bg-ink-soft/8 hover:bg-[#0068FF] text-ink-soft hover:text-white'
                         }`}
                       >
                         <MessageCircle className="w-3.5 h-3.5" />
@@ -794,8 +794,8 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-5 rounded-full bg-[#FF6B00]" />
-                  <h3 className="font-display text-sm sm:text-base font-bold text-[#2D3E99] uppercase tracking-wide">
+                  <span className="w-2 h-5 rounded-full bg-lantern" />
+                  <h3 className="font-display text-sm sm:text-base font-bold text-ink-soft uppercase tracking-wide">
                     {biText(
                       lang,
                       'Creative Talent Specialty Tracks · Music & Poetry · Culture · MC Skills',
@@ -803,7 +803,7 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                     )}
                   </h3>
                 </div>
-                <span className="text-[11px] text-[#172154]/65 font-medium">
+                <span className="text-[11px] text-ink/65 font-medium">
                   {biText(
                     lang,
                     'Boutique small cohorts · Click to select',
@@ -834,11 +834,11 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                       className={`relative rounded-2xl p-4 border-2 transition-all cursor-pointer flex flex-col justify-between gap-3 ${
                         course.featured
                           ? isSelected
-                            ? 'bg-gradient-to-b from-[#FFF5EE] to-white border-[#E61E64] shadow-lg shadow-[#E61E64]/15'
-                            : 'bg-gradient-to-b from-[#FFF7ED] to-white border-[#FF6B00]/45 hover:border-[#E61E64]'
+                            ? 'bg-gradient-to-b from-[#FFF5EE] to-white border-lotus shadow-lg shadow-lotus/15'
+                            : 'bg-gradient-to-b from-[#FFF7ED] to-white border-lantern/45 hover:border-lotus'
                           : isSelected
-                            ? 'bg-white border-[#2D3E99] shadow-md'
-                            : 'bg-white border-[#2D3E99]/12 hover:border-[#2D3E99]/40'
+                            ? 'bg-white border-ink-soft shadow-md'
+                            : 'bg-white border-ink-soft/12 hover:border-ink-soft/40'
                       }`}
                     >
                       <div className="space-y-2.5">
@@ -846,43 +846,43 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                           <span
                             className={`text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md ${
                               course.featured
-                                ? 'bg-[#FF6B00] text-white'
-                                : 'bg-[#2D3E99]/10 text-[#2D3E99]'
+                                ? 'bg-lantern text-white'
+                                : 'bg-ink-soft/10 text-ink-soft'
                             }`}
                           >
                             {lang === 'en' ? course.badgeEn : course.badgeVi}
                           </span>
                           {isSelected && (
-                            <span className="w-5 h-5 rounded-full bg-[#2D3E99] text-white flex items-center justify-center">
+                            <span className="w-5 h-5 rounded-full bg-ink-soft text-white flex items-center justify-center">
                               <Check className="w-3 h-3" />
                             </span>
                           )}
                         </div>
 
-                        <h4 className="font-display text-sm font-extrabold text-[#172154] leading-snug">
+                        <h4 className="font-display text-sm font-extrabold text-ink leading-snug">
                           {lang === 'en' ? course.titleEn : course.titleVi}
                         </h4>
 
                         <div>
                           <div className="flex items-baseline gap-2 flex-wrap">
-                            <span className="font-display text-lg font-extrabold text-[#E61E64] tabular-nums">
+                            <span className="font-display text-lg font-extrabold text-lotus tabular-nums">
                               {course.priceVi}
                             </span>
                           </div>
                           {course.savingsTagVi && (
-                            <div className="text-[11px] font-bold text-[#0D9488] mt-0.5">
+                            <div className="text-[11px] font-bold text-lagoon mt-0.5">
                               {lang === 'en' ? course.savingsTagEn : course.savingsTagVi}
                             </div>
                           )}
                         </div>
 
-                        <ul className="space-y-1.5 pt-1 border-t border-[#2D3E99]/10">
+                        <ul className="space-y-1.5 pt-1 border-t border-ink-soft/10">
                           {(lang === 'en' ? course.bulletsEn : course.bulletsVi).map((bullet) => (
                             <li
                               key={bullet}
-                              className="flex items-start gap-1.5 text-xs text-[#172154]/85 leading-relaxed"
+                              className="flex items-start gap-1.5 text-xs text-ink/85 leading-relaxed"
                             >
-                              <Check className="w-3.5 h-3.5 text-[#56BEB8] shrink-0 mt-0.5" />
+                              <Check className="w-3.5 h-3.5 text-lagoon-soft shrink-0 mt-0.5" />
                               <span>{bullet}</span>
                             </li>
                           ))}
@@ -897,7 +897,7 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                         className={`w-full py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
                           course.featured || isSelected
                             ? 'bg-[#0068FF] hover:bg-[#0055d4] text-white'
-                            : 'bg-[#2D3E99]/8 hover:bg-[#0068FF] text-[#2D3E99] hover:text-white'
+                            : 'bg-ink-soft/8 hover:bg-[#0068FF] text-ink-soft hover:text-white'
                         }`}
                       >
                         <MessageCircle className="w-3.5 h-3.5" />
@@ -911,19 +911,19 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
             </div>
 
             {/* Section 3: Special Class Model */}
-            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#56BEB8]/40 bg-gradient-to-r from-[#F0FDFA] via-white to-[#EEF2FF]">
+            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-lagoon-soft/40 bg-gradient-to-r from-[#F0FDFA] via-white to-mist">
               <div className="flex items-center gap-2 mb-3">
-                <Users className="w-4 h-4 text-[#0D9488]" />
-                <h3 className="font-display text-xs sm:text-sm font-bold text-[#172154] uppercase tracking-wide">
+                <Users className="w-4 h-4 text-lagoon" />
+                <h3 className="font-display text-xs sm:text-sm font-bold text-ink uppercase tracking-wide">
                   {biText(lang, 'Special Class Model', 'Mô Hình Lớp Học Đặc Biệt')}
                 </h3>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="flex items-center gap-3 bg-white/90 rounded-xl p-3 border border-[#2D3E99]/10">
-                  <div className="w-10 h-10 rounded-xl bg-[#2D3E99] text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-3 bg-white/90 rounded-xl p-3 border border-ink-soft/10">
+                  <div className="w-10 h-10 rounded-xl bg-ink-soft text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">
                     ≤10
                   </div>
-                  <div className="text-xs font-semibold text-[#172154] leading-snug">
+                  <div className="text-xs font-semibold text-ink leading-snug">
                     {biText(
                       lang,
                       'Maximum 10 students per class',
@@ -931,11 +931,11 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                     )}
                   </div>
                 </div>
-                <div className="flex items-center gap-3 bg-white/90 rounded-xl p-3 border border-[#E61E64]/15">
-                  <div className="w-10 h-10 rounded-xl bg-[#E61E64] text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-3 bg-white/90 rounded-xl p-3 border border-lotus/15">
+                  <div className="w-10 h-10 rounded-xl bg-lotus text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">
                     2 GV
                   </div>
-                  <div className="text-xs font-semibold text-[#172154] leading-snug">
+                  <div className="text-xs font-semibold text-ink leading-snug">
                     {biText(
                       lang,
                       '2 teachers / specialists accompanying every class',
@@ -943,11 +943,11 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                     )}
                   </div>
                 </div>
-                <div className="flex items-center gap-3 bg-white/90 rounded-xl p-3 border border-[#56BEB8]/25">
-                  <div className="w-10 h-10 rounded-xl bg-[#0D9488] text-white flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-3 bg-white/90 rounded-xl p-3 border border-lagoon-soft/25">
+                  <div className="w-10 h-10 rounded-xl bg-lagoon text-white flex items-center justify-center shrink-0">
                     <Heart className="w-4 h-4" />
                   </div>
-                  <div className="text-xs font-semibold text-[#172154] leading-snug">
+                  <div className="text-xs font-semibold text-ink leading-snug">
                     {biText(
                       lang,
                       'High interaction & personalized care for every child',
@@ -959,10 +959,10 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
             </div>
 
             {/* Section 4: Admissions Contact & Zalo Action Bar */}
-            <div className="bg-[#172154] text-white rounded-2xl p-5 space-y-4">
+            <div className="bg-ink text-white rounded-2xl p-5 space-y-4">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#FFD41D]">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-sun">
                     {biText(lang, 'Admissions & Consultation', 'Thông Tin Tuyển Sinh')}
                   </div>
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-bold">
@@ -970,9 +970,9 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                       href={ZALO_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-white hover:text-[#FFD41D] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-white hover:text-sun transition-colors"
                     >
-                      <Phone className="w-4 h-4 text-[#56BEB8]" />
+                      <Phone className="w-4 h-4 text-lagoon-soft" />
                       <span>Hotline / Zalo: {ZALO_PHONE_DISPLAY}</span>
                     </a>
                     <button
@@ -982,7 +982,7 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                     >
                       {copiedPhone ? (
                         <>
-                          <Check className="w-3 h-3 text-[#56BEB8]" />
+                          <Check className="w-3 h-3 text-lagoon-soft" />
                           <span>{biText(lang, 'Copied!', 'Đã chép SĐT!')}</span>
                         </>
                       ) : (
@@ -994,7 +994,7 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                     </button>
                   </div>
                   <div className="flex items-start gap-1.5 text-xs text-white/80 leading-relaxed">
-                    <MapPin className="w-3.5 h-3.5 text-[#E61E64] shrink-0 mt-0.5" />
+                    <MapPin className="w-3.5 h-3.5 text-lotus shrink-0 mt-0.5" />
                     <span>
                       C002 Chung cư ParcSpring, 537 Nguyễn Duy Trinh, phường Bình Trưng, TP.HCM.
                     </span>
@@ -1009,7 +1009,7 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                   >
                     {copiedMsg ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-[#56BEB8]" />
+                        <Check className="w-3.5 h-3.5 text-lagoon-soft" />
                         <span>
                           {biText(lang, 'Message copied!', 'Đã chép tin nhắn!')}
                         </span>
@@ -1045,12 +1045,12 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
 
               <div className="pt-3 border-t border-white/12 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
                 <div className="text-[11px] text-white/75">
-                  <span className="font-bold text-[#FFD41D]">
+                  <span className="font-bold text-sun">
                     LILAB CREATIVE TALENT ACADEMY
                   </span>{' '}
                   · A place to read deeply, think freely and create beautifully.
                 </div>
-                <div className="text-[11px] italic text-[#56BEB8] font-medium">
+                <div className="text-[11px] italic text-lagoon-soft font-medium">
                   Learn the Language. Experience the Culture. Express Yourself.
                 </div>
               </div>
@@ -1059,17 +1059,17 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
         </div>
 
         {/* Bottom Dismiss Bar */}
-        <div className="px-5 py-3 bg-white border-t border-[#2D3E99]/10 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="text-[#172154]/65 font-medium">
+        <div className="px-5 py-3 bg-white border-t border-ink-soft/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span className="text-ink/65 font-medium">
             {biText(lang, 'Selected course: ', 'Khoá đang chọn: ')}
-            <strong className="text-[#2D3E99]">{selectedTitleDisplay}</strong>
+            <strong className="text-ink-soft">{selectedTitleDisplay}</strong>
           </span>
           <div className="flex items-center gap-3">
             {activeDynamicProgram && canEnrollInPortal && onEnrollFromPopup && (
               <button
                 type="button"
                 onClick={() => onEnrollFromPopup(activeDynamicProgram.id)}
-                className="px-3.5 py-1.5 rounded-lg bg-[#E61E64] hover:bg-[#c81655] text-white font-bold cursor-pointer"
+                className="px-3.5 py-1.5 rounded-lg bg-lotus hover:bg-lotus text-white font-bold cursor-pointer"
               >
                 {biText(lang, 'Enroll in Parent Portal', 'Đăng ký trong Cổng Phụ huynh')}
               </button>
@@ -1077,14 +1077,14 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
             <button
               type="button"
               onClick={() => onClose(true)}
-              className="text-[#172154]/60 hover:text-[#172154] font-medium cursor-pointer"
+              className="text-ink/60 hover:text-ink font-medium cursor-pointer"
             >
               {biText(lang, "Don't show again today", 'Không hiện lại hôm nay')}
             </button>
             <button
               type="button"
               onClick={() => onClose(false)}
-              className="px-3.5 py-1.5 rounded-lg bg-[#2D3E99]/10 hover:bg-[#2D3E99]/15 text-[#2D3E99] font-bold cursor-pointer"
+              className="px-3.5 py-1.5 rounded-lg bg-ink-soft/10 hover:bg-ink-soft/15 text-ink-soft font-bold cursor-pointer"
             >
               {biText(lang, 'Close', 'Đóng')}
             </button>

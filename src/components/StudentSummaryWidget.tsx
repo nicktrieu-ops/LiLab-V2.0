@@ -244,12 +244,12 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
   return (
     <section
       aria-label="Student Summary Widget"
-      className="bg-white border border-[#2D3E99]/15 rounded-2xl p-5 sm:p-6 shadow-xs space-y-5 no-print"
+      className="bg-white border border-ink-soft/15 rounded-2xl p-5 sm:p-6 shadow-xs space-y-5 no-print"
     >
       {/* Top Widget Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#2D3E99]/10 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink-soft/10 pb-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E61E64]">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-lotus">
             <Sparkles className="w-3.5 h-3.5" />
             <span>
               {biText(
@@ -259,35 +259,35 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
               )}
             </span>
           </div>
-          <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#2D3E99]">
+          <h3 className="font-display text-xl sm:text-2xl font-extrabold text-ink-soft">
             {student ? student.fullName : studentNameFallback}
           </h3>
         </div>
 
         {/* CEFR Progression Pill & Ladder Bar */}
-        <div className="flex flex-wrap items-center gap-3 bg-[#FDF9EE] border border-[#2D3E99]/15 rounded-xl px-4 py-2.5">
+        <div className="flex flex-wrap items-center gap-3 bg-paper border border-ink-soft/15 rounded-xl px-4 py-2.5">
           <div>
-            <div className="text-[11px] font-semibold text-[#172154]/65">
+            <div className="text-[11px] font-semibold text-ink/65">
               {biText(lang, 'Current CEFR → Next Target', 'Cấp độ CEFR Hiện tại → Mục tiêu Tiếp theo')}
             </div>
             <div className="flex items-center gap-2 mt-0.5">
-              <span className="font-mono-num text-sm font-extrabold text-[#E61E64]">
+              <span className="font-mono-num text-sm font-extrabold text-lotus">
                 {currentCefrDisplay}
               </span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#172154]/50" />
-              <span className="font-mono-num text-sm font-bold text-[#2D3E99]">
+              <ArrowRight className="w-3.5 h-3.5 text-ink/50" />
+              <span className="font-mono-num text-sm font-bold text-ink-soft">
                 {nextCefrLevel}
               </span>
             </div>
           </div>
           <div className="w-24 sm:w-28">
-            <div className="flex items-center justify-between text-[10px] font-mono-num font-bold text-[#172154]/70 mb-1">
+            <div className="flex items-center justify-between text-[10px] font-mono-num font-bold text-ink/70 mb-1">
               <span>CEFR Path</span>
               <span>{cefrProgressPct}%</span>
             </div>
-            <div className="h-2 w-full rounded-full bg-[#2D3E99]/12 overflow-hidden">
+            <div className="h-2 w-full rounded-full bg-ink-soft/12 overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#E61E64] via-[#FFD41D] to-[#2D3E99]"
+                className="h-full rounded-full bg-gradient-to-r from-lotus via-sun to-ink-soft"
                 style={{ width: `${cefrProgressPct}%` }}
               />
             </div>
@@ -298,11 +298,11 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
       {/* Main 2-Column Summary Box: Recent CEFR Scores (Left) + Upcoming Milestone Deadlines (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* LEFT COLUMN (7 cols): RECENT CEFR ASSESSMENT SCORES */}
-        <div className="lg:col-span-7 bg-[#FDF9EE]/70 border border-[#2D3E99]/12 rounded-xl p-4 sm:p-5 space-y-4">
+        <div className="lg:col-span-7 bg-paper/70 border border-ink-soft/12 rounded-xl p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Award className="w-4 h-4 text-[#E61E64]" />
-              <h4 className="font-display text-base font-bold text-[#2D3E99]">
+              <Award className="w-4 h-4 text-lotus" />
+              <h4 className="font-display text-base font-bold text-ink-soft">
                 {biText(
                   lang,
                   'Recent CEFR Assessment Scores',
@@ -311,7 +311,7 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
               </h4>
             </div>
             {latest && (
-              <span className="text-xs font-semibold text-[#172154]/70">
+              <span className="text-xs font-semibold text-ink/70">
                 {latest.className} · {latest.termLabel}
               </span>
             )}
@@ -321,19 +321,19 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
             <>
               {/* 3 Headline Score KPI Boxes */}
               <div className="grid grid-cols-3 gap-3">
-                <div className="bg-white border border-[#2D3E99]/12 rounded-xl p-3">
-                  <div className="text-[11px] font-semibold text-[#172154]/65">
+                <div className="bg-white border border-ink-soft/12 rounded-xl p-3">
+                  <div className="text-[11px] font-semibold text-ink/65">
                     {biText(lang, 'Composite Avg', 'Điểm Tổng hợp')}
                   </div>
                   <div className="flex items-baseline justify-between gap-1 mt-1">
-                    <span className="font-mono-num text-xl sm:text-2xl font-extrabold text-[#2D3E99]">
+                    <span className="font-mono-num text-xl sm:text-2xl font-extrabold text-ink-soft">
                       {latestAvgs.composite}
-                      <span className="text-xs font-normal text-[#172154]/50">/100</span>
+                      <span className="text-xs font-normal text-ink/50">/100</span>
                     </span>
                     {compositeDelta !== null && (
                       <span
                         className={`text-xs font-mono-num font-bold flex items-center gap-0.5 ${
-                          compositeDelta >= 0 ? 'text-[#0F766E]' : 'text-[#E61E64]'
+                          compositeDelta >= 0 ? 'text-lagoon' : 'text-lotus'
                         }`}
                       >
                         <TrendingUp className="w-3 h-3" />
@@ -343,19 +343,19 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
                   </div>
                 </div>
 
-                <div className="bg-white border border-[#2D3E99]/12 rounded-xl p-3">
-                  <div className="text-[11px] font-semibold text-[#172154]/65">
+                <div className="bg-white border border-ink-soft/12 rounded-xl p-3">
+                  <div className="text-[11px] font-semibold text-ink/65">
                     {biText(lang, '5-Skill English', '5 Kỹ năng Anh ngữ')}
                   </div>
                   <div className="flex items-baseline justify-between gap-1 mt-1">
-                    <span className="font-mono-num text-xl sm:text-2xl font-extrabold text-[#E61E64]">
+                    <span className="font-mono-num text-xl sm:text-2xl font-extrabold text-lotus">
                       {latestAvgs.eng}
-                      <span className="text-xs font-normal text-[#172154]/50">/100</span>
+                      <span className="text-xs font-normal text-ink/50">/100</span>
                     </span>
                     {engDelta !== null && (
                       <span
                         className={`text-xs font-mono-num font-bold ${
-                          engDelta >= 0 ? 'text-[#0F766E]' : 'text-[#E61E64]'
+                          engDelta >= 0 ? 'text-lagoon' : 'text-lotus'
                         }`}
                       >
                         {engDelta >= 0 ? `+${engDelta}` : engDelta}
@@ -364,19 +364,19 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
                   </div>
                 </div>
 
-                <div className="bg-white border border-[#2D3E99]/12 rounded-xl p-3">
-                  <div className="text-[11px] font-semibold text-[#172154]/65">
+                <div className="bg-white border border-ink-soft/12 rounded-xl p-3">
+                  <div className="text-[11px] font-semibold text-ink/65">
                     {biText(lang, '3-Pillar Wellbeing', '3 Trụ cột Giá trị')}
                   </div>
                   <div className="flex items-baseline justify-between gap-1 mt-1">
-                    <span className="font-mono-num text-xl sm:text-2xl font-extrabold text-[#0F766E]">
+                    <span className="font-mono-num text-xl sm:text-2xl font-extrabold text-lagoon">
                       {latestAvgs.whole}
-                      <span className="text-xs font-normal text-[#172154]/50">/100</span>
+                      <span className="text-xs font-normal text-ink/50">/100</span>
                     </span>
                     {wholeDelta !== null && (
                       <span
                         className={`text-xs font-mono-num font-bold ${
-                          wholeDelta >= 0 ? 'text-[#0F766E]' : 'text-[#E61E64]'
+                          wholeDelta >= 0 ? 'text-lagoon' : 'text-lotus'
                         }`}
                       >
                         {wholeDelta >= 0 ? `+${wholeDelta}` : wholeDelta}
@@ -391,13 +391,13 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
                 {skillPills.map((sk) => (
                   <div
                     key={sk.label}
-                    className="bg-white border border-[#2D3E99]/10 rounded-lg px-3 py-2 space-y-1.5"
+                    className="bg-white border border-ink-soft/10 rounded-lg px-3 py-2 space-y-1.5"
                   >
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-[#172154]/80 truncate">{sk.label}</span>
+                      <span className="font-semibold text-ink/80 truncate">{sk.label}</span>
                       <span
                         className={`font-mono-num font-bold ${
-                          sk.group === 'whole' ? 'text-[#0F766E]' : 'text-[#2D3E99]'
+                          sk.group === 'whole' ? 'text-lagoon' : 'text-ink-soft'
                         }`}
                       >
                         {sk.score}
@@ -406,7 +406,7 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
                     <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
                       <div
                         className={`h-full rounded-full ${
-                          sk.group === 'whole' ? 'bg-[#56BEB8]' : 'bg-[#2D3E99]'
+                          sk.group === 'whole' ? 'bg-lagoon-soft' : 'bg-ink-soft'
                         }`}
                         style={{ width: `${Math.max(6, Math.min(100, sk.score))}%` }}
                       />
@@ -417,8 +417,8 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
 
               {/* Recent Assessment Checkpoints Strip (up to 3 recent reports) */}
               {assessments.length > 0 && (
-                <div className="pt-2 border-t border-[#2D3E99]/10 space-y-2">
-                  <div className="text-[11px] font-bold text-[#172154]/65 uppercase tracking-wider">
+                <div className="pt-2 border-t border-ink-soft/10 space-y-2">
+                  <div className="text-[11px] font-bold text-ink/65 uppercase tracking-wider">
                     {biText(
                       lang,
                       `Recent Published Checkpoints (${Math.min(3, assessments.length)} of ${assessments.length})`,
@@ -436,8 +436,8 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
                           onClick={() => onSelectAssessment(rep.id)}
                           className={`p-2.5 rounded-lg border text-left transition-colors cursor-pointer ${
                             isSelected
-                              ? 'bg-[#2D3E99] text-white border-[#2D3E99]'
-                              : 'bg-white text-[#172154] border-[#2D3E99]/15 hover:bg-[#FDF9EE]'
+                              ? 'bg-ink-soft text-white border-ink-soft'
+                              : 'bg-white text-ink border-ink-soft/15 hover:bg-paper'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-1 text-xs font-bold">
@@ -445,8 +445,8 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
                             <span
                               className={`font-mono-num px-1.5 py-0.5 rounded text-[11px] ${
                                 isSelected
-                                  ? 'bg-[#FFD41D] text-[#172154]'
-                                  : 'bg-[#E61E64]/10 text-[#E61E64]'
+                                  ? 'bg-sun text-ink'
+                                  : 'bg-lotus/10 text-lotus'
                               }`}
                             >
                               {avgs.composite}%
@@ -454,7 +454,7 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
                           </div>
                           <div
                             className={`text-[11px] font-mono-num mt-1 truncate ${
-                              isSelected ? 'text-white/85' : 'text-[#172154]/65'
+                              isSelected ? 'text-white/85' : 'text-ink/65'
                             }`}
                           >
                             {formatCefrLabel(rep.cefrLevel, rep.cefrModifier)} ·{' '}
@@ -468,15 +468,15 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
               )}
             </>
           ) : (
-            <div className="bg-white border border-[#2D3E99]/12 rounded-xl p-4 space-y-2">
-              <div className="text-sm font-bold text-[#2D3E99]">
+            <div className="bg-white border border-ink-soft/12 rounded-xl p-4 space-y-2">
+              <div className="text-sm font-bold text-ink-soft">
                 {biText(
                   lang,
                   `Baseline Level: ${currentCefrDisplay}`,
                   `Cấp độ Khởi điểm: ${currentCefrDisplay}`
                 )}
               </div>
-              <p className="text-xs text-[#172154]/75 leading-relaxed">
+              <p className="text-xs text-ink/75 leading-relaxed">
                 {biText(
                   lang,
                   'No formal CEFR assessment scores have been published for this student yet. As soon as your LiLab teacher submits the first evaluation, all 8 skill & wellbeing scores will appear here.',
@@ -488,11 +488,11 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
         </div>
 
         {/* RIGHT COLUMN (5 cols): UPCOMING MILESTONE DEADLINES */}
-        <div className="lg:col-span-5 bg-[#FDF9EE]/70 border border-[#2D3E99]/12 rounded-xl p-4 sm:p-5 space-y-3.5">
+        <div className="lg:col-span-5 bg-paper/70 border border-ink-soft/12 rounded-xl p-4 sm:p-5 space-y-3.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[#2D3E99]" />
-              <h4 className="font-display text-base font-bold text-[#2D3E99]">
+              <Calendar className="w-4 h-4 text-ink-soft" />
+              <h4 className="font-display text-base font-bold text-ink-soft">
                 {biText(
                   lang,
                   'Upcoming Milestone Deadlines',
@@ -503,9 +503,9 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
             <button
               type="button"
               onClick={() => onNavigateTab('calendar')}
-              className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#2D3E99] text-white hover:bg-[#1f2c73] flex items-center gap-1 cursor-pointer transition-colors"
+              className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-ink-soft text-white hover:bg-ink flex items-center gap-1 cursor-pointer transition-colors"
             >
-              <Calendar className="w-3 h-3 text-[#FFD41D]" />
+              <Calendar className="w-3 h-3 text-sun" />
               {biText(lang, 'Monthly Calendar', 'Lịch Tháng')}
             </button>
           </div>
@@ -514,33 +514,33 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
             {milestones.map((ms) => {
               const badgeStyle =
                 ms.status === 'completed'
-                  ? 'bg-[#0F766E]/15 text-[#0F766E] border-[#0F766E]/30'
+                  ? 'bg-lagoon/15 text-lagoon border-lagoon/30'
                   : ms.status === 'urgent'
-                    ? 'bg-[#E61E64]/15 text-[#E61E64] border-[#E61E64]/30'
-                    : 'bg-[#FFD41D]/30 text-[#172154] border-[#FFD41D]';
+                    ? 'bg-lotus/15 text-lotus border-lotus/30'
+                    : 'bg-sun/30 text-ink border-sun';
 
               const categoryIcon =
                 ms.category === 'cefr' ? (
-                  <Flag className="w-3.5 h-3.5 text-[#E61E64] shrink-0" />
+                  <Flag className="w-3.5 h-3.5 text-lotus shrink-0" />
                 ) : ms.category === 'curriculum' ? (
-                  <BookOpen className="w-3.5 h-3.5 text-[#2D3E99] shrink-0" />
+                  <BookOpen className="w-3.5 h-3.5 text-ink-soft shrink-0" />
                 ) : (
-                  <GraduationCap className="w-3.5 h-3.5 text-[#0F766E] shrink-0" />
+                  <GraduationCap className="w-3.5 h-3.5 text-lagoon shrink-0" />
                 );
 
               return (
                 <div
                   key={ms.id}
-                  className="bg-white border border-[#2D3E99]/12 rounded-xl p-3.5 space-y-2 hover:border-[#2D3E99]/30 transition-colors"
+                  className="bg-white border border-ink-soft/12 rounded-xl p-3.5 space-y-2 hover:border-ink-soft/30 transition-colors"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-1.5 min-w-0">
                       {ms.status === 'completed' ? (
-                        <CheckCircle2 className="w-4 h-4 text-[#0F766E] shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-lagoon shrink-0" />
                       ) : (
                         categoryIcon
                       )}
-                      <span className="text-xs sm:text-sm font-bold text-[#172154] leading-snug">
+                      <span className="text-xs sm:text-sm font-bold text-ink leading-snug">
                         {biText(lang, ms.titleEn, ms.titleVi)}
                       </span>
                     </div>
@@ -555,12 +555,12 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
                     </span>
                   </div>
 
-                  <p className="text-xs text-[#172154]/70 leading-relaxed">
+                  <p className="text-xs text-ink/70 leading-relaxed">
                     {biText(lang, ms.subtitleEn, ms.subtitleVi)}
                   </p>
 
                   <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-100 text-[11px]">
-                    <span className="font-mono-num font-semibold text-[#172154]/60">
+                    <span className="font-mono-num font-semibold text-ink/60">
                       {biText(lang, 'Deadline:', 'Hạn mục tiêu:')} {ms.dueDateStr}
                     </span>
 
@@ -568,7 +568,7 @@ export const StudentSummaryWidget: React.FC<StudentSummaryWidgetProps> = ({
                       <button
                         type="button"
                         onClick={() => onNavigateTab(ms.actionTab!)}
-                        className="font-bold text-[#2D3E99] hover:text-[#E61E64] flex items-center gap-1 cursor-pointer transition-colors"
+                        className="font-bold text-ink-soft hover:text-lotus flex items-center gap-1 cursor-pointer transition-colors"
                       >
                         <span>{biText(lang, ms.actionLabelEn, ms.actionLabelVi)}</span>
                         <ArrowRight className="w-3 h-3" />

@@ -425,18 +425,18 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
       {/* Left Sidebar: Saved Notes & Quick Filters */}
-      <aside className="xl:col-span-4 bg-white rounded-2xl border border-[#172154]/10 p-4 space-y-3.5">
+      <aside className="xl:col-span-4 bg-white rounded-2xl border border-ink/10 p-4 space-y-3.5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <NotebookPen className="w-4 h-4 text-[#FF6B00]" />
-            <h2 className="font-display text-base font-extrabold text-[#172154]">
+            <NotebookPen className="w-4 h-4 text-lantern" />
+            <h2 className="font-display text-base font-extrabold text-ink">
               {biText(lang, 'My Study Notes', 'Sổ Tay Học Tập')}
             </h2>
           </div>
           <button
             type="button"
             onClick={handleCreateNewNote}
-            className="px-3 py-1.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+            className="px-3 py-1.5 rounded-xl bg-lantern hover:bg-lantern-deep text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>{biText(lang, 'New Note', 'Ghi Chú Mới')}</span>
@@ -445,13 +445,13 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
 
         {/* Search */}
         <div className="relative">
-          <Search className="w-3.5 h-3.5 text-[#172154]/45 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-ink/45 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={biText(lang, 'Search notes, units, or topics...', 'Tìm ghi chú, bài học...')}
-            className="w-full pl-8 pr-3 py-2 rounded-xl border border-[#172154]/12 bg-[#F8F9FB] text-xs focus:bg-white focus:border-[#FF6B00] focus:outline-none"
+            className="w-full pl-8 pr-3 py-2 rounded-xl border border-ink/12 bg-paper text-xs focus:bg-white focus:border-lantern focus:outline-none"
           />
         </div>
 
@@ -462,8 +462,8 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
             onClick={() => setSubjectFilter('all')}
             className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
               subjectFilter === 'all'
-                ? 'bg-[#FF6B00] text-white'
-                : 'bg-[#F8F9FB] text-[#172154]/70 hover:text-[#172154]'
+                ? 'bg-lantern text-white'
+                : 'bg-paper text-ink/70 hover:text-ink'
             }`}
           >
             {biText(lang, 'All', 'Tất cả')}
@@ -475,8 +475,8 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
               onClick={() => setSubjectFilter(tag)}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
                 subjectFilter === tag
-                  ? 'bg-[#FF6B00] text-white'
-                  : 'bg-[#F8F9FB] text-[#172154]/70 hover:text-[#172154]'
+                  ? 'bg-lantern text-white'
+                  : 'bg-paper text-ink/70 hover:text-ink'
               }`}
             >
               {tag.split(' ')[0]}
@@ -487,11 +487,11 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
         {/* Saved Notes List */}
         <div className="space-y-2 max-h-[540px] overflow-y-auto pr-0.5">
           {!notesLoaded ? (
-            <div className="text-xs text-[#172154]/55 py-6 text-center">
+            <div className="text-xs text-ink/55 py-6 text-center">
               {biText(lang, 'Loading notebook...', 'Đang tải sổ tay...')}
             </div>
           ) : filteredNotes.length === 0 ? (
-            <div className="p-4 rounded-xl bg-[#F8F9FB] border border-[#172154]/8 text-xs text-[#172154]/65 text-center leading-relaxed">
+            <div className="p-4 rounded-xl bg-paper border border-ink/8 text-xs text-ink/65 text-center leading-relaxed">
               {biText(
                 lang,
                 'Start typing on the right — your lesson notes will auto-save here automatically.',
@@ -506,8 +506,8 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
                   key={rec.id}
                   className={`rounded-xl border p-3 transition-colors ${
                     isActive
-                      ? 'bg-[#FFF5EE] border-[#FF6B00]'
-                      : 'bg-white border-[#172154]/10 hover:border-[#172154]/25'
+                      ? 'bg-[#FFF5EE] border-lantern'
+                      : 'bg-white border-ink/10 hover:border-ink/25'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -516,13 +516,13 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
                       onClick={() => loadNoteIntoEditor(rec)}
                       className="text-left min-w-0 flex-1 cursor-pointer"
                     >
-                      <div className="text-xs font-extrabold text-[#172154] truncate">
+                      <div className="text-xs font-extrabold text-ink truncate">
                         {rec.title}
                       </div>
-                      <div className="text-[11px] text-[#FF6B00] font-semibold mt-0.5">
+                      <div className="text-[11px] text-lantern font-semibold mt-0.5">
                         {rec.subjectTag} · {rec.cefrLevel}
                       </div>
-                      <p className="text-[11px] text-[#172154]/60 line-clamp-2 mt-1">
+                      <p className="text-[11px] text-ink/60 line-clamp-2 mt-1">
                         {rec.excerpt}
                       </p>
                     </button>
@@ -539,7 +539,7 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(null)}
-                          className="px-1.5 py-0.5 rounded border border-[#172154]/15 text-[10px] font-semibold cursor-pointer"
+                          className="px-1.5 py-0.5 rounded border border-ink/15 text-[10px] font-semibold cursor-pointer"
                         >
                           {biText(lang, 'No', 'Huỷ')}
                         </button>
@@ -548,7 +548,7 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(rec.id)}
-                        className="p-1 text-[#172154]/40 hover:text-red-600 cursor-pointer shrink-0"
+                        className="p-1 text-ink/40 hover:text-red-600 cursor-pointer shrink-0"
                         title={biText(lang, 'Delete note', 'Xoá ghi chú')}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -563,9 +563,9 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
       </aside>
 
       {/* Main Distraction-Free Notebook Editor */}
-      <section className="xl:col-span-8 bg-white rounded-2xl border border-[#172154]/10 overflow-hidden">
+      <section className="xl:col-span-8 bg-white rounded-2xl border border-ink/10 overflow-hidden">
         {/* Top Editor Status & Convert to Mind Map CTA */}
-        <div className="px-5 py-3.5 border-b border-[#172154]/10 bg-[#F8F9FB] flex flex-wrap items-center justify-between gap-3">
+        <div className="px-5 py-3.5 border-b border-ink/10 bg-paper flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
             <select
               value={subjectTag}
@@ -573,7 +573,7 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
                 setSubjectTag(e.target.value);
                 markDirty();
               }}
-              className="px-2.5 py-1.5 rounded-lg border border-[#172154]/12 bg-white text-xs font-semibold text-[#172154] focus:border-[#FF6B00] focus:outline-none"
+              className="px-2.5 py-1.5 rounded-lg border border-ink/12 bg-white text-xs font-semibold text-ink focus:border-lantern focus:outline-none"
             >
               {SUBJECT_TAGS.map((tag) => (
                 <option key={tag} value={tag}>
@@ -590,19 +590,19 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
                 markDirty();
               }}
               placeholder="CEFR Unit"
-              className="w-36 px-2.5 py-1.5 rounded-lg border border-[#172154]/12 bg-white text-xs font-semibold text-[#172154] focus:border-[#FF6B00] focus:outline-none"
+              className="w-36 px-2.5 py-1.5 rounded-lg border border-ink/12 bg-white text-xs font-semibold text-ink focus:border-lantern focus:outline-none"
             />
 
             {/* Auto-Save Indicator */}
-            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#172154]/60 pl-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-ink/60 pl-1">
               {saveStatus === 'saving' ? (
                 <>
-                  <Cloud className="w-3.5 h-3.5 text-[#FF6B00] animate-pulse" />
+                  <Cloud className="w-3.5 h-3.5 text-lantern animate-pulse" />
                   <span>{biText(lang, 'Auto-saving...', 'Đang tự động lưu...')}</span>
                 </>
               ) : saveStatus === 'saved' ? (
                 <>
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0D9488]" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-lagoon" />
                   <span>
                     {lastSavedTime
                       ? biText(lang, `Saved ${lastSavedTime}`, `Đã lưu ${lastSavedTime}`)
@@ -613,7 +613,7 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
                 <button
                   type="button"
                   onClick={() => void persistNote()}
-                  className="text-xs font-semibold text-[#FF6B00] hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-lantern hover:underline cursor-pointer"
                 >
                   {biText(lang, 'Save now', 'Lưu ngay')}
                 </button>
@@ -624,7 +624,7 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
           <button
             type="button"
             onClick={handleConvertClick}
-            className="px-4 py-2 rounded-xl bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
+            className="px-4 py-2 rounded-xl bg-lantern hover:bg-lantern-deep text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
           >
             <Network className="w-4 h-4" />
             <span>
@@ -638,41 +638,41 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
         </div>
 
         {/* Formatting Toolbar */}
-        <div className="px-5 py-2.5 border-b border-[#172154]/8 bg-white flex flex-wrap items-center gap-1.5">
+        <div className="px-5 py-2.5 border-b border-ink/8 bg-white flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => insertBlock('heading', focusedBlockId)}
-            className="px-2.5 py-1.5 rounded-lg border border-[#172154]/10 hover:border-[#FF6B00]/45 hover:bg-[#FFF5EE] text-xs font-semibold text-[#172154] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="px-2.5 py-1.5 rounded-lg border border-ink/10 hover:border-lantern/45 hover:bg-[#FFF5EE] text-xs font-semibold text-ink inline-flex items-center gap-1.5 cursor-pointer transition-colors"
           >
-            <Heading2 className="w-3.5 h-3.5 text-[#FF6B00]" />
+            <Heading2 className="w-3.5 h-3.5 text-lantern" />
             <span>{biText(lang, 'Heading', 'Tiêu đề')}</span>
           </button>
           <button
             type="button"
             onClick={() => insertBlock('bullet', focusedBlockId)}
-            className="px-2.5 py-1.5 rounded-lg border border-[#172154]/10 hover:border-[#FF6B00]/45 hover:bg-[#FFF5EE] text-xs font-semibold text-[#172154] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="px-2.5 py-1.5 rounded-lg border border-ink/10 hover:border-lantern/45 hover:bg-[#FFF5EE] text-xs font-semibold text-ink inline-flex items-center gap-1.5 cursor-pointer transition-colors"
           >
-            <List className="w-3.5 h-3.5 text-[#FF6B00]" />
+            <List className="w-3.5 h-3.5 text-lantern" />
             <span>{biText(lang, 'Bullet', 'Gạch đầu dòng')}</span>
           </button>
           <button
             type="button"
             onClick={() => insertBlock('checklist', focusedBlockId)}
-            className="px-2.5 py-1.5 rounded-lg border border-[#172154]/10 hover:border-[#FF6B00]/45 hover:bg-[#FFF5EE] text-xs font-semibold text-[#172154] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="px-2.5 py-1.5 rounded-lg border border-ink/10 hover:border-lantern/45 hover:bg-[#FFF5EE] text-xs font-semibold text-ink inline-flex items-center gap-1.5 cursor-pointer transition-colors"
           >
-            <CheckSquare className="w-3.5 h-3.5 text-[#FF6B00]" />
+            <CheckSquare className="w-3.5 h-3.5 text-lantern" />
             <span>{biText(lang, 'Checklist', 'Danh sách việc')}</span>
           </button>
           <button
             type="button"
             onClick={() => insertBlock('paragraph', focusedBlockId)}
-            className="px-2.5 py-1.5 rounded-lg border border-[#172154]/10 hover:border-[#FF6B00]/45 hover:bg-[#FFF5EE] text-xs font-semibold text-[#172154] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="px-2.5 py-1.5 rounded-lg border border-ink/10 hover:border-lantern/45 hover:bg-[#FFF5EE] text-xs font-semibold text-ink inline-flex items-center gap-1.5 cursor-pointer transition-colors"
           >
-            <Type className="w-3.5 h-3.5 text-[#172154]/65" />
+            <Type className="w-3.5 h-3.5 text-ink/65" />
             <span>{biText(lang, 'Text', 'Đoạn văn')}</span>
           </button>
 
-          <div className="h-5 w-px bg-[#172154]/12 mx-1" />
+          <div className="h-5 w-px bg-ink/12 mx-1" />
 
           <button
             type="button"
@@ -680,8 +680,8 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
             onClick={() => focusedBlock && updateBlock(focusedBlock.id, { bold: !focusedBlock.bold })}
             className={`px-2.5 py-1.5 rounded-lg border text-xs font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-40 transition-colors ${
               focusedBlock?.bold
-                ? 'bg-[#172154] text-white border-[#172154]'
-                : 'border-[#172154]/10 text-[#172154] hover:bg-[#F8F9FB]'
+                ? 'bg-ink text-white border-ink'
+                : 'border-ink/10 text-ink hover:bg-paper'
             }`}
           >
             <Bold className="w-3.5 h-3.5" />
@@ -697,7 +697,7 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
             className={`px-2.5 py-1.5 rounded-lg border text-xs font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-40 transition-colors ${
               focusedBlock?.highlight
                 ? 'bg-[#FEF3C7] text-[#92400E] border-[#F59E0B]'
-                : 'border-[#172154]/10 text-[#172154] hover:bg-[#F8F9FB]'
+                : 'border-ink/10 text-ink hover:bg-paper'
             }`}
           >
             <Highlighter className="w-3.5 h-3.5" />
@@ -716,7 +716,7 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
               markDirty();
             }}
             placeholder={biText(lang, 'Lesson Title...', 'Tiêu đề bài học...')}
-            className="w-full font-display text-2xl sm:text-3xl font-extrabold text-[#172154] tracking-tight placeholder:text-[#172154]/25 focus:outline-none"
+            className="w-full font-display text-2xl sm:text-3xl font-extrabold text-ink tracking-tight placeholder:text-ink/25 focus:outline-none"
           />
 
           {/* Structured Note Blocks */}
@@ -730,24 +730,24 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
                     block.highlight
                       ? 'bg-[#FEF3C7]/70'
                       : isFocused
-                        ? 'bg-[#F8F9FB]'
-                        : 'hover:bg-[#F8F9FB]/60'
+                        ? 'bg-paper'
+                        : 'hover:bg-paper/60'
                   }`}
                 >
                   {/* Prefix marker by block type */}
                   {block.type === 'bullet' && (
-                    <span className="w-2 h-2 rounded-full bg-[#FF6B00] mt-2.5 shrink-0" />
+                    <span className="w-2 h-2 rounded-full bg-lantern mt-2.5 shrink-0" />
                   )}
                   {block.type === 'checklist' && (
                     <button
                       type="button"
                       onClick={() => updateBlock(block.id, { checked: !block.checked })}
-                      className="mt-1 text-[#FF6B00] cursor-pointer shrink-0"
+                      className="mt-1 text-lantern cursor-pointer shrink-0"
                     >
                       {block.checked ? (
                         <CheckSquare className="w-4 h-4" />
                       ) : (
-                        <Square className="w-4 h-4 text-[#172154]/40" />
+                        <Square className="w-4 h-4 text-ink/40" />
                       )}
                     </button>
                   )}
@@ -773,10 +773,10 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
                     }
                     className={`w-full bg-transparent focus:outline-none ${
                       block.type === 'heading'
-                        ? 'font-display text-lg font-extrabold text-[#172154] pt-1'
-                        : 'text-sm text-[#172154] leading-relaxed'
+                        ? 'font-display text-lg font-extrabold text-ink pt-1'
+                        : 'text-sm text-ink leading-relaxed'
                     } ${block.bold ? 'font-bold' : ''} ${
-                      block.checked ? 'line-through text-[#172154]/45' : ''
+                      block.checked ? 'line-through text-ink/45' : ''
                     }`}
                   />
 
@@ -795,8 +795,8 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
                         )}
                         className={`px-2 py-0.5 rounded-md text-[10px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer ${
                           block.selectedForMap
-                            ? 'bg-[#FFF5EE] text-[#FF6B00] border border-[#FF6B00]/30'
-                            : 'bg-white text-[#172154]/45 border border-[#172154]/10 hover:text-[#172154]'
+                            ? 'bg-[#FFF5EE] text-lantern border border-lantern/30'
+                            : 'bg-white text-ink/45 border border-ink/10 hover:text-ink'
                         }`}
                       >
                         {block.selectedForMap && <Check className="w-3 h-3" />}
@@ -807,7 +807,7 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
                     <button
                       type="button"
                       onClick={() => removeBlock(block.id)}
-                      className="p-1 text-[#172154]/30 hover:text-red-600 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer"
+                      className="p-1 text-ink/30 hover:text-red-600 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer"
                       title={biText(lang, 'Delete line', 'Xoá dòng')}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -819,15 +819,15 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
           </div>
 
           {/* Key Vocabulary Callout Boxes */}
-          <div className="pt-5 border-t border-[#172154]/10 space-y-4">
+          <div className="pt-5 border-t border-ink/10 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <BookMarked className="w-4 h-4 text-[#FF6B00]" />
-                <h3 className="font-display text-sm font-extrabold text-[#172154]">
+                <BookMarked className="w-4 h-4 text-lantern" />
+                <h3 className="font-display text-sm font-extrabold text-ink">
                   {biText(lang, 'Key Vocabulary Callouts', 'Hộp Từ Vựng Trọng Tâm')}
                 </h3>
               </div>
-              <span className="text-xs font-mono-num tabular-nums text-[#172154]/60">
+              <span className="text-xs font-mono-num tabular-nums text-ink/60">
                 {vocabItems.length} {biText(lang, 'words', 'từ')}
               </span>
             </div>
@@ -837,24 +837,24 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
                 {vocabItems.map((item) => (
                   <div
                     key={item.id}
-                    className="rounded-xl bg-[#FFF9F4] border border-[#FF6B00]/20 p-3.5 space-y-1 relative group"
+                    className="rounded-xl bg-[#FFF9F4] border border-lantern/20 p-3.5 space-y-1 relative group"
                   >
                     <button
                       type="button"
                       onClick={() => handleDeleteVocab(item.id)}
-                      className="absolute top-2.5 right-2.5 p-1 text-[#172154]/35 hover:text-red-600 opacity-0 group-hover:opacity-100 cursor-pointer"
+                      className="absolute top-2.5 right-2.5 p-1 text-ink/35 hover:text-red-600 opacity-0 group-hover:opacity-100 cursor-pointer"
                       title={biText(lang, 'Remove word', 'Xoá từ')}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
-                    <div className="font-display text-sm font-extrabold text-[#FF6B00]">
+                    <div className="font-display text-sm font-extrabold text-lantern">
                       {item.word}
                     </div>
                     {item.meaning && (
-                      <div className="text-xs font-medium text-[#172154]">{item.meaning}</div>
+                      <div className="text-xs font-medium text-ink">{item.meaning}</div>
                     )}
                     {item.example && (
-                      <div className="text-[11px] italic text-[#172154]/65 pt-0.5">
+                      <div className="text-[11px] italic text-ink/65 pt-0.5">
                         “{item.example}”
                       </div>
                     )}
@@ -866,32 +866,32 @@ export const StudentStudyNotes: React.FC<StudentStudyNotesProps> = ({
             {/* Quick Add Vocabulary Form */}
             <form
               onSubmit={handleAddVocab}
-              className="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-[#F8F9FB] p-3 rounded-xl border border-[#172154]/8"
+              className="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-paper p-3 rounded-xl border border-ink/8"
             >
               <input
                 type="text"
                 value={newVocabWord}
                 onChange={(e) => setNewVocabWord(e.target.value)}
                 placeholder={biText(lang, 'New word...', 'Từ mới...')}
-                className="sm:col-span-3 px-3 py-1.5 rounded-lg border border-[#172154]/12 bg-white text-xs font-semibold focus:border-[#FF6B00] focus:outline-none"
+                className="sm:col-span-3 px-3 py-1.5 rounded-lg border border-ink/12 bg-white text-xs font-semibold focus:border-lantern focus:outline-none"
               />
               <input
                 type="text"
                 value={newVocabMeaning}
                 onChange={(e) => setNewVocabMeaning(e.target.value)}
                 placeholder={biText(lang, 'Meaning / definition...', 'Nghĩa của từ...')}
-                className="sm:col-span-4 px-3 py-1.5 rounded-lg border border-[#172154]/12 bg-white text-xs focus:border-[#FF6B00] focus:outline-none"
+                className="sm:col-span-4 px-3 py-1.5 rounded-lg border border-ink/12 bg-white text-xs focus:border-lantern focus:outline-none"
               />
               <input
                 type="text"
                 value={newVocabExample}
                 onChange={(e) => setNewVocabExample(e.target.value)}
                 placeholder={biText(lang, 'Example sentence (optional)', 'Câu ví dụ (tuỳ chọn)')}
-                className="sm:col-span-3 px-3 py-1.5 rounded-lg border border-[#172154]/12 bg-white text-xs focus:border-[#FF6B00] focus:outline-none"
+                className="sm:col-span-3 px-3 py-1.5 rounded-lg border border-ink/12 bg-white text-xs focus:border-lantern focus:outline-none"
               />
               <button
                 type="submit"
-                className="sm:col-span-2 px-3 py-1.5 rounded-lg bg-[#172154] hover:bg-[#FF6B00] text-white text-xs font-bold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                className="sm:col-span-2 px-3 py-1.5 rounded-lg bg-ink hover:bg-lantern text-white text-xs font-bold inline-flex items-center justify-center gap-1 cursor-pointer transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>{biText(lang, 'Add', 'Thêm')}</span>

@@ -243,7 +243,7 @@ const BASE_FIVE_YEAR_MILESTONES: TimelineYearMilestone[] = [
     targetCefrLabel: 'Pre-A1 (Starters)',
     ageRangeVi: '6 - 7 tuổi',
     ageRangeEn: '6 - 7 yrs',
-    badgeBgClass: 'bg-indigo-100 text-[#1E255E]',
+    badgeBgClass: 'bg-indigo-100 text-ink',
     englishPercent: 32,
     wholeChildPercent: 45,
     milestonesVi: [
@@ -333,7 +333,7 @@ const BASE_FIVE_YEAR_MILESTONES: TimelineYearMilestone[] = [
     targetCefrLabel: 'B1 (PET) - B2 (FCE)',
     ageRangeVi: '9 - 11 tuổi',
     ageRangeEn: '9 - 11 yrs',
-    badgeBgClass: 'bg-pink-100 text-[#E91E63]',
+    badgeBgClass: 'bg-pink-100 text-lotus',
     englishPercent: 72,
     wholeChildPercent: 78,
     milestonesVi: [
@@ -765,7 +765,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
   const ringOffset = (ringCircumference - (completionPercent / 100) * ringCircumference).toFixed(2);
 
   return (
-    <div className="bg-[#FFFDF9] text-[#1E255E] rounded-3xl border border-slate-200/90 shadow-sm relative selection:bg-[#E91E63] selection:text-white">
+    <div className="bg-[#FFFDF9] text-ink rounded-3xl border border-slate-200/90 shadow-sm relative selection:bg-lotus selection:text-white">
       {/* Fullscreen Celebratory Confetti Canvas */}
       <canvas
         ref={confettiCanvasRef}
@@ -781,7 +781,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
           {/* Header Top Row: Left Title/Badge & Top-Right Synchronized "Hoàn thành" Progress Ring */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3.5">
             <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
-              <h2 className="font-display font-black text-base sm:text-lg text-[#1E255E] tracking-tight">
+              <h2 className="font-display font-black text-base sm:text-lg text-ink tracking-tight">
                 {variant === 'student' && student
                   ? biText(
                       lang,
@@ -794,9 +794,9 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
                       'Lộ trình Học tập & Phát triển 5 Năm'
                     )}
               </h2>
-              <span className="inline-flex items-center gap-1.5 bg-[#1E255E]/5 px-3 py-1 rounded-full w-fit">
-                <span className="w-2 h-2 rounded-full bg-[#E91E63] animate-pulse" />
-                <span className="text-[11px] font-extrabold text-[#1E255E] tracking-wide">
+              <span className="inline-flex items-center gap-1.5 bg-ink/5 px-3 py-1 rounded-full w-fit">
+                <span className="w-2 h-2 rounded-full bg-lotus animate-pulse" />
+                <span className="text-[11px] font-extrabold text-ink tracking-wide">
                   {biText(
                     lang,
                     'Cambridge CEFR & Whole-Child Values Rubric',
@@ -812,7 +812,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
                 <select
                   value={student?.id || ''}
                   onChange={(e) => onSelectStudent(e.target.value)}
-                  className="px-3 py-1.5 rounded-full border border-[#1E255E]/20 bg-white text-xs font-extrabold text-[#1E255E] no-print"
+                  className="px-3 py-1.5 rounded-full border border-ink/20 bg-white text-xs font-extrabold text-ink no-print"
                 >
                   {students.map((st) => (
                     <option key={st.id} value={st.id}>
@@ -822,7 +822,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
                 </select>
               )}
 
-              <span className="hidden md:inline-block text-xs font-extrabold bg-[#FFC107]/25 text-[#1E255E] px-3 py-1.5 rounded-full border border-[#FFC107]/60">
+              <span className="hidden md:inline-block text-xs font-extrabold bg-[#FFC107]/25 text-ink px-3 py-1.5 rounded-full border border-[#FFC107]/60">
                 {biText(
                   lang,
                   `Year ${activeStep.yearIndex} · ${activeStep.displayCefrLabel}`,
@@ -830,7 +830,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
                 )}
               </span>
 
-              <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-black text-[#E91E63] bg-pink-50 px-4 py-1.5 rounded-full border border-pink-200 shadow-xs transition-all duration-300">
+              <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-black text-lotus bg-pink-50 px-4 py-1.5 rounded-full border border-pink-200 shadow-xs transition-all duration-300">
                 <div className="relative w-6 h-6 flex items-center justify-center">
                   <svg className="w-6 h-6 -rotate-90" viewBox="0 0 28 28">
                     <circle cx="14" cy="14" r="11" stroke="#FBCFE8" strokeWidth="3.5" fill="none" />
@@ -863,7 +863,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
           <div className="relative pt-5 pb-1 px-3 sm:px-8">
             <div className="h-3 bg-slate-200/80 rounded-full w-full relative overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-[#E91E63] via-[#FFC107] to-[#1E255E] rounded-full transition-all duration-500 ease-out"
+                className="h-full bg-gradient-to-r from-lotus via-[#FFC107] to-ink rounded-full transition-all duration-500 ease-out"
                 style={{ width: `${stepPercent}%` }}
               />
             </div>
@@ -873,7 +873,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
               className="absolute -top-2.5 transition-all duration-500 ease-out -translate-x-1/2 pointer-events-none z-20"
               style={{ left: `${stepPercent}%` }}
             >
-              <div className="mascot-hop bg-white rounded-full p-1 shadow-md border-2 border-[#E91E63] w-9 h-9 flex items-center justify-center">
+              <div className="mascot-hop bg-white rounded-full p-1 shadow-md border-2 border-lotus w-9 h-9 flex items-center justify-center">
                 <svg viewBox="0 0 40 40" className="w-7 h-7">
                   <circle cx="20" cy="22" r="12" fill="#FFE0BD" />
                   <path d="M8 20 C8 11, 32 11, 32 20 C30 15, 10 15, 8 20 Z" fill="#1E255E" />
@@ -905,10 +905,10 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
                     <div
                       className={
                         isSelected
-                          ? 'w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#E91E63] border-4 border-[#FFC107] flex items-center justify-center font-display font-black text-xs sm:text-sm text-white shadow-md scale-110 transition-all duration-300'
+                          ? 'w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-lotus border-4 border-[#FFC107] flex items-center justify-center font-display font-black text-xs sm:text-sm text-white shadow-md scale-110 transition-all duration-300'
                           : isDone
-                            ? 'w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1E255E] border-4 border-[#1E255E] flex items-center justify-center font-display font-black text-xs sm:text-sm text-[#FFC107] shadow-xs transition-all duration-300'
-                            : 'w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border-4 border-slate-300 flex items-center justify-center font-display font-black text-xs sm:text-sm text-[#1E255E] shadow-xs transition-all duration-300 group-hover:scale-110'
+                            ? 'w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-ink border-4 border-ink flex items-center justify-center font-display font-black text-xs sm:text-sm text-[#FFC107] shadow-xs transition-all duration-300'
+                            : 'w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border-4 border-slate-300 flex items-center justify-center font-display font-black text-xs sm:text-sm text-ink shadow-xs transition-all duration-300 group-hover:scale-110'
                       }
                     >
                       {item.yearIndex}
@@ -916,7 +916,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
                     <span
                       className={
                         isSelected
-                          ? 'mt-1.5 text-[11px] sm:text-xs font-black text-[#E91E63] transition-colors duration-300'
+                          ? 'mt-1.5 text-[11px] sm:text-xs font-black text-lotus transition-colors duration-300'
                           : 'mt-1.5 text-[11px] sm:text-xs font-bold text-slate-500 transition-colors duration-300'
                       }
                     >
@@ -934,7 +934,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
       <header className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-8 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-pink-200/80 shadow-xs mb-5">
           <span className="w-2.5 h-2.5 rounded-full bg-[#FFC107]" />
-          <span className="text-xs sm:text-sm font-extrabold text-[#E91E63] tracking-wide">
+          <span className="text-xs sm:text-sm font-extrabold text-lotus tracking-wide">
             {biText(
               lang,
               'Cambridge CEFR & Whole-Child Character Framework',
@@ -943,18 +943,18 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
           </span>
         </div>
 
-        <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-black text-[#1E255E] tracking-tight leading-tight mb-4">
+        <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-black text-ink tracking-tight leading-tight mb-4">
           {lang === 'en' ? (
             <>
               Learning &amp; Development{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E91E63] via-[#FFC107] to-[#1E255E]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-lotus via-[#FFC107] to-ink">
                 5-Year Roadmap
               </span>
             </>
           ) : (
             <>
               Lộ trình Học tập &amp; Phát triển{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E91E63] via-[#FFC107] to-[#1E255E]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-lotus via-[#FFC107] to-ink">
                 5 Năm
               </span>
             </>
@@ -974,7 +974,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
           <button
             type="button"
             onClick={() => scrollToYear(1)}
-            className="px-6 py-3 rounded-2xl bg-[#1E255E] hover:bg-[#151a46] text-white font-bold text-sm shadow-lg shadow-indigo-900/15 transition flex items-center gap-2 cursor-pointer"
+            className="px-6 py-3 rounded-2xl bg-ink hover:bg-[#151a46] text-white font-bold text-sm shadow-lg shadow-indigo-900/15 transition flex items-center gap-2 cursor-pointer"
           >
             <Play className="w-4 h-4 text-[#FFC107] fill-[#FFC107]" />
             {biText(lang, 'Start from Year 1', 'Bắt đầu từ Năm 1')}
@@ -982,7 +982,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
           <button
             type="button"
             onClick={advanceNextYear}
-            className="px-6 py-3 rounded-2xl bg-[#E91E63] hover:bg-[#d81b60] text-white font-bold text-sm shadow-lg shadow-pink-500/20 transition flex items-center gap-2 cursor-pointer"
+            className="px-6 py-3 rounded-2xl bg-lotus hover:bg-[#d81b60] text-white font-bold text-sm shadow-lg shadow-pink-500/20 transition flex items-center gap-2 cursor-pointer"
           >
             {biText(lang, 'Continue Journey', 'Tiếp tục hành trình')}
             <ArrowRight className="w-4 h-4" />
@@ -993,10 +993,10 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
         {variant === 'student' && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 text-left">
             <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-1 shadow-2xs">
-              <div className="text-[11px] font-bold text-[#E91E63]">
+              <div className="text-[11px] font-bold text-lotus">
                 {biText(lang, '1. Current Stage', '1. Vị trí Hiện tại')}
               </div>
-              <div className="font-display text-lg font-bold text-[#1E255E] font-mono-num">
+              <div className="font-display text-lg font-bold text-ink font-mono-num">
                 {formatCefrLabel(activeLevel, activeModifier)} ·{' '}
                 {lang === 'en' ? currentStep.yearLabelEn : currentStep.yearLabelVi}
               </div>
@@ -1010,10 +1010,10 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
             </div>
 
             <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-1 shadow-2xs">
-              <div className="text-[11px] font-bold text-[#0D9488]">
+              <div className="text-[11px] font-bold text-lagoon">
                 {biText(lang, '2. Where Student Is Headed', '2. Hướng phát triển Tiếp theo')}
               </div>
-              <div className="font-display text-lg font-bold text-[#1E255E]">
+              <div className="font-display text-lg font-bold text-ink">
                 {lang === 'en'
                   ? (timelineSteps[Math.min(4, currentStep.yearIndex)] || currentStep).stageTitleEn
                   : (timelineSteps[Math.min(4, currentStep.yearIndex)] || currentStep).stageTitleVi}
@@ -1027,7 +1027,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
               </p>
             </div>
 
-            <div className="bg-[#1E255E] text-white rounded-2xl p-4 space-y-1 shadow-2xs">
+            <div className="bg-ink text-white rounded-2xl p-4 space-y-1 shadow-2xs">
               <div className="text-[11px] font-bold text-[#FFC107] flex items-center gap-1.5">
                 <Flag className="w-3.5 h-3.5" />
                 {biText(lang, '3. 5-Year End Result', '3. Kết quả Đầu ra 5 Năm')}
@@ -1048,7 +1048,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
         {/* Central Vertical Connecting Spine */}
         <div className="hidden md:block absolute left-1/2 top-6 bottom-28 w-1.5 bg-slate-200/80 -translate-x-1/2 rounded-full overflow-hidden pointer-events-none">
           <div
-            className="w-full bg-gradient-to-b from-[#E91E63] via-[#FFC107] to-[#1E255E] transition-all duration-700 ease-out"
+            className="w-full bg-gradient-to-b from-lotus via-[#FFC107] to-ink transition-all duration-700 ease-out"
             style={{ height: `${completionPercent}%` }}
           />
         </div>
@@ -1096,7 +1096,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
                   {/* Curriculum Details & Interactive Milestones Column */}
                   <div className={`md:col-span-7 ${isEven ? 'md:order-1' : 'md:order-2'}`}>
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1E255E] text-[#FFC107] text-xs font-extrabold">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink text-[#FFC107] text-xs font-extrabold">
                         <Award className="w-3.5 h-3.5" />
                         {item.displayCefrLabel}
                       </span>
@@ -1109,7 +1109,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
                         className={
                           isDone
                             ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold border border-emerald-200 bg-emerald-50 text-emerald-700 transition flex items-center gap-1.5 cursor-pointer'
-                            : 'px-3.5 py-1.5 rounded-full text-xs font-extrabold border border-slate-200 bg-slate-50 text-slate-600 hover:border-[#E91E63] hover:text-[#E91E63] transition flex items-center gap-1.5 cursor-pointer'
+                            : 'px-3.5 py-1.5 rounded-full text-xs font-extrabold border border-slate-200 bg-slate-50 text-slate-600 hover:border-lotus hover:text-lotus transition flex items-center gap-1.5 cursor-pointer'
                         }
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
@@ -1127,7 +1127,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
                       </button>
                     </div>
 
-                    <h3 className="font-display text-xl sm:text-2xl font-black text-[#1E255E] mb-4">
+                    <h3 className="font-display text-xl sm:text-2xl font-black text-ink mb-4">
                       {lang === 'en' ? item.stageTitleEn : item.stageTitleVi}
                     </h3>
 
@@ -1142,7 +1142,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
                                 type="checkbox"
                                 checked={isChecked}
                                 onChange={() => toggleMilestoneCheck(item.yearIndex, mIdx)}
-                                className="milestone-checkbox mt-0.5 w-5 h-5 rounded-md border-2 border-slate-300 text-[#E91E63] accent-[#E91E63] focus:ring-[#E91E63] cursor-pointer shrink-0"
+                                className="milestone-checkbox mt-0.5 w-5 h-5 rounded-md border-2 border-slate-300 text-lotus accent-lotus focus:ring-lotus cursor-pointer shrink-0"
                               />
                               <span className="text-sm sm:text-base font-medium text-slate-700 leading-snug">
                                 {mText}
@@ -1155,8 +1155,8 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
 
                     {/* Proposed Courses per Year */}
                     <div className="mt-4 pt-3.5 border-t border-slate-100 space-y-2">
-                      <div className="text-xs font-extrabold text-[#1E255E] flex items-center gap-1.5">
-                        <BookOpen className="w-3.5 h-3.5 text-[#E91E63]" />
+                      <div className="text-xs font-extrabold text-ink flex items-center gap-1.5">
+                        <BookOpen className="w-3.5 h-3.5 text-lotus" />
                         {biText(lang, 'Proposed Courses:', 'Khóa học đề xuất:')}
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1165,10 +1165,10 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
                             key={`${item.yearIndex}-${course.code}-${cIdx}`}
                             className="p-2.5 rounded-xl bg-[#FFFDF9] border border-slate-200/70 text-xs"
                           >
-                            <div className="font-mono-num font-bold text-[#E91E63]">
+                            <div className="font-mono-num font-bold text-lotus">
                               {course.code} · {course.weeksLabel}
                             </div>
-                            <div className="font-bold text-[#1E255E] mt-0.5">
+                            <div className="font-bold text-ink mt-0.5">
                               {lang === 'en' ? course.titleEn : course.titleVi}
                             </div>
                           </div>
@@ -1183,12 +1183,12 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
         </div>
 
         {/* End-of-Journey 5-Year Graduation Celebration Card */}
-        <div className="mt-14 bg-gradient-to-r from-[#1E255E] via-[#2b347a] to-[#1E255E] rounded-3xl p-7 sm:p-10 text-white shadow-xl border border-indigo-900/30 relative overflow-hidden text-center">
-          <div className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#E91E63]/25 blur-2xl pointer-events-none" />
+        <div className="mt-14 bg-gradient-to-r from-ink via-[#2b347a] to-ink rounded-3xl p-7 sm:p-10 text-white shadow-xl border border-indigo-900/30 relative overflow-hidden text-center">
+          <div className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-lotus/25 blur-2xl pointer-events-none" />
           <div className="absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-[#FFC107]/25 blur-2xl pointer-events-none" />
 
           <div className="relative z-10 max-w-2xl mx-auto">
-            <span className="inline-block px-4 py-1 rounded-full bg-[#FFC107] text-[#1E255E] font-black text-xs uppercase tracking-wider mb-3">
+            <span className="inline-block px-4 py-1 rounded-full bg-[#FFC107] text-ink font-black text-xs uppercase tracking-wider mb-3">
               {biText(
                 lang,
                 '100% 5-Year Roadmap Completed',
@@ -1212,7 +1212,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
             <button
               type="button"
               onClick={triggerCelebrationBurst}
-              className="px-7 py-3.5 rounded-2xl bg-[#E91E63] hover:bg-[#d81b60] text-white font-extrabold text-sm shadow-lg shadow-pink-600/30 transition transform hover:scale-105 inline-flex items-center gap-2 cursor-pointer"
+              className="px-7 py-3.5 rounded-2xl bg-lotus hover:bg-[#d81b60] text-white font-extrabold text-sm shadow-lg shadow-pink-600/30 transition transform hover:scale-105 inline-flex items-center gap-2 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-[#FFC107]" />
               {biText(lang, 'Celebrate Student Achievement', 'Chúc Mừng Thành Tích Của Bé')}

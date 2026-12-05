@@ -343,8 +343,8 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
             'Xuất bản sao lưu JSON toàn hệ thống và khôi phục dữ liệu trên Firestore và Cloud SQL. Chức năng đặt lại toàn bộ hệ thống chỉ dành cho Super Admin.'
           )}
           action={
-            <div className="text-xs font-semibold text-[#172154]/75 bg-[#F8F9FB] border border-[#172154]/10 rounded-lg px-3 py-2 flex items-center gap-2 whitespace-nowrap">
-              <Database className="w-3.5 h-3.5 text-[#FF6B00]" />
+            <div className="text-xs font-semibold text-ink/75 bg-paper border border-ink/10 rounded-lg px-3 py-2 flex items-center gap-2 whitespace-nowrap">
+              <Database className="w-3.5 h-3.5 text-lantern" />
               {isSuperAdmin
                 ? biText(lang, 'Super Admin · Full Control', 'Super Admin · Toàn quyền')
                 : biText(lang, 'Admin · Backup & Restore', 'Admin · Sao lưu & Khôi phục')}
@@ -358,19 +358,19 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
         <PanelCard padding="lg" className="flex flex-col justify-between space-y-5">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2 text-xs">
-              <span className="font-semibold text-[#FF6B00] uppercase tracking-wider">
+              <span className="font-semibold text-lantern uppercase tracking-wider">
                 {biText(lang, 'JSON Snapshot Export', 'Xuất Bản sao lưu JSON')}
               </span>
               {lastBackupTimestamp && (
-                <span className="text-[11px] font-mono-num text-[#172154]/60">
+                <span className="text-[11px] font-mono-num text-ink/60">
                   {biText(lang, 'Last:', 'Gần nhất:')} {lastBackupTimestamp}
                 </span>
               )}
             </div>
-            <h3 className="font-display text-lg font-bold text-[#172154]">
+            <h3 className="font-display text-lg font-bold text-ink">
               {biText(lang, 'Backup All Academy Data', 'Sao lưu Toàn bộ Dữ liệu Học viện')}
             </h3>
-            <p className="text-xs text-[#172154]/70 leading-relaxed">
+            <p className="text-xs text-ink/70 leading-relaxed">
               {biText(
                 lang,
                 'Downloads a complete timestamped JSON snapshot of Users, Invites, Teachers, Students, Programs, Classes, Schedules, CEFR Assessments, Resource Library, Homework, Events, Invoices, and Enrollments.',
@@ -382,23 +382,23 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
               {statItems.map((stat, idx) => (
                 <div
                   key={idx}
-                  className="p-2.5 rounded-xl bg-[#F8F9FB] border border-[#172154]/8 text-center"
+                  className="p-2.5 rounded-xl bg-paper border border-ink/8 text-center"
                 >
-                  <div className="font-mono-num text-base font-bold text-[#172154] tabular-nums">
+                  <div className="font-mono-num text-base font-bold text-ink tabular-nums">
                     {stat.count}
                   </div>
-                  <div className="text-[11px] text-[#172154]/65">{stat.label}</div>
+                  <div className="text-[11px] text-ink/65">{stat.label}</div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[#172154]/8">
+          <div className="pt-4 border-t border-ink/8">
             <button
               type="button"
               onClick={() => void handleBackupAllData()}
               disabled={busyAction === 'backup_all_data'}
-              className="w-full py-2.5 px-4 rounded-xl bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full py-2.5 px-4 rounded-xl bg-lantern hover:bg-lantern-deep text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <Download className="w-4 h-4" />
               {busyAction === 'backup_all_data'
@@ -412,19 +412,19 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
         <PanelCard padding="lg" className="flex flex-col justify-between space-y-5">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2 text-xs">
-              <span className="font-semibold text-[#0F766E] uppercase tracking-wider">
+              <span className="font-semibold text-lagoon uppercase tracking-wider">
                 {biText(lang, 'Snapshot Recovery', 'Khôi phục Dữ liệu')}
               </span>
               {restoreFileName && (
-                <span className="text-[11px] font-mono-num font-semibold text-[#172154]/75 truncate max-w-[200px]">
+                <span className="text-[11px] font-mono-num font-semibold text-ink/75 truncate max-w-[200px]">
                   {restoreFileName}
                 </span>
               )}
             </div>
-            <h3 className="font-display text-lg font-bold text-[#172154]">
+            <h3 className="font-display text-lg font-bold text-ink">
               {biText(lang, 'Restore Backup', 'Khôi phục từ Bản sao lưu')}
             </h3>
-            <p className="text-xs text-[#172154]/70 leading-relaxed">
+            <p className="text-xs text-ink/70 leading-relaxed">
               {biText(
                 lang,
                 'Upload a previously exported LiLab JSON backup file to restore records across Firestore and Cloud SQL without disrupting active sessions.',
@@ -432,9 +432,9 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
               )}
             </p>
 
-            <label className="block p-5 rounded-xl border border-dashed border-[#172154]/20 bg-[#F8F9FB] hover:border-[#FF6B00]/60 transition-colors cursor-pointer text-center space-y-1.5">
-              <Upload className="w-5 h-5 text-[#172154]/60 mx-auto" />
-              <div className="text-xs font-semibold text-[#172154]">
+            <label className="block p-5 rounded-xl border border-dashed border-ink/20 bg-paper hover:border-lantern/60 transition-colors cursor-pointer text-center space-y-1.5">
+              <Upload className="w-5 h-5 text-ink/60 mx-auto" />
+              <div className="text-xs font-semibold text-ink">
                 {restoreFileName
                   ? biText(lang, `Selected: ${restoreFileName}`, `Đã chọn: ${restoreFileName}`)
                   : biText(
@@ -443,7 +443,7 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
                       'Nhấn để chọn tệp Sao lưu LiLab (.json)'
                     )}
               </div>
-              <div className="text-[11px] text-[#172154]/55">
+              <div className="text-[11px] text-ink/55">
                 {biText(lang, 'Supports lilab-academy-backup-*.json', 'Hỗ trợ lilab-academy-backup-*.json')}
               </div>
               <input
@@ -455,17 +455,17 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
             </label>
 
             {restorePayload && (
-              <div className="p-3.5 rounded-xl bg-[#56BEB8]/10 border border-[#56BEB8]/35 text-xs space-y-1">
-                <div className="font-semibold text-[#172154]">
+              <div className="p-3.5 rounded-xl bg-lagoon-soft/10 border border-lagoon-soft/35 text-xs space-y-1">
+                <div className="font-semibold text-ink">
                   {biText(lang, 'Backup File Verified & Ready', 'Tệp sao lưu hợp lệ & sẵn sàng khôi phục')}
                 </div>
                 {restorePayload.exportedAt && (
-                  <div className="text-[#172154]/70 font-mono-num">
+                  <div className="text-ink/70 font-mono-num">
                     {biText(lang, 'Exported:', 'Thời gian:')} {restorePayload.exportedAt}{' '}
                     {restorePayload.exportedBy ? `(${restorePayload.exportedBy})` : ''}
                   </div>
                 )}
-                <div className="text-[#172154]/75 font-mono-num">
+                <div className="text-ink/75 font-mono-num">
                   {Object.keys(restorePayload.collections).length} {biText(lang, 'collections', 'bảng')} ·{' '}
                   {Object.values(restorePayload.collections).reduce(
                     (sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0),
@@ -477,12 +477,12 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
             )}
           </div>
 
-          <div className="pt-4 border-t border-[#172154]/8">
+          <div className="pt-4 border-t border-ink/8">
             <button
               type="button"
               onClick={() => void handleRestoreBackupData()}
               disabled={!restorePayload || busyAction === 'restore_backup_data'}
-              className="w-full py-2.5 px-4 rounded-xl bg-[#172154] hover:bg-[#23306d] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45"
+              className="w-full py-2.5 px-4 rounded-xl bg-ink hover:bg-[#23306d] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45"
             >
               <Upload className="w-4 h-4" />
               {busyAction === 'restore_backup_data'
@@ -495,17 +495,17 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
 
       {/* 3. RESET ALL APP DATA (Strictly Super Admin ONLY) */}
       {isSuperAdmin ? (
-        <PanelCard padding="lg" className="border-[#E61E64]/25 space-y-4">
+        <PanelCard padding="lg" className="border-lotus/25 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#E61E64] flex items-center gap-1.5">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-lotus flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 {biText(lang, 'Super Admin Exclusive Control', 'Chỉ dành riêng cho Super Admin')}
               </div>
-              <h3 className="font-display text-lg font-bold text-[#172154]">
+              <h3 className="font-display text-lg font-bold text-ink">
                 {biText(lang, 'Reset All App Data', 'Làm mới Toàn bộ Dữ liệu Ứng dụng')}
               </h3>
-              <p className="text-xs text-[#172154]/70 max-w-2xl">
+              <p className="text-xs text-ink/70 max-w-2xl">
                 {biText(
                   lang,
                   'Permanently clears students, teachers, classes, schedules, CEFR reports, resource materials, homework submissions, calendar events, invoices, and enrollments across Firestore and Cloud SQL.',
@@ -519,7 +519,7 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
                 type="button"
                 onClick={() => setConfirmResetAll(true)}
                 disabled={busyAction === 'reset_all_data'}
-                className="px-4 py-2.5 rounded-xl bg-[#E61E64] text-white text-xs font-semibold hover:bg-[#c51754] transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
+                className="px-4 py-2.5 rounded-xl bg-lotus text-white text-xs font-semibold hover:bg-[#c51754] transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
               >
                 <RotateCcw className="w-4 h-4" />
                 {biText(lang, 'Reset All App Data', 'Làm mới Toàn bộ Dữ liệu')}
@@ -528,8 +528,8 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
           </div>
 
           {confirmResetAll && (
-            <div className="p-4 rounded-xl bg-[#E61E64]/8 border border-[#E61E64]/30 flex flex-wrap items-center justify-between gap-4">
-              <div className="text-xs sm:text-sm text-[#172154]">
+            <div className="p-4 rounded-xl bg-lotus/8 border border-lotus/30 flex flex-wrap items-center justify-between gap-4">
+              <div className="text-xs sm:text-sm text-ink">
                 <strong className="text-[#b0134a]">
                   {biText(lang, 'Confirm Fresh App Reset:', 'Xác nhận đặt lại toàn bộ dữ liệu:')}
                 </strong>{' '}
@@ -543,7 +543,7 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => setConfirmResetAll(false)}
-                  className="px-3 py-1.5 rounded-lg bg-white border border-[#172154]/15 text-xs font-semibold cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-white border border-ink/15 text-xs font-semibold cursor-pointer"
                 >
                   {biText(lang, 'Cancel', 'Hủy')}
                 </button>
@@ -551,7 +551,7 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
                   type="button"
                   onClick={() => void handleResetAllAppData()}
                   disabled={busyAction === 'reset_all_data'}
-                  className="px-4 py-1.5 rounded-lg bg-[#E61E64] text-white text-xs font-semibold hover:bg-[#c51754] cursor-pointer disabled:opacity-50"
+                  className="px-4 py-1.5 rounded-lg bg-lotus text-white text-xs font-semibold hover:bg-[#c51754] cursor-pointer disabled:opacity-50"
                 >
                   {busyAction === 'reset_all_data'
                     ? biText(lang, 'Resetting…', 'Đang xóa dữ liệu…')
@@ -562,8 +562,8 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
           )}
         </PanelCard>
       ) : (
-        <div className="p-4 rounded-xl bg-white border border-[#172154]/10 text-xs text-[#172154]/70 flex items-center gap-2.5">
-          <Lock className="w-4 h-4 text-[#172154]/50 shrink-0" />
+        <div className="p-4 rounded-xl bg-white border border-ink/10 text-xs text-ink/70 flex items-center gap-2.5">
+          <Lock className="w-4 h-4 text-ink/50 shrink-0" />
           <span>
             {biText(
               lang,

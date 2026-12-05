@@ -1387,7 +1387,7 @@ const ContactDrawer: React.FC<{
               .sort((a, b) => Number(a.done) - Number(b.done) || a.dueDate.localeCompare(b.dueDate))
               .map((t) => (
                 <label key={t.id} className="flex items-center gap-2.5 text-sm cursor-pointer">
-                  <input type="checkbox" checked={t.done} onChange={() => p.onToggleTask(t)} className="w-4 h-4 accent-[#1F9A92]" />
+                  <input type="checkbox" checked={t.done} onChange={() => p.onToggleTask(t)} className="w-4 h-4 accent-lagoon" />
                   <span className={t.done ? 'line-through text-muted' : t.dueDate < todayIso() ? 'text-lotus font-semibold' : 'text-ink'}>
                     {t.title} · {formatDate(t.dueDate, lang)}
                   </span>

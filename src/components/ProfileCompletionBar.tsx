@@ -29,14 +29,14 @@ export const ProfileCompletionBar: React.FC<ProfileCompletionBarProps> = ({ lang
   const barColor =
     percent === 100 ? '#0D9488' : percent >= 65 ? '#D97706' : '#E61E64';
   const statusTextClass =
-    percent === 100 ? 'text-[#0F766E]' : percent >= 65 ? 'text-[#B45309]' : 'text-[#E61E64]';
+    percent === 100 ? 'text-lagoon' : percent >= 65 ? 'text-[#B45309]' : 'text-lotus';
 
   return (
-    <div className="p-3 rounded-lg bg-white border border-[#2D3E99]/15 space-y-2">
+    <div className="p-3 rounded-lg bg-white border border-ink-soft/15 space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-1.5 font-semibold text-[#172154]">
+        <div className="flex items-center gap-1.5 font-semibold text-ink">
           {percent === 100 ? (
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#0D9488]" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-lagoon" />
           ) : (
             <AlertCircle className="w-3.5 h-3.5 text-[#D97706]" />
           )}
@@ -49,7 +49,7 @@ export const ProfileCompletionBar: React.FC<ProfileCompletionBarProps> = ({ lang
       </div>
 
       <div
-        className="h-2 w-full rounded-full bg-[#2D3E99]/10 overflow-hidden"
+        className="h-2 w-full rounded-full bg-ink-soft/10 overflow-hidden"
         role="progressbar"
         aria-valuenow={percent}
         aria-valuemin={0}
@@ -63,21 +63,21 @@ export const ProfileCompletionBar: React.FC<ProfileCompletionBarProps> = ({ lang
       </div>
 
       {missing.length > 0 ? (
-        <div className="text-[11px] text-[#172154]/80 leading-relaxed">
+        <div className="text-[11px] text-ink/80 leading-relaxed">
           <span className="font-semibold text-[#B45309]">
             {biText(lang, 'Missing details:', 'Còn thiếu:')}{' '}
           </span>
           {missing.map((m, idx) => (
             <span key={m.key}>
               {idx > 0 && ', '}
-              <span className="font-medium text-[#172154]">
+              <span className="font-medium text-ink">
                 {lang === 'vi' ? m.labelVi : m.labelEn}
               </span>
             </span>
           ))}
         </div>
       ) : (
-        <div className="text-[11px] font-medium text-[#0F766E]">
+        <div className="text-[11px] font-medium text-lagoon">
           {biText(lang, 'All profile details including photo & phone are complete.', 'Đã hoàn thiện đầy đủ ảnh đại diện, số điện thoại và thông tin.')}
         </div>
       )}

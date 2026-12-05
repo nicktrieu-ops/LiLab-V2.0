@@ -1252,12 +1252,12 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
     {
       id: 'overview',
       label: biText(lang, 'Overview & Analytics', 'Tổng Quan & Phân Tích'),
-      icon: <BarChart3 className="w-4 h-4 text-[#6B21A8]" />,
+      icon: <BarChart3 className="w-4 h-4 text-ink" />,
     },
     {
       id: 'reports',
       label: biText(lang, 'Reports Studio', 'Báo Cáo & Đánh Giá'),
-      icon: <FileText className="w-4 h-4 text-[#0D9488]" />,
+      icon: <FileText className="w-4 h-4 text-lagoon" />,
     },
     {
       id: 'users',
@@ -1289,7 +1289,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
     {
       id: 'certificates',
       label: biText(lang, 'Certificates', 'Chứng Chỉ'),
-      icon: <Award className="w-4 h-4 text-[#FF6B00]" />,
+      icon: <Award className="w-4 h-4 text-lantern" />,
     },
     {
       id: 'operations',
@@ -1754,8 +1754,8 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
   return (
     <div className="space-y-6">
       {/* Admin Workspace Tab Navigation Bar (Classes & Schedule first, plus Reports, Certificates & Operations) */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#172154]/10 no-print">
-        <div className="flex flex-wrap items-center gap-1 p-1 bg-[#F2F4F8] border border-[#172154]/8 rounded-xl overflow-x-auto no-scrollbar">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-ink/10 no-print">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-chalk border border-ink/8 rounded-xl overflow-x-auto no-scrollbar">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -1763,8 +1763,8 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               onClick={() => setActiveTab(tab.id)}
               className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors flex items-center gap-2 whitespace-nowrap cursor-pointer ${
                 activeTab === tab.id
-                  ? 'bg-[#6B21A8] text-white shadow-sm'
-                  : 'text-[#172154]/75 hover:text-[#172154] hover:bg-white'
+                  ? 'bg-ink text-white shadow-sm'
+                  : 'text-ink/75 hover:text-ink hover:bg-white'
               }`}
             >
               {tab.icon}
@@ -1777,7 +1777,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           <button
             type="button"
             onClick={() => void handlePrintAdminPdf()}
-            className="px-3.5 py-2 rounded-lg bg-[#6B21A8] text-white text-xs font-semibold hover:bg-[#581C87] transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-sm"
+            className="px-3.5 py-2 rounded-lg bg-ink text-white text-xs font-semibold hover:bg-ink transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-sm"
           >
             <Printer className="w-3.5 h-3.5" />
             {biText(lang, 'Print / Export PDF', 'In / Xuất PDF')}
@@ -1787,7 +1787,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               type="button"
               onClick={handleSeedBaseline}
               disabled={busyAction === 'seed'}
-              className="px-3.5 py-2 rounded-lg border border-[#172154]/15 bg-white text-[#172154] text-xs font-semibold hover:bg-[#F8F9FB] transition-colors cursor-pointer whitespace-nowrap"
+              className="px-3.5 py-2 rounded-lg border border-ink/15 bg-white text-ink text-xs font-semibold hover:bg-paper transition-colors cursor-pointer whitespace-nowrap"
             >
               {biText(lang, 'Load Be Whole Starter Data', 'Nạp giáo trình mẫu Be Whole')}
             </button>
@@ -1857,7 +1857,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
         };
 
         return (
-          <div className="bg-white border border-[#2D3E99]/15 rounded-xl p-3.5 space-y-3 no-print">
+          <div className="bg-white border border-ink-soft/15 rounded-xl p-3.5 space-y-3 no-print">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -1867,7 +1867,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               className="flex flex-wrap items-center gap-2.5"
             >
               <div className="relative flex-1 min-w-[240px]">
-                <Search className="w-4 h-4 text-[#2D3E99]/60 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-ink-soft/60 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={studentSearch}
@@ -1889,7 +1889,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     'Search students by name, parent email, or student ID',
                     'Tìm học viên theo tên, email phụ huynh hoặc mã ID'
                   )}
-                  className="w-full pl-9 pr-9 py-2 rounded-lg border border-[#2D3E99]/20 bg-[#FDF9EE]/60 focus:bg-white text-sm text-[#172154] placeholder:text-[#172154]/45 focus:outline-none focus:border-[#2D3E99]"
+                  className="w-full pl-9 pr-9 py-2 rounded-lg border border-ink-soft/20 bg-paper/60 focus:bg-white text-sm text-ink placeholder:text-ink/45 focus:outline-none focus:border-ink-soft"
                 />
                 {studentSearch && (
                   <button
@@ -1898,7 +1898,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       setStudentSearch('');
                       setSearchResultsOpen(false);
                     }}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-[#172154]/50 hover:text-[#E61E64] cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-ink/50 hover:text-lotus cursor-pointer"
                     aria-label={biText(lang, 'Clear search', 'Xóa tìm kiếm')}
                   >
                     <X className="w-3.5 h-3.5" />
@@ -1909,7 +1909,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               <button
                 type="submit"
                 disabled={searchingStudentDb}
-                className="px-3.5 py-2 rounded-lg bg-[#2D3E99] text-white text-xs font-semibold hover:bg-[#22317d] transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="px-3.5 py-2 rounded-lg bg-ink-soft text-white text-xs font-semibold hover:bg-ink-soft transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <Search className="w-3.5 h-3.5" />
                 {searchingStudentDb
@@ -1918,7 +1918,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               </button>
 
               {trimmedSearch && (
-                <span className="text-xs font-mono-num font-semibold px-2.5 py-1 rounded-lg bg-[#FDF9EE] border border-[#2D3E99]/15 text-[#2D3E99]">
+                <span className="text-xs font-mono-num font-semibold px-2.5 py-1 rounded-lg bg-paper border border-ink-soft/15 text-ink-soft">
                   {matchedStudents.length}{' '}
                   {biText(lang, matchedStudents.length === 1 ? 'match' : 'matches', 'kết quả')}
                 </span>
@@ -1926,9 +1926,9 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
             </form>
 
             {searchResultsOpen && trimmedSearch && (
-              <div className="border-t border-[#2D3E99]/10 pt-3 space-y-2">
+              <div className="border-t border-ink-soft/10 pt-3 space-y-2">
                 {matchedStudents.length === 0 ? (
-                  <div className="p-3 rounded-lg bg-[#FDF9EE] text-xs text-[#172154]/70 flex flex-wrap items-center justify-between gap-2">
+                  <div className="p-3 rounded-lg bg-paper text-xs text-ink/70 flex flex-wrap items-center justify-between gap-2">
                     <span>
                       {biText(
                         lang,
@@ -1939,13 +1939,13 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     <button
                       type="button"
                       onClick={() => void runFirebaseStudentLookup(studentSearch)}
-                      className="px-2.5 py-1 rounded bg-white border border-[#2D3E99]/20 text-[#2D3E99] font-semibold cursor-pointer"
+                      className="px-2.5 py-1 rounded bg-white border border-ink-soft/20 text-ink-soft font-semibold cursor-pointer"
                     >
                       {biText(lang, 'Query Database by ID', 'Tra cứu theo Mã ID')}
                     </button>
                   </div>
                 ) : (
-                  <div className="divide-y divide-[#2D3E99]/10 max-h-72 overflow-y-auto">
+                  <div className="divide-y divide-ink-soft/10 max-h-72 overflow-y-auto">
                     {matchedStudents.map((st) => {
                       const latestAsm = assessments.find((a) => a.studentId === st.id);
                       return (
@@ -1961,16 +1961,16 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                               size="sm"
                             />
                             <div className="min-w-0">
-                              <div className="font-semibold text-[#172154] flex flex-wrap items-center gap-2">
+                              <div className="font-semibold text-ink flex flex-wrap items-center gap-2">
                                 <span>{st.fullName} ({st.age}y)</span>
-                                <span className="font-mono-num text-xs text-[#E61E64]">
+                                <span className="font-mono-num text-xs text-lotus">
                                   {formatCefrLabel(st.cefrLevel, st.cefrModifier)}
                                 </span>
-                                <span className="font-mono-num text-[11px] px-1.5 py-0.5 rounded bg-[#FDF9EE] border border-[#2D3E99]/15 text-[#2D3E99]">
+                                <span className="font-mono-num text-[11px] px-1.5 py-0.5 rounded bg-paper border border-ink-soft/15 text-ink-soft">
                                   ID: {st.id}
                                 </span>
                               </div>
-                              <div className="text-xs text-[#172154]/65 truncate">
+                              <div className="text-xs text-ink/65 truncate">
                                 {biText(lang, 'Parent', 'Phụ huynh')}: {st.parentName} · {st.parentEmail}
                                 {st.parentPhone ? ` · ${st.parentPhone}` : ''}
                                 {st.studentEmail ? ` · Student: ${st.studentEmail}` : ''}
@@ -1988,7 +1988,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                                 else setSelectedReportId('cohort_avg');
                                 setSearchResultsOpen(false);
                               }}
-                              className="px-2.5 py-1.5 rounded-lg bg-[#56BEB8]/20 text-[#172154] hover:bg-[#56BEB8] text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg bg-lagoon-soft/20 text-ink hover:bg-lagoon-soft text-xs font-semibold flex items-center gap-1 cursor-pointer"
                             >
                               <TrendingUp className="w-3.5 h-3.5" />
                               {biText(lang, 'Progress', 'Tiến độ')}
@@ -2000,7 +2000,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                                 startEditStudent(st);
                                 setSearchResultsOpen(false);
                               }}
-                              className="px-2.5 py-1.5 rounded-lg bg-[#2D3E99]/10 text-[#2D3E99] hover:bg-[#2D3E99] hover:text-white text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg bg-ink-soft/10 text-ink-soft hover:bg-ink-soft hover:text-white text-xs font-semibold flex items-center gap-1 cursor-pointer"
                             >
                               <Pencil className="w-3.5 h-3.5" />
                               {biText(lang, 'Edit', 'Sửa')}
@@ -2018,8 +2018,8 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
       })()}
 
       {statusBanner && (
-        <div className="p-3.5 rounded-xl bg-[#56BEB8]/12 border border-[#56BEB8]/40 text-sm font-medium text-[#172154] flex items-center gap-2 no-print">
-          <CheckCircle2 className="w-4 h-4 text-[#0F766E]" />
+        <div className="p-3.5 rounded-xl bg-lagoon-soft/12 border border-lagoon-soft/40 text-sm font-medium text-ink flex items-center gap-2 no-print">
+          <CheckCircle2 className="w-4 h-4 text-lagoon" />
           <span>{statusBanner}</span>
         </div>
       )}
@@ -2040,16 +2040,16 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
       {activeTab === 'overview' && (
         <div className="space-y-6">
           {/* Executive Header Banner */}
-          <div className="bg-white border border-[#172154]/10 rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 no-print shadow-sm">
+          <div className="bg-white border border-ink/10 rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 no-print shadow-sm">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#FAF5FF] text-[#6B21A8] border border-[#6B21A8]/20 text-[11px] font-bold">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-mist text-ink border border-ink/20 text-[11px] font-bold">
                 <BarChart3 className="w-3.5 h-3.5" />
                 <span>{biText(lang, 'Branch Executive Intelligence', 'Dữ Liệu Điều Hành Chi Nhánh')}</span>
               </div>
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-[#172154]">
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-ink">
                 {biText(lang, 'Executive Branch Overview & Operational Analytics', 'Tổng Quan Điều Hành Chi Nhánh & Phân Tích Vận Hành')}
               </h2>
-              <p className="text-xs sm:text-sm text-[#525E80]">
+              <p className="text-xs sm:text-sm text-muted">
                 {biText(
                   lang,
                   `Real-time census of ${students.length} students across ${classes.length} classes, CEFR proficiency levels, and tuition recovery.`,
@@ -2066,7 +2066,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   onClick={async () => {
                     await sendAutomatedZaloPaymentReminders();
                   }}
-                  className="px-4 py-2 rounded-xl bg-[#6B21A8] hover:bg-[#581C87] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer disabled:opacity-60"
+                  className="px-4 py-2 rounded-xl bg-ink hover:bg-ink text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer disabled:opacity-60"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>
@@ -2083,9 +2083,9 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab('reports')}
-                className="px-4 py-2 rounded-xl border border-[#172154]/12 bg-white text-[#172154] text-xs font-semibold hover:bg-[#F2F4F8] transition-colors flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-ink/12 bg-white text-ink text-xs font-semibold hover:bg-chalk transition-colors flex items-center gap-1.5 cursor-pointer"
               >
-                <FileText className="w-4 h-4 text-[#0D9488]" />
+                <FileText className="w-4 h-4 text-lagoon" />
                 <span>{biText(lang, 'Reports Studio →', 'Phòng Báo Cáo →')}</span>
               </button>
             </div>
@@ -2094,9 +2094,9 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           {/* Executive KPI Cards Grid (6 Metric Surfaced Cards) */}
           <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5 sm:gap-4 no-print">
             {/* 1. Active Students */}
-            <div className="bg-white border border-[#172154]/10 rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+            <div className="bg-white border border-ink/10 rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#525E80]">
+                <span className="text-xs font-semibold text-muted">
                   {biText(lang, 'Active Students', 'Học Viên Đang Học')}
                 </span>
                 <div className="w-8 h-8 rounded-lg bg-[#059669]/10 text-[#059669] flex items-center justify-center">
@@ -2107,16 +2107,16 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 <div className="font-mono-num text-3xl font-bold text-[#059669]">
                   {activeStudents.length}
                 </div>
-                <div className="text-[11px] text-[#525E80] mt-1 font-mono-num">
+                <div className="text-[11px] text-muted mt-1 font-mono-num">
                   {students.length} {biText(lang, 'total registered', 'tổng đăng ký')} · {activeStudentsPct}%
                 </div>
               </div>
             </div>
 
             {/* 2. Non-Active / Pipeline Students */}
-            <div className="bg-white border border-[#172154]/10 rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+            <div className="bg-white border border-ink/10 rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#525E80]">
+                <span className="text-xs font-semibold text-muted">
                   {biText(lang, 'Non-Active / Trial', 'Không Học / Trải Nghiệm')}
                 </span>
                 <div className="w-8 h-8 rounded-lg bg-[#D97706]/10 text-[#D97706] flex items-center justify-center">
@@ -2127,7 +2127,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 <div className="font-mono-num text-3xl font-bold text-[#D97706]">
                   {nonActiveStudents.length}
                 </div>
-                <div className="flex flex-wrap items-center gap-1.5 mt-1.5 text-[10px] font-semibold text-[#525E80]">
+                <div className="flex flex-wrap items-center gap-1.5 mt-1.5 text-[10px] font-semibold text-muted">
                   <span className="px-1.5 py-0.5 rounded bg-[#FEF3C7] text-[#92400E]">
                     {trialStudents.length} {biText(lang, 'Trial', 'Học thử')}
                   </span>
@@ -2142,9 +2142,9 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
             </div>
 
             {/* 3. Teachers / Classes */}
-            <div className="bg-white border border-[#172154]/10 rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+            <div className="bg-white border border-ink/10 rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#525E80]">
+                <span className="text-xs font-semibold text-muted">
                   {biText(lang, 'Teachers / Classes', 'Giáo Viên / Lớp Học')}
                 </span>
                 <div className="w-8 h-8 rounded-lg bg-[#4F46E5]/10 text-[#4F46E5] flex items-center justify-center">
@@ -2155,57 +2155,57 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 <div className="font-mono-num text-3xl font-bold text-[#4F46E5]">
                   {teachers.length} / {classes.length}
                 </div>
-                <div className="text-[11px] text-[#525E80] mt-1 font-mono-num">
+                <div className="text-[11px] text-muted mt-1 font-mono-num">
                   {schedules.length} {biText(lang, 'weekly sessions', 'buổi học/tuần')} · {branchOccupancyRate}% {biText(lang, 'seats filled', 'sĩ số')}
                 </div>
               </div>
             </div>
 
             {/* 4. Published CEFR Reports */}
-            <div className="bg-white border border-[#172154]/10 rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+            <div className="bg-white border border-ink/10 rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#525E80]">
+                <span className="text-xs font-semibold text-muted">
                   {biText(lang, 'Student Reports', 'Báo Cáo Đánh Giá')}
                 </span>
-                <div className="w-8 h-8 rounded-lg bg-[#0D9488]/10 text-[#0D9488] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-lagoon/10 text-lagoon flex items-center justify-center">
                   <Award className="w-4 h-4" />
                 </div>
               </div>
               <div>
-                <div className="font-mono-num text-3xl font-bold text-[#0D9488]">
+                <div className="font-mono-num text-3xl font-bold text-lagoon">
                   {assessments.length}
                 </div>
-                <div className="text-[11px] text-[#525E80] mt-1 font-mono-num">
-                  {biText(lang, 'Avg Whole-Child:', 'Điểm trung bình:')} <strong className="text-[#0D9488]">{wholeChildPillarAverages.composite}/100</strong>
+                <div className="text-[11px] text-muted mt-1 font-mono-num">
+                  {biText(lang, 'Avg Whole-Child:', 'Điểm trung bình:')} <strong className="text-lagoon">{wholeChildPillarAverages.composite}/100</strong>
                 </div>
               </div>
             </div>
 
             {/* 5. CEFR Diversity */}
-            <div className="bg-white border border-[#172154]/10 rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+            <div className="bg-white border border-ink/10 rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#525E80]">
+                <span className="text-xs font-semibold text-muted">
                   {biText(lang, 'CEFR Cohort Levels', 'Cấp Độ CEFR')}
                 </span>
-                <div className="w-8 h-8 rounded-lg bg-[#6B21A8]/10 text-[#6B21A8] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-ink/10 text-ink flex items-center justify-center">
                   <BookOpen className="w-4 h-4" />
                 </div>
               </div>
               <div>
-                <div className="font-mono-num text-3xl font-bold text-[#6B21A8]">
+                <div className="font-mono-num text-3xl font-bold text-ink">
                   {CEFR_LEVELS.filter((lvl) => students.some((s) => s.cefrLevel === lvl)).length}
                 </div>
-                <div className="text-[11px] text-[#525E80] mt-1 truncate">
+                <div className="text-[11px] text-muted mt-1 truncate">
                   {biText(lang, 'Pre-A1 to B2 cohorts active', 'Các cấp từ Pre-A1 đến B2')}
                 </div>
               </div>
             </div>
 
             {/* 6. Pending Tuition Recovery & Zalo Remind */}
-            <div className="bg-white border border-[#172154]/10 rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-2">
+            <div className="bg-white border border-ink/10 rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-2">
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#525E80]">
+                  <span className="text-xs font-semibold text-muted">
                     {biText(lang, 'Pending Tuition', 'Học Phí Chờ Thu')}
                   </span>
                   <div className="w-8 h-8 rounded-lg bg-[#E11D48]/10 text-[#E11D48] flex items-center justify-center">
@@ -2215,7 +2215,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 <div className="font-mono-num text-xl sm:text-2xl font-bold text-[#E11D48] mt-2">
                   {formatVnd(totalPendingTuition)}
                 </div>
-                <div className="text-[11px] text-[#525E80] font-mono-num mt-0.5">
+                <div className="text-[11px] text-muted font-mono-num mt-0.5">
                   {pendingPayments.length} {biText(lang, 'invoices', 'hóa đơn')} · {overduePayments.length} {biText(lang, 'overdue', 'quá hạn')}
                 </div>
               </div>
@@ -2226,7 +2226,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   onClick={async () => {
                     await sendAutomatedZaloPaymentReminders();
                   }}
-                  className="w-full py-1.5 px-2.5 rounded-lg bg-[#6B21A8] hover:bg-[#581C87] text-white text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60 transition-colors shadow-sm"
+                  className="w-full py-1.5 px-2.5 rounded-lg bg-ink hover:bg-ink text-white text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60 transition-colors shadow-sm"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                   <span>
@@ -2240,13 +2240,13 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           </div>
 
           {/* CEFR Level Cohort Distribution Visual Bar & Cards */}
-          <div className="bg-white border border-[#172154]/10 rounded-2xl p-5 sm:p-6 space-y-4 no-print">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#172154]/8 pb-4">
+          <div className="bg-white border border-ink/10 rounded-2xl p-5 sm:p-6 space-y-4 no-print">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/8 pb-4">
               <div>
-                <h3 className="font-display text-base sm:text-lg font-bold text-[#172154]">
+                <h3 className="font-display text-base sm:text-lg font-bold text-ink">
                   {biText(lang, 'CEFR Level Cohort Spread & Branch Census', 'Phân Bổ Trình Độ CEFR Toàn Chi Nhánh')}
                 </h3>
-                <p className="text-xs text-[#525E80]">
+                <p className="text-xs text-muted">
                   {biText(
                     lang,
                     'Distribution of active learners from Cambridge Pre-A1 Starters through B2 Vantage.',
@@ -2254,13 +2254,13 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   )}
                 </p>
               </div>
-              <div className="text-xs font-mono-num font-semibold text-[#6B21A8]">
+              <div className="text-xs font-mono-num font-semibold text-ink">
                 {students.length} {biText(lang, 'Assigned Students', 'Học viên đã phân lớp')}
               </div>
             </div>
 
             {/* Stacked Progress Bar */}
-            <div className="w-full h-3 rounded-full overflow-hidden flex bg-[#F2F4F8]">
+            <div className="w-full h-3 rounded-full overflow-hidden flex bg-chalk">
               {cefrDistribution.map((item, idx) => {
                 const colors = [
                   'bg-[#10B981]',
@@ -2288,8 +2288,8 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 const borderColors = [
                   'border-[#10B981]/30 bg-[#ECFDF5]',
                   'border-[#06B6D4]/30 bg-[#ECFEFF]',
-                  'border-[#3B82F6]/30 bg-[#EFF6FF]',
-                  'border-[#6366F1]/30 bg-[#EEF2FF]',
+                  'border-[#3B82F6]/30 bg-mist',
+                  'border-[#6366F1]/30 bg-mist',
                   'border-[#8B5CF6]/30 bg-[#F5F3FF]',
                   'border-[#EC4899]/30 bg-[#FDF2F8]',
                 ];
@@ -2308,14 +2308,14 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     key={item.level}
                     className={`p-3 rounded-xl border ${cardStyle} flex flex-col justify-between space-y-1`}
                   >
-                    <div className="text-[11px] font-bold truncate text-[#172154]">
+                    <div className="text-[11px] font-bold truncate text-ink">
                       {item.level}
                     </div>
                     <div className="flex items-baseline justify-between">
                       <span className={`font-mono-num text-xl font-bold ${textColor}`}>
                         {item.count}
                       </span>
-                      <span className="text-[11px] font-mono-num text-[#525E80]">
+                      <span className="text-[11px] font-mono-num text-muted">
                         {item.pct}%
                       </span>
                     </div>
@@ -2326,17 +2326,17 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           </div>
 
           {/* ACADEMIC OVERVIEW: PCE-KIDS 13-LEVEL PATHWAY ENROLLMENT BAR CHART */}
-          <div className="bg-white border border-[#172154]/10 rounded-2xl p-5 sm:p-6 space-y-5 no-print shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#172154]/8 pb-4">
+          <div className="bg-white border border-ink/10 rounded-2xl p-5 sm:p-6 space-y-5 no-print shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/8 pb-4">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FAF5FF] text-[#6B21A8] border border-[#6B21A8]/20 text-[11px] font-bold mb-1">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-mist text-ink border border-ink/20 text-[11px] font-bold mb-1">
                   <BarChart3 className="w-3.5 h-3.5" />
                   <span>{biText(lang, 'Academic Overview & Pathway Analytics', 'Tổng Quan Học Thuật & Lộ Trình')}</span>
                 </div>
-                <h3 className="font-display text-base sm:text-lg font-bold text-[#172154]">
+                <h3 className="font-display text-base sm:text-lg font-bold text-ink">
                   {biText(lang, 'PCE-Kids 13-Level Pathway Enrollment Distribution', 'Phân Bố Sĩ Số Theo Lộ Trình 13 Cấp Độ PCE-Kids')}
                 </h3>
-                <p className="text-xs text-[#525E80]">
+                <p className="text-xs text-muted">
                   {biText(
                     lang,
                     `Total active enrollments across the continuous pathway (${totalPcePathwayStudents} students mapped across active levels).`,
@@ -2346,7 +2346,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               </div>
 
               {/* Division Filters */}
-              <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#F2F4F8] border border-[#172154]/8">
+              <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-chalk border border-ink/8">
                 {[
                   { id: 'all' as const, label: biText(lang, 'All 13 Levels', 'Tất Cả 13 Cấp') },
                   { id: 'early_years' as const, label: biText(lang, 'Little Explorers (3–6)', 'Mầm Non (3–6)') },
@@ -2359,8 +2359,8 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     onClick={() => setPceOverviewDivisionFilter(tab.id)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                       pceOverviewDivisionFilter === tab.id
-                        ? 'bg-[#6B21A8] text-white shadow-sm'
-                        : 'text-[#525E80] hover:text-[#172154]'
+                        ? 'bg-ink text-white shadow-sm'
+                        : 'text-muted hover:text-ink'
                     }`}
                   >
                     {tab.label}
@@ -2371,25 +2371,25 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
 
             {/* Bar Chart Visualization */}
             <div className="space-y-4 pt-2">
-              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 xl:grid-cols-13 gap-3 items-end pt-4 pb-3 border-b border-[#172154]/8 overflow-x-auto">
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 xl:grid-cols-13 gap-3 items-end pt-4 pb-3 border-b border-ink/8 overflow-x-auto">
                 {pcePathwayEnrollmentStats.map((lvl) => {
                   const pct = Math.max(14, Math.round((lvl.enrolledCount / maxPceStat) * 100));
                   return (
                     <div key={lvl.code} className="flex flex-col items-center gap-2 group min-w-[70px]">
-                      <div className="text-[11px] font-mono-num font-bold text-[#6B21A8]">
+                      <div className="text-[11px] font-mono-num font-bold text-ink">
                         {lvl.enrolledCount}
                       </div>
-                      <div className="w-full h-36 bg-[#F8F9FB] border border-[#172154]/10 rounded-xl p-1.5 flex flex-col justify-end overflow-hidden">
+                      <div className="w-full h-36 bg-paper border border-ink/10 rounded-xl p-1.5 flex flex-col justify-end overflow-hidden">
                         <div
                           style={{ height: `${pct}%` }}
-                          className="w-full rounded-lg bg-gradient-to-t from-[#6B21A8] to-[#9333EA] group-hover:from-[#581C87] group-hover:to-[#7E22CE] transition-all duration-300 shadow-sm"
+                          className="w-full rounded-lg bg-gradient-to-t from-ink to-[#9333EA] group-hover:from-ink group-hover:to-[#7E22CE] transition-all duration-300 shadow-sm"
                         />
                       </div>
                       <div className="text-center">
-                        <div className="text-[10px] font-mono-num font-bold text-[#172154]">
+                        <div className="text-[10px] font-mono-num font-bold text-ink">
                           Lv.{lvl.levelNumber}
                         </div>
-                        <div className="text-[9px] text-[#525E80] truncate max-w-[75px]">
+                        <div className="text-[9px] text-muted truncate max-w-[75px]">
                           {lvl.code}
                         </div>
                       </div>
@@ -2403,28 +2403,28 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 {pcePathwayEnrollmentStats.map((lvl) => (
                   <div
                     key={`detail_${lvl.code}`}
-                    className="p-3.5 rounded-xl border border-[#172154]/10 bg-[#F8F9FB] hover:border-[#6B21A8]/30 transition-all flex items-center justify-between gap-3"
+                    className="p-3.5 rounded-xl border border-ink/10 bg-paper hover:border-ink/30 transition-all flex items-center justify-between gap-3"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <img
                         src={lvl.lilabCharacterImg}
                         alt={lvl.titleEn}
-                        className="w-10 h-10 aspect-square rounded-lg bg-white p-1 border border-[#172154]/10 object-contain shrink-0"
+                        className="w-10 h-10 aspect-square rounded-lg bg-white p-1 border border-ink/10 object-contain shrink-0"
                       />
                       <div className="min-w-0">
-                        <div className="text-[11px] font-mono-num font-bold text-[#6B21A8]">
+                        <div className="text-[11px] font-mono-num font-bold text-ink">
                           Lv.{lvl.levelNumber} · {lvl.code} · {lvl.cefrBand}
                         </div>
-                        <div className="font-display text-xs font-bold text-[#172154] truncate">
+                        <div className="font-display text-xs font-bold text-ink truncate">
                           {biText(lang, lvl.titleEn, lvl.titleVi)}
                         </div>
                       </div>
                     </div>
                     <div className="text-right shrink-0">
-                      <div className="font-mono-num text-sm font-bold text-[#172154]">
+                      <div className="font-mono-num text-sm font-bold text-ink">
                         {lvl.enrolledCount} {biText(lang, 'students', 'học viên')}
                       </div>
-                      <div className="text-[10px] text-[#0D9488] font-semibold">
+                      <div className="text-[10px] text-lagoon font-semibold">
                         {lvl.durationWeeks} {biText(lang, 'weeks', 'tuần')} · {formatVnd(lvl.tuitionVnd)}
                       </div>
                     </div>
@@ -2436,13 +2436,13 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
 
           {/* Whole-Child 4 Pillars Branch Performance Health Check & Reports Summary */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 no-print">
-            <div className="lg:col-span-8 bg-white border border-[#172154]/10 rounded-2xl p-5 sm:p-6 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#172154]/8 pb-4">
+            <div className="lg:col-span-8 bg-white border border-ink/10 rounded-2xl p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/8 pb-4">
                 <div>
-                  <h3 className="font-display text-base sm:text-lg font-bold text-[#172154]">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-ink">
                     {biText(lang, 'Whole-Child 4 Pillars Branch Health', 'Chỉ Số 4 Trụ Cột Be Whole Toàn Chi Nhánh')}
                   </h3>
-                  <p className="text-xs text-[#525E80]">
+                  <p className="text-xs text-muted">
                     {biText(
                       lang,
                       'Average holistic ratings across Physical/Language, Emotional, Social, and Mental dimensions.',
@@ -2451,8 +2451,8 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-[#525E80]">{biText(lang, 'Composite Score:', 'Tổng hợp:')}</span>
-                  <span className="px-2.5 py-1 rounded-lg bg-[#FAF5FF] text-[#6B21A8] border border-[#6B21A8]/20 font-mono-num font-bold text-sm">
+                  <span className="text-xs text-muted">{biText(lang, 'Composite Score:', 'Tổng hợp:')}</span>
+                  <span className="px-2.5 py-1 rounded-lg bg-mist text-ink border border-ink/20 font-mono-num font-bold text-sm">
                     {wholeChildPillarAverages.composite}/100
                   </span>
                 </div>
@@ -2499,13 +2499,13 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 ].map((pillar) => (
                   <div
                     key={pillar.titleEn}
-                    className={`p-4 rounded-xl border border-[#172154]/8 ${pillar.bg} flex flex-col justify-between space-y-2`}
+                    className={`p-4 rounded-xl border border-ink/8 ${pillar.bg} flex flex-col justify-between space-y-2`}
                   >
                     <div>
-                      <div className="text-xs font-bold text-[#172154]">
+                      <div className="text-xs font-bold text-ink">
                         {biText(lang, pillar.titleEn, pillar.titleVi)}
                       </div>
-                      <div className="text-[10px] text-[#525E80] mt-0.5 line-clamp-1">
+                      <div className="text-[10px] text-muted mt-0.5 line-clamp-1">
                         {biText(lang, pillar.descEn, pillar.descVi)}
                       </div>
                     </div>
@@ -2513,23 +2513,23 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       <span className="font-mono-num text-2xl font-bold" style={{ color: pillar.accent }}>
                         {pillar.score}
                       </span>
-                      <span className="text-[11px] font-mono-num text-[#525E80]">/100</span>
+                      <span className="text-[11px] font-mono-num text-muted">/100</span>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="lg:col-span-4 bg-white border border-[#172154]/10 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+            <div className="lg:col-span-4 bg-white border border-ink/10 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
               <div className="space-y-2">
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0D9488]">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-lagoon">
                   <FileText className="w-4 h-4" />
                   <span>{biText(lang, 'Student CEFR Reports Studio', 'Phòng Báo Cáo CEFR')}</span>
                 </div>
-                <h4 className="font-display text-lg font-bold text-[#172154]">
+                <h4 className="font-display text-lg font-bold text-ink">
                   {assessments.length} {biText(lang, 'Evaluations Published', 'Báo Cáo Đã Xuất Bản')}
                 </h4>
-                <p className="text-xs text-[#525E80] leading-relaxed">
+                <p className="text-xs text-muted leading-relaxed">
                   {biText(
                     lang,
                     'Access 8-skill radar maps, 4-quadrant whole-child matrices, bar charts, teacher narrative editing, and single-click student PDF downloads.',
@@ -2541,7 +2541,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab('reports')}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#6B21A8] hover:bg-[#581C87] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl bg-ink hover:bg-ink text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
                 <span>{biText(lang, 'Open Dedicated Reports Studio →', 'Mở Phòng Báo Cáo Đầy Đủ →')}</span>
@@ -2550,13 +2550,13 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           </div>
 
           {/* Branch Courses & Capacity Studio */}
-          <div className="bg-white border border-[#172154]/10 rounded-2xl p-5 sm:p-6 space-y-4 no-print">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#172154]/8 pb-4">
+          <div className="bg-white border border-ink/10 rounded-2xl p-5 sm:p-6 space-y-4 no-print">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/8 pb-4">
               <div>
-                <h3 className="font-display text-base sm:text-lg font-bold text-[#172154]">
+                <h3 className="font-display text-base sm:text-lg font-bold text-ink">
                   {biText(lang, 'Branch Courses, Capacity & Waiting List', 'Khóa Học, Sức Chứa & Danh Sách Chờ')}
                 </h3>
-                <p className="text-xs text-[#525E80]">
+                <p className="text-xs text-muted">
                   {biText(
                     lang,
                     `Course enrollments vs maximum capacity (${totalOccupiedSeats}/${totalBranchSeats} total branch seats occupied).`,
@@ -2567,14 +2567,14 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab('programs')}
-                className="px-3 py-1.5 rounded-lg border border-[#172154]/12 text-xs font-semibold text-[#172154] hover:bg-[#F2F4F8] transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-lg border border-ink/12 text-xs font-semibold text-ink hover:bg-chalk transition-colors cursor-pointer"
               >
                 {biText(lang, 'Manage Courses Studio →', 'Quản lý Khóa học →')}
               </button>
             </div>
 
             {courseCapacityData.length === 0 ? (
-              <p className="text-xs text-[#525E80]">
+              <p className="text-xs text-muted">
                 {biText(lang, 'No active courses configured in branch.', 'Chưa có khóa học nào được cấu hình tại chi nhánh.')}
               </p>
             ) : (
@@ -2585,11 +2585,11 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   return (
                     <div
                       key={course.id}
-                      className="p-4 rounded-xl border border-[#172154]/10 bg-white hover:border-[#6B21A8]/40 transition-all flex flex-col justify-between space-y-3"
+                      className="p-4 rounded-xl border border-ink/10 bg-white hover:border-ink/40 transition-all flex flex-col justify-between space-y-3"
                     >
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-mono-num font-bold px-2 py-0.5 rounded bg-[#FAF5FF] text-[#6B21A8] border border-[#6B21A8]/20">
+                          <span className="text-[11px] font-mono-num font-bold px-2 py-0.5 rounded bg-mist text-ink border border-ink/20">
                             {course.cefrTarget}
                           </span>
                           <span
@@ -2608,10 +2608,10 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                                 : biText(lang, 'OPEN', 'ĐANG NHẬN')}
                           </span>
                         </div>
-                        <h4 className="font-display text-sm font-bold text-[#172154] line-clamp-1">
+                        <h4 className="font-display text-sm font-bold text-ink line-clamp-1">
                           {course.titleEn}
                         </h4>
-                        <div className="text-xs text-[#525E80]">
+                        <div className="text-xs text-muted">
                           {formatVnd(course.tuitionVnd || 4800000)} / {biText(lang, 'month', 'tháng')}
                         </div>
                       </div>
@@ -2619,14 +2619,14 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       {/* Capacity Meter */}
                       <div className="space-y-1 pt-1">
                         <div className="flex justify-between text-xs">
-                          <span className="text-[#525E80] font-mono-num">
+                          <span className="text-muted font-mono-num">
                             {course.enrolledCount} / {course.maxCap} {biText(lang, 'students', 'học viên')}
                           </span>
-                          <span className="font-mono-num font-bold text-[#172154]">
+                          <span className="font-mono-num font-bold text-ink">
                             {course.occupancyRate}%
                           </span>
                         </div>
-                        <div className="w-full h-2 rounded-full bg-[#F2F4F8] overflow-hidden">
+                        <div className="w-full h-2 rounded-full bg-chalk overflow-hidden">
                           <div
                             style={{ width: `${course.occupancyRate}%` }}
                             className={`h-full transition-all duration-300 ${
@@ -2655,13 +2655,13 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           </div>
 
           {/* Parent Course Enrollment Requests & Waiting List Pipeline */}
-          <div className="bg-white border border-[#172154]/10 rounded-2xl p-5 sm:p-6 space-y-4 no-print shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#172154]/8 pb-4">
+          <div className="bg-white border border-ink/10 rounded-2xl p-5 sm:p-6 space-y-4 no-print shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/8 pb-4">
               <div>
-                <h3 className="font-display text-base sm:text-lg font-bold text-[#172154]">
+                <h3 className="font-display text-base sm:text-lg font-bold text-ink">
                   {biText(lang, 'Course Enrollment Requests & Waiting List Queue', 'Yêu Cầu Tuyển Sinh & Danh Sách Chờ')}
                 </h3>
-                <p className="text-xs text-[#525E80]">
+                <p className="text-xs text-muted">
                   {biText(
                     lang,
                     'Review inbound requests from parent portal, manage waitlists for full cohorts, and issue tuition invoices.',
@@ -2671,7 +2671,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               </div>
 
               {/* Filter Tabs */}
-              <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#F2F4F8] border border-[#172154]/8">
+              <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-chalk border border-ink/8">
                 {[
                   { id: 'all' as const, label: biText(lang, `All (${enrollments.length})`, `Tất cả (${enrollments.length})`) },
                   {
@@ -2705,8 +2705,8 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     onClick={() => setEnrollmentStatusFilter(f.id)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       enrollmentStatusFilter === f.id
-                        ? 'bg-[#6B21A8] text-white shadow-sm'
-                        : 'text-[#525E80] hover:text-[#172154]'
+                        ? 'bg-ink text-white shadow-sm'
+                        : 'text-muted hover:text-ink'
                     }`}
                   >
                     {f.label}
@@ -2724,7 +2724,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
 
               if (filteredList.length === 0) {
                 return (
-                  <div className="py-8 text-center text-xs text-[#525E80]">
+                  <div className="py-8 text-center text-xs text-muted">
                     {biText(
                       lang,
                       'No enrollment requests found in this filter view.',
@@ -2735,7 +2735,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               }
 
               return (
-                <div className="divide-y divide-[#172154]/8">
+                <div className="divide-y divide-ink/8">
                   {filteredList.map((enr) => {
                     const isPending = enr.status === 'pending';
                     const isWaitlist = enr.status === 'waitlist';
@@ -2743,13 +2743,13 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     return (
                       <div
                         key={enr.id}
-                        className="py-3.5 flex flex-wrap items-center justify-between gap-4 text-sm hover:bg-[#F8F9FB] px-2 rounded-lg transition-colors"
+                        className="py-3.5 flex flex-wrap items-center justify-between gap-4 text-sm hover:bg-paper px-2 rounded-lg transition-colors"
                       >
                         <div className="min-w-0 space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-semibold text-[#172154]">{enr.studentName}</span>
-                            <span className="text-xs text-[#525E80]">·</span>
-                            <span className="text-xs font-medium text-[#6B21A8]">{enr.programTitle}</span>
+                            <span className="font-semibold text-ink">{enr.studentName}</span>
+                            <span className="text-xs text-muted">·</span>
+                            <span className="text-xs font-medium text-ink">{enr.programTitle}</span>
                             <span
                               className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
                                 isWaitlist
@@ -2766,7 +2766,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                                   : biText(lang, 'Approved & Enrolled', 'Đã duyệt')}
                             </span>
                           </div>
-                          <div className="text-xs text-[#525E80] flex flex-wrap items-center gap-2">
+                          <div className="text-xs text-muted flex flex-wrap items-center gap-2">
                             <span>{enr.parentEmail}</span>
                             {enr.preferredSchedule && (
                               <span>· Schedule: {enr.preferredSchedule}</span>
@@ -2779,7 +2779,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             <button
                               type="button"
                               onClick={() => handleApproveEnrollment(enr)}
-                              className="px-3.5 py-1.5 rounded-lg bg-[#6B21A8] hover:bg-[#581C87] text-white text-xs font-bold transition-colors cursor-pointer flex items-center gap-1 shadow-sm"
+                              className="px-3.5 py-1.5 rounded-lg bg-ink hover:bg-ink text-white text-xs font-bold transition-colors cursor-pointer flex items-center gap-1 shadow-sm"
                             >
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               <span>{biText(lang, 'Approve & Invoice', 'Duyệt & Tạo Hóa Đơn')}</span>
@@ -2808,7 +2808,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                           <button
                             type="button"
                             onClick={() => handleDeleteDoc('enrollments', enr.id)}
-                            className="p-1.5 text-[#E61E64] hover:bg-[#E61E64]/10 rounded-lg cursor-pointer transition-colors"
+                            className="p-1.5 text-lotus hover:bg-lotus/10 rounded-lg cursor-pointer transition-colors"
                             title="Delete request"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -2822,12 +2822,12 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
             })()}
 
             {enrollments.length > 0 && (
-              <div className="pt-3 border-t border-[#172154]/8 flex justify-end">
+              <div className="pt-3 border-t border-ink/8 flex justify-end">
                 <button
                   type="button"
                   onClick={handleResetEnrollments}
                   disabled={busyAction === 'reset_enrollments'}
-                  className="px-3 py-1.5 rounded-lg border border-[#E61E64]/20 bg-white text-[#E61E64] text-xs font-semibold hover:bg-[#FEF2F2] transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-3 py-1.5 rounded-lg border border-lotus/20 bg-white text-lotus text-xs font-semibold hover:bg-[#FEF2F2] transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   {biText(lang, 'Reset All Enrollment Requests', 'Đặt lại tất cả yêu cầu')}
@@ -2854,8 +2854,8 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   ? 'Trung bình Học viện LiLab'
                   : 'LiLab Academy Cohort';
             return (
-              <div className="bg-white border border-[#2D3E99]/12 rounded-2xl p-6 space-y-5 print-only-clean">
-                <div className="flex flex-wrap items-center justify-between gap-5 border-b border-[#2D3E99]/12 pb-5">
+              <div className="bg-white border border-ink-soft/12 rounded-2xl p-6 space-y-5 print-only-clean">
+                <div className="flex flex-wrap items-center justify-between gap-5 border-b border-ink-soft/12 pb-5">
                   <div className="flex items-center gap-5 min-w-0">
                     <ProfileAvatar
                       src={reportStudent?.photoUrl}
@@ -2868,16 +2868,16 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       }
                       name={displayReportName}
                       size="2xl"
-                      className="report-student-avatar shadow-md ring-4 ring-[#2D3E99]/10"
+                      className="report-student-avatar shadow-md ring-4 ring-ink-soft/10"
                     />
                     <div className="space-y-1 min-w-0">
-                      <div className="text-xs sm:text-sm font-bold text-[#E61E64]">
+                      <div className="text-xs sm:text-sm font-bold text-lotus">
                         {biText(lang, 'LiLab Academy Visual Analytics', 'Phân tích Trực quan Học viện LiLab')}
                       </div>
-                      <div className="font-display text-3xl sm:text-4xl font-extrabold text-[#2D3E99] tracking-tight truncate report-student-name">
+                      <div className="font-display text-3xl sm:text-4xl font-extrabold text-ink-soft tracking-tight truncate report-student-name">
                         {displayReportName}
                       </div>
-                      <h3 className="font-display text-base sm:text-lg font-bold text-[#172154]/80">
+                      <h3 className="font-display text-base sm:text-lg font-bold text-ink/80">
                         {biText(
                           lang,
                           'Radial Map · Whole-Child Quadrant Map · Bar Graph',
@@ -2894,7 +2894,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                         setSelectedReportId(e.target.value);
                         setFocusedStudentId('');
                       }}
-                      className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 bg-white text-xs font-semibold"
+                      className="px-3 py-2 rounded-lg border border-ink-soft/20 bg-white text-xs font-semibold"
                     >
                       <option value="cohort_avg">
                         {biText(
@@ -2912,7 +2912,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     <button
                       type="button"
                       onClick={() => void handlePrintAdminPdf()}
-                      className="px-4 py-2 rounded-lg bg-[#6B21A8] hover:bg-[#581C87] text-white text-xs font-semibold shadow-sm flex items-center gap-1.5 cursor-pointer transition-colors"
+                      className="px-4 py-2 rounded-lg bg-ink hover:bg-ink text-white text-xs font-semibold shadow-sm flex items-center gap-1.5 cursor-pointer transition-colors"
                     >
                       <Printer className="w-4 h-4" />
                       {biText(lang, 'Print / Export PDF Report', 'In / Xuất PDF Báo cáo')}
@@ -2954,42 +2954,42 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 />
 
                 {selectedAssessment && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-[#2D3E99]/12">
-                    <div className="p-5 sm:p-6 rounded-2xl bg-[#FDF9EE] border-2 border-[#2D3E99]/15 space-y-2.5 report-narrative-card">
-                      <div className="font-display text-lg sm:text-xl font-extrabold text-[#2D3E99] report-narrative-title">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-ink-soft/12">
+                    <div className="p-5 sm:p-6 rounded-2xl bg-paper border-2 border-ink-soft/15 space-y-2.5 report-narrative-card">
+                      <div className="font-display text-lg sm:text-xl font-extrabold text-ink-soft report-narrative-title">
                         Teacher Narrative ({selectedAssessment.teacherName})
                       </div>
                       {selectedAssessment.teacherCommentEn && (
-                        <p className="text-base sm:text-lg leading-relaxed font-medium text-[#172154] report-narrative-body">
+                        <p className="text-base sm:text-lg leading-relaxed font-medium text-ink report-narrative-body">
                           {selectedAssessment.teacherCommentEn}
                         </p>
                       )}
                       {selectedAssessment.teacherCommentVi && (
-                        <p className="text-base sm:text-lg leading-relaxed font-medium text-[#172154]/85 report-narrative-body">
+                        <p className="text-base sm:text-lg leading-relaxed font-medium text-ink/85 report-narrative-body">
                           {selectedAssessment.teacherCommentVi}
                         </p>
                       )}
                     </div>
                     {(selectedAssessment.aiInsightEn || selectedAssessment.aiInsightVi) && (
-                      <div className="p-5 sm:p-6 rounded-2xl bg-[#56BEB8]/12 border-2 border-[#56BEB8]/45 space-y-2.5 report-narrative-card">
-                        <div className="font-display text-lg sm:text-xl font-extrabold text-[#172154] report-narrative-title">
+                      <div className="p-5 sm:p-6 rounded-2xl bg-lagoon-soft/12 border-2 border-lagoon-soft/45 space-y-2.5 report-narrative-card">
+                        <div className="font-display text-lg sm:text-xl font-extrabold text-ink report-narrative-title">
                           AI Holistic Insight
                         </div>
                         {lang === 'bi' ? (
                           <>
                             {selectedAssessment.aiInsightEn && (
-                              <p className="text-base sm:text-lg leading-relaxed font-medium text-[#172154] report-narrative-body">
+                              <p className="text-base sm:text-lg leading-relaxed font-medium text-ink report-narrative-body">
                                 {selectedAssessment.aiInsightEn}
                               </p>
                             )}
                             {selectedAssessment.aiInsightVi && (
-                              <p className="text-base sm:text-lg leading-relaxed font-medium text-[#172154]/85 report-narrative-body">
+                              <p className="text-base sm:text-lg leading-relaxed font-medium text-ink/85 report-narrative-body">
                                 {selectedAssessment.aiInsightVi}
                               </p>
                             )}
                           </>
                         ) : (
-                          <p className="text-base sm:text-lg leading-relaxed font-medium text-[#172154] report-narrative-body">
+                          <p className="text-base sm:text-lg leading-relaxed font-medium text-ink report-narrative-body">
                             {lang === 'vi'
                               ? selectedAssessment.aiInsightVi || selectedAssessment.aiInsightEn
                               : selectedAssessment.aiInsightEn || selectedAssessment.aiInsightVi}
@@ -3016,18 +3016,18 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           />
 
           {/* All Teacher Assessment Reports with Inspect Charts, See Report, Print PDF, Edit & Delete */}
-          <div className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-4 no-print">
+          <div className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-4 no-print">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 className="font-display text-lg font-bold text-[#2D3E99]">
+              <h3 className="font-display text-lg font-bold text-ink-soft">
                 {biText(lang, 'All Academy Student Reports', 'Tất cả Báo cáo Đánh giá Học viên')}
               </h3>
               <div className="flex items-center gap-2 no-print">
-                <span className="text-xs text-[#172154]/60 font-mono-num">{assessments.length} total</span>
+                <span className="text-xs text-ink/60 font-mono-num">{assessments.length} total</span>
                 {assessments.length > 0 && !confirmDeleteAllReports && (
                   <button
                     type="button"
                     onClick={() => setConfirmDeleteAllReports(true)}
-                    className="px-3 py-1.5 rounded-lg bg-[#E61E64]/10 text-[#E61E64] text-xs font-semibold hover:bg-[#E61E64] hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-lotus/10 text-lotus text-xs font-semibold hover:bg-lotus hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     {biText(lang, 'Delete All Reports', 'Xóa tất cả báo cáo')}
@@ -3036,7 +3036,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               </div>
             </div>
             {confirmDeleteAllReports && assessments.length > 0 && (
-              <div className="p-3 rounded-lg bg-[#E61E64]/10 border border-[#E61E64]/30 flex flex-wrap items-center justify-between gap-3 text-xs no-print">
+              <div className="p-3 rounded-lg bg-lotus/10 border border-lotus/30 flex flex-wrap items-center justify-between gap-3 text-xs no-print">
                 <span className="font-semibold text-[#b0134a]">
                   {biText(
                     lang,
@@ -3048,7 +3048,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   <button
                     type="button"
                     onClick={() => setConfirmDeleteAllReports(false)}
-                    className="px-3 py-1 rounded bg-white border border-[#2D3E99]/20 font-semibold cursor-pointer"
+                    className="px-3 py-1 rounded bg-white border border-ink-soft/20 font-semibold cursor-pointer"
                   >
                     {biText(lang, 'Cancel', 'Hủy')}
                   </button>
@@ -3056,7 +3056,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     type="button"
                     onClick={handleDeleteAllAssessments}
                     disabled={busyAction === 'delete_all_reports'}
-                    className="px-3 py-1 rounded bg-[#E61E64] text-white font-semibold cursor-pointer disabled:opacity-50"
+                    className="px-3 py-1 rounded bg-lotus text-white font-semibold cursor-pointer disabled:opacity-50"
                   >
                     {biText(lang, 'Confirm Delete All', 'Xác nhận xóa')}
                   </button>
@@ -3064,7 +3064,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               </div>
             )}
             {assessments.length === 0 ? (
-              <p className="text-sm text-[#172154]/65">
+              <p className="text-sm text-ink/65">
                 {biText(
                   lang,
                   'No student assessments submitted yet. Teachers submit CEFR & holistic ratings from the Teacher Dashboard.',
@@ -3075,7 +3075,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="border-b border-[#2D3E99]/12 text-xs text-[#172154]/65">
+                    <tr className="border-b border-ink-soft/12 text-xs text-ink/65">
                       <th className="py-2.5 pr-4">Student</th>
                       <th className="py-2.5 pr-4">Class / Term</th>
                       <th className="py-2.5 pr-4">CEFR</th>
@@ -3085,12 +3085,12 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       <th className="py-2.5 text-right no-print">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#2D3E99]/8">
+                  <tbody className="divide-y divide-ink-soft/8">
                     {assessments.map((a) => {
                       const stu = students.find((s) => s.id === a.studentId);
                       return (
-                      <tr key={a.id} className="hover:bg-[#FDF9EE]/60">
-                        <td className="py-3 pr-4 font-semibold text-[#172154]">
+                      <tr key={a.id} className="hover:bg-paper/60">
+                        <td className="py-3 pr-4 font-semibold text-ink">
                           <div className="flex items-center gap-2.5">
                             <ProfileAvatar
                               src={stu?.photoUrl}
@@ -3101,25 +3101,25 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             <span>{a.studentName}</span>
                           </div>
                         </td>
-                        <td className="py-3 pr-4 text-xs text-[#172154]/75">
+                        <td className="py-3 pr-4 text-xs text-ink/75">
                           {a.className} · {a.termLabel}
                         </td>
-                        <td className="py-3 pr-4 font-mono-num font-semibold text-[#E61E64]">
+                        <td className="py-3 pr-4 font-mono-num font-semibold text-lotus">
                           {formatCefrLabel(a.cefrLevel, a.cefrModifier)}
                         </td>
                         <td className="py-3 pr-4 text-right font-mono-num">
                           {a.speakingScore} / {a.readingScore} / {a.writingScore} / {a.vocabularyScore ?? 0} / {a.comprehensionScore ?? 0}
                         </td>
-                        <td className="py-3 pr-4 text-right font-mono-num text-[#2D3E99]">
+                        <td className="py-3 pr-4 text-right font-mono-num text-ink-soft">
                           {a.socialScore} / {a.emotionalScore} / {a.mentalScore}
                         </td>
-                        <td className="py-3 pr-4 text-xs text-[#172154]/75">{a.teacherName}</td>
+                        <td className="py-3 pr-4 text-xs text-ink/75">{a.teacherName}</td>
                         <td className="py-3 text-right no-print">
                           <div className="flex items-center justify-end gap-1.5 flex-wrap">
                             <button
                               type="button"
                               onClick={() => void handlePrintAdminPdf(a)}
-                              className="px-2.5 py-1 rounded-md bg-[#6B21A8] hover:bg-[#581C87] text-white text-xs font-semibold shadow-sm transition-colors flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1 rounded-md bg-ink hover:bg-ink text-white text-xs font-semibold shadow-sm transition-colors flex items-center gap-1 cursor-pointer"
                             >
                               <Printer className="w-3 h-3" />
                               {biText(lang, 'Print PDF', 'In PDF')}
@@ -3127,7 +3127,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             <button
                               type="button"
                               onClick={() => setSelectedReportId(a.id)}
-                              className="px-2.5 py-1 rounded-md bg-[#2D3E99]/10 text-[#2D3E99] text-xs font-semibold hover:bg-[#2D3E99] hover:text-white transition-colors cursor-pointer"
+                              className="px-2.5 py-1 rounded-md bg-ink-soft/10 text-ink-soft text-xs font-semibold hover:bg-ink-soft hover:text-white transition-colors cursor-pointer"
                             >
                               {biText(lang, 'Inspect Charts', 'Xem biểu đồ')}
                             </button>
@@ -3137,7 +3137,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                                 setSelectedReportId(a.id);
                                 setViewingReportId(viewingReportId === a.id ? null : a.id);
                               }}
-                              className="px-2.5 py-1 rounded-md bg-[#56BEB8]/20 text-[#172154] text-xs font-semibold hover:bg-[#56BEB8] transition-colors flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1 rounded-md bg-lagoon-soft/20 text-ink text-xs font-semibold hover:bg-lagoon-soft transition-colors flex items-center gap-1 cursor-pointer"
                             >
                               <Eye className="w-3 h-3" />
                               {biText(lang, 'See Report', 'Xem báo cáo')}
@@ -3145,7 +3145,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             <button
                               type="button"
                               onClick={() => startEditReport(a)}
-                              className="px-2.5 py-1 rounded-md bg-[#FFD41D]/30 text-[#172154] text-xs font-semibold hover:bg-[#FFD41D] transition-colors flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1 rounded-md bg-sun/30 text-ink text-xs font-semibold hover:bg-sun transition-colors flex items-center gap-1 cursor-pointer"
                             >
                               <Pencil className="w-3 h-3" />
                               {biText(lang, 'Edit', 'Sửa')}
@@ -3153,7 +3153,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             <button
                               type="button"
                               onClick={() => handleDeleteDoc('assessments', a.id)}
-                              className="px-2.5 py-1 rounded-md bg-[#E61E64]/10 text-[#E61E64] text-xs font-semibold hover:bg-[#E61E64] hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1 rounded-md bg-lotus/10 text-lotus text-xs font-semibold hover:bg-lotus hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
                             >
                               <Trash2 className="w-3 h-3" />
                               {biText(lang, 'Delete', 'Xóa')}
@@ -3173,13 +3173,13 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               const rep = assessments.find((x) => x.id === viewingReportId);
               if (!rep) return null;
               return (
-                <div className="mt-4 p-5 rounded-xl bg-[#FDF9EE] border border-[#2D3E99]/20 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2D3E99]/10 pb-3">
+                <div className="mt-4 p-5 rounded-xl bg-paper border border-ink-soft/20 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-soft/10 pb-3">
                     <div>
-                      <div className="text-xs font-semibold text-[#E61E64]">
+                      <div className="text-xs font-semibold text-lotus">
                         {rep.className} · {rep.termLabel} · Teacher: {rep.teacherName}
                       </div>
-                      <h4 className="font-display text-lg font-bold text-[#2D3E99]">
+                      <h4 className="font-display text-lg font-bold text-ink-soft">
                         {rep.studentName} · {formatCefrLabel(rep.cefrLevel, rep.cefrModifier)}
                       </h4>
                     </div>
@@ -3187,7 +3187,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       <button
                         type="button"
                         onClick={() => void handlePrintAdminPdf(rep)}
-                        className="px-3 py-1.5 rounded-lg bg-[#56BEB8] text-[#172154] text-xs font-bold hover:bg-[#46aba5] flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg bg-lagoon-soft text-ink text-xs font-bold hover:bg-[#46aba5] flex items-center gap-1.5 cursor-pointer"
                       >
                         <Printer className="w-3.5 h-3.5" />
                         {biText(lang, 'Print / Download PDF', 'In / Tải PDF')}
@@ -3195,7 +3195,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       <button
                         type="button"
                         onClick={() => startEditReport(rep)}
-                        className="px-3 py-1.5 rounded-lg bg-[#2D3E99] text-white text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg bg-ink-soft text-white text-xs font-semibold flex items-center gap-1 cursor-pointer"
                       >
                         <Pencil className="w-3.5 h-3.5" />
                         {biText(lang, 'Edit Report', 'Sửa báo cáo')}
@@ -3203,7 +3203,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       <button
                         type="button"
                         onClick={() => setViewingReportId(null)}
-                        className="p-1.5 rounded-lg border border-[#2D3E99]/20 text-[#172154] cursor-pointer"
+                        className="p-1.5 rounded-lg border border-ink-soft/20 text-ink cursor-pointer"
                       >
                         <X className="w-4 h-4" />
                       </button>
@@ -3220,40 +3220,40 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       { k: 'Emotional', v: rep.emotionalScore },
                       { k: 'Mental', v: rep.mentalScore },
                     ].map((sc) => (
-                      <div key={sc.k} className="bg-white p-2.5 rounded-lg border border-[#2D3E99]/12">
-                        <div className="text-[#172154]/65">{sc.k}</div>
-                        <div className="font-mono-num text-base font-bold text-[#2D3E99]">{sc.v}/100</div>
+                      <div key={sc.k} className="bg-white p-2.5 rounded-lg border border-ink-soft/12">
+                        <div className="text-ink/65">{sc.k}</div>
+                        <div className="font-mono-num text-base font-bold text-ink-soft">{sc.v}/100</div>
                       </div>
                     ))}
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-5 rounded-2xl bg-white border-2 border-[#2D3E99]/15 space-y-2 report-narrative-card">
-                      <div className="font-display text-lg font-extrabold text-[#2D3E99] report-narrative-title">
+                    <div className="p-5 rounded-2xl bg-white border-2 border-ink-soft/15 space-y-2 report-narrative-card">
+                      <div className="font-display text-lg font-extrabold text-ink-soft report-narrative-title">
                         Teacher Narrative (EN / VI)
                       </div>
-                      <p className="text-base leading-relaxed font-medium text-[#172154] report-narrative-body">
+                      <p className="text-base leading-relaxed font-medium text-ink report-narrative-body">
                         {rep.teacherCommentEn}
                       </p>
-                      <p className="text-base leading-relaxed font-medium text-[#172154]/85 report-narrative-body">
+                      <p className="text-base leading-relaxed font-medium text-ink/85 report-narrative-body">
                         {rep.teacherCommentVi}
                       </p>
                     </div>
-                    <div className="p-5 rounded-2xl bg-white border-2 border-[#56BEB8]/45 space-y-2 report-narrative-card">
-                      <div className="font-display text-lg font-extrabold text-[#172154] report-narrative-title">
+                    <div className="p-5 rounded-2xl bg-white border-2 border-lagoon-soft/45 space-y-2 report-narrative-card">
+                      <div className="font-display text-lg font-extrabold text-ink report-narrative-title">
                         AI Holistic Insight & Activities
                       </div>
                       {rep.aiInsightEn && (
-                        <p className="text-base leading-relaxed font-medium text-[#172154] report-narrative-body">
+                        <p className="text-base leading-relaxed font-medium text-ink report-narrative-body">
                           {rep.aiInsightEn}
                         </p>
                       )}
                       {rep.aiInsightVi && (
-                        <p className="text-base leading-relaxed font-medium text-[#172154]/85 report-narrative-body">
+                        <p className="text-base leading-relaxed font-medium text-ink/85 report-narrative-body">
                           {rep.aiInsightVi}
                         </p>
                       )}
                       {(rep.activitiesCompleted || []).length > 0 && (
-                        <ul className="list-disc pl-4 text-sm text-[#172154]/80 pt-1">
+                        <ul className="list-disc pl-4 text-sm text-ink/80 pt-1">
                           {rep.activitiesCompleted.map((act, idx) => (
                             <li key={idx}>{act}</li>
                           ))}
@@ -3270,15 +3270,15 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               const rep = assessments.find((x) => x.id === editingReportId);
               if (!rep) return null;
               return (
-                <div className="mt-4 p-5 rounded-xl bg-white border-2 border-[#2D3E99]/30 space-y-4 no-print">
-                  <div className="flex items-center justify-between border-b border-[#2D3E99]/10 pb-3">
-                    <h4 className="font-display text-base font-bold text-[#2D3E99]">
+                <div className="mt-4 p-5 rounded-xl bg-white border-2 border-ink-soft/30 space-y-4 no-print">
+                  <div className="flex items-center justify-between border-b border-ink-soft/10 pb-3">
+                    <h4 className="font-display text-base font-bold text-ink-soft">
                       {biText(lang, `Edit Report: ${rep.studentName}`, `Chỉnh sửa Báo cáo: ${rep.studentName}`)}
                     </h4>
                     <button
                       type="button"
                       onClick={() => setEditingReportId(null)}
-                      className="text-xs font-semibold text-[#E61E64] flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-semibold text-lotus flex items-center gap-1 cursor-pointer"
                     >
                       <X className="w-4 h-4" />
                       {biText(lang, 'Cancel', 'Hủy')}
@@ -3290,12 +3290,12 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       value={editReportForm.termLabel}
                       onChange={(e) => setEditReportForm((p) => ({ ...p, termLabel: e.target.value }))}
                       placeholder="Term / Week"
-                      className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                      className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                     />
                     <select
                       value={editReportForm.cefrLevel}
                       onChange={(e) => setEditReportForm((p) => ({ ...p, cefrLevel: e.target.value as CefrLevel }))}
-                      className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white"
+                      className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
                     >
                       {CEFR_LEVELS.map((l) => (
                         <option key={l} value={l}>{l}</option>
@@ -3304,7 +3304,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     <select
                       value={editReportForm.cefrModifier}
                       onChange={(e) => setEditReportForm((p) => ({ ...p, cefrModifier: e.target.value as CefrModifier }))}
-                      className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white"
+                      className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
                     >
                       <option value="-">-</option>
                       <option value="standard">Standard</option>
@@ -3332,7 +3332,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                           max={100}
                           value={editReportForm[field]}
                           onChange={(e) => setEditReportForm((p) => ({ ...p, [field]: Number(e.target.value) }))}
-                          className="w-full px-2.5 py-1.5 rounded-lg border border-[#2D3E99]/20 font-mono-num"
+                          className="w-full px-2.5 py-1.5 rounded-lg border border-ink-soft/20 font-mono-num"
                         />
                       </div>
                     ))}
@@ -3343,28 +3343,28 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       value={editReportForm.teacherCommentEn}
                       onChange={(e) => setEditReportForm((p) => ({ ...p, teacherCommentEn: e.target.value }))}
                       placeholder="Teacher Comment (English)"
-                      className="w-full p-2.5 rounded-lg border border-[#2D3E99]/20 text-sm"
+                      className="w-full p-2.5 rounded-lg border border-ink-soft/20 text-sm"
                     />
                     <textarea
                       rows={2}
                       value={editReportForm.teacherCommentVi}
                       onChange={(e) => setEditReportForm((p) => ({ ...p, teacherCommentVi: e.target.value }))}
                       placeholder="Nhận xét Giáo viên (Tiếng Việt)"
-                      className="w-full p-2.5 rounded-lg border border-[#2D3E99]/20 text-sm"
+                      className="w-full p-2.5 rounded-lg border border-ink-soft/20 text-sm"
                     />
                     <textarea
                       rows={2}
                       value={editReportForm.aiInsightEn}
                       onChange={(e) => setEditReportForm((p) => ({ ...p, aiInsightEn: e.target.value }))}
                       placeholder="AI Insight (English)"
-                      className="w-full p-2.5 rounded-lg border border-[#2D3E99]/20 text-sm"
+                      className="w-full p-2.5 rounded-lg border border-ink-soft/20 text-sm"
                     />
                     <textarea
                       rows={2}
                       value={editReportForm.aiInsightVi}
                       onChange={(e) => setEditReportForm((p) => ({ ...p, aiInsightVi: e.target.value }))}
                       placeholder="AI Insight (Tiếng Việt)"
-                      className="w-full p-2.5 rounded-lg border border-[#2D3E99]/20 text-sm"
+                      className="w-full p-2.5 rounded-lg border border-ink-soft/20 text-sm"
                     />
                   </div>
                   <textarea
@@ -3372,13 +3372,13 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     value={editReportForm.activitiesText}
                     onChange={(e) => setEditReportForm((p) => ({ ...p, activitiesText: e.target.value }))}
                     placeholder="Completed Activities (one per line)"
-                    className="w-full p-2.5 rounded-lg border border-[#2D3E99]/20 text-xs"
+                    className="w-full p-2.5 rounded-lg border border-ink-soft/20 text-xs"
                   />
                   <div className="flex justify-end gap-2">
                     <button
                       type="button"
                       onClick={() => setEditingReportId(null)}
-                      className="px-4 py-2 rounded-lg border border-[#2D3E99]/20 text-xs font-semibold cursor-pointer"
+                      className="px-4 py-2 rounded-lg border border-ink-soft/20 text-xs font-semibold cursor-pointer"
                     >
                       {biText(lang, 'Cancel', 'Hủy')}
                     </button>
@@ -3386,7 +3386,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       type="button"
                       onClick={() => handleSaveEditReport(rep)}
                       disabled={busyAction === `edit_rep_${rep.id}`}
-                      className="px-4 py-2 rounded-lg bg-[#2D3E99] text-white text-xs font-semibold cursor-pointer"
+                      className="px-4 py-2 rounded-lg bg-ink-soft text-white text-xs font-semibold cursor-pointer"
                     >
                       {biText(lang, 'Save Report Changes', 'Lưu thay đổi Báo cáo')}
                     </button>
@@ -3435,8 +3435,8 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           )}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* 1. Add Student Profile (First) */}
-            <form onSubmit={handleAddStudent} className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-3">
-              <h3 className="font-display text-lg font-bold text-[#172154]">
+            <form onSubmit={handleAddStudent} className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-3">
+              <h3 className="font-display text-lg font-bold text-ink">
                 {lang === 'vi' ? 'Thêm Học viên' : 'Add Student Profile'}
               </h3>
               <ProfileCompletionBar
@@ -3465,7 +3465,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   value={studentName}
                   onChange={(e) => setStudentName(e.target.value)}
                   placeholder={lang === 'vi' ? 'Tên học viên' : 'Student Name'}
-                  className="col-span-2 px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                  className="col-span-2 px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                 />
                 <input
                   type="number"
@@ -3473,7 +3473,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   max={18}
                   value={studentAge}
                   onChange={(e) => setStudentAge(Number(e.target.value))}
-                  className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono-num"
+                  className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono-num"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -3483,14 +3483,14 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   value={parentName}
                   onChange={(e) => setParentName(e.target.value)}
                   placeholder={lang === 'vi' ? 'Tên phụ huynh' : 'Parent Full Name'}
-                  className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                  className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                 />
                 <input
                   type="tel"
                   value={parentPhone}
                   onChange={(e) => setParentPhone(e.target.value)}
                   placeholder={biText(lang, 'Phone (optional)', 'Số điện thoại (tùy chọn)')}
-                  className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                  className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -3500,21 +3500,21 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   value={parentEmail}
                   onChange={(e) => setParentEmail(e.target.value)}
                   placeholder="parent@email.com"
-                  className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                  className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                 />
                 <input
                   type="email"
                   value={studentEmail}
                   onChange={(e) => setStudentEmail(e.target.value)}
                   placeholder="student@email.com"
-                  className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                  className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                 />
               </div>
               <div className="grid grid-cols-3 gap-2">
                 <select
                   value={studentGender}
                   onChange={(e) => setStudentGender(e.target.value as 'girl' | 'boy')}
-                  className="px-2.5 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white"
+                  className="px-2.5 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
                 >
                   <option value="girl">Girl</option>
                   <option value="boy">Boy</option>
@@ -3522,7 +3522,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 <select
                   value={studentCefr}
                   onChange={(e) => setStudentCefr(e.target.value as CefrLevel)}
-                  className="px-2.5 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white"
+                  className="px-2.5 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
                 >
                   {CEFR_LEVELS.map((lvl) => (
                     <option key={lvl} value={lvl}>
@@ -3533,7 +3533,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 <select
                   value={studentMod}
                   onChange={(e) => setStudentMod(e.target.value as CefrModifier)}
-                  className="px-2.5 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white"
+                  className="px-2.5 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
                 >
                   <option value="-">-</option>
                   <option value="standard">Standard</option>
@@ -3543,15 +3543,15 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               <button
                 type="submit"
                 disabled={busyAction === 'student'}
-                className="w-full py-2.5 px-4 rounded-lg bg-[#56BEB8] text-[#172154] text-sm font-semibold hover:bg-[#46aba5] cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-lg bg-lagoon-soft text-ink text-sm font-semibold hover:bg-[#46aba5] cursor-pointer"
               >
                 {lang === 'vi' ? 'Lưu học viên' : 'Save Student'}
               </button>
             </form>
 
             {/* 2. Add Teacher Profile (No pre-filled inputs; banking & payroll in Accounts & Banking) */}
-            <form onSubmit={handleAddTeacher} className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-3">
-              <h3 className="font-display text-lg font-bold text-[#E61E64]">
+            <form onSubmit={handleAddTeacher} className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-3">
+              <h3 className="font-display text-lg font-bold text-lotus">
                 {lang === 'vi' ? 'Thêm Giáo viên' : 'Add Teacher Profile'}
               </h3>
               <ProfileCompletionBar
@@ -3578,7 +3578,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 value={teacherName}
                 onChange={(e) => setTeacherName(e.target.value)}
                 placeholder={lang === 'vi' ? 'Tên giáo viên' : 'Teacher Full Name'}
-                className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
               />
               <input
                 type="email"
@@ -3586,14 +3586,14 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 value={teacherEmail}
                 onChange={(e) => setTeacherEmail(e.target.value)}
                 placeholder="teacher@lilab.edu"
-                className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
               />
               <input
                 type="tel"
                 value={teacherPhone}
                 onChange={(e) => setTeacherPhone(e.target.value)}
                 placeholder={biText(lang, 'Phone (optional)', 'Số điện thoại (tùy chọn)')}
-                className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
               />
               <div className="grid grid-cols-2 gap-2">
                 <input
@@ -3601,17 +3601,17 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   value={teacherSpecialty}
                   onChange={(e) => setTeacherSpecialty(e.target.value)}
                   placeholder={biText(lang, 'Specialty (e.g. Cambridge Starters)', 'Chuyên môn')}
-                  className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                  className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                 />
                 <input
                   type="text"
                   value={teacherCert}
                   onChange={(e) => setTeacherCert(e.target.value)}
                   placeholder={biText(lang, 'CEFR Cert (e.g. CELTA · C2)', 'Chứng chỉ CEFR')}
-                  className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                  className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                 />
               </div>
-              <p className="text-[11px] text-[#172154]/60 bg-[#FAF5FF] border border-[#6B21A8]/15 rounded-lg px-3 py-2">
+              <p className="text-[11px] text-ink/60 bg-mist border border-ink/15 rounded-lg px-3 py-2">
                 {biText(
                   lang,
                   'Bank account details, payroll rates, and Teacher Payroll QR codes are configured in Accounts & Banking → Payables & Payroll.',
@@ -3621,15 +3621,15 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               <button
                 type="submit"
                 disabled={busyAction === 'teacher'}
-                className="w-full py-2.5 px-4 rounded-lg bg-[#E61E64] text-white text-sm font-semibold hover:bg-[#c51754] cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-lg bg-lotus text-white text-sm font-semibold hover:bg-[#c51754] cursor-pointer"
               >
                 {lang === 'vi' ? 'Lưu giáo viên' : 'Save Teacher'}
               </button>
             </form>
 
             {/* 3. Invite / Provision Account */}
-            <form onSubmit={handleCreateInvite} className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-4">
-              <div className="flex items-center gap-2 text-[#2D3E99]">
+            <form onSubmit={handleCreateInvite} className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-4">
+              <div className="flex items-center gap-2 text-ink-soft">
                 <UserPlus className="w-5 h-5" />
                 <h3 className="font-display text-lg font-bold">
                   {lang === 'vi' ? 'Cấp quyền & Mời tài khoản' : 'Add User / Role Invite'}
@@ -3641,7 +3641,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 value={inviteName}
                 onChange={(e) => setInviteName(e.target.value)}
                 placeholder={lang === 'vi' ? 'Họ và tên' : 'Full Name'}
-                className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
               />
               <input
                 type="email"
@@ -3649,19 +3649,19 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 value={inviteEmail}
                 onChange={(e) => setInviteEmail(e.target.value)}
                 placeholder="email@domain.com"
-                className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
               />
               <input
                 type="text"
                 value={invitePhone}
                 onChange={(e) => setInvitePhone(e.target.value)}
                 placeholder={lang === 'vi' ? 'Số điện thoại (tùy chọn)' : 'Phone (optional)'}
-                className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
               />
               <select
                 value={inviteRole}
                 onChange={(e) => setInviteRole(e.target.value as typeof inviteRole)}
-                className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white"
+                className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
               >
                 {isSuperAdmin && <option value="admin">Admin (Academy Manager)</option>}
                 <option value="teacher">Teacher</option>
@@ -3671,7 +3671,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               <button
                 type="submit"
                 disabled={busyAction === 'invite'}
-                className="w-full py-2.5 px-4 rounded-lg bg-[#2D3E99] text-white text-sm font-semibold hover:bg-[#23317a] cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-lg bg-ink-soft text-white text-sm font-semibold hover:bg-[#23317a] cursor-pointer"
               >
                 {lang === 'vi' ? 'Tạo lời mời' : 'Provision User'}
               </button>
@@ -3681,11 +3681,11 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           {/* Directories with Edit Button on EVERY Teacher, Student & Parent, Invite, and Registered User */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Teachers Directory */}
-            <div className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-3">
-              <h3 className="font-display text-base font-bold text-[#2D3E99]">
+            <div className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-3">
+              <h3 className="font-display text-base font-bold text-ink-soft">
                 {biText(lang, 'Teachers', 'Danh sách Giáo viên')} ({teachers.length})
               </h3>
-              <div className="divide-y divide-[#2D3E99]/10">
+              <div className="divide-y divide-ink-soft/10">
                 {teachers.map((tc) => (
                   <div key={tc.id} className="py-3 space-y-2 text-sm">
                     <div className="flex items-center justify-between gap-3">
@@ -3693,7 +3693,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                         <ProfileAvatar src={tc.photoUrl} name={tc.fullName} size="md" />
                         <div className="min-w-0">
                           <div className="font-semibold truncate">{tc.fullName}</div>
-                          <div className="text-xs text-[#172154]/65 truncate">
+                          <div className="text-xs text-ink/65 truncate">
                             {tc.teacherEmail}
                             {tc.phone ? ` · ${tc.phone}` : ''}
                             {tc.cefrCertification ? ` · ${tc.cefrCertification}` : ''}
@@ -3705,7 +3705,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                         <button
                           type="button"
                           onClick={() => (editingTeacherId === tc.id ? setEditingTeacherId(null) : startEditTeacher(tc))}
-                          className="px-2.5 py-1 text-xs font-semibold text-[#2D3E99] bg-[#2D3E99]/10 hover:bg-[#2D3E99] hover:text-white rounded-lg flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1 text-xs font-semibold text-ink-soft bg-ink-soft/10 hover:bg-ink-soft hover:text-white rounded-lg flex items-center gap-1 cursor-pointer"
                         >
                           <Pencil className="w-3 h-3" />
                           {biText(lang, 'Edit', 'Sửa')}
@@ -3713,7 +3713,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                         <button
                           type="button"
                           onClick={() => handleDeleteDoc('teachers', tc.id)}
-                          className="p-1.5 text-[#E61E64] hover:bg-[#E61E64]/10 rounded-lg cursor-pointer"
+                          className="p-1.5 text-lotus hover:bg-lotus/10 rounded-lg cursor-pointer"
                           aria-label={`Delete ${tc.fullName}`}
                         >
                           <Trash2 className="w-4 h-4" />
@@ -3721,7 +3721,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       </div>
                     </div>
                     {editingTeacherId === tc.id && (
-                      <div className="p-3 rounded-lg bg-[#FDF9EE] border border-[#2D3E99]/15 space-y-2.5 text-xs">
+                      <div className="p-3 rounded-lg bg-paper border border-ink-soft/15 space-y-2.5 text-xs">
                         <ProfileCompletionBar
                           lang={lang}
                           fields={[
@@ -3747,61 +3747,61 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             value={editTeacherForm.fullName}
                             onChange={(e) => setEditTeacherForm((p) => ({ ...p, fullName: e.target.value }))}
                             placeholder="Full Name"
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           />
                           <input
                             type="email"
                             value={editTeacherForm.teacherEmail}
                             onChange={(e) => setEditTeacherForm((p) => ({ ...p, teacherEmail: e.target.value }))}
                             placeholder="Email"
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           />
                           <input
                             type="text"
                             value={editTeacherForm.phone}
                             onChange={(e) => setEditTeacherForm((p) => ({ ...p, phone: e.target.value }))}
                             placeholder="Phone"
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           />
                           <input
                             type="text"
                             value={editTeacherForm.specialty}
                             onChange={(e) => setEditTeacherForm((p) => ({ ...p, specialty: e.target.value }))}
                             placeholder="Specialty"
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           />
                           <input
                             type="text"
                             value={editTeacherForm.cefrCertification}
                             onChange={(e) => setEditTeacherForm((p) => ({ ...p, cefrCertification: e.target.value }))}
                             placeholder="CEFR Cert"
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           />
                           <input
                             type="number"
                             value={editTeacherForm.hourlyRateVnd}
                             onChange={(e) => setEditTeacherForm((p) => ({ ...p, hourlyRateVnd: Number(e.target.value) }))}
                             placeholder="Hourly VND"
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white font-mono-num"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white font-mono-num"
                           />
                           <input
                             type="number"
                             value={editTeacherForm.monthlyBaseVnd}
                             onChange={(e) => setEditTeacherForm((p) => ({ ...p, monthlyBaseVnd: Number(e.target.value) }))}
                             placeholder="Monthly Base VND"
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white font-mono-num"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white font-mono-num"
                           />
                           <input
                             type="text"
                             value={editTeacherForm.bankName}
                             onChange={(e) => setEditTeacherForm((p) => ({ ...p, bankName: e.target.value }))}
                             placeholder="Bank Name"
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           />
                           <select
                             value={editTeacherForm.payStatus}
                             onChange={(e) => setEditTeacherForm((p) => ({ ...p, payStatus: e.target.value as TeacherProfile['payStatus'] }))}
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           >
                             <option value="active">Pay: active</option>
                             <option value="pending_payout">Pay: pending_payout</option>
@@ -3810,7 +3810,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                           <select
                             value={editTeacherForm.status}
                             onChange={(e) => setEditTeacherForm((p) => ({ ...p, status: e.target.value as TeacherProfile['status'] }))}
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           >
                             <option value="active">Status: active</option>
                             <option value="inactive">Status: inactive</option>
@@ -3820,7 +3820,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                           <button
                             type="button"
                             onClick={() => setEditingTeacherId(null)}
-                            className="px-3 py-1 rounded border border-[#2D3E99]/20 bg-white font-semibold cursor-pointer"
+                            className="px-3 py-1 rounded border border-ink-soft/20 bg-white font-semibold cursor-pointer"
                           >
                             {biText(lang, 'Cancel', 'Hủy')}
                           </button>
@@ -3828,7 +3828,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             type="button"
                             onClick={() => handleSaveEditTeacher(tc)}
                             disabled={busyAction === `edit_tc_${tc.id}`}
-                            className="px-3 py-1 rounded bg-[#2D3E99] text-white font-semibold cursor-pointer"
+                            className="px-3 py-1 rounded bg-ink-soft text-white font-semibold cursor-pointer"
                           >
                             {biText(lang, 'Save Teacher', 'Lưu GV')}
                           </button>
@@ -3859,9 +3859,9 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 : allKnownDir;
 
               return (
-            <div className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-3">
+            <div className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-display text-base font-bold text-[#2D3E99]">
+                <h3 className="font-display text-base font-bold text-ink-soft">
                   {biText(lang, 'Students & Parent Contacts', 'Danh sách Học viên & Phụ huynh')} (
                   {qDir ? `${visibleDirectoryStudents.length}/${allKnownDir.length}` : allKnownDir.length})
                 </h3>
@@ -3872,15 +3872,15 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       setStudentSearch('');
                       setSearchResultsOpen(false);
                     }}
-                    className="text-xs font-semibold text-[#E61E64] hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-lotus hover:underline cursor-pointer"
                   >
                     {biText(lang, 'Clear search filter', 'Bỏ lọc')}
                   </button>
                 )}
               </div>
-              <div className="divide-y divide-[#2D3E99]/10">
+              <div className="divide-y divide-ink-soft/10">
                 {visibleDirectoryStudents.length === 0 ? (
-                  <p className="text-xs text-[#172154]/60 py-4">
+                  <p className="text-xs text-ink/60 py-4">
                     {biText(
                       lang,
                       'No students match your current search.',
@@ -3901,12 +3901,12 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                         <div className="min-w-0">
                           <div className="font-semibold truncate">
                             {st.fullName} ({st.age}y) ·{' '}
-                            <span className="font-mono-num text-[#E61E64]">
+                            <span className="font-mono-num text-lotus">
                               {formatCefrLabel(st.cefrLevel, st.cefrModifier)}
                             </span>
                           </div>
-                          <div className="text-xs text-[#172154]/65 truncate">
-                            <span className="font-mono-num text-[#2D3E99]">ID: {st.id}</span> · Parent: {st.parentName} ({st.parentEmail}{st.parentPhone ? ` · ${st.parentPhone}` : ''})
+                          <div className="text-xs text-ink/65 truncate">
+                            <span className="font-mono-num text-ink-soft">ID: {st.id}</span> · Parent: {st.parentName} ({st.parentEmail}{st.parentPhone ? ` · ${st.parentPhone}` : ''})
                           </div>
                         </div>
                       </div>
@@ -3914,7 +3914,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                         <button
                           type="button"
                           onClick={() => (editingStudentId === st.id ? setEditingStudentId(null) : startEditStudent(st))}
-                          className="px-2.5 py-1 text-xs font-semibold text-[#2D3E99] bg-[#2D3E99]/10 hover:bg-[#2D3E99] hover:text-white rounded-lg flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1 text-xs font-semibold text-ink-soft bg-ink-soft/10 hover:bg-ink-soft hover:text-white rounded-lg flex items-center gap-1 cursor-pointer"
                         >
                           <Pencil className="w-3 h-3" />
                           {biText(lang, 'Edit', 'Sửa')}
@@ -3922,7 +3922,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                         <button
                           type="button"
                           onClick={() => handleDeleteDoc('students', st.id)}
-                          className="p-1.5 text-[#E61E64] hover:bg-[#E61E64]/10 rounded-lg cursor-pointer"
+                          className="p-1.5 text-lotus hover:bg-lotus/10 rounded-lg cursor-pointer"
                           aria-label={`Delete ${st.fullName}`}
                         >
                           <Trash2 className="w-4 h-4" />
@@ -3930,7 +3930,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       </div>
                     </div>
                     {editingStudentId === st.id && (
-                      <div className="p-3 rounded-lg bg-[#FDF9EE] border border-[#2D3E99]/15 space-y-2.5 text-xs">
+                      <div className="p-3 rounded-lg bg-paper border border-ink-soft/15 space-y-2.5 text-xs">
                         <ProfileCompletionBar
                           lang={lang}
                           fields={[
@@ -3956,7 +3956,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             value={editStudentForm.fullName}
                             onChange={(e) => setEditStudentForm((p) => ({ ...p, fullName: e.target.value }))}
                             placeholder="Student Name"
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           />
                           <input
                             type="number"
@@ -3965,12 +3965,12 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             value={editStudentForm.age}
                             onChange={(e) => setEditStudentForm((p) => ({ ...p, age: Number(e.target.value) }))}
                             placeholder="Age"
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white font-mono-num"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white font-mono-num"
                           />
                           <select
                             value={editStudentForm.gender}
                             onChange={(e) => setEditStudentForm((p) => ({ ...p, gender: e.target.value as 'girl' | 'boy' }))}
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           >
                             <option value="girl">Girl</option>
                             <option value="boy">Boy</option>
@@ -3980,33 +3980,33 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             value={editStudentForm.studentEmail}
                             onChange={(e) => setEditStudentForm((p) => ({ ...p, studentEmail: e.target.value }))}
                             placeholder="Student Email (optional)"
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           />
                           <input
                             type="text"
                             value={editStudentForm.parentName}
                             onChange={(e) => setEditStudentForm((p) => ({ ...p, parentName: e.target.value }))}
                             placeholder="Parent Name"
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           />
                           <input
                             type="email"
                             value={editStudentForm.parentEmail}
                             onChange={(e) => setEditStudentForm((p) => ({ ...p, parentEmail: e.target.value }))}
                             placeholder="Parent Email"
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           />
                           <input
                             type="text"
                             value={editStudentForm.parentPhone}
                             onChange={(e) => setEditStudentForm((p) => ({ ...p, parentPhone: e.target.value }))}
                             placeholder="Parent Phone"
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           />
                           <select
                             value={editStudentForm.cefrLevel}
                             onChange={(e) => setEditStudentForm((p) => ({ ...p, cefrLevel: e.target.value as CefrLevel }))}
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           >
                             {CEFR_LEVELS.map((l) => (
                               <option key={l} value={l}>{l}</option>
@@ -4015,7 +4015,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                           <select
                             value={editStudentForm.cefrModifier}
                             onChange={(e) => setEditStudentForm((p) => ({ ...p, cefrModifier: e.target.value as CefrModifier }))}
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           >
                             <option value="-">-</option>
                             <option value="standard">Standard</option>
@@ -4026,7 +4026,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                           <button
                             type="button"
                             onClick={() => setEditingStudentId(null)}
-                            className="px-3 py-1 rounded border border-[#2D3E99]/20 bg-white font-semibold cursor-pointer"
+                            className="px-3 py-1 rounded border border-ink-soft/20 bg-white font-semibold cursor-pointer"
                           >
                             {biText(lang, 'Cancel', 'Hủy')}
                           </button>
@@ -4034,7 +4034,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             type="button"
                             onClick={() => handleSaveEditStudent(st)}
                             disabled={busyAction === `edit_st_${st.id}`}
-                            className="px-3 py-1 rounded bg-[#56BEB8] text-[#172154] font-semibold cursor-pointer"
+                            className="px-3 py-1 rounded bg-lagoon-soft text-ink font-semibold cursor-pointer"
                           >
                             {biText(lang, 'Save Student & Parent', 'Lưu Học viên')}
                           </button>
@@ -4051,23 +4051,23 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
 
           {/* Pending Invites & Registered Accounts (Super Admin) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-3">
-              <h3 className="font-display text-base font-bold text-[#2D3E99]">
+            <div className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-3">
+              <h3 className="font-display text-base font-bold text-ink-soft">
                 {biText(lang, 'Provisioned Invites', 'Lời mời tài khoản')} ({invites.length})
               </h3>
-              <div className="divide-y divide-[#2D3E99]/10 text-sm">
+              <div className="divide-y divide-ink-soft/10 text-sm">
                 {invites.map((inv) => (
                   <div key={inv.id} className="py-2.5 space-y-2">
                     <div className="flex items-center justify-between gap-3">
                       <div>
                         <div className="font-semibold">{inv.displayName} · {inv.role}</div>
-                        <div className="text-xs text-[#172154]/65">{inv.email} · {inv.status}</div>
+                        <div className="text-xs text-ink/65">{inv.email} · {inv.status}</div>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() => (editingInviteId === inv.id ? setEditingInviteId(null) : startEditInvite(inv))}
-                          className="px-2.5 py-1 text-xs font-semibold text-[#2D3E99] bg-[#2D3E99]/10 hover:bg-[#2D3E99] hover:text-white rounded-lg flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1 text-xs font-semibold text-ink-soft bg-ink-soft/10 hover:bg-ink-soft hover:text-white rounded-lg flex items-center gap-1 cursor-pointer"
                         >
                           <Pencil className="w-3 h-3" />
                           {biText(lang, 'Edit', 'Sửa')}
@@ -4075,40 +4075,40 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                         <button
                           type="button"
                           onClick={() => handleDeleteDoc('user_invites', inv.id)}
-                          className="p-1.5 text-[#E61E64] hover:bg-[#E61E64]/10 rounded-lg cursor-pointer"
+                          className="p-1.5 text-lotus hover:bg-lotus/10 rounded-lg cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
                     </div>
                     {editingInviteId === inv.id && (
-                      <div className="p-3 rounded-lg bg-[#FDF9EE] border border-[#2D3E99]/15 space-y-2 text-xs">
+                      <div className="p-3 rounded-lg bg-paper border border-ink-soft/15 space-y-2 text-xs">
                         <div className="grid grid-cols-2 gap-2">
                           <input
                             type="text"
                             value={editInviteForm.displayName}
                             onChange={(e) => setEditInviteForm((p) => ({ ...p, displayName: e.target.value }))}
                             placeholder="Display Name"
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           />
                           <input
                             type="email"
                             value={editInviteForm.email}
                             onChange={(e) => setEditInviteForm((p) => ({ ...p, email: e.target.value }))}
                             placeholder="Email"
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           />
                           <input
                             type="text"
                             value={editInviteForm.phone}
                             onChange={(e) => setEditInviteForm((p) => ({ ...p, phone: e.target.value }))}
                             placeholder="Phone"
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           />
                           <select
                             value={editInviteForm.role}
                             onChange={(e) => setEditInviteForm((p) => ({ ...p, role: e.target.value as UserInvite['role'] }))}
-                            className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           >
                             {isSuperAdmin && <option value="admin">admin</option>}
                             <option value="teacher">teacher</option>
@@ -4120,7 +4120,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                           <button
                             type="button"
                             onClick={() => setEditingInviteId(null)}
-                            className="px-3 py-1 rounded border border-[#2D3E99]/20 bg-white font-semibold cursor-pointer"
+                            className="px-3 py-1 rounded border border-ink-soft/20 bg-white font-semibold cursor-pointer"
                           >
                             {biText(lang, 'Cancel', 'Hủy')}
                           </button>
@@ -4128,7 +4128,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             type="button"
                             onClick={() => handleSaveEditInvite(inv)}
                             disabled={busyAction === `edit_inv_${inv.id}`}
-                            className="px-3 py-1 rounded bg-[#2D3E99] text-white font-semibold cursor-pointer"
+                            className="px-3 py-1 rounded bg-ink-soft text-white font-semibold cursor-pointer"
                           >
                             {biText(lang, 'Save Invite', 'Lưu lời mời')}
                           </button>
@@ -4141,11 +4141,11 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
             </div>
 
             {isSuperAdmin && (
-              <div className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-3">
-                <h3 className="font-display text-base font-bold text-[#2D3E99]">
+              <div className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-3">
+                <h3 className="font-display text-base font-bold text-ink-soft">
                   {biText(lang, 'Registered Accounts (Super Admin)', 'Tài khoản đã đăng nhập (Super Admin)')} ({users.length})
                 </h3>
-                <div className="divide-y divide-[#2D3E99]/10 text-sm">
+                <div className="divide-y divide-ink-soft/10 text-sm">
                   {users.map((u) => (
                     <div key={u.uid} className="py-2.5 space-y-2">
                       <div className="flex items-center justify-between gap-3">
@@ -4153,9 +4153,9 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                           <ProfileAvatar src={u.photoUrl} name={u.displayName || u.email} size="sm" />
                           <div className="min-w-0">
                             <div className="font-semibold truncate">
-                              {u.displayName} · <span className="text-[#E61E64]">{u.role}</span> · <span className="text-xs text-[#56BEB8]">{u.preferredLang?.toUpperCase()}</span>
+                              {u.displayName} · <span className="text-lotus">{u.role}</span> · <span className="text-xs text-lagoon-soft">{u.preferredLang?.toUpperCase()}</span>
                             </div>
-                            <div className="text-xs text-[#172154]/65 truncate">
+                            <div className="text-xs text-ink/65 truncate">
                               {u.email} {u.phone ? `· ${u.phone}` : ''} · {u.status}
                             </div>
                           </div>
@@ -4164,7 +4164,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                           <button
                             type="button"
                             onClick={() => (editingUserUid === u.uid ? setEditingUserUid(null) : startEditUser(u))}
-                            className="px-2.5 py-1 text-xs font-semibold text-[#2D3E99] bg-[#2D3E99]/10 hover:bg-[#2D3E99] hover:text-white rounded-lg flex items-center gap-1 cursor-pointer"
+                            className="px-2.5 py-1 text-xs font-semibold text-ink-soft bg-ink-soft/10 hover:bg-ink-soft hover:text-white rounded-lg flex items-center gap-1 cursor-pointer"
                           >
                             <Pencil className="w-3 h-3" />
                             {biText(lang, 'Edit', 'Sửa')}
@@ -4175,7 +4175,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleUnlinkAdminAccount(u)}
-                                  className="px-2 py-1 text-xs font-semibold text-[#2D3E99] bg-[#2D3E99]/10 hover:bg-[#2D3E99]/20 rounded-lg flex items-center gap-1 cursor-pointer"
+                                  className="px-2 py-1 text-xs font-semibold text-ink-soft bg-ink-soft/10 hover:bg-ink-soft/20 rounded-lg flex items-center gap-1 cursor-pointer"
                                 >
                                   <Unlink className="w-3.5 h-3.5" />
                                   Unlink
@@ -4184,7 +4184,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleDeleteDoc('users', u.uid)}
-                                className="p-1.5 text-[#E61E64] hover:bg-[#E61E64]/10 rounded-lg cursor-pointer"
+                                className="p-1.5 text-lotus hover:bg-lotus/10 rounded-lg cursor-pointer"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
@@ -4193,7 +4193,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                         </div>
                       </div>
                       {editingUserUid === u.uid && (
-                        <div className="p-3 rounded-lg bg-[#FDF9EE] border border-[#2D3E99]/15 space-y-2.5 text-xs">
+                        <div className="p-3 rounded-lg bg-paper border border-ink-soft/15 space-y-2.5 text-xs">
                           <ProfileCompletionBar
                             lang={lang}
                             fields={[
@@ -4216,20 +4216,20 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                               value={editUserForm.displayName}
                               onChange={(e) => setEditUserForm((p) => ({ ...p, displayName: e.target.value }))}
                               placeholder="Display Name"
-                              className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                              className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                             />
                             <input
                               type="text"
                               value={editUserForm.phone}
                               onChange={(e) => setEditUserForm((p) => ({ ...p, phone: e.target.value }))}
                               placeholder="Phone"
-                              className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                              className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                             />
                             <select
                               value={isSuperAdminEmail(u.email) ? 'super_admin' : editUserForm.role}
                               disabled={isSuperAdminEmail(u.email)}
                               onChange={(e) => setEditUserForm((p) => ({ ...p, role: e.target.value as UserProfile['role'] }))}
-                              className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white disabled:opacity-60"
+                              className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white disabled:opacity-60"
                             >
                               {isSuperAdminEmail(u.email) && <option value="super_admin">super_admin</option>}
                               <option value="admin">admin</option>
@@ -4240,7 +4240,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             <select
                               value={editUserForm.preferredLang}
                               onChange={(e) => setEditUserForm((p) => ({ ...p, preferredLang: e.target.value as LangCode }))}
-                              className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                              className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                             >
                               <option value="vi">Tiếng Việt (VI)</option>
                               <option value="en">English (EN)</option>
@@ -4249,7 +4249,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             <select
                               value={editUserForm.status}
                               onChange={(e) => setEditUserForm((p) => ({ ...p, status: e.target.value as UserProfile['status'] }))}
-                              className="px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                              className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                             >
                               <option value="active">active</option>
                               <option value="inactive">inactive</option>
@@ -4259,7 +4259,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             <button
                               type="button"
                               onClick={() => setEditingUserUid(null)}
-                              className="px-3 py-1 rounded border border-[#2D3E99]/20 bg-white font-semibold cursor-pointer"
+                              className="px-3 py-1 rounded border border-ink-soft/20 bg-white font-semibold cursor-pointer"
                             >
                               {biText(lang, 'Cancel', 'Hủy')}
                             </button>
@@ -4267,7 +4267,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                               type="button"
                               onClick={() => handleSaveEditUser(u)}
                               disabled={busyAction === `edit_usr_${u.uid}`}
-                              className="px-3 py-1 rounded bg-[#2D3E99] text-white font-semibold cursor-pointer"
+                              className="px-3 py-1 rounded bg-ink-soft text-white font-semibold cursor-pointer"
                             >
                               {biText(lang, 'Save Account', 'Lưu Tài khoản')}
                             </button>
@@ -4298,21 +4298,21 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
       {activeTab === 'classes' && (
         <div className="space-y-6">
           {/* Unified Section Switcher */}
-          <div className="bg-white border border-[#172154]/10 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 no-print">
+          <div className="bg-white border border-ink/10 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 no-print">
             <div>
-              <h2 className="font-display text-base font-bold text-[#172154]">
+              <h2 className="font-display text-base font-bold text-ink">
                 {biText(
                   lang,
                   'Classes, Timetables & Academy Event Calendar',
                   'Quản lý Lớp học, Thời khóa biểu & Lịch Sự kiện Học viện'
                 )}
               </h2>
-              <p className="text-xs text-[#525E80] font-mono-num mt-0.5">
+              <p className="text-xs text-muted font-mono-num mt-0.5">
                 {classes.length} {biText(lang, 'classes', 'lớp')} · {schedules.length}{' '}
                 {biText(lang, 'weekly sessions', 'buổi học/tuần')}
               </p>
             </div>
-            <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#F2F4F8] border border-[#172154]/8">
+            <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-chalk border border-ink/8">
               {[
                 { id: 'all' as const, label: biText(lang, 'Combined View', 'Xem Tất cả') },
                 { id: 'calendar' as const, label: biText(lang, 'Event Calendar', 'Lịch Sự kiện') },
@@ -4325,7 +4325,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     scheduleSectionView === opt.id
                       ? 'bg-[#1E293B] text-white'
-                      : 'text-[#525E80] hover:text-[#172154]'
+                      : 'text-muted hover:text-ink'
                   }`}
                 >
                   {opt.label}
@@ -4352,29 +4352,29 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
             <div className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Quick Link to Programs & Courses Studio */}
-            <div className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 flex flex-col justify-between space-y-4">
+            <div className="bg-white border border-ink-soft/12 rounded-xl p-6 flex flex-col justify-between space-y-4">
               <div className="space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#2D3E99]/10 text-[#2D3E99] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-ink-soft/10 text-ink-soft flex items-center justify-center">
                   <GraduationCap className="w-5 h-5" />
                 </div>
-                <h3 className="font-display text-lg font-bold text-[#2D3E99]">
+                <h3 className="font-display text-lg font-bold text-ink-soft">
                   {biText(lang, 'LiLab Programs & Courses', 'Chương trình & Khóa học LiLab')}
                 </h3>
-                <p className="text-xs text-[#172154]/75 leading-relaxed">
+                <p className="text-xs text-ink/75 leading-relaxed">
                   {biText(
                     lang,
                     'Create and edit courses with tuition price, teacher assignment, enrollment date, class size, and automatic Promo Popup publishing.',
                     'Thêm và chỉnh sửa khóa học với học phí, giáo viên, ngày tuyển sinh, sĩ số và tự động đăng lên cửa sổ Popup & Cổng Phụ huynh.'
                   )}
                 </p>
-                <div className="p-3 rounded-lg bg-[#FDF9EE] border border-[#2D3E99]/12 text-xs space-y-1">
+                <div className="p-3 rounded-lg bg-paper border border-ink-soft/12 text-xs space-y-1">
                   <div className="flex justify-between">
-                    <span className="text-[#172154]/70">{biText(lang, 'Published Courses:', 'Khóa học đang mở:')}</span>
-                    <strong className="font-mono text-[#2D3E99]">{programs.filter((p) => p.isActive !== false).length}</strong>
+                    <span className="text-ink/70">{biText(lang, 'Published Courses:', 'Khóa học đang mở:')}</span>
+                    <strong className="font-mono text-ink-soft">{programs.filter((p) => p.isActive !== false).length}</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#172154]/70">{biText(lang, 'Featured in Popup:', 'Hiển thị trên Popup:')}</span>
-                    <strong className="font-mono text-[#E61E64]">{programs.filter((p) => p.isActive !== false && p.showInPromoPopup === true).length}</strong>
+                    <span className="text-ink/70">{biText(lang, 'Featured in Popup:', 'Hiển thị trên Popup:')}</span>
+                    <strong className="font-mono text-lotus">{programs.filter((p) => p.isActive !== false && p.showInPromoPopup === true).length}</strong>
                   </div>
                 </div>
               </div>
@@ -4382,7 +4382,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveTab('programs')}
-                  className="w-full py-2.5 px-4 rounded-lg bg-[#2D3E99] hover:bg-[#1f2c73] text-white text-sm font-semibold cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-lg bg-ink-soft hover:bg-ink text-white text-sm font-semibold cursor-pointer"
                 >
                   {biText(lang, 'Open Programs & Courses Tab', 'Mở mục Chương trình & Khóa học')}
                 </button>
@@ -4390,7 +4390,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenPromoPopup()}
-                    className="w-full py-2 px-4 rounded-lg bg-[#E61E64]/10 hover:bg-[#E61E64]/15 text-[#E61E64] text-xs font-bold cursor-pointer"
+                    className="w-full py-2 px-4 rounded-lg bg-lotus/10 hover:bg-lotus/15 text-lotus text-xs font-bold cursor-pointer"
                   >
                     {biText(lang, 'Preview Promo Popup Window', 'Xem trước Cửa sổ Popup')}
                   </button>
@@ -4399,8 +4399,8 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
             </div>
 
             {/* Class Creator */}
-            <form onSubmit={handleAddClass} className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-3">
-              <h3 className="font-display text-lg font-bold text-[#E61E64]">
+            <form onSubmit={handleAddClass} className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-3">
+              <h3 className="font-display text-lg font-bold text-lotus">
                 {lang === 'vi' ? 'Tạo Lớp học & Phân công GV' : 'Create Class & Assign Teacher'}
               </h3>
               <input
@@ -4409,12 +4409,12 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 value={className}
                 onChange={(e) => setClassName(e.target.value)}
                 placeholder="e.g. Be Whole Starters · Cohort A"
-                className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
               />
               <select
                 value={classProgramId}
                 onChange={(e) => setClassProgramId(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white"
+                className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
               >
                 <option value="">Select Program...</option>
                 {programs.map((p) => (
@@ -4426,7 +4426,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               <select
                 value={classTeacherId}
                 onChange={(e) => setClassTeacherId(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white"
+                className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
               >
                 <option value="">Assign Teacher...</option>
                 {teachers.map((tc) => (
@@ -4439,7 +4439,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 <select
                   value={classCefr}
                   onChange={(e) => setClassCefr(e.target.value as CefrLevel)}
-                  className="px-2.5 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white"
+                  className="px-2.5 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
                 >
                   {CEFR_LEVELS.map((l) => (
                     <option key={l} value={l}>{l}</option>
@@ -4448,7 +4448,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 <select
                   value={classMod}
                   onChange={(e) => setClassMod(e.target.value as CefrModifier)}
-                  className="px-2.5 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white"
+                  className="px-2.5 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
                 >
                   <option value="-">-</option>
                   <option value="standard">Standard</option>
@@ -4461,34 +4461,34 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   value={classRoom}
                   onChange={(e) => setClassRoom(e.target.value)}
                   placeholder="Room"
-                  className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                  className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                 />
                 <input
                   type="text"
                   value={classSchedText}
                   onChange={(e) => setClassSchedText(e.target.value)}
                   placeholder="Sat 09:00–10:30"
-                  className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                  className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                 />
               </div>
               <button
                 type="submit"
                 disabled={busyAction === 'class'}
-                className="w-full py-2.5 px-4 rounded-lg bg-[#E61E64] text-white text-sm font-semibold cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-lg bg-lotus text-white text-sm font-semibold cursor-pointer"
               >
                 {lang === 'vi' ? 'Tạo lớp học' : 'Create Class'}
               </button>
             </form>
 
             {/* Schedule Creator */}
-            <form onSubmit={handleAddSchedule} className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-3">
-              <h3 className="font-display text-lg font-bold text-[#172154]">
+            <form onSubmit={handleAddSchedule} className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-3">
+              <h3 className="font-display text-lg font-bold text-ink">
                 {lang === 'vi' ? 'Lên lịch Giảng dạy' : 'Schedule Class Session'}
               </h3>
               <select
                 value={schedClassId}
                 onChange={(e) => setSchedClassId(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white"
+                className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
               >
                 <option value="">Select Class...</option>
                 {classes.map((c) => (
@@ -4499,7 +4499,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 <select
                   value={schedDay}
                   onChange={(e) => setSchedDay(e.target.value as ClassSchedule['dayOfWeek'])}
-                  className="px-2 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white"
+                  className="px-2 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
                 >
                   {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((d) => (
                     <option key={d} value={d}>{d}</option>
@@ -4510,14 +4510,14 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   value={schedStart}
                   onChange={(e) => setSchedStart(e.target.value)}
                   placeholder="09:00"
-                  className="px-2.5 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono-num"
+                  className="px-2.5 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono-num"
                 />
                 <input
                   type="text"
                   value={schedEnd}
                   onChange={(e) => setSchedEnd(e.target.value)}
                   placeholder="10:30"
-                  className="px-2.5 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono-num"
+                  className="px-2.5 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono-num"
                 />
               </div>
               <input
@@ -4527,26 +4527,26 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 value={schedWeek}
                 onChange={(e) => setSchedWeek(Number(e.target.value))}
                 placeholder="Week Number"
-                className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono-num"
+                className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono-num"
               />
               <input
                 type="text"
                 value={schedTopicEn}
                 onChange={(e) => setSchedTopicEn(e.target.value)}
                 placeholder="Lesson Topic (English)"
-                className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
               />
               <input
                 type="text"
                 value={schedTopicVi}
                 onChange={(e) => setSchedTopicVi(e.target.value)}
                 placeholder="Chủ đề bài học (Tiếng Việt)"
-                className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
               />
               <button
                 type="submit"
                 disabled={busyAction === 'sched'}
-                className="w-full py-2.5 px-4 rounded-lg bg-[#56BEB8] text-[#172154] text-sm font-semibold cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-lg bg-lagoon-soft text-ink text-sm font-semibold cursor-pointer"
               >
                 {lang === 'vi' ? 'Thêm vào thời khóa biểu' : 'Add to Timetable'}
               </button>
@@ -4554,19 +4554,19 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           </div>
 
           {/* Class Assignment List */}
-          <div className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-4">
-            <h3 className="font-display text-lg font-bold text-[#2D3E99]">
+          <div className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-4">
+            <h3 className="font-display text-lg font-bold text-ink-soft">
               {lang === 'vi' ? 'Danh sách Lớp học & Xếp học viên' : 'Active Classes & Student Assignment'}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {classes.map((cls) => (
-                <div key={cls.id} className="p-4 rounded-xl border border-[#2D3E99]/12 bg-[#FDF9EE]/50 space-y-3">
+                <div key={cls.id} className="p-4 rounded-xl border border-ink-soft/12 bg-paper/50 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="font-bold text-[#2D3E99]">{cls.name}</div>
-                      <div className="text-xs text-[#172154]/70">
+                      <div className="font-bold text-ink-soft">{cls.name}</div>
+                      <div className="text-xs text-ink/70">
                         {cls.teacherName} · {cls.room} · {cls.scheduleText} ·{' '}
-                        <span className="font-mono-num text-[#E61E64]">
+                        <span className="font-mono-num text-lotus">
                           {formatCefrLabel(cls.cefrLevel, cls.cefrModifier)}
                         </span>
                       </div>
@@ -4574,7 +4574,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     <button
                       type="button"
                       onClick={() => handleDeleteDoc('classes', cls.id)}
-                      className="p-1.5 text-[#E61E64] hover:bg-[#E61E64]/10 rounded-lg cursor-pointer"
+                      className="p-1.5 text-lotus hover:bg-lotus/10 rounded-lg cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -4586,7 +4586,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                       onChange={(e) =>
                         setSelectedStudentForClass((prev) => ({ ...prev, [cls.id]: e.target.value }))
                       }
-                      className="flex-1 px-2.5 py-1.5 rounded-lg border border-[#2D3E99]/20 bg-white text-xs"
+                      className="flex-1 px-2.5 py-1.5 rounded-lg border border-ink-soft/20 bg-white text-xs"
                     >
                       <option value="">
                         {lang === 'vi' ? 'Chọn học viên xếp lớp...' : 'Select student to assign...'}
@@ -4600,13 +4600,13 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                     <button
                       type="button"
                       onClick={() => handleAssignStudentToClass(cls)}
-                      className="px-3 py-1.5 rounded-lg bg-[#2D3E99] text-white text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-ink-soft text-white text-xs font-semibold flex items-center gap-1 cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       Assign
                     </button>
                   </div>
-                  <div className="text-xs text-[#172154]/65 font-mono-num">
+                  <div className="text-xs text-ink/65 font-mono-num">
                     Enrolled: {cls.studentIds?.length || 0} / {cls.maxStudents}
                   </div>
                   {(cls.studentIds || []).length > 0 && (
@@ -4616,13 +4616,13 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                         return (
                           <div
                             key={sid}
-                            className="px-2.5 py-1 rounded-lg bg-white border border-[#2D3E99]/15 text-xs flex items-center gap-2"
+                            className="px-2.5 py-1 rounded-lg bg-white border border-ink-soft/15 text-xs flex items-center gap-2"
                           >
-                            <span className="font-medium text-[#172154]">{stu?.fullName || sid}</span>
+                            <span className="font-medium text-ink">{stu?.fullName || sid}</span>
                             <button
                               type="button"
                               onClick={() => handleUnlinkStudentFromClass(cls, sid)}
-                              className="text-[#E61E64] hover:underline flex items-center gap-0.5 font-semibold cursor-pointer"
+                              className="text-lotus hover:underline flex items-center gap-0.5 font-semibold cursor-pointer"
                               title="Unlink student from class"
                             >
                               <Unlink className="w-3 h-3" />
@@ -4639,25 +4639,25 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           </div>
 
           {/* Weekly Timetable */}
-          <div className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-4">
-            <h3 className="font-display text-lg font-bold text-[#2D3E99]">
+          <div className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-4">
+            <h3 className="font-display text-lg font-bold text-ink-soft">
               {lang === 'vi' ? 'Thời khóa biểu toàn Học viện' : 'Academy Timetable'} ({schedules.length})
             </h3>
-            <div className="divide-y divide-[#2D3E99]/10 text-sm">
+            <div className="divide-y divide-ink-soft/10 text-sm">
               {schedules.map((s) => (
                 <div key={s.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <div className="font-semibold text-[#172154]">
+                    <div className="font-semibold text-ink">
                       {s.dayOfWeek} · <span className="font-mono-num">{s.startTime}–{s.endTime}</span> · {s.className}
                     </div>
-                    <div className="text-xs text-[#172154]/70">
+                    <div className="text-xs text-ink/70">
                       Week {s.weekNumber}: {lang === 'vi' ? s.topicVi : s.topicEn} · Teacher: {s.teacherName} · {s.room}
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleDeleteDoc('schedules', s.id)}
-                    className="p-1.5 text-[#E61E64] hover:bg-[#E61E64]/10 rounded-lg cursor-pointer"
+                    className="p-1.5 text-lotus hover:bg-lotus/10 rounded-lg cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -4688,16 +4688,16 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <form onSubmit={handleGenerateGeminiNote} className="lg:col-span-5 bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-4">
-              <div className="flex items-center gap-2 text-[#2D3E99]">
-                <Upload className="w-5 h-5 text-[#E61E64]" />
+            <form onSubmit={handleGenerateGeminiNote} className="lg:col-span-5 bg-white border border-ink-soft/12 rounded-xl p-6 space-y-4">
+              <div className="flex items-center gap-2 text-ink-soft">
+                <Upload className="w-5 h-5 text-lotus" />
                 <h3 className="font-display text-lg font-bold">
                   {lang === 'vi'
                     ? 'Tổng hợp Giáo trình Chỉ đọc vào Thư viện Học liệu'
                     : 'Synthesize Read-Only Study Guide into Resource Library'}
                 </h3>
               </div>
-              <p className="text-xs text-[#172154]/70 leading-relaxed">
+              <p className="text-xs text-ink/70 leading-relaxed">
                 {lang === 'vi'
                   ? 'Tải lên PDF giáo trình, tệp văn bản hoặc dán nội dung bài học để tổng hợp thành học liệu chỉ đọc trong Thư viện Học liệu.'
                   : 'Upload a curriculum PDF, text document, or paste lesson content to synthesize a read-only study guide directly inside the Resource Library.'}
@@ -4707,7 +4707,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 value={noteTitle}
                 onChange={(e) => setNoteTitle(e.target.value)}
                 placeholder={lang === 'vi' ? 'Tiêu đề bài học (ví dụ: Week 02 Honesty)' : 'Lesson Title (e.g. Week 02: Honesty)'}
-                className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
               />
               <div className="grid grid-cols-3 gap-2">
                 <input
@@ -4716,24 +4716,24 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   max={52}
                   value={noteWeek}
                   onChange={(e) => setNoteWeek(Number(e.target.value))}
-                  className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono-num"
+                  className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono-num"
                 />
                 <input
                   type="text"
                   value={noteProgram}
                   onChange={(e) => setNoteProgram(e.target.value)}
-                  className="col-span-2 px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                  className="col-span-2 px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                 />
               </div>
 
-              <label className="block p-4 rounded-xl border border-dashed border-[#2D3E99]/30 bg-[#FDF9EE]/60 text-center cursor-pointer hover:bg-[#FDF9EE]">
+              <label className="block p-4 rounded-xl border border-dashed border-ink-soft/30 bg-paper/60 text-center cursor-pointer hover:bg-paper">
                 <input
                   type="file"
                   accept=".pdf,.txt,.md,.csv"
                   onChange={handleNoteFileChange}
                   className="hidden"
                 />
-                <span className="text-xs font-semibold text-[#2D3E99]">
+                <span className="text-xs font-semibold text-ink-soft">
                   {noteFileName ? `Selected: ${noteFileName}` : lang === 'vi' ? 'Chọn tệp PDF hoặc Text (.pdf, .txt, .md)' : 'Choose Curriculum PDF or Text (.pdf, .txt, .md)'}
                 </span>
               </label>
@@ -4743,13 +4743,13 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 value={noteRawText}
                 onChange={(e) => setNoteRawText(e.target.value)}
                 placeholder={lang === 'vi' ? 'Hoặc dán nội dung giáo trình tại đây...' : 'Or paste lesson text / notes here...'}
-                className="w-full p-3 rounded-lg border border-[#2D3E99]/20 text-sm"
+                className="w-full p-3 rounded-lg border border-ink-soft/20 text-sm"
               />
 
               <button
                 type="submit"
                 disabled={busyAction === 'gemini_note'}
-                className="w-full py-2.5 px-4 rounded-lg bg-[#2D3E99] text-white text-sm font-semibold hover:bg-[#22307a] cursor-pointer disabled:opacity-60"
+                className="w-full py-2.5 px-4 rounded-lg bg-ink-soft text-white text-sm font-semibold hover:bg-[#22307a] cursor-pointer disabled:opacity-60"
               >
                 {busyAction === 'gemini_note'
                   ? lang === 'vi'
@@ -4768,8 +4768,8 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               onCut={(e) => e.preventDefault()}
               onDragStart={(e) => e.preventDefault()}
             >
-              <div className="bg-[#FDF9EE] border border-[#2D3E99]/15 rounded-xl px-4 py-2.5 flex items-center gap-2 text-xs font-semibold text-[#2D3E99]">
-                <ShieldCheck className="w-4 h-4 text-[#E61E64] shrink-0" />
+              <div className="bg-paper border border-ink-soft/15 rounded-xl px-4 py-2.5 flex items-center gap-2 text-xs font-semibold text-ink-soft">
+                <ShieldCheck className="w-4 h-4 text-lotus shrink-0" />
                 <span>
                   {biText(
                     lang,
@@ -4780,39 +4780,39 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
               </div>
 
               {geminiNotes.map((note) => (
-                <div key={note.id} className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-3">
+                <div key={note.id} className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="text-xs font-semibold text-[#E61E64]">
+                      <div className="text-xs font-semibold text-lotus">
                         Week {note.weekNumber} · {note.programTitle}
                       </div>
-                      <h4 className="font-display text-lg font-bold text-[#2D3E99] mt-0.5">{note.title}</h4>
+                      <h4 className="font-display text-lg font-bold text-ink-soft mt-0.5">{note.title}</h4>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       <button
                         type="button"
                         onClick={() => setActiveReadOnlyNote(note)}
-                        className="px-3 py-1.5 rounded-lg bg-[#2D3E99] text-white text-xs font-semibold hover:bg-[#22307a] flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg bg-ink-soft text-white text-xs font-semibold hover:bg-[#22307a] flex items-center gap-1.5 cursor-pointer"
                       >
-                        <Lock className="w-3.5 h-3.5 text-[#FFD41D]" />
+                        <Lock className="w-3.5 h-3.5 text-sun" />
                         {biText(lang, 'Read-Only', 'Chỉ đọc')}
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDeleteDoc('gemini_notes', note.id)}
-                        className="p-1.5 text-[#E61E64] hover:bg-[#E61E64]/10 rounded-lg cursor-pointer"
+                        className="p-1.5 text-lotus hover:bg-lotus/10 rounded-lg cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
-                  <p className="text-sm text-[#172154]/85 leading-relaxed">
+                  <p className="text-sm text-ink/85 leading-relaxed">
                     {lang === 'vi' ? note.summaryVi : note.summaryEn}
                   </p>
-                  <div className="text-xs text-[#172154]/70 border-t border-[#2D3E99]/10 pt-3 space-y-1">
-                    <div><strong className="text-[#2D3E99]">Key English:</strong> {note.keyVocabulary?.join(', ')}</div>
-                    {note.phonicsFocus && <div><strong className="text-[#E61E64]">Phonics:</strong> {note.phonicsFocus}</div>}
-                    {note.grammarFocus && <div><strong className="text-[#56BEB8]">Grammar:</strong> {note.grammarFocus}</div>}
+                  <div className="text-xs text-ink/70 border-t border-ink-soft/10 pt-3 space-y-1">
+                    <div><strong className="text-ink-soft">Key English:</strong> {note.keyVocabulary?.join(', ')}</div>
+                    {note.phonicsFocus && <div><strong className="text-lotus">Phonics:</strong> {note.phonicsFocus}</div>}
+                    {note.grammarFocus && <div><strong className="text-lagoon-soft">Grammar:</strong> {note.grammarFocus}</div>}
                   </div>
                 </div>
               ))}

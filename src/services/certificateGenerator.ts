@@ -38,7 +38,7 @@ export const CERTIFICATE_THEMES: Record<CertificateThemeId, CertificateThemePale
     accent: '#E61E64',
     sealBg: '#2D3E99',
     sealRing: '#FFD41D',
-    ink: '#172154',
+    ink: '#1A2462',
     muted: '#475569',
   },
   rose_celebration: {
@@ -52,7 +52,7 @@ export const CERTIFICATE_THEMES: Record<CertificateThemeId, CertificateThemePale
     accent: '#F59E0B',
     sealBg: '#E61E64',
     sealRing: '#FFD41D',
-    ink: '#172154',
+    ink: '#1A2462',
     muted: '#475569',
   },
   heritage_teal: {

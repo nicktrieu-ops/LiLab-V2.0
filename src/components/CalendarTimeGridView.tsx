@@ -155,9 +155,9 @@ function blockStyleForType(type: AcademyEventType): {
     case 'cefr_assessment':
       return {
         bg: 'bg-rose-50/95 hover:bg-rose-100/95',
-        border: 'border-rose-300 border-l-[#E61E64]',
+        border: 'border-rose-300 border-l-lotus',
         text: 'text-rose-950',
-        accent: 'bg-[#E61E64]'
+        accent: 'bg-lotus'
       };
     case 'academy_milestone':
       return {
@@ -393,14 +393,14 @@ export const CalendarTimeGridView: React.FC<CalendarTimeGridViewProps> = ({
   );
 
   return (
-    <div className="rounded-2xl border border-[#2D3E99]/15 bg-white overflow-hidden">
+    <div className="rounded-2xl border border-ink-soft/15 bg-white overflow-hidden">
       {/* Sticky Column Headers */}
-      <div className="flex border-b border-[#2D3E99]/12 bg-[#FDF9EE]">
-        <div className="w-14 sm:w-16 shrink-0 border-r border-[#2D3E99]/10 flex items-center justify-center text-[10px] font-bold uppercase tracking-wider text-[#172154]/50">
+      <div className="flex border-b border-ink-soft/12 bg-paper">
+        <div className="w-14 sm:w-16 shrink-0 border-r border-ink-soft/10 flex items-center justify-center text-[10px] font-bold uppercase tracking-wider text-ink/50">
           {biText(lang, 'Time', 'Giờ')}
         </div>
         <div
-          className="flex-1 grid divide-x divide-[#2D3E99]/10"
+          className="flex-1 grid divide-x divide-ink-soft/10"
           style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}
         >
           {columns.map((col) => (
@@ -426,23 +426,23 @@ export const CalendarTimeGridView: React.FC<CalendarTimeGridViewProps> = ({
                     : 'hover:bg-white/60'
               }`}
             >
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#2D3E99] truncate">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-ink-soft truncate">
                 {col.title}
               </div>
               <div className="flex items-center justify-center gap-1 mt-0.5">
                 <span
                   className={`text-xs font-mono-num font-bold px-1.5 py-0.5 rounded-md ${
                     col.isToday
-                      ? 'bg-[#E61E64] text-white'
+                      ? 'bg-lotus text-white'
                       : col.isHighlighted
-                        ? 'bg-[#2D3E99] text-white'
-                        : 'text-[#172154]/75'
+                        ? 'bg-ink-soft text-white'
+                        : 'text-ink/75'
                   }`}
                 >
                   {col.subtitle}
                 </span>
                 {col.events.length > 0 && (
-                  <span className="text-[10px] font-mono-num font-bold text-[#6B21A8] bg-[#FAF5FF] border border-[#6B21A8]/20 px-1 rounded">
+                  <span className="text-[10px] font-mono-num font-bold text-ink bg-mist border border-ink/20 px-1 rounded">
                     {col.events.length}
                   </span>
                 )}
@@ -459,14 +459,14 @@ export const CalendarTimeGridView: React.FC<CalendarTimeGridViewProps> = ({
       >
         <div className="flex min-w-[640px]" style={{ height: `${TOTAL_GRID_HEIGHT}px` }}>
           {/* Time Axis Gutter */}
-          <div className="w-14 sm:w-16 shrink-0 border-r border-[#2D3E99]/12 bg-stone-50/60 relative">
+          <div className="w-14 sm:w-16 shrink-0 border-r border-ink-soft/12 bg-stone-50/60 relative">
             {hours.map((hr, idx) => (
               <div
                 key={hr}
                 className="absolute left-0 right-0 pr-2 text-right -translate-y-2"
                 style={{ top: `${idx * HOUR_HEIGHT}px` }}
               >
-                <span className="text-[10px] font-mono-num font-bold text-[#172154]/55">
+                <span className="text-[10px] font-mono-num font-bold text-ink/55">
                   {String(hr).padStart(2, '0')}:00
                 </span>
               </div>
@@ -475,7 +475,7 @@ export const CalendarTimeGridView: React.FC<CalendarTimeGridViewProps> = ({
 
           {/* Day / Room Drop Columns */}
           <div
-            className="flex-1 grid divide-x divide-[#2D3E99]/10 relative"
+            className="flex-1 grid divide-x divide-ink-soft/10 relative"
             style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}
           >
             {columns.map((col) => {
@@ -547,7 +547,7 @@ export const CalendarTimeGridView: React.FC<CalendarTimeGridViewProps> = ({
                   }}
                   className={`relative h-full transition-colors ${
                     activeGhost
-                      ? 'bg-[#FAF5FF]/70'
+                      ? 'bg-mist/70'
                       : col.isHighlighted
                         ? 'bg-indigo-50/15'
                         : 'bg-white'
@@ -570,13 +570,13 @@ export const CalendarTimeGridView: React.FC<CalendarTimeGridViewProps> = ({
                   {/* Live Drag-and-Drop Ghost Preview */}
                   {activeGhost && draggedEvent && (
                     <div
-                      className="absolute left-1 right-1 z-30 rounded-xl border-2 border-dashed border-[#6B21A8] bg-[#6B21A8]/15 px-2 py-1 pointer-events-none flex flex-col justify-between shadow-sm"
+                      className="absolute left-1 right-1 z-30 rounded-xl border-2 border-dashed border-ink bg-ink/15 px-2 py-1 pointer-events-none flex flex-col justify-between shadow-sm"
                       style={{
                         top: `${((activeGhost.startMin - GRID_START_HOUR * 60) / 60) * HOUR_HEIGHT}px`,
                         height: `${Math.max(28, ((activeGhost.endMin - activeGhost.startMin) / 60) * HOUR_HEIGHT)}px`
                       }}
                     >
-                      <div className="flex items-center justify-between gap-1 text-[10px] font-bold text-[#6B21A8]">
+                      <div className="flex items-center justify-between gap-1 text-[10px] font-bold text-ink">
                         <span className="font-mono-num">
                           {minutesToTimeStr(activeGhost.startMin)}–{minutesToTimeStr(activeGhost.endMin)}
                         </span>
@@ -584,7 +584,7 @@ export const CalendarTimeGridView: React.FC<CalendarTimeGridViewProps> = ({
                           {activeGhost.room || col.subtitle}
                         </span>
                       </div>
-                      <div className="text-[10px] font-semibold text-[#6B21A8] truncate">
+                      <div className="text-[10px] font-semibold text-ink truncate">
                         {lang === 'vi' ? draggedEvent.titleVi : draggedEvent.titleEn}
                       </div>
                     </div>
@@ -637,7 +637,7 @@ export const CalendarTimeGridView: React.FC<CalendarTimeGridViewProps> = ({
                         className={`group/ev absolute z-10 rounded-lg border border-l-[3px] px-1.5 py-1 overflow-hidden shadow-2xs transition-all flex flex-col justify-between ${st.bg} ${st.border} ${st.text} ${
                           canManageCalendar ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
                         } ${isBeingDragged ? 'opacity-35 scale-[0.98]' : ''} ${
-                          isResizing ? 'z-30 ring-2 ring-[#6B21A8] shadow-md' : 'hover:z-20 hover:shadow-sm'
+                          isResizing ? 'z-30 ring-2 ring-ink shadow-md' : 'hover:z-20 hover:shadow-sm'
                         }`}
                         title={biText(
                           lang,
@@ -693,7 +693,7 @@ export const CalendarTimeGridView: React.FC<CalendarTimeGridViewProps> = ({
                             className="absolute bottom-0 left-0 right-0 h-2 cursor-ns-resize flex items-center justify-center opacity-0 group-hover/ev:opacity-100 transition-opacity"
                             title={biText(lang, 'Drag bottom edge to adjust end time', 'Kéo cạnh dưới để thay đổi giờ kết thúc')}
                           >
-                            <span className="w-6 h-1 rounded-full bg-[#6B21A8]/55" />
+                            <span className="w-6 h-1 rounded-full bg-ink/55" />
                           </div>
                         )}
                       </div>
@@ -707,9 +707,9 @@ export const CalendarTimeGridView: React.FC<CalendarTimeGridViewProps> = ({
       </div>
 
       {/* Footer Hint Bar */}
-      <div className="px-4 py-2 bg-stone-50 border-t border-[#2D3E99]/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#172154]/65">
+      <div className="px-4 py-2 bg-stone-50 border-t border-ink-soft/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink/65">
         <div className="flex items-center gap-1.5">
-          <Clock className="w-3.5 h-3.5 text-[#6B21A8]" />
+          <Clock className="w-3.5 h-3.5 text-ink" />
           {canManageCalendar ? (
             <span>
               {mode === 'week'
@@ -735,7 +735,7 @@ export const CalendarTimeGridView: React.FC<CalendarTimeGridViewProps> = ({
           )}
         </div>
         {canManageCalendar && onEmptySlotClick && (
-          <span className="inline-flex items-center gap-1 font-semibold text-[#6B21A8]">
+          <span className="inline-flex items-center gap-1 font-semibold text-ink">
             <Plus className="w-3 h-3" />
             {biText(lang, '15-min snap', 'Bước 15 phút')}
           </span>

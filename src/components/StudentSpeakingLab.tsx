@@ -91,22 +91,22 @@ const STYLE_TAG_META: Record<
   core: {
     labelEn: 'Core CEFR',
     labelVi: 'Chuẩn CEFR',
-    pillClass: 'bg-[#EFF6FF] text-[#1D4ED8] border-[#2563EB]/20',
+    pillClass: 'bg-mist text-ink-soft border-ink-soft/20',
   },
   single_syllable: {
     labelEn: '1-Syllable Focus',
     labelVi: 'Đơn Âm Tiết',
-    pillClass: 'bg-[#FFF5EE] text-[#C2410C] border-[#FF6B00]/25',
+    pillClass: 'bg-[#FFF5EE] text-[#C2410C] border-lantern/25',
   },
   multisyllable: {
     labelEn: 'Multisyllable',
     labelVi: 'Đa Âm Tiết',
-    pillClass: 'bg-[#F5F3FF] text-[#6D28D9] border-[#7C3AED]/25',
+    pillClass: 'bg-[#F5F3FF] text-[#6D28D9] border-ink/25',
   },
   difficult: {
     labelEn: 'Challenge Vocab',
     labelVi: 'Từ Khó Nâng Cao',
-    pillClass: 'bg-[#FDF2F8] text-[#BE185D] border-[#E61E64]/25',
+    pillClass: 'bg-[#FDF2F8] text-[#BE185D] border-lotus/25',
   },
   idiom: {
     labelEn: 'Idiom',
@@ -116,7 +116,7 @@ const STYLE_TAG_META: Record<
   cultural: {
     labelEn: 'World Culture',
     labelVi: 'Văn Hoá Thế Giới',
-    pillClass: 'bg-[#F0FDFA] text-[#0F766E] border-[#0D9488]/25',
+    pillClass: 'bg-[#F0FDFA] text-lagoon border-lagoon/25',
   },
   slang: {
     labelEn: 'Slang & Colloquial',
@@ -1056,7 +1056,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
   return (
     <div className="space-y-6">
       {/* HERO STUDIO HEADER & GAMIFICATION STRIP */}
-      <div className="bg-[#172154] text-white rounded-2xl p-5 sm:p-6 shadow-md relative overflow-hidden">
+      <div className="bg-ink text-white rounded-2xl p-5 sm:p-6 shadow-md relative overflow-hidden">
         <div
           className="pointer-events-none absolute -right-24 -top-24 w-72 h-72 rounded-full opacity-25"
           style={{
@@ -1072,7 +1072,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
 
         <div className="relative flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-[#FFD41D]">
+            <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-sun">
               <Mic className="w-3.5 h-3.5" />
               <span>
                 {biText(
@@ -1105,7 +1105,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
               onClick={() => setLabMode('explore')}
               className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
                 labMode === 'explore'
-                  ? 'bg-white text-[#172154] shadow-sm'
+                  ? 'bg-white text-ink shadow-sm'
                   : 'bg-white/12 text-white hover:bg-white/20'
               }`}
             >
@@ -1118,11 +1118,11 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
               disabled={!dataset}
               className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors disabled:opacity-50 ${
                 labMode === 'quest'
-                  ? 'bg-[#FF6B00] text-white shadow-sm'
-                  : 'bg-[#FF6B00]/90 hover:bg-[#FF6B00] text-white'
+                  ? 'bg-lantern text-white shadow-sm'
+                  : 'bg-lantern/90 hover:bg-lantern text-white'
               }`}
             >
-              <Trophy className="w-3.5 h-3.5 text-[#FFD41D]" />
+              <Trophy className="w-3.5 h-3.5 text-sun" />
               <span>{biText(lang, '5-Round Voice Quest', 'Thử Thách 5 Vòng')}</span>
             </button>
           </div>
@@ -1131,7 +1131,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
         {/* Gamified Stats Bar */}
         <div className="relative mt-5 pt-4 border-t border-white/12 grid grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="rounded-xl bg-white/10 px-3.5 py-2.5 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#FFD41D]/20 text-[#FFD41D] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-sun/20 text-sun flex items-center justify-center shrink-0">
               <Award className="w-5 h-5" />
             </div>
             <div className="min-w-0 flex-1">
@@ -1143,7 +1143,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
               </div>
               <div className="mt-1 h-1.5 rounded-full bg-white/15 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-[#FFD41D] transition-all duration-500"
+                  className="h-full rounded-full bg-sun transition-all duration-500"
                   style={{ width: `${rank.pct}%` }}
                 />
               </div>
@@ -1151,7 +1151,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
           </div>
 
           <div className="rounded-xl bg-white/10 px-3.5 py-2.5 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#FF6B00]/25 text-[#FF9E5E] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-lantern/25 text-[#FF9E5E] flex items-center justify-center shrink-0">
               <Zap className="w-5 h-5" />
             </div>
             <div>
@@ -1165,7 +1165,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
           </div>
 
           <div className="rounded-xl bg-white/10 px-3.5 py-2.5 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#E61E64]/25 text-[#FF8BB4] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-lotus/25 text-[#FF8BB4] flex items-center justify-center shrink-0">
               <Flame className="w-5 h-5" />
             </div>
             <div>
@@ -1180,7 +1180,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
           </div>
 
           <div className="rounded-xl bg-white/10 px-3.5 py-2.5 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#0D9488]/30 text-[#5EEAD4] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-lagoon/30 text-[#5EEAD4] flex items-center justify-center shrink-0">
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <div>
@@ -1227,8 +1227,8 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
               aria-label={`${lvl.nameEn}: ${masteredWords} of ${WORD_MASTERY_TARGET} words mastered (${pctLabel})`}
               className={`text-left rounded-2xl p-3.5 border-2 transition-all cursor-pointer flex flex-col justify-between gap-2.5 ${
                 isCurrent
-                  ? 'bg-white border-[#FF6B00] shadow-md ring-2 ring-[#FF6B00]/15'
-                  : 'bg-white border-[#172154]/10 hover:border-[#172154]/30'
+                  ? 'bg-white border-lantern shadow-md ring-2 ring-lantern/15'
+                  : 'bg-white border-ink/10 hover:border-ink/30'
               }`}
             >
               <div className="flex items-start justify-between gap-2">
@@ -1239,7 +1239,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                   >
                     {lvl.code}
                   </span>
-                  <div className="text-[10px] font-bold text-[#525E80]">{lvl.ageRange}</div>
+                  <div className="text-[10px] font-bold text-muted">{lvl.ageRange}</div>
                 </div>
 
                 {/* Circular 1,000-Word Mastery Progress Ring */}
@@ -1274,7 +1274,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="font-mono text-[11px] font-extrabold text-[#172154] leading-none tabular-nums">
+                    <span className="font-mono text-[11px] font-extrabold text-ink leading-none tabular-nums">
                       {pctLabel}
                     </span>
                   </div>
@@ -1282,25 +1282,25 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
               </div>
 
               <div>
-                <div className="font-display text-sm font-extrabold text-[#172154] leading-tight">
+                <div className="font-display text-sm font-extrabold text-ink leading-tight">
                   {biText(lang, lvl.nameEn, lvl.nameVi)}
                 </div>
-                <div className="text-[11px] text-[#525E80] mt-0.5 line-clamp-2">
+                <div className="text-[11px] text-muted mt-0.5 line-clamp-2">
                   {biText(lang, lvl.subtitleEn, lvl.subtitleVi)}
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-[#172154]/8 space-y-0.5">
+              <div className="pt-2 border-t border-ink/8 space-y-0.5">
                 <div className="flex items-center justify-between gap-1 text-[10px] font-mono font-bold tabular-nums">
                   <span style={{ color: isComplete ? '#059669' : lvl.accentHex }}>
                     {masteredWords.toLocaleString()} / 1,000{' '}
                     {biText(lang, 'words', 'từ')}
                   </span>
-                  <span className="text-[#525E80] font-semibold">
+                  <span className="text-muted font-semibold">
                     {biText(lang, 'mastered', 'đạt')}
                   </span>
                 </div>
-                <div className="text-[10px] text-[#525E80]/80 font-medium tabular-nums">
+                <div className="text-[10px] text-muted/80 font-medium tabular-nums">
                   {lvl.minWordsLabel} · {lvl.minPhrasesLabel}
                 </div>
               </div>
@@ -1311,16 +1311,16 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
 
       {/* 5-ROUND SPEAKING QUEST PROGRESS BAR */}
       {labMode === 'quest' && questItems.length > 0 && (
-        <div className="bg-[#FFF8F1] border-2 border-[#FF6B00]/30 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-[#FFF8F1] border-2 border-lantern/30 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#FF6B00] text-white flex items-center justify-center shrink-0">
-              <Trophy className="w-5 h-5 text-[#FFD41D]" />
+            <div className="w-10 h-10 rounded-xl bg-lantern text-white flex items-center justify-center shrink-0">
+              <Trophy className="w-5 h-5 text-sun" />
             </div>
             <div>
               <div className="text-xs font-extrabold uppercase tracking-wider text-[#C2410C]">
                 {biText(lang, '5-ROUND VOICE QUEST', 'THỬ THÁCH GIỌNG NÓI 5 VÒNG')} · {currentLevelMeta.code}
               </div>
-              <div className="text-sm font-bold text-[#172154]">
+              <div className="text-sm font-bold text-ink">
                 {questFinished
                   ? biText(
                       lang,
@@ -1354,10 +1354,10 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                   }}
                   className={`w-9 h-9 rounded-xl text-xs font-mono font-extrabold flex items-center justify-center cursor-pointer transition-all tabular-nums ${
                     typeof s === 'number'
-                      ? 'bg-[#0D9488] text-white'
+                      ? 'bg-lagoon text-white'
                       : isCur
-                        ? 'bg-[#FF6B00] text-white ring-2 ring-[#FF6B00]/30'
-                        : 'bg-white border border-[#172154]/15 text-[#172154]'
+                        ? 'bg-lantern text-white ring-2 ring-lantern/30'
+                        : 'bg-white border border-ink/15 text-ink'
                   }`}
                 >
                   {typeof s === 'number' ? s : idx + 1}
@@ -1367,7 +1367,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
             <button
               type="button"
               onClick={startSpeakingQuest}
-              className="px-3 py-2 rounded-xl bg-[#172154] hover:bg-[#233275] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="px-3 py-2 rounded-xl bg-ink hover:bg-[#233275] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>{biText(lang, 'New Quest', 'Thử Thách Mới')}</span>
@@ -1379,9 +1379,9 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
       {/* MAIN TWO-COLUMN INTERACTIVE SPEAKING STUDIO */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* LEFT COLUMN: FULL COMPREHENSIVE WORDS & PHRASES EXPLORER */}
-        <div className="lg:col-span-5 bg-white border border-[#172154]/12 rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
+        <div className="lg:col-span-5 bg-white border border-ink/12 rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
           {/* Kind Switcher Tabs */}
-          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#F4F6FA]">
+          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-paper">
             <button
               type="button"
               onClick={() => {
@@ -1393,8 +1393,8 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
               }}
               className={`py-2 px-2 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                 activeKind === 'word'
-                  ? 'bg-[#172154] text-white shadow-sm'
-                  : 'text-[#525E80] hover:text-[#172154]'
+                  ? 'bg-ink text-white shadow-sm'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               {biText(lang, 'Words', 'Từ vựng')} ({dataset?.words.length.toLocaleString() || '1,000+'})
@@ -1410,8 +1410,8 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
               }}
               className={`py-2 px-2 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                 activeKind === 'phrase'
-                  ? 'bg-[#172154] text-white shadow-sm'
-                  : 'text-[#525E80] hover:text-[#172154]'
+                  ? 'bg-ink text-white shadow-sm'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               {biText(lang, 'Phrases', 'Câu & Cụm')} ({dataset?.phrases.length.toLocaleString() || '250+'})
@@ -1427,8 +1427,8 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
               }}
               className={`py-2 px-2 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                 activeKind === 'mastered'
-                  ? 'bg-[#0D9488] text-white shadow-sm'
-                  : 'text-[#525E80] hover:text-[#172154]'
+                  ? 'bg-lagoon text-white shadow-sm'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               {biText(lang, 'Mastered', 'Thuần thục')} ({levelMasteredCount})
@@ -1459,8 +1459,8 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                   }}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap cursor-pointer transition-colors ${
                     isSel
-                      ? 'bg-[#FF6B00] text-white shadow-xs'
-                      : 'bg-[#F8F9FB] text-[#172154]/75 border border-[#172154]/10 hover:border-[#FF6B00]/50'
+                      ? 'bg-lantern text-white shadow-xs'
+                      : 'bg-paper text-ink/75 border border-ink/10 hover:border-lantern/50'
                   }`}
                 >
                   {label}
@@ -1473,7 +1473,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
           <div className="space-y-2">
             <div className="flex items-center gap-2">
               <div className="relative flex-1">
-                <Search className="w-3.5 h-3.5 text-[#525E80] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
@@ -1486,14 +1486,14 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                     'Search word, idiom, UK, AU, slang…',
                     'Tìm từ vựng, thành ngữ, UK, AU, slang…'
                   )}
-                  className="w-full pl-8 pr-3 py-2 rounded-xl border border-[#172154]/15 bg-[#F8F9FB] focus:bg-white focus:border-[#FF6B00] focus:outline-none text-xs text-[#172154]"
+                  className="w-full pl-8 pr-3 py-2 rounded-xl border border-ink/15 bg-paper focus:bg-white focus:border-lantern focus:outline-none text-xs text-ink"
                 />
               </div>
               <button
                 type="button"
                 onClick={handleRandomPick}
                 title={biText(lang, 'Pick a random word or phrase', 'Chọn ngẫu nhiên')}
-                className="px-3 py-2 rounded-xl bg-[#FFF5EE] hover:bg-[#FFE8D6] border border-[#FF6B00]/25 text-[#C2410C] text-xs font-bold flex items-center gap-1 cursor-pointer shrink-0 whitespace-nowrap"
+                className="px-3 py-2 rounded-xl bg-[#FFF5EE] hover:bg-[#FFE8D6] border border-lantern/25 text-[#C2410C] text-xs font-bold flex items-center gap-1 cursor-pointer shrink-0 whitespace-nowrap"
               >
                 <Shuffle className="w-3.5 h-3.5" />
                 <span>{biText(lang, 'Surprise', 'Ngẫu nhiên')}</span>
@@ -1507,7 +1507,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                   setCategoryFilter(e.target.value);
                   setPage(1);
                 }}
-                className="w-full px-3 py-2 rounded-xl border border-[#172154]/15 bg-[#F8F9FB] text-xs font-semibold text-[#172154] focus:outline-none focus:border-[#FF6B00]"
+                className="w-full px-3 py-2 rounded-xl border border-ink/15 bg-paper text-xs font-semibold text-ink focus:outline-none focus:border-lantern"
               >
                 <option value="all">
                   {biText(lang, 'All Topics & Categories', 'Tất cả Chủ đề')} ({filteredItems.length.toLocaleString()})
@@ -1531,8 +1531,8 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                   }}
                   className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold cursor-pointer ${
                     !letterFilter
-                      ? 'bg-[#172154] text-white'
-                      : 'bg-[#F4F6FA] text-[#525E80] hover:text-[#172154]'
+                      ? 'bg-ink text-white'
+                      : 'bg-paper text-muted hover:text-ink'
                   }`}
                 >
                   ALL
@@ -1547,8 +1547,8 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                     }}
                     className={`w-5 h-5 rounded text-[10px] font-mono font-bold cursor-pointer transition-colors ${
                       letterFilter === ch
-                        ? 'bg-[#FF6B00] text-white'
-                        : 'bg-[#F4F6FA] text-[#525E80] hover:bg-[#172154]/10 hover:text-[#172154]'
+                        ? 'bg-lantern text-white'
+                        : 'bg-paper text-muted hover:bg-ink/10 hover:text-ink'
                     }`}
                   >
                     {ch}
@@ -1560,12 +1560,12 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
 
           {/* Item List Grid */}
           {loadingLevel ? (
-            <div className="py-12 text-center text-xs text-[#525E80]">
+            <div className="py-12 text-center text-xs text-muted">
               {biText(lang, 'Loading CEFR level word bank…', 'Đang tải kho từ vựng CEFR…')}
             </div>
           ) : pagedItems.length === 0 ? (
             <div className="py-10 text-center space-y-2">
-              <p className="text-xs font-semibold text-[#525E80]">
+              <p className="text-xs font-semibold text-muted">
                 {activeKind === 'mastered'
                   ? biText(
                       lang,
@@ -1587,7 +1587,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                   setSearchQuery('');
                   if (activeKind === 'mastered') setActiveKind('word');
                 }}
-                className="px-3 py-1.5 rounded-lg bg-[#172154] text-white text-xs font-bold cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-ink text-white text-xs font-bold cursor-pointer"
               >
                 {biText(lang, 'Reset Filters', 'Đặt lại bộ lọc')}
               </button>
@@ -1611,13 +1611,13 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                     onClick={() => selectItem(item)}
                     className={`text-left rounded-xl p-2.5 border transition-all cursor-pointer flex flex-col justify-between gap-1.5 ${
                       isSelected
-                        ? 'bg-[#FFF5EE] border-[#FF6B00] ring-2 ring-[#FF6B00]/15'
-                        : 'bg-[#FAFBFD] border-[#172154]/10 hover:border-[#172154]/30 hover:bg-white'
+                        ? 'bg-[#FFF5EE] border-lantern ring-2 ring-lantern/15'
+                        : 'bg-[#FAFBFD] border-ink/10 hover:border-ink/30 hover:bg-white'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-1.5">
                       <span
-                        className={`font-bold text-[#172154] leading-snug ${
+                        className={`font-bold text-ink leading-snug ${
                           item.kind === 'phrase' ? 'text-xs' : 'text-sm capitalize'
                         }`}
                       >
@@ -1638,7 +1638,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
 
                     <div className="flex flex-wrap items-center gap-1">
                       {item.region && (
-                        <span className="px-1.5 py-0.5 rounded bg-[#172154] text-white text-[9px] font-mono font-bold">
+                        <span className="px-1.5 py-0.5 rounded bg-ink text-white text-[9px] font-mono font-bold">
                           {REGION_LABELS[item.region]?.badge || item.region}
                         </span>
                       )}
@@ -1650,7 +1650,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                         </span>
                       )}
                       {item.styleTag === 'core' && (
-                        <span className="text-[10px] text-[#525E80] truncate">{item.category}</span>
+                        <span className="text-[10px] text-muted truncate">{item.category}</span>
                       )}
                     </div>
                   </button>
@@ -1661,8 +1661,8 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
 
           {/* Pagination Footer */}
           {filteredItems.length > PAGE_SIZE && (
-            <div className="flex items-center justify-between pt-2 border-t border-[#172154]/8 text-xs">
-              <span className="text-[#525E80] tabular-nums">
+            <div className="flex items-center justify-between pt-2 border-t border-ink/8 text-xs">
+              <span className="text-muted tabular-nums">
                 {(safePage - 1) * PAGE_SIZE + 1}–
                 {Math.min(safePage * PAGE_SIZE, filteredItems.length)} /{' '}
                 {filteredItems.length.toLocaleString()}
@@ -1672,20 +1672,20 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                   type="button"
                   disabled={safePage <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="p-1.5 rounded-lg border border-[#172154]/15 bg-white hover:bg-[#F4F6FA] disabled:opacity-40 cursor-pointer"
+                  className="p-1.5 rounded-lg border border-ink/15 bg-white hover:bg-paper disabled:opacity-40 cursor-pointer"
                 >
-                  <ChevronLeft className="w-4 h-4 text-[#172154]" />
+                  <ChevronLeft className="w-4 h-4 text-ink" />
                 </button>
-                <span className="font-mono font-bold text-[#172154] px-1 tabular-nums">
+                <span className="font-mono font-bold text-ink px-1 tabular-nums">
                   {safePage} / {totalPages}
                 </span>
                 <button
                   type="button"
                   disabled={safePage >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="p-1.5 rounded-lg border border-[#172154]/15 bg-white hover:bg-[#F4F6FA] disabled:opacity-40 cursor-pointer"
+                  className="p-1.5 rounded-lg border border-ink/15 bg-white hover:bg-paper disabled:opacity-40 cursor-pointer"
                 >
-                  <ChevronRight className="w-4 h-4 text-[#172154]" />
+                  <ChevronRight className="w-4 h-4 text-ink" />
                 </button>
               </div>
             </div>
@@ -1695,9 +1695,9 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
         {/* RIGHT COLUMN: LIVE AI SPEAKING STAGE & FEEDBACK STUDIO */}
         <div className="lg:col-span-7 space-y-5">
           {activeItem && (
-            <div className="bg-white border border-[#172154]/12 rounded-2xl overflow-hidden shadow-sm">
+            <div className="bg-white border border-ink/12 rounded-2xl overflow-hidden shadow-sm">
               {/* Spotlight Target Banner */}
-              <div className="bg-[#172154] text-white p-5 sm:p-6 space-y-4">
+              <div className="bg-ink text-white p-5 sm:p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
@@ -1710,7 +1710,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                       {activeItem.category}
                     </span>
                     {activeItem.region && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0D9488] text-white text-[11px] font-bold">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-lagoon text-white text-[11px] font-bold">
                         <Globe className="w-3 h-3" />
                         {biText(
                           lang,
@@ -1720,7 +1720,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                       </span>
                     )}
                     {activeItem.styleTag !== 'core' && (
-                      <span className="px-2.5 py-1 rounded-lg bg-[#FFD41D] text-[#172154] text-[11px] font-extrabold">
+                      <span className="px-2.5 py-1 rounded-lg bg-sun text-ink text-[11px] font-extrabold">
                         {biText(
                           lang,
                           STYLE_TAG_META[activeItem.styleTag].labelEn,
@@ -1775,8 +1775,8 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                     {activeItem.text}
                   </div>
                   {typeof progress.bestScores[activeItem.id] === 'number' && (
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 text-xs font-bold text-[#FFD41D] tabular-nums">
-                      <Star className="w-3.5 h-3.5 fill-[#FFD41D]" />
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 text-xs font-bold text-sun tabular-nums">
+                      <Star className="w-3.5 h-3.5 fill-sun" />
                       <span>
                         {biText(lang, 'Personal Best:', 'Kỷ lục của em:')}{' '}
                         {progress.bestScores[activeItem.id]}%
@@ -1791,9 +1791,9 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                     type="button"
                     disabled={ttsLoading !== null}
                     onClick={() => void handleListenModel('normal')}
-                    className="px-4 py-2.5 rounded-xl bg-white hover:bg-[#FFF5EE] text-[#172154] text-xs font-extrabold flex items-center gap-2 cursor-pointer transition-colors disabled:opacity-60 whitespace-nowrap"
+                    className="px-4 py-2.5 rounded-xl bg-white hover:bg-[#FFF5EE] text-ink text-xs font-extrabold flex items-center gap-2 cursor-pointer transition-colors disabled:opacity-60 whitespace-nowrap"
                   >
-                    <Volume2 className={`w-4 h-4 text-[#FF6B00] ${ttsPlaying ? 'animate-bounce' : ''}`} />
+                    <Volume2 className={`w-4 h-4 text-lantern ${ttsPlaying ? 'animate-bounce' : ''}`} />
                     <span>
                       {ttsLoading === 'normal'
                         ? biText(lang, 'Generating voice…', 'Đang tạo giọng đọc…')
@@ -1838,7 +1838,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                     />
                     <div className="text-[11px] font-medium text-white/75 min-h-[18px] text-center">
                       {isRecording ? (
-                        <span className="text-[#FFD41D] font-bold tabular-nums">
+                        <span className="text-sun font-bold tabular-nums">
                           {biText(lang, 'Listening…', 'Đang lắng nghe…')} 00:
                           {String(recordingSeconds).padStart(2, '0')}
                           {liveCaption ? ` · “${liveCaption}”` : ''}
@@ -1866,13 +1866,13 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
               </div>
 
               {/* Microphone Action Deck */}
-              <div className="p-5 sm:p-6 bg-[#FAFBFD] flex flex-wrap items-center justify-center gap-4 border-b border-[#172154]/10">
+              <div className="p-5 sm:p-6 bg-[#FAFBFD] flex flex-wrap items-center justify-center gap-4 border-b border-ink/10">
                 {!isRecording ? (
                   <button
                     type="button"
                     disabled={evaluating}
                     onClick={() => void startRecording()}
-                    className="px-7 py-4 rounded-2xl bg-[#FF6B00] hover:bg-[#E05A00] text-white font-display text-base font-extrabold shadow-lg shadow-[#FF6B00]/25 flex items-center gap-3 cursor-pointer transition-all active:scale-95 disabled:opacity-60 whitespace-nowrap"
+                    className="px-7 py-4 rounded-2xl bg-lantern hover:bg-lantern-deep text-white font-display text-base font-extrabold shadow-lg shadow-lantern/25 flex items-center gap-3 cursor-pointer transition-all active:scale-95 disabled:opacity-60 whitespace-nowrap"
                   >
                     <span className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
                       <Mic className="w-5 h-5" />
@@ -1887,7 +1887,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                   <button
                     type="button"
                     onClick={stopAndEvaluate}
-                    className="px-7 py-4 rounded-2xl bg-[#E61E64] hover:bg-[#c81655] text-white font-display text-base font-extrabold shadow-lg shadow-[#E61E64]/25 flex items-center gap-3 cursor-pointer transition-all active:scale-95 whitespace-nowrap"
+                    className="px-7 py-4 rounded-2xl bg-lotus hover:bg-lotus text-white font-display text-base font-extrabold shadow-lg shadow-lotus/25 flex items-center gap-3 cursor-pointer transition-all active:scale-95 whitespace-nowrap"
                   >
                     <span className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
                       <Square className="w-4 h-4 fill-white" />
@@ -1902,9 +1902,9 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                   <button
                     type="button"
                     onClick={handlePlayMyRecording}
-                    className="px-4 py-3 rounded-xl bg-white hover:bg-[#F4F6FA] border border-[#172154]/15 text-[#172154] text-xs font-bold flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap"
+                    className="px-4 py-3 rounded-xl bg-white hover:bg-paper border border-ink/15 text-ink text-xs font-bold flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap"
                   >
-                    <Play className="w-4 h-4 text-[#0D9488]" />
+                    <Play className="w-4 h-4 text-lagoon" />
                     <span>{biText(lang, 'Play My Voice', 'Nghe Lại Giọng Em')}</span>
                   </button>
                 )}
@@ -2001,7 +2001,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                       type="button"
                       disabled={micTesting}
                       onClick={() => void handleEnableMicrophone()}
-                      className="px-3.5 py-2 rounded-xl bg-[#172154] hover:bg-[#233075] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-60 whitespace-nowrap"
+                      className="px-3.5 py-2 rounded-xl bg-ink hover:bg-[#233075] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-60 whitespace-nowrap"
                     >
                       <Mic className="w-3.5 h-3.5" />
                       <span>
@@ -2028,7 +2028,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                   {/* Top Score Hero Row */}
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
                     {/* Circular Score Gauge */}
-                    <div className="sm:col-span-4 flex flex-col items-center justify-center p-4 rounded-2xl bg-[#FAFBFD] border border-[#172154]/10">
+                    <div className="sm:col-span-4 flex flex-col items-center justify-center p-4 rounded-2xl bg-[#FAFBFD] border border-ink/10">
                       <div className="relative w-28 h-28 flex items-center justify-center">
                         <svg className="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
                           <circle
@@ -2059,10 +2059,10 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                           />
                         </svg>
                         <div className="absolute inset-0 flex flex-col items-center justify-center">
-                          <span className="font-display text-3xl font-extrabold text-[#172154] tabular-nums">
+                          <span className="font-display text-3xl font-extrabold text-ink tabular-nums">
                             {evalResult.overallScore}
                           </span>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#525E80]">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-muted">
                             / 100
                           </span>
                         </div>
@@ -2074,15 +2074,15 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                             key={s}
                             className={`w-5 h-5 ${
                               s <= evalResult.stars
-                                ? 'text-[#FFD41D] fill-[#FFD41D]'
-                                : 'text-[#172154]/15'
+                                ? 'text-sun fill-sun'
+                                : 'text-ink/15'
                             }`}
                           />
                         ))}
                       </div>
 
                       {lastXpAwarded > 0 && (
-                        <span className="mt-2 px-2.5 py-0.5 rounded-full bg-[#FFF5EE] border border-[#FF6B00]/25 text-[#C2410C] text-[11px] font-extrabold tabular-nums">
+                        <span className="mt-2 px-2.5 py-0.5 rounded-full bg-[#FFF5EE] border border-lantern/25 text-[#C2410C] text-[11px] font-extrabold tabular-nums">
                           +{lastXpAwarded} XP
                         </span>
                       )}
@@ -2090,8 +2090,8 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
 
                     {/* 4 Detailed Skill Meters */}
                     <div className="sm:col-span-8 space-y-3">
-                      <div className="text-xs font-extrabold uppercase tracking-wider text-[#172154] flex items-center gap-1.5">
-                        <Target className="w-4 h-4 text-[#FF6B00]" />
+                      <div className="text-xs font-extrabold uppercase tracking-wider text-ink flex items-center gap-1.5">
+                        <Target className="w-4 h-4 text-lantern" />
                         <span>{biText(lang, 'AI Voice Breakdown', 'Phân Tích Giọng Nói Chi Tiết')}</span>
                       </div>
 
@@ -2125,10 +2125,10 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                       ).map((metric) => (
                         <div key={metric.labelEn} className="space-y-1">
                           <div className="flex items-center justify-between text-xs">
-                            <span className="font-semibold text-[#172154]">
+                            <span className="font-semibold text-ink">
                               {biText(lang, metric.labelEn, metric.labelVi)}
                             </span>
-                            <span className="font-mono font-extrabold text-[#172154] tabular-nums">
+                            <span className="font-mono font-extrabold text-ink tabular-nums">
                               {metric.val}%
                             </span>
                           </div>
@@ -2145,22 +2145,22 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
 
                   {/* What I Heard + Phonetic Stress Focus */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="p-3.5 rounded-xl bg-[#F8F9FB] border border-[#172154]/10 space-y-1">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#525E80] flex items-center gap-1.5">
-                        <MessageSquareQuote className="w-3.5 h-3.5 text-[#2563EB]" />
+                    <div className="p-3.5 rounded-xl bg-paper border border-ink/10 space-y-1">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-muted flex items-center gap-1.5">
+                        <MessageSquareQuote className="w-3.5 h-3.5 text-ink-soft" />
                         <span>{biText(lang, 'What the AI Heard', 'AI Đã Nghe Được')}</span>
                       </div>
-                      <div className="text-sm font-bold text-[#172154]">
+                      <div className="text-sm font-bold text-ink">
                         “{evalResult.heardTranscript || biText(lang, 'No speech detected', 'Chưa nghe rõ giọng nói')}”
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-[#F8F9FB] border border-[#172154]/10 space-y-1">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#525E80] flex items-center gap-1.5">
-                        <Wand2 className="w-3.5 h-3.5 text-[#7C3AED]" />
+                    <div className="p-3.5 rounded-xl bg-paper border border-ink/10 space-y-1">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-muted flex items-center gap-1.5">
+                        <Wand2 className="w-3.5 h-3.5 text-ink" />
                         <span>{biText(lang, 'Stress & Sound Guide', 'Mẹo Trọng Âm & Phát Âm')}</span>
                       </div>
-                      <div className="text-xs sm:text-sm font-semibold text-[#172154]">
+                      <div className="text-xs sm:text-sm font-semibold text-ink">
                         {evalResult.phoneticFocus || activeItem.text}
                       </div>
                     </div>
@@ -2169,7 +2169,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                   {/* Word-by-Word Pronunciation Map */}
                   {evalResult.wordBreakdown.length > 0 && (
                     <div className="space-y-2">
-                      <div className="text-xs font-extrabold uppercase tracking-wider text-[#172154]">
+                      <div className="text-xs font-extrabold uppercase tracking-wider text-ink">
                         {biText(lang, 'Word-by-Word Pronunciation Check', 'Kiểm Tra Phát Âm Từng Từ')}
                       </div>
                       <div className="flex flex-wrap gap-2">
@@ -2198,35 +2198,35 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
 
                   {/* Praise + Actionable Improvement Cards */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div className="p-4 rounded-xl bg-[#F0FDFA] border border-[#0D9488]/25 space-y-1.5">
-                      <div className="text-xs font-extrabold uppercase tracking-wider text-[#0F766E] flex items-center gap-1.5">
+                    <div className="p-4 rounded-xl bg-[#F0FDFA] border border-lagoon/25 space-y-1.5">
+                      <div className="text-xs font-extrabold uppercase tracking-wider text-lagoon flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5" />
                         <span>{biText(lang, 'What You Did Great', 'Điểm Em Làm Rất Tốt')}</span>
                       </div>
-                      <p className="text-xs sm:text-sm text-[#172154] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-ink leading-relaxed">
                         {lang === 'vi'
                           ? evalResult.praiseVi || evalResult.praiseEn
                           : evalResult.praiseEn || evalResult.praiseVi}
                       </p>
                       {lang === 'bi' && evalResult.praiseVi && (
-                        <p className="text-xs text-[#0F766E] leading-relaxed pt-1 border-t border-[#0D9488]/15">
+                        <p className="text-xs text-lagoon leading-relaxed pt-1 border-t border-lagoon/15">
                           {evalResult.praiseVi}
                         </p>
                       )}
                     </div>
 
-                    <div className="p-4 rounded-xl bg-[#FFF8F1] border border-[#FF6B00]/25 space-y-1.5">
+                    <div className="p-4 rounded-xl bg-[#FFF8F1] border border-lantern/25 space-y-1.5">
                       <div className="text-xs font-extrabold uppercase tracking-wider text-[#C2410C] flex items-center gap-1.5">
                         <Target className="w-3.5 h-3.5" />
                         <span>{biText(lang, 'Where to Improve Next', 'Cách Cải Thiện Tốt Hơn')}</span>
                       </div>
-                      <p className="text-xs sm:text-sm text-[#172154] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-ink leading-relaxed">
                         {lang === 'vi'
                           ? evalResult.improvementVi || evalResult.improvementEn
                           : evalResult.improvementEn || evalResult.improvementVi}
                       </p>
                       {lang === 'bi' && evalResult.improvementVi && (
-                        <p className="text-xs text-[#C2410C] leading-relaxed pt-1 border-t border-[#FF6B00]/15">
+                        <p className="text-xs text-[#C2410C] leading-relaxed pt-1 border-t border-lantern/15">
                           {evalResult.improvementVi}
                         </p>
                       )}
@@ -2234,11 +2234,11 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                   </div>
 
                   {/* Quick Next Action Bar */}
-                  <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-[#172154]/8">
+                  <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-ink/8">
                     <button
                       type="button"
                       onClick={() => void startRecording()}
-                      className="px-4 py-2.5 rounded-xl border border-[#172154]/15 bg-white hover:bg-[#F4F6FA] text-[#172154] text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                      className="px-4 py-2.5 rounded-xl border border-ink/15 bg-white hover:bg-paper text-ink text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       <span>{biText(lang, 'Practice Again', 'Luyện Lại Lần Nữa')}</span>
@@ -2246,7 +2246,7 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                     <button
                       type="button"
                       onClick={() => handleStepItem(1)}
-                      className="px-5 py-2.5 rounded-xl bg-[#172154] hover:bg-[#233275] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                      className="px-5 py-2.5 rounded-xl bg-ink hover:bg-[#233275] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                     >
                       <span>
                         {labMode === 'quest' && questIndex < questItems.length - 1
@@ -2262,11 +2262,11 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
               {/* Helpful Practice Tips when no recording evaluated yet */}
               {!evalResult && !evaluating && (
                 <div className="p-5 sm:p-6 bg-white grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                  <div className="p-3.5 rounded-xl bg-[#F8F9FB] border border-[#172154]/8 space-y-1">
-                    <div className="font-extrabold text-[#172154]">
+                  <div className="p-3.5 rounded-xl bg-paper border border-ink/8 space-y-1">
+                    <div className="font-extrabold text-ink">
                       1. {biText(lang, 'Listen First', 'Nghe Mẫu Trước')}
                     </div>
-                    <p className="text-[#525E80] leading-relaxed">
+                    <p className="text-muted leading-relaxed">
                       {biText(
                         lang,
                         'Tap Natural Voice or Slow Coach to hear exact syllable stress and rhythm.',
@@ -2274,11 +2274,11 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                       )}
                     </p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-[#F8F9FB] border border-[#172154]/8 space-y-1">
-                    <div className="font-extrabold text-[#172154]">
+                  <div className="p-3.5 rounded-xl bg-paper border border-ink/8 space-y-1">
+                    <div className="font-extrabold text-ink">
                       2. {biText(lang, 'Speak Out Loud', 'Nói To Rõ Ràng')}
                     </div>
-                    <p className="text-[#525E80] leading-relaxed">
+                    <p className="text-muted leading-relaxed">
                       {biText(
                         lang,
                         'Watch the colorful soundwave dance as you pronounce every ending sound!',
@@ -2286,11 +2286,11 @@ export const StudentSpeakingLab: React.FC<StudentSpeakingLabProps> = ({
                       )}
                     </p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-[#F8F9FB] border border-[#172154]/8 space-y-1">
-                    <div className="font-extrabold text-[#172154]">
+                  <div className="p-3.5 rounded-xl bg-paper border border-ink/8 space-y-1">
+                    <div className="font-extrabold text-ink">
                       3. {biText(lang, 'Level Up & Collect Stars', 'Lên Hạng & Săn Sao')}
                     </div>
-                    <p className="text-[#525E80] leading-relaxed">
+                    <p className="text-muted leading-relaxed">
                       {biText(
                         lang,
                         'Read your AI coach feedback, retry to hit 80%+, and unlock Global Orator rank!',

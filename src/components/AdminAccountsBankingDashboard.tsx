@@ -813,24 +813,24 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
 
   const statusBadge = (status: TuitionInvoice['status']) => {
     if (status === 'paid') {
-      return 'bg-[#0D9488]/12 text-[#0D9488] border-[#0D9488]/25';
+      return 'bg-lagoon/12 text-lagoon border-lagoon/25';
     }
     if (status === 'overdue') {
-      return 'bg-[#E61E64]/12 text-[#E61E64] border-[#E61E64]/25';
+      return 'bg-lotus/12 text-lotus border-lotus/25';
     }
     if (status === 'reminder_sent') {
       return 'bg-[#D97706]/12 text-[#B45309] border-[#D97706]/25';
     }
-    return 'bg-[#2D3E99]/10 text-[#2D3E99] border-[#2D3E99]/20';
+    return 'bg-ink-soft/10 text-ink-soft border-ink-soft/20';
   };
 
   return (
     <div className="space-y-6">
       {/* Executive Header & Action Buttons */}
-      <div className="bg-gradient-to-r from-[#172154] via-[#2D3E99] to-[#1f2c73] text-white rounded-2xl p-6 shadow-md space-y-5">
+      <div className="bg-gradient-to-r from-ink via-ink-soft to-ink text-white rounded-2xl p-6 shadow-md space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#FFD41D] text-[#172154] text-[11px] font-extrabold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-sun text-ink text-[11px] font-extrabold uppercase tracking-wider">
               <Landmark className="w-3.5 h-3.5" />
               {biText(lang, 'LILAB ACCOUNTS & BANKING COMMAND CENTER', 'TRUNG TÂM TÀI CHÍNH, KẾ TOÁN & NGÂN HÀNG LILAB')}
             </div>
@@ -870,7 +870,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                 setSection('receivables');
                 setShowIssueInvoiceForm((v) => !v);
               }}
-              className="px-3.5 py-2 rounded-xl bg-[#FFD41D] hover:bg-[#f0c50c] text-[#172154] text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="px-3.5 py-2 rounded-xl bg-sun hover:bg-[#f0c50c] text-ink text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <Plus className="w-4 h-4" />
               {biText(lang, 'Issue Tuition Invoice', 'Xuất Hóa đơn Mới')}
@@ -878,7 +878,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
             <button
               type="button"
               onClick={() => setSection('lilab_qr')}
-              className="px-3.5 py-2 rounded-xl bg-[#E61E64] hover:bg-[#c81655] text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="px-3.5 py-2 rounded-xl bg-lotus hover:bg-lotus text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <QrCode className="w-4 h-4" />
               {biText(lang, 'LiLab Bank & QR Setup', 'Cài đặt QR LiLab')}
@@ -888,11 +888,11 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
               onClick={() => setSection('analytics')}
               className={`px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-colors ${
                 section === 'analytics'
-                  ? 'bg-[#56BEB8] text-[#172154] shadow-sm'
+                  ? 'bg-lagoon-soft text-ink shadow-sm'
                   : 'bg-white/12 hover:bg-white/20 border border-white/20 text-white'
               }`}
             >
-              <TrendingUp className="w-4 h-4 text-[#FFD41D]" />
+              <TrendingUp className="w-4 h-4 text-sun" />
               {biText(lang, 'Revenue Analytics', 'Biểu đồ Doanh thu')}
             </button>
             <button
@@ -908,11 +908,11 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
 
         {/* Automated Zalo Dispatch Results Panel */}
         {zaloDispatchResults.length > 0 && (
-          <div className="bg-white text-[#172154] rounded-xl p-4 border border-[#0068FF]/30 shadow-sm space-y-3">
+          <div className="bg-white text-ink rounded-xl p-4 border border-[#0068FF]/30 shadow-sm space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <MessageCircle className="w-4 h-4 text-[#0068FF]" />
-                <h3 className="font-display text-sm font-extrabold text-[#2D3E99]">
+                <h3 className="font-display text-sm font-extrabold text-ink-soft">
                   {biText(
                     lang,
                     `Automated Zalo Payment Reminders (${zaloDispatchResults.length} processed)`,
@@ -924,29 +924,29 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                 <button
                   type="button"
                   onClick={onClearZaloResults}
-                  className="text-xs font-bold text-[#172154]/60 hover:text-[#E61E64] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-ink/60 hover:text-lotus inline-flex items-center gap-1 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                   {biText(lang, 'Dismiss', 'Đóng')}
                 </button>
               )}
             </div>
-            <div className="divide-y divide-[#2D3E99]/10 max-h-64 overflow-y-auto">
+            <div className="divide-y divide-ink-soft/10 max-h-64 overflow-y-auto">
               {zaloDispatchResults.map((res) => (
                 <div
                   key={res.invoiceId}
                   className="py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs"
                 >
                   <div className="space-y-0.5">
-                    <div className="font-bold text-[#172154]">
+                    <div className="font-bold text-ink">
                       {res.invoiceNumber} · {res.studentName}{' '}
-                      <span className="font-mono text-[#2D3E99]">({res.recipientPhone})</span>
+                      <span className="font-mono text-ink-soft">({res.recipientPhone})</span>
                     </div>
-                    <div className="text-[11px] text-[#172154]/65">
+                    <div className="text-[11px] text-ink/65">
                       {res.error ? (
-                        <span className="text-[#E61E64] font-semibold">{res.error}</span>
+                        <span className="text-lotus font-semibold">{res.error}</span>
                       ) : res.deliveryMode === 'zalo_webhook' || res.deliveryMode === 'zalo_oa_api' ? (
-                        <span className="text-[#0D9488] font-semibold">
+                        <span className="text-lagoon font-semibold">
                           {biText(
                             lang,
                             `Sent automatically via ${res.deliveryMode === 'zalo_oa_api' ? 'Zalo OA API' : 'Zalo Webhook'}`,
@@ -974,12 +974,12 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                     <button
                       type="button"
                       onClick={() => void copyText(res.formattedMessage, `zalo_res_${res.invoiceId}`)}
-                      className="px-2.5 py-1.5 rounded-lg bg-[#FDF9EE] border border-[#2D3E99]/15 text-[#2D3E99] hover:bg-[#2D3E99]/10 font-bold inline-flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-lg bg-paper border border-ink-soft/15 text-ink-soft hover:bg-ink-soft/10 font-bold inline-flex items-center gap-1 cursor-pointer"
                     >
                       {copiedId === `zalo_res_${res.invoiceId}` ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-[#0D9488]" />
-                          <span className="text-[#0D9488]">{biText(lang, 'Copied', 'Đã chép')}</span>
+                          <Check className="w-3.5 h-3.5 text-lagoon" />
+                          <span className="text-lagoon">{biText(lang, 'Copied', 'Đã chép')}</span>
                         </>
                       ) : (
                         <>
@@ -1011,9 +1011,9 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
           <div className="bg-white/10 border border-white/15 rounded-xl p-3.5">
             <div className="text-[11px] font-semibold text-white/75 flex items-center justify-between">
               <span>{biText(lang, 'Tuition Collected', 'Học phí Đã thu')}</span>
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#56BEB8]" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-lagoon-soft" />
             </div>
-            <div className="font-display text-lg sm:text-xl font-extrabold text-[#56BEB8] mt-1 tabular-nums">
+            <div className="font-display text-lg sm:text-xl font-extrabold text-lagoon-soft mt-1 tabular-nums">
               {formatVnd(kpis.collectedVnd)}
             </div>
             <div className="text-[11px] text-white/70 mt-0.5">
@@ -1024,9 +1024,9 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
           <div className="bg-white/10 border border-white/15 rounded-xl p-3.5">
             <div className="text-[11px] font-semibold text-white/75 flex items-center justify-between">
               <span>{biText(lang, 'Receivables Due', 'Học phí Chờ thu')}</span>
-              <BellRing className="w-3.5 h-3.5 text-[#FFD41D]" />
+              <BellRing className="w-3.5 h-3.5 text-sun" />
             </div>
-            <div className="font-display text-lg sm:text-xl font-extrabold text-[#FFD41D] mt-1 tabular-nums">
+            <div className="font-display text-lg sm:text-xl font-extrabold text-sun mt-1 tabular-nums">
               {formatVnd(kpis.outstandingVnd)}
             </div>
             <div className="text-[11px] text-white/70 mt-0.5">
@@ -1038,7 +1038,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
           <div className="bg-white/10 border border-white/15 rounded-xl p-3.5">
             <div className="text-[11px] font-semibold text-white/75 flex items-center justify-between">
               <span>{biText(lang, 'Parent Banking Info', 'NH Phụ huynh lưu')}</span>
-              <CreditCard className="w-3.5 h-3.5 text-[#FFD41D]" />
+              <CreditCard className="w-3.5 h-3.5 text-sun" />
             </div>
             <div className="font-display text-lg sm:text-xl font-extrabold text-white mt-1 tabular-nums">
               {kpis.parentBankCount}
@@ -1051,7 +1051,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
           <div className="bg-white/10 border border-white/15 rounded-xl p-3.5">
             <div className="text-[11px] font-semibold text-white/75 flex items-center justify-between">
               <span>{biText(lang, 'Payables & Payroll', 'Công nợ & Lương GV')}</span>
-              <Wallet className="w-3.5 h-3.5 text-[#E61E64]" />
+              <Wallet className="w-3.5 h-3.5 text-lotus" />
             </div>
             <div className="font-display text-lg sm:text-xl font-extrabold text-white mt-1 tabular-nums">
               {formatVnd(kpis.scheduledPayablesVnd)}
@@ -1064,12 +1064,12 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
           <div className="bg-white/10 border border-white/15 rounded-xl p-3.5 col-span-2 lg:col-span-1">
             <div className="text-[11px] font-semibold text-white/75 flex items-center justify-between">
               <span>{biText(lang, 'LiLab Active QR', 'Mã QR LiLab')}</span>
-              <QrCode className="w-3.5 h-3.5 text-[#56BEB8]" />
+              <QrCode className="w-3.5 h-3.5 text-lagoon-soft" />
             </div>
             <div className="font-display text-sm font-extrabold text-white mt-1 truncate">
               {activeBank.bankName}
             </div>
-            <div className="text-[11px] font-mono text-[#56BEB8] mt-0.5 truncate">
+            <div className="text-[11px] font-mono text-lagoon-soft mt-0.5 truncate">
               {activeBank.accountNumber}
             </div>
           </div>
@@ -1077,7 +1077,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
       </div>
 
       {/* Section Navigation Bar */}
-      <div className="flex flex-wrap items-center gap-2 p-1.5 bg-white border border-[#2D3E99]/15 rounded-xl">
+      <div className="flex flex-wrap items-center gap-2 p-1.5 bg-white border border-ink-soft/15 rounded-xl">
         {[
           {
             id: 'receivables' as const,
@@ -1116,8 +1116,8 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
             onClick={() => setSection(tab.id)}
             className={`px-4 py-2.5 rounded-lg text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer ${
               section === tab.id
-                ? 'bg-[#2D3E99] text-white shadow-sm'
-                : 'text-[#172154]/75 hover:text-[#2D3E99] hover:bg-[#FDF9EE]'
+                ? 'bg-ink-soft text-white shadow-sm'
+                : 'text-ink/75 hover:text-ink-soft hover:bg-paper'
             }`}
           >
             {tab.icon}
@@ -1182,31 +1182,31 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
           {showIssueInvoiceForm && (
             <form
               onSubmit={handleCreateInvoice}
-              className="bg-white border-2 border-[#2D3E99]/25 rounded-2xl p-6 space-y-4 shadow-sm"
+              className="bg-white border-2 border-ink-soft/25 rounded-2xl p-6 space-y-4 shadow-sm"
             >
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display text-lg font-extrabold text-[#2D3E99] flex items-center gap-2">
-                  <Plus className="w-5 h-5 text-[#E61E64]" />
+                <h3 className="font-display text-lg font-extrabold text-ink-soft flex items-center gap-2">
+                  <Plus className="w-5 h-5 text-lotus" />
                   {biText(lang, 'Issue New Student Tuition Invoice', 'Phát hành Hóa đơn Học phí Mới')}
                 </h3>
                 <button
                   type="button"
                   onClick={() => setShowIssueInvoiceForm(false)}
-                  className="p-1.5 rounded-lg text-[#172154]/60 hover:bg-[#FDF9EE] cursor-pointer"
+                  className="p-1.5 rounded-lg text-ink/60 hover:bg-paper cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#172154] mb-1">
+                  <label className="block text-xs font-bold text-ink mb-1">
                     {biText(lang, 'Student / Family *', 'Học viên / Phụ huynh *')}
                   </label>
                   <select
                     required
                     value={invStudentId}
                     onChange={(e) => setInvStudentId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
                   >
                     <option value="">{biText(lang, 'Select student...', 'Chọn học viên...')}</option>
                     {students.map((st) => (
@@ -1217,7 +1217,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#172154] mb-1">
+                  <label className="block text-xs font-bold text-ink mb-1">
                     {biText(lang, 'Pick LiLab Course', 'Chọn Khóa học LiLab')}
                   </label>
                   <select
@@ -1231,7 +1231,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                         setInvAmount(found.tuitionVnd);
                       }
                     }}
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
                   >
                     <option value="">{biText(lang, '-- Custom course title --', '-- Tự nhập tên khóa --')}</option>
                     {programs.map((p) => (
@@ -1242,7 +1242,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#172154] mb-1">
+                  <label className="block text-xs font-bold text-ink mb-1">
                     {biText(lang, 'Tuition Amount (VND) *', 'Số tiền học phí (VNĐ) *')}
                   </label>
                   <input
@@ -1252,11 +1252,11 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                     required
                     value={invAmount}
                     onChange={(e) => setInvAmount(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#172154] mb-1">
+                  <label className="block text-xs font-bold text-ink mb-1">
                     {biText(lang, 'Due Date *', 'Hạn thanh toán *')}
                   </label>
                   <input
@@ -1264,7 +1264,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                     required
                     value={invDueDate}
                     onChange={(e) => setInvDueDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono"
                   />
                 </div>
               </div>
@@ -1275,12 +1275,12 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                   value={invProgramTitle}
                   onChange={(e) => setInvProgramTitle(e.target.value)}
                   placeholder={biText(lang, 'Course / Invoice Description', 'Tên khóa học / Nội dung hóa đơn')}
-                  className="flex-1 min-w-[240px] px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                  className="flex-1 min-w-[240px] px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                 />
                 <button
                   type="submit"
                   disabled={busyAction === 'invoice'}
-                  className="px-5 py-2.5 rounded-xl bg-[#2D3E99] hover:bg-[#1f2c73] text-white text-xs font-bold cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-ink-soft hover:bg-ink text-white text-xs font-bold cursor-pointer"
                 >
                   {busyAction === 'invoice'
                     ? biText(lang, 'Issuing...', 'Đang tạo...')
@@ -1291,7 +1291,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
           )}
 
           {/* Filter & Search Toolbar */}
-          <div className="bg-white border border-[#2D3E99]/15 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-white border border-ink-soft/15 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-1.5">
               {(
                 [
@@ -1308,8 +1308,8 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                   onClick={() => setInvFilter(f.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
                     invFilter === f.id
-                      ? 'bg-[#2D3E99] text-white'
-                      : 'bg-[#FDF9EE] text-[#172154]/75 hover:bg-[#2D3E99]/10'
+                      ? 'bg-ink-soft text-white'
+                      : 'bg-paper text-ink/75 hover:bg-ink-soft/10'
                   }`}
                 >
                   {f.label}
@@ -1317,36 +1317,36 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
               ))}
             </div>
             <div className="relative flex-1 min-w-[220px] max-w-sm">
-              <Search className="w-4 h-4 text-[#172154]/45 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-ink/45 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={invSearch}
                 onChange={(e) => setInvSearch(e.target.value)}
                 placeholder={biText(lang, 'Search student, email, invoice #, QR ref...', 'Tìm học viên, email, mã HĐ, mã GD...')}
-                className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#2D3E99]/15 text-xs bg-[#FDF9EE]/60"
+                className="w-full pl-9 pr-3 py-2 rounded-lg border border-ink-soft/15 text-xs bg-paper/60"
               />
             </div>
           </div>
 
           {/* Invoices & Live Payments Table */}
-          <div className="bg-white border border-[#2D3E99]/15 rounded-2xl overflow-hidden">
-            <div className="px-6 py-4 border-b border-[#2D3E99]/10 flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-display text-base font-extrabold text-[#2D3E99]">
+          <div className="bg-white border border-ink-soft/15 rounded-2xl overflow-hidden">
+            <div className="px-6 py-4 border-b border-ink-soft/10 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-display text-base font-extrabold text-ink-soft">
                 {biText(lang, 'Tuition Invoices, Parent QR Payments & Due Reminders', 'Danh sách Hóa đơn, Thanh toán QR & Nhắc Học Phí')}
               </h3>
-              <span className="text-xs text-[#172154]/60 font-semibold">
+              <span className="text-xs text-ink/60 font-semibold">
                 {filteredInvoices.length} {biText(lang, 'records', 'hóa đơn')}
               </span>
             </div>
 
             {filteredInvoices.length === 0 ? (
-              <div className="p-10 text-center text-sm text-[#172154]/60">
+              <div className="p-10 text-center text-sm text-ink/60">
                 {biText(lang, 'No invoices match this filter yet.', 'Chưa có hóa đơn nào khớp bộ lọc.')}
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs sm:text-sm">
-                  <thead className="bg-[#FDF9EE] border-b border-[#2D3E99]/12 text-[11px] uppercase tracking-wider text-[#172154]/65">
+                  <thead className="bg-paper border-b border-ink-soft/12 text-[11px] uppercase tracking-wider text-ink/65">
                     <tr>
                       <th className="py-3 px-4">{biText(lang, 'Invoice & Course', 'Mã HĐ & Khóa học')}</th>
                       <th className="py-3 px-4">{biText(lang, 'Student / Parent', 'Học viên / Phụ huynh')}</th>
@@ -1356,31 +1356,31 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                       <th className="py-3 px-4 text-right">{biText(lang, 'Banking Actions', 'Thao tác')}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#2D3E99]/10">
+                  <tbody className="divide-y divide-ink-soft/10">
                     {filteredInvoices.map((inv) => {
                       const parentPhone = resolveParentPhoneForInvoice(inv);
                       return (
-                        <tr key={inv.id} className="hover:bg-[#FDF9EE]/40">
+                        <tr key={inv.id} className="hover:bg-paper/40">
                           <td className="py-3.5 px-4 align-top">
-                            <div className="font-mono font-extrabold text-[#2D3E99]">{inv.invoiceNumber}</div>
-                            <div className="text-xs text-[#172154]/80 font-medium max-w-[220px] leading-snug mt-0.5">
+                            <div className="font-mono font-extrabold text-ink-soft">{inv.invoiceNumber}</div>
+                            <div className="text-xs text-ink/80 font-medium max-w-[220px] leading-snug mt-0.5">
                               {inv.programTitle}
                             </div>
                           </td>
                           <td className="py-3.5 px-4 align-top">
-                            <div className="font-bold text-[#172154]">{inv.studentName}</div>
-                            <div className="text-xs text-[#172154]/70">{inv.parentEmail}</div>
+                            <div className="font-bold text-ink">{inv.studentName}</div>
+                            <div className="text-xs text-ink/70">{inv.parentEmail}</div>
                             {parentPhone && (
                               <div className="text-[11px] font-mono text-[#0068FF] mt-0.5">
                                 Zalo: {parentPhone}
                               </div>
                             )}
                           </td>
-                          <td className="py-3.5 px-4 align-top text-right font-mono font-extrabold text-[#172154] tabular-nums whitespace-nowrap">
+                          <td className="py-3.5 px-4 align-top text-right font-mono font-extrabold text-ink tabular-nums whitespace-nowrap">
                             {formatVnd(inv.amountVnd)}
                           </td>
                           <td className="py-3.5 px-4 align-top">
-                            <div className="font-semibold text-xs text-[#2D3E99]">
+                            <div className="font-semibold text-xs text-ink-soft">
                               {inv.paymentMethod === 'qr_transfer'
                                 ? biText(lang, 'QR Transfer', 'Chuyển khoản QR')
                                 : inv.paymentMethod === 'direct_debit'
@@ -1390,24 +1390,24 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                                     : biText(lang, 'Awaiting Selection', 'Chưa chọn')}
                             </div>
                             {inv.paymentReference && (
-                              <div className="text-[11px] font-mono text-[#0D9488] font-bold mt-0.5">
+                              <div className="text-[11px] font-mono text-lagoon font-bold mt-0.5">
                                 Ref: {inv.paymentReference}
                               </div>
                             )}
                             {inv.payerBankName && (
-                              <div className="text-[11px] text-[#172154]/70 mt-0.5">
+                              <div className="text-[11px] text-ink/70 mt-0.5">
                                 {inv.payerBankName}
                                 {inv.payerAccountHolder ? ` · ${inv.payerAccountHolder}` : ''}
                               </div>
                             )}
                             {inv.paidAt && (
-                              <div className="text-[10px] text-[#172154]/55 font-mono">
+                              <div className="text-[10px] text-ink/55 font-mono">
                                 {biText(lang, 'Paid:', 'TT lúc:')} {inv.paidAt.replace('T', ' ')}
                               </div>
                             )}
                           </td>
                           <td className="py-3.5 px-4 align-top space-y-1">
-                            <div className="text-xs font-mono text-[#172154]/80">
+                            <div className="text-xs font-mono text-ink/80">
                               {biText(lang, 'Due:', 'Hạn:')} {inv.dueDate}
                             </div>
                             <span
@@ -1431,7 +1431,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                                     type="button"
                                     disabled={busyAction === `inv_status_${inv.id}`}
                                     onClick={() => void handleUpdateInvoiceStatus(inv, 'paid')}
-                                    className="px-2.5 py-1.5 rounded-lg bg-[#0D9488] hover:bg-[#0b7c72] text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                                    className="px-2.5 py-1.5 rounded-lg bg-lagoon hover:bg-[#0b7c72] text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
                                     title={biText(lang, 'Mark Paid', 'Xác nhận Đã thu')}
                                   >
                                     <CheckCircle2 className="w-3.5 h-3.5" />
@@ -1440,7 +1440,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                                   <button
                                     type="button"
                                     onClick={() => openReminderDispatcher(inv)}
-                                    className="px-2.5 py-1.5 rounded-lg bg-[#FFD41D] hover:bg-[#f0c50c] text-[#172154] text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                                    className="px-2.5 py-1.5 rounded-lg bg-sun hover:bg-[#f0c50c] text-ink text-[11px] font-bold flex items-center gap-1 cursor-pointer"
                                     title={biText(lang, 'Send Email or Zalo Reminder', 'Gửi nhắc qua Email & Zalo')}
                                   >
                                     <Send className="w-3.5 h-3.5" />
@@ -1451,7 +1451,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                                       type="button"
                                       disabled={busyAction === `inv_status_${inv.id}`}
                                       onClick={() => void handleUpdateInvoiceStatus(inv, 'overdue')}
-                                      className="px-2 py-1.5 rounded-lg border border-[#E61E64]/30 text-[#E61E64] hover:bg-[#E61E64]/10 text-[11px] font-bold cursor-pointer"
+                                      className="px-2 py-1.5 rounded-lg border border-lotus/30 text-lotus hover:bg-lotus/10 text-[11px] font-bold cursor-pointer"
                                       title={biText(lang, 'Flag Overdue', 'Đánh dấu Quá hạn')}
                                     >
                                       <AlertTriangle className="w-3.5 h-3.5" />
@@ -1464,7 +1464,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                                   type="button"
                                   disabled={busyAction === `inv_status_${inv.id}`}
                                   onClick={() => void handleUpdateInvoiceStatus(inv, 'pending')}
-                                  className="px-2.5 py-1.5 rounded-lg border border-[#2D3E99]/20 text-[#2D3E99] hover:bg-[#FDF9EE] text-[11px] font-semibold cursor-pointer"
+                                  className="px-2.5 py-1.5 rounded-lg border border-ink-soft/20 text-ink-soft hover:bg-paper text-[11px] font-semibold cursor-pointer"
                                 >
                                   {biText(lang, 'Reopen', 'Mở lại')}
                                 </button>
@@ -1473,7 +1473,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                                 type="button"
                                 disabled={busyAction === `inv_del_${inv.id}`}
                                 onClick={() => void handleDeleteInvoice(inv.id)}
-                                className="p-1.5 text-[#E61E64] hover:bg-[#E61E64]/10 rounded-lg cursor-pointer"
+                                className="p-1.5 text-lotus hover:bg-lotus/10 rounded-lg cursor-pointer"
                                 title={biText(lang, 'Delete Invoice', 'Xóa hóa đơn')}
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -1496,17 +1496,17 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <form
             onSubmit={handleSaveAcademyBankConfig}
-            className="lg:col-span-7 bg-white border border-[#2D3E99]/15 rounded-2xl p-6 space-y-4 shadow-sm"
+            className="lg:col-span-7 bg-white border border-ink-soft/15 rounded-2xl p-6 space-y-4 shadow-sm"
           >
             <div>
-              <div className="text-xs font-extrabold uppercase tracking-wider text-[#E61E64] flex items-center gap-1.5">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-lotus flex items-center gap-1.5">
                 <QrCode className="w-4 h-4" />
                 {biText(lang, 'OFFICIAL LILAB RECEIVING ACCOUNT & QR CODE', 'TÀI KHOẢN NGÂN HÀNG & MÃ QR CHÍNH THỨC CỦA LILAB')}
               </div>
-              <h3 className="font-display text-xl font-extrabold text-[#2D3E99] mt-1">
+              <h3 className="font-display text-xl font-extrabold text-ink-soft mt-1">
                 {biText(lang, 'Configure LiLab Bank & Payment QR for Parents', 'Thiết lập Ngân hàng & Mã QR Thanh toán')}
               </h3>
-              <p className="text-xs text-[#172154]/70 mt-1">
+              <p className="text-xs text-ink/70 mt-1">
                 {biText(
                   lang,
                   'Upload your official LiLab bank QR image OR use live auto-generated VietQR with exact tuition amounts pre-filled. Changes sync immediately to the Parent Portal.',
@@ -1517,7 +1517,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-[#172154] mb-1">
+                <label className="block text-xs font-bold text-ink mb-1">
                   {biText(lang, 'Vietnam Bank Preset (VietQR Code) *', 'Chọn Ngân hàng (Mã VietQR) *')}
                 </label>
                 <select
@@ -1528,7 +1528,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                     const preset = VIETNAM_BANK_PRESETS.find((b) => b.code === code);
                     if (preset) setBankName(preset.name);
                   }}
-                  className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white"
+                  className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
                 >
                   {VIETNAM_BANK_PRESETS.map((b) => (
                     <option key={b.code} value={b.code}>
@@ -1538,7 +1538,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#172154] mb-1">
+                <label className="block text-xs font-bold text-ink mb-1">
                   {biText(lang, 'Bank Display Name *', 'Tên Ngân hàng hiển thị *')}
                 </label>
                 <input
@@ -1547,14 +1547,14 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                   value={bankName}
                   onChange={(e) => setBankName(e.target.value)}
                   placeholder="Vietcombank (VCB)"
-                  className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                  className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-[#172154] mb-1">
+                <label className="block text-xs font-bold text-ink mb-1">
                   {biText(lang, 'LiLab Bank Account Number *', 'Số Tài khoản LiLab *')}
                 </label>
                 <input
@@ -1563,11 +1563,11 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                   value={accountNumber}
                   onChange={(e) => setAccountNumber(e.target.value)}
                   placeholder="1028869900123"
-                  className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono font-bold"
+                  className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono font-bold"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#172154] mb-1">
+                <label className="block text-xs font-bold text-ink mb-1">
                   {biText(lang, 'Account Holder Name *', 'Tên Chủ Tài khoản *')}
                 </label>
                 <input
@@ -1576,14 +1576,14 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                   value={accountHolder}
                   onChange={(e) => setAccountHolder(e.target.value)}
                   placeholder="CONG TY TNHH HOC VIEN LILAB"
-                  className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm uppercase"
+                  className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm uppercase"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-[#172154] mb-1">
+                <label className="block text-xs font-bold text-ink mb-1">
                   {biText(lang, 'Bank Branch', 'Chi nhánh')}
                 </label>
                 <input
@@ -1591,11 +1591,11 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                   value={branchName}
                   onChange={(e) => setBranchName(e.target.value)}
                   placeholder="Ho Chi Minh City Branch"
-                  className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                  className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#172154] mb-1">
+                <label className="block text-xs font-bold text-ink mb-1">
                   {biText(lang, 'Billing / Zalo Hotline', 'Số Zalo / Hotline Học phí')}
                 </label>
                 <input
@@ -1603,16 +1603,16 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                   value={zaloHotline}
                   onChange={(e) => setZaloHotline(e.target.value)}
                   placeholder="0707547187"
-                  className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono"
+                  className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono"
                 />
               </div>
             </div>
 
             {/* Custom LiLab QR Image Uploader */}
-            <div className="p-4 rounded-xl bg-[#FDF9EE] border border-[#2D3E99]/15 space-y-3">
+            <div className="p-4 rounded-xl bg-paper border border-ink-soft/15 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="text-xs font-extrabold text-[#2D3E99] flex items-center gap-1.5">
-                  <Upload className="w-4 h-4 text-[#E61E64]" />
+                <div className="text-xs font-extrabold text-ink-soft flex items-center gap-1.5">
+                  <Upload className="w-4 h-4 text-lotus" />
                   {biText(lang, 'LiLab Payment QR Image (Upload Custom QR or Use Live VietQR)', 'Ảnh Mã QR LiLab (Tải ảnh QR hoặc dùng VietQR tự động)')}
                 </div>
                 {qrImageDataUrl && (
@@ -1622,7 +1622,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                       setQrImageDataUrl('');
                       setUseDynamicVietQr(true);
                     }}
-                    className="text-xs font-bold text-[#E61E64] hover:underline cursor-pointer"
+                    className="text-xs font-bold text-lotus hover:underline cursor-pointer"
                   >
                     {biText(lang, 'Remove Uploaded QR', 'Xóa ảnh QR đã tải')}
                   </button>
@@ -1630,7 +1630,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <label className="px-4 py-2 rounded-xl bg-[#2D3E99] hover:bg-[#1f2c73] text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer">
+                <label className="px-4 py-2 rounded-xl bg-ink-soft hover:bg-ink text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer">
                   <Upload className="w-3.5 h-3.5" />
                   <span>
                     {busyAction === 'upload_qr'
@@ -1645,7 +1645,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                   />
                 </label>
 
-                <label className="flex items-center gap-2 text-xs font-semibold text-[#172154] cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-semibold text-ink cursor-pointer">
                   <input
                     type="checkbox"
                     checked={useDynamicVietQr}
@@ -1665,25 +1665,25 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-[#172154] mb-1">
+                <label className="block text-xs font-bold text-ink mb-1">
                   {biText(lang, 'Parent Instructions (English)', 'Hướng dẫn thanh toán (Tiếng Anh)')}
                 </label>
                 <textarea
                   rows={2}
                   value={instructionsEn}
                   onChange={(e) => setInstructionsEn(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-xs"
+                  className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-xs"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#172154] mb-1">
+                <label className="block text-xs font-bold text-ink mb-1">
                   {biText(lang, 'Parent Instructions (Vietnamese)', 'Hướng dẫn thanh toán (Tiếng Việt)')}
                 </label>
                 <textarea
                   rows={2}
                   value={instructionsVi}
                   onChange={(e) => setInstructionsVi(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-xs"
+                  className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-xs"
                 />
               </div>
             </div>
@@ -1691,7 +1691,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
             <button
               type="submit"
               disabled={busyAction === 'save_bank_qr'}
-              className="w-full py-3 px-4 rounded-xl bg-[#E61E64] hover:bg-[#c81655] text-white text-sm font-extrabold flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-colors"
+              className="w-full py-3 px-4 rounded-xl bg-lotus hover:bg-lotus text-white text-sm font-extrabold flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-colors"
             >
               <ShieldCheck className="w-4 h-4" />
               {busyAction === 'save_bank_qr'
@@ -1701,78 +1701,78 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
           </form>
 
           {/* Right: Live Parent Portal QR Preview */}
-          <div className="lg:col-span-5 bg-white border-2 border-[#2D3E99]/20 rounded-2xl p-6 space-y-4 shadow-sm">
+          <div className="lg:col-span-5 bg-white border-2 border-ink-soft/20 rounded-2xl p-6 space-y-4 shadow-sm">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#0D9488]">
+                <div className="text-[11px] font-extrabold uppercase tracking-wider text-lagoon">
                   {biText(lang, 'LIVE PARENT PORTAL PREVIEW', 'XEM TRƯỚC TRÊN CỔNG PHỤ HUYNH')}
                 </div>
-                <h4 className="font-display text-lg font-extrabold text-[#2D3E99]">
+                <h4 className="font-display text-lg font-extrabold text-ink-soft">
                   {biText(lang, 'What Parents See When Paying by QR', 'Giao diện Quét QR của Phụ huynh')}
                 </h4>
               </div>
-              <span className="px-2 py-1 rounded-md bg-[#0D9488]/12 text-[#0D9488] text-[10px] font-extrabold">
+              <span className="px-2 py-1 rounded-md bg-lagoon/12 text-lagoon text-[10px] font-extrabold">
                 {!useDynamicVietQr && qrImageDataUrl ? 'CUSTOM QR' : 'LIVE VIETQR'}
               </span>
             </div>
 
-            <div className="bg-[#FDF9EE] border border-[#2D3E99]/15 rounded-2xl p-5 flex flex-col items-center text-center space-y-3">
+            <div className="bg-paper border border-ink-soft/15 rounded-2xl p-5 flex flex-col items-center text-center space-y-3">
               {!useDynamicVietQr && qrImageDataUrl ? (
                 <img
                   src={qrImageDataUrl}
                   alt="LiLab Official Payment QR"
-                  className="w-56 h-56 object-contain bg-white p-2 rounded-xl border border-[#2D3E99]/15 shadow-sm"
+                  className="w-56 h-56 object-contain bg-white p-2 rounded-xl border border-ink-soft/15 shadow-sm"
                 />
               ) : livePreviewVietQrUrl ? (
                 <img
                   src={livePreviewVietQrUrl}
                   alt="LiLab VietQR Code"
-                  className="w-56 h-auto object-contain bg-white p-2 rounded-xl border border-[#2D3E99]/15 shadow-sm"
+                  className="w-56 h-auto object-contain bg-white p-2 rounded-xl border border-ink-soft/15 shadow-sm"
                 />
               ) : (
-                <div className="w-48 h-48 rounded-xl bg-white border border-dashed border-[#2D3E99]/25 flex items-center justify-center text-xs text-[#172154]/50">
+                <div className="w-48 h-48 rounded-xl bg-white border border-dashed border-ink-soft/25 flex items-center justify-center text-xs text-ink/50">
                   {biText(lang, 'Enter account number or upload QR', 'Nhập số TK hoặc tải ảnh QR')}
                 </div>
               )}
 
-              <div className="w-full text-left bg-white rounded-xl p-3.5 border border-[#2D3E99]/12 space-y-1.5 text-xs">
+              <div className="w-full text-left bg-white rounded-xl p-3.5 border border-ink-soft/12 space-y-1.5 text-xs">
                 <div className="flex justify-between gap-2">
-                  <span className="text-[#172154]/60">{biText(lang, 'Bank:', 'Ngân hàng:')}</span>
-                  <strong className="text-[#2D3E99] text-right">{bankName}</strong>
+                  <span className="text-ink/60">{biText(lang, 'Bank:', 'Ngân hàng:')}</span>
+                  <strong className="text-ink-soft text-right">{bankName}</strong>
                 </div>
                 <div className="flex justify-between items-center gap-2">
-                  <span className="text-[#172154]/60">{biText(lang, 'Account:', 'Số TK:')}</span>
+                  <span className="text-ink/60">{biText(lang, 'Account:', 'Số TK:')}</span>
                   <button
                     type="button"
                     onClick={() => void copyText(accountNumber, 'preview_acc')}
-                    className="inline-flex items-center gap-1 font-mono font-extrabold text-[#172154] hover:text-[#E61E64] cursor-pointer"
+                    className="inline-flex items-center gap-1 font-mono font-extrabold text-ink hover:text-lotus cursor-pointer"
                   >
                     <span>{accountNumber}</span>
                     {copiedId === 'preview_acc' ? (
-                      <Check className="w-3.5 h-3.5 text-[#0D9488]" />
+                      <Check className="w-3.5 h-3.5 text-lagoon" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
                   </button>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-[#172154]/60">{biText(lang, 'Holder:', 'Chủ TK:')}</span>
-                  <strong className="text-[#172154] text-right">{accountHolder}</strong>
+                  <span className="text-ink/60">{biText(lang, 'Holder:', 'Chủ TK:')}</span>
+                  <strong className="text-ink text-right">{accountHolder}</strong>
                 </div>
-                <div className="flex justify-between gap-2 pt-1.5 border-t border-[#2D3E99]/10">
-                  <span className="text-[#172154]/60">{biText(lang, 'Sample Amount:', 'Mẫu học phí:')}</span>
-                  <strong className="font-mono text-[#E61E64]">{formatVnd(previewSampleAmount)}</strong>
+                <div className="flex justify-between gap-2 pt-1.5 border-t border-ink-soft/10">
+                  <span className="text-ink/60">{biText(lang, 'Sample Amount:', 'Mẫu học phí:')}</span>
+                  <strong className="font-mono text-lotus">{formatVnd(previewSampleAmount)}</strong>
                 </div>
               </div>
 
               <div className="w-full flex items-center gap-2 text-xs">
-                <span className="text-[#172154]/65 shrink-0">{biText(lang, 'Test Amount:', 'Thử số tiền:')}</span>
+                <span className="text-ink/65 shrink-0">{biText(lang, 'Test Amount:', 'Thử số tiền:')}</span>
                 <input
                   type="number"
                   step={100000}
                   value={previewSampleAmount}
                   onChange={(e) => setPreviewSampleAmount(Number(e.target.value))}
-                  className="flex-1 px-2.5 py-1.5 rounded-lg border border-[#2D3E99]/20 bg-white font-mono text-xs"
+                  className="flex-1 px-2.5 py-1.5 rounded-lg border border-ink-soft/20 bg-white font-mono text-xs"
                 />
               </div>
             </div>
@@ -1783,12 +1783,12 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
       {/* SECTION 3: PARENT BANKING & PAYMENT METHODS VAULT (LIVE FROM DB) */}
       {section === 'parent_banking' && (
         <div className="space-y-4">
-          <div className="bg-white border border-[#2D3E99]/15 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-white border border-ink-soft/15 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="font-display text-lg font-extrabold text-[#2D3E99]">
+              <h3 className="font-display text-lg font-extrabold text-ink-soft">
                 {biText(lang, 'Parent Submitted Banking & Payment Profiles', 'Hồ sơ Ngân hàng & Phương thức Thanh toán của Phụ huynh')}
               </h3>
-              <p className="text-xs text-[#172154]/70 mt-0.5">
+              <p className="text-xs text-ink/70 mt-0.5">
                 {biText(
                   lang,
                   'Every bank account, debit authorization, card, or QR profile entered by parents in the Parent Portal appears here automatically from the database.',
@@ -1797,24 +1797,24 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
               </p>
             </div>
             <div className="relative min-w-[240px]">
-              <Search className="w-4 h-4 text-[#172154]/45 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-ink/45 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={parentBankSearch}
                 onChange={(e) => setParentBankSearch(e.target.value)}
                 placeholder={biText(lang, 'Search parent, bank, account...', 'Tìm phụ huynh, ngân hàng, số TK...')}
-                className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#2D3E99]/15 text-xs bg-[#FDF9EE]/60"
+                className="w-full pl-9 pr-3 py-2 rounded-lg border border-ink-soft/15 text-xs bg-paper/60"
               />
             </div>
           </div>
 
           {filteredParentMethods.length === 0 ? (
-            <div className="bg-white border border-dashed border-[#2D3E99]/25 rounded-2xl p-10 text-center space-y-2">
-              <Building2 className="w-10 h-10 text-[#2D3E99]/35 mx-auto" />
-              <h4 className="font-display text-base font-bold text-[#2D3E99]">
+            <div className="bg-white border border-dashed border-ink-soft/25 rounded-2xl p-10 text-center space-y-2">
+              <Building2 className="w-10 h-10 text-ink-soft/35 mx-auto" />
+              <h4 className="font-display text-base font-bold text-ink-soft">
                 {biText(lang, 'No Parent Banking Records Yet', 'Chưa có thông tin ngân hàng Phụ huynh nào')}
               </h4>
-              <p className="text-xs text-[#172154]/65 max-w-md mx-auto">
+              <p className="text-xs text-ink/65 max-w-md mx-auto">
                 {biText(
                   lang,
                   'When parents save their banking details or check out for a course on the Parent Portal, their records will appear here immediately.',
@@ -1832,11 +1832,11 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                 return (
                   <div
                     key={pm.id}
-                    className="bg-white border border-[#2D3E99]/15 rounded-2xl p-5 flex flex-col justify-between space-y-4 shadow-sm"
+                    className="bg-white border border-ink-soft/15 rounded-2xl p-5 flex flex-col justify-between space-y-4 shadow-sm"
                   >
                     <div className="space-y-2.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#2D3E99]/10 text-[#2D3E99] text-[11px] font-extrabold uppercase">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-ink-soft/10 text-ink-soft text-[11px] font-extrabold uppercase">
                           {pm.methodType === 'direct_debit'
                             ? biText(lang, 'Direct Debit', 'Trích nợ NH')
                             : pm.methodType === 'credit_card'
@@ -1846,8 +1846,8 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                         <span
                           className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase ${
                             pm.autoPayEnabled
-                              ? 'bg-[#0D9488]/12 text-[#0D9488]'
-                              : 'bg-[#172154]/8 text-[#172154]/60'
+                              ? 'bg-lagoon/12 text-lagoon'
+                              : 'bg-ink/8 text-ink/60'
                           }`}
                         >
                           {pm.autoPayEnabled
@@ -1857,19 +1857,19 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                       </div>
 
                       <div>
-                        <h4 className="font-display text-base font-extrabold text-[#2D3E99]">
+                        <h4 className="font-display text-base font-extrabold text-ink-soft">
                           {pm.bankName || pm.providerLabel}
                         </h4>
-                        <div className="text-xs font-bold text-[#172154] mt-0.5">
+                        <div className="text-xs font-bold text-ink mt-0.5">
                           {pm.accountHolderName}
                         </div>
-                        <div className="font-mono text-xs text-[#E61E64] font-bold mt-0.5">
+                        <div className="font-mono text-xs text-lotus font-bold mt-0.5">
                           {pm.accountNumberMasked || `•••• ${pm.accountLast4}`}
                         </div>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-[#FDF9EE] border border-[#2D3E99]/10 text-xs space-y-1">
-                        <div className="text-[#172154]/80 truncate">
+                      <div className="p-3 rounded-xl bg-paper border border-ink-soft/10 text-xs space-y-1">
+                        <div className="text-ink/80 truncate">
                           <strong>Email:</strong> {pm.parentEmail}
                         </div>
                         {phone && (
@@ -1878,18 +1878,18 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                           </div>
                         )}
                         {linkedKids.length > 0 && (
-                          <div className="text-[#172154]/75">
+                          <div className="text-ink/75">
                             <strong>{biText(lang, 'Student(s):', 'Học viên:')}</strong>{' '}
                             {linkedKids.map((k) => k.fullName).join(', ')}
                           </div>
                         )}
                         {pm.branchOrNotes && (
-                          <div className="text-[#172154]/70 italic">{pm.branchOrNotes}</div>
+                          <div className="text-ink/70 italic">{pm.branchOrNotes}</div>
                         )}
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#2D3E99]/10">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-ink-soft/10">
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
@@ -1899,10 +1899,10 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                               `pm_${pm.id}`
                             )
                           }
-                          className="px-2.5 py-1.5 rounded-lg bg-[#2D3E99]/10 hover:bg-[#2D3E99]/18 text-[#2D3E99] text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-lg bg-ink-soft/10 hover:bg-ink-soft/18 text-ink-soft text-[11px] font-bold flex items-center gap-1 cursor-pointer"
                         >
                           {copiedId === `pm_${pm.id}` ? (
-                            <Check className="w-3.5 h-3.5 text-[#0D9488]" />
+                            <Check className="w-3.5 h-3.5 text-lagoon" />
                           ) : (
                             <Copy className="w-3.5 h-3.5" />
                           )}
@@ -1924,7 +1924,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                         type="button"
                         disabled={busyAction === `pm_del_${pm.id}`}
                         onClick={() => void handleDeleteParentMethod(pm.id)}
-                        className="p-1.5 text-[#E61E64] hover:bg-[#E61E64]/10 rounded-lg cursor-pointer"
+                        className="p-1.5 text-lotus hover:bg-lotus/10 rounded-lg cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -1943,9 +1943,9 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <form
               onSubmit={handleAddPayable}
-              className="lg:col-span-5 bg-white border border-[#2D3E99]/15 rounded-2xl p-6 space-y-3.5 shadow-sm"
+              className="lg:col-span-5 bg-white border border-ink-soft/15 rounded-2xl p-6 space-y-3.5 shadow-sm"
             >
-              <div className="flex items-center gap-2 text-[#E61E64]">
+              <div className="flex items-center gap-2 text-lotus">
                 <Landmark className="w-5 h-5" />
                 <h3 className="font-display text-lg font-extrabold">
                   {biText(lang, 'Add Payroll / Accounts Payable', 'Thêm Lương Giáo viên / Khoản Phải Trả')}
@@ -1955,7 +1955,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
               <select
                 value={payType}
                 onChange={(e) => setPayType(e.target.value as PayableRecord['recordType'])}
-                className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white"
+                className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
               >
                 <option value="teacher_payroll">{biText(lang, 'Teacher Payroll', 'Lương Giáo viên')}</option>
                 <option value="vendor_expense">{biText(lang, 'Vendor / Facility Expense', 'Chi phí Cơ sở / Đối tác')}</option>
@@ -1963,8 +1963,8 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
               </select>
 
               {payType === 'teacher_payroll' && teachers.length > 0 && (
-                <div className="p-3 rounded-xl bg-[#FDF9EE] border border-[#2D3E99]/12 space-y-2">
-                  <label className="text-[11px] font-bold text-[#2D3E99] flex items-center gap-1.5">
+                <div className="p-3 rounded-xl bg-paper border border-ink-soft/12 space-y-2">
+                  <label className="text-[11px] font-bold text-ink-soft flex items-center gap-1.5">
                     <Users className="w-3.5 h-3.5" />
                     {biText(lang, 'Quick-Fill from Teacher Roster', 'Điền nhanh từ Danh sách Giáo viên')}
                   </label>
@@ -1985,7 +1985,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                         setPayNotes(`Monthly payroll${tc.specialty ? ` · ${tc.specialty}` : ''}`);
                       }
                     }}
-                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#2D3E99]/20 text-xs bg-white"
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-ink-soft/20 text-xs bg-white"
                   >
                     <option value="">{biText(lang, '-- Select a teacher --', '-- Chọn giáo viên --')}</option>
                     {teachers.map((tc) => (
@@ -1996,12 +1996,12 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                     ))}
                   </select>
                   {payTeacherPick && (
-                    <label className="flex items-center gap-2 text-[11px] text-[#172154]/80 cursor-pointer pt-0.5">
+                    <label className="flex items-center gap-2 text-[11px] text-ink/80 cursor-pointer pt-0.5">
                       <input
                         type="checkbox"
                         checked={saveBankToTeacher}
                         onChange={(e) => setSaveBankToTeacher(e.target.checked)}
-                        className="rounded border-[#2D3E99]/30 text-[#6B21A8]"
+                        className="rounded border-ink-soft/30 text-ink"
                       />
                       <span>
                         {biText(
@@ -2022,20 +2022,20 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                   value={payRecipient}
                   onChange={(e) => setPayRecipient(e.target.value)}
                   placeholder={biText(lang, 'Recipient / Entity *', 'Người nhận / Đơn vị *')}
-                  className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                  className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                 />
                 <input
                   type="email"
                   value={payEmail}
                   onChange={(e) => setPayEmail(e.target.value)}
                   placeholder="Email (optional)"
-                  className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                  className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                 />
               </div>
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold text-[#172154]/70">
+                  <span className="text-[11px] font-bold text-ink/70">
                     {biText(lang, 'Bank Account (VietQR Ready)', 'Tài khoản Ngân hàng (Tạo mã VietQR)')}
                   </span>
                   <select
@@ -2043,7 +2043,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                     onChange={(e) => {
                       if (e.target.value) setPayBankName(e.target.value);
                     }}
-                    className="px-2 py-1 rounded-md border border-[#2D3E99]/20 text-[11px] bg-white text-[#2D3E99] font-semibold"
+                    className="px-2 py-1 rounded-md border border-ink-soft/20 text-[11px] bg-white text-ink-soft font-semibold"
                   >
                     <option value="">{biText(lang, 'Quick Pick Bank…', 'Chọn nhanh Ngân hàng…')}</option>
                     {VIETNAM_BANK_PRESETS.map((b) => (
@@ -2060,7 +2060,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                     value={payBankName}
                     onChange={(e) => setPayBankName(e.target.value)}
                     placeholder={biText(lang, 'Bank Name *', 'Ngân hàng *')}
-                    className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                    className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                   />
                   <input
                     type="text"
@@ -2068,7 +2068,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                     value={payBankNumber}
                     onChange={(e) => setPayBankNumber(e.target.value)}
                     placeholder={biText(lang, 'Account No. *', 'Số TK *')}
-                    className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono"
+                    className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono"
                   />
                   <input
                     type="text"
@@ -2076,14 +2076,14 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                     value={payBankHolder}
                     onChange={(e) => setPayBankHolder(e.target.value)}
                     placeholder={biText(lang, 'Holder *', 'Chủ TK *')}
-                    className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                    className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                   />
                 </div>
               </div>
 
               <div className={`grid gap-2.5 ${payType === 'teacher_payroll' ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-2'}`}>
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-[#172154]/60 mb-1">
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-ink/60 mb-1">
                     {biText(lang, 'Payout Amount (VND)', 'Số tiền chi (VND)')}
                   </label>
                   <input
@@ -2093,12 +2093,12 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                     value={payAmount || ''}
                     onChange={(e) => setPayAmount(Number(e.target.value))}
                     placeholder="0"
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono"
                   />
                 </div>
                 {payType === 'teacher_payroll' && (
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-[#172154]/60 mb-1">
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-ink/60 mb-1">
                       {biText(lang, 'Hourly Rate (VND)', 'Lương giờ (VND)')}
                     </label>
                     <input
@@ -2108,12 +2108,12 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                       value={payHourlyRate || ''}
                       onChange={(e) => setPayHourlyRate(Number(e.target.value))}
                       placeholder="0"
-                      className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono"
+                      className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono"
                     />
                   </div>
                 )}
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-[#172154]/60 mb-1">
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-ink/60 mb-1">
                     {biText(lang, 'Pay Date', 'Ngày chi')}
                   </label>
                   <input
@@ -2121,7 +2121,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                     required
                     value={payDue}
                     onChange={(e) => setPayDue(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono"
                   />
                 </div>
               </div>
@@ -2131,13 +2131,13 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                 value={payNotes}
                 onChange={(e) => setPayNotes(e.target.value)}
                 placeholder={biText(lang, 'Payment memo / notes', 'Ghi chú khoản chi')}
-                className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
               />
 
               {/* Live Teacher Payroll VietQR Preview */}
               {payType === 'teacher_payroll' && payBankNumber.trim() && (
-                <div className="p-3.5 rounded-xl bg-[#FAF5FF] border border-[#6B21A8]/20 flex items-center gap-3.5">
-                  <div className="w-24 h-24 rounded-xl bg-white border border-[#6B21A8]/20 p-1.5 shrink-0 flex items-center justify-center overflow-hidden">
+                <div className="p-3.5 rounded-xl bg-mist border border-ink/20 flex items-center gap-3.5">
+                  <div className="w-24 h-24 rounded-xl bg-white border border-ink/20 p-1.5 shrink-0 flex items-center justify-center overflow-hidden">
                     <img
                       src={buildVietQrImageUrl({
                         bankCode: resolveVietBankCode(payBankName),
@@ -2151,17 +2151,17 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                     />
                   </div>
                   <div className="min-w-0 space-y-1 text-xs">
-                    <div className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[#6B21A8]">
+                    <div className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-ink">
                       <QrCode className="w-3.5 h-3.5" />
                       {biText(lang, 'Live Teacher Payroll VietQR', 'Mã VietQR Trả Lương Trực Tiếp')}
                     </div>
-                    <div className="font-bold text-[#172154] truncate">
+                    <div className="font-bold text-ink truncate">
                       {payBankHolder.trim() || payRecipient.trim() || biText(lang, 'Teacher Recipient', 'Giáo viên nhận lương')}
                     </div>
-                    <div className="font-mono text-[11px] text-[#172154]/75 truncate">
+                    <div className="font-mono text-[11px] text-ink/75 truncate">
                       {resolveVietBankCode(payBankName)} · {payBankNumber.trim()}
                     </div>
-                    <div className="font-mono font-extrabold text-[#6B21A8]">
+                    <div className="font-mono font-extrabold text-ink">
                       {payAmount > 0 ? formatVnd(payAmount) : biText(lang, 'Enter amount to lock VND', 'Nhập số tiền để gắn sẵn vào QR')}
                     </div>
                   </div>
@@ -2171,7 +2171,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
               <button
                 type="submit"
                 disabled={busyAction === 'payable'}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#E61E64] hover:bg-[#c81655] text-white text-sm font-bold cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl bg-lotus hover:bg-lotus text-white text-sm font-bold cursor-pointer"
               >
                 {busyAction === 'payable'
                   ? biText(lang, 'Saving...', 'Đang lưu...')
@@ -2179,56 +2179,56 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
               </button>
             </form>
 
-            <div className="lg:col-span-7 bg-white border border-[#2D3E99]/15 rounded-2xl p-6 space-y-4">
+            <div className="lg:col-span-7 bg-white border border-ink-soft/15 rounded-2xl p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-display text-lg font-extrabold text-[#2D3E99]">
+                <h3 className="font-display text-lg font-extrabold text-ink-soft">
                   {biText(lang, 'Payables, Payroll & Academy Ledger', 'Sổ Chi, Lương Giáo Viên & Ngân Hàng')}
                 </h3>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#6B21A8]">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink">
                   <QrCode className="w-3.5 h-3.5" />
                   {biText(lang, 'Click Payroll QR to scan & transfer', 'Nhấn Mã QR Lương để quét chuyển khoản')}
                 </span>
               </div>
               {payables.length === 0 ? (
-                <p className="text-sm text-[#172154]/60">
+                <p className="text-sm text-ink/60">
                   {biText(lang, 'No payables recorded yet.', 'Chưa có khoản chi nào.')}
                 </p>
               ) : (
-                <div className="divide-y divide-[#2D3E99]/10 text-sm">
+                <div className="divide-y divide-ink-soft/10 text-sm">
                   {payables.map((p) => {
                     const canShowQr = Boolean(p.bankAccountNumber && p.bankAccountNumber.trim());
                     return (
                       <div key={p.id} className="py-3.5 flex flex-wrap items-center justify-between gap-3">
                         <div className="space-y-0.5 min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-bold text-[#172154]">{p.recipientName}</span>
-                            <span className="px-2 py-0.5 rounded-md bg-[#2D3E99]/10 text-[#2D3E99] text-[10px] font-bold uppercase">
+                            <span className="font-bold text-ink">{p.recipientName}</span>
+                            <span className="px-2 py-0.5 rounded-md bg-ink-soft/10 text-ink-soft text-[10px] font-bold uppercase">
                               {p.recordType.replace('_', ' ')}
                             </span>
                             <span
                               className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${
                                 p.status === 'paid'
-                                  ? 'bg-[#0D9488]/12 text-[#0D9488]'
-                                  : 'bg-[#FFD41D]/30 text-[#172154]'
+                                  ? 'bg-lagoon/12 text-lagoon'
+                                  : 'bg-sun/30 text-ink'
                               }`}
                             >
                               {p.status}
                             </span>
                           </div>
-                          <div className="text-xs text-[#172154]/70 font-mono">
+                          <div className="text-xs text-ink/70 font-mono">
                             {p.bankName} · {p.bankAccountNumber} · {p.bankAccountHolder} · Due {p.dueDate}
                           </div>
-                          {p.notes && <div className="text-xs text-[#172154]/65">{p.notes}</div>}
+                          {p.notes && <div className="text-xs text-ink/65">{p.notes}</div>}
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono font-extrabold text-[#2D3E99] tabular-nums">
+                          <span className="font-mono font-extrabold text-ink-soft tabular-nums">
                             {formatVnd(p.amountVnd)}
                           </span>
                           {canShowQr && (
                             <button
                               type="button"
                               onClick={() => setPayrollQrPayable(p)}
-                              className="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#FAF5FF] hover:bg-[#6B21A8] text-[#6B21A8] hover:text-white border border-[#6B21A8]/25 inline-flex items-center gap-1 transition-colors cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-mist hover:bg-ink text-ink hover:text-white border border-ink/25 inline-flex items-center gap-1 transition-colors cursor-pointer"
                               title={biText(lang, 'Open Teacher Payroll QR Code', 'Mở Mã QR Trả Lương')}
                             >
                               <QrCode className="w-3.5 h-3.5" />
@@ -2244,8 +2244,8 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                               onClick={() => void handleTogglePayableStatus(p)}
                               className={`px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
                                 p.status === 'paid'
-                                  ? 'bg-[#2D3E99]/10 text-[#2D3E99]'
-                                  : 'bg-[#0D9488] text-white'
+                                  ? 'bg-ink-soft/10 text-ink-soft'
+                                  : 'bg-lagoon text-white'
                               }`}
                             >
                               {p.status === 'paid'
@@ -2257,7 +2257,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                             type="button"
                             disabled={busyAction === `pay_del_${p.id}`}
                             onClick={() => void handleDeletePayable(p.id)}
-                            className="p-1.5 text-[#E61E64] hover:bg-[#E61E64]/10 rounded-lg cursor-pointer"
+                            className="p-1.5 text-lotus hover:bg-lotus/10 rounded-lg cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -2272,14 +2272,14 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
 
           {/* Teacher Payroll QR Quick Directory (scan any teacher with bank details directly) */}
           {teachers.length > 0 && (
-            <div className="bg-white border border-[#2D3E99]/15 rounded-2xl p-6 space-y-4">
+            <div className="bg-white border border-ink-soft/15 rounded-2xl p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h4 className="font-display text-base font-extrabold text-[#172154] flex items-center gap-2">
-                    <QrCode className="w-4 h-4 text-[#6B21A8]" />
+                  <h4 className="font-display text-base font-extrabold text-ink flex items-center gap-2">
+                    <QrCode className="w-4 h-4 text-ink" />
                     {biText(lang, 'Teacher Payroll QR Directory', 'Danh bạ Mã QR Trả Lương Giáo Viên')}
                   </h4>
-                  <p className="text-xs text-[#172154]/65 mt-0.5">
+                  <p className="text-xs text-ink/65 mt-0.5">
                     {biText(
                       lang,
                       'Instant VietQR cards for faculty payroll transfers. Select a teacher in the form above to update their bank account or monthly base.',
@@ -2304,7 +2304,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                   return (
                     <div
                       key={tc.id}
-                      className="rounded-xl border border-[#2D3E99]/12 bg-[#F8F9FB] p-4 flex items-center gap-3.5"
+                      className="rounded-xl border border-ink-soft/12 bg-paper p-4 flex items-center gap-3.5"
                     >
                       {hasBank && qrUrl ? (
                         <button
@@ -2325,7 +2325,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                               adminUids,
                             })
                           }
-                          className="w-20 h-20 rounded-xl bg-white border border-[#6B21A8]/20 p-1 shrink-0 overflow-hidden hover:ring-2 hover:ring-[#6B21A8] transition cursor-pointer"
+                          className="w-20 h-20 rounded-xl bg-white border border-ink/20 p-1 shrink-0 overflow-hidden hover:ring-2 hover:ring-ink transition cursor-pointer"
                           title={biText(lang, 'Enlarge Teacher Payroll QR', 'Phóng to mã QR lương')}
                         >
                           <img
@@ -2335,19 +2335,19 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                           />
                         </button>
                       ) : (
-                        <div className="w-20 h-20 rounded-xl bg-white border border-dashed border-[#2D3E99]/25 shrink-0 flex flex-col items-center justify-center text-center px-1 text-[10px] text-[#172154]/50">
-                          <QrCode className="w-5 h-5 mb-1 text-[#2D3E99]/35" />
+                        <div className="w-20 h-20 rounded-xl bg-white border border-dashed border-ink-soft/25 shrink-0 flex flex-col items-center justify-center text-center px-1 text-[10px] text-ink/50">
+                          <QrCode className="w-5 h-5 mb-1 text-ink-soft/35" />
                           <span>{biText(lang, 'No Bank Yet', 'Chưa có TK')}</span>
                         </div>
                       )}
                       <div className="min-w-0 flex-1 space-y-1">
-                        <div className="font-bold text-sm text-[#172154] truncate">{tc.fullName}</div>
-                        <div className="text-[11px] text-[#172154]/65 truncate">
+                        <div className="font-bold text-sm text-ink truncate">{tc.fullName}</div>
+                        <div className="text-[11px] text-ink/65 truncate">
                           {hasBank
                             ? `${tc.bankName || bankCodeVal} · ${tc.bankAccountNumber}`
                             : biText(lang, 'Bank details not configured yet', 'Chưa nhập số tài khoản ngân hàng')}
                         </div>
-                        <div className="font-mono text-xs font-extrabold text-[#6B21A8]">
+                        <div className="font-mono text-xs font-extrabold text-ink">
                           {tc.monthlyBaseVnd > 0
                             ? `${formatVnd(tc.monthlyBaseVnd)} / mo`
                             : biText(lang, 'Salary not set', 'Chưa đặt mức lương')}
@@ -2366,7 +2366,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                             setPayHourlyRate(tc.hourlyRateVnd || 0);
                             setPayNotes(`Monthly payroll${tc.specialty ? ` · ${tc.specialty}` : ''}`);
                           }}
-                          className="text-[11px] font-bold text-[#2D3E99] hover:underline cursor-pointer"
+                          className="text-[11px] font-bold text-ink-soft hover:underline cursor-pointer"
                         >
                           {hasBank
                             ? biText(lang, 'Load into Payroll Form →', 'Nạp vào Biểu mẫu Lương →')
@@ -2396,16 +2396,16 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
         const isPersistedPayable = !payrollQrPayable.id.startsWith('teacher_quick_');
         return (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#172154]/60 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm"
             role="dialog"
             aria-modal="true"
             onClick={() => setPayrollQrPayable(null)}
           >
             <div
-              className="w-full max-w-md bg-white rounded-3xl border border-[#6B21A8]/20 shadow-2xl overflow-hidden"
+              className="w-full max-w-md bg-white rounded-3xl border border-ink/20 shadow-2xl overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="px-6 py-4 bg-[#6B21A8] text-white flex items-center justify-between gap-3">
+              <div className="px-6 py-4 bg-ink text-white flex items-center justify-between gap-3">
                 <div>
                   <div className="text-[10px] font-extrabold uppercase tracking-wider text-purple-200 flex items-center gap-1.5">
                     <QrCode className="w-3.5 h-3.5" />
@@ -2425,57 +2425,57 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
               </div>
 
               <div className="p-6 space-y-4">
-                <div className="bg-[#FAF5FF] border border-[#6B21A8]/15 rounded-2xl p-4 flex flex-col items-center">
+                <div className="bg-mist border border-ink/15 rounded-2xl p-4 flex flex-col items-center">
                   {qrImgUrl ? (
                     <img
                       src={qrImgUrl}
                       alt={`VietQR for ${payrollQrPayable.recipientName}`}
-                      className="w-60 h-60 object-contain rounded-xl bg-white p-2 border border-[#6B21A8]/15"
+                      className="w-60 h-60 object-contain rounded-xl bg-white p-2 border border-ink/15"
                     />
                   ) : (
-                    <div className="py-10 text-xs text-[#172154]/60">
+                    <div className="py-10 text-xs text-ink/60">
                       {biText(lang, 'Account number missing for QR generation.', 'Thiếu số tài khoản để tạo mã QR.')}
                     </div>
                   )}
                   <div className="mt-3 text-center">
-                    <div className="text-xl font-mono font-extrabold text-[#6B21A8] tabular-nums">
+                    <div className="text-xl font-mono font-extrabold text-ink tabular-nums">
                       {formatVnd(payrollQrPayable.amountVnd)}
                     </div>
-                    <div className="text-[11px] text-[#172154]/65">
+                    <div className="text-[11px] text-ink/65">
                       {biText(lang, 'Scan with any Vietnamese banking app (VietQR / Napas 247)', 'Quét bằng bất kỳ ứng dụng ngân hàng nào (VietQR / Napas 247)')}
                     </div>
                   </div>
                 </div>
 
-                <div className="space-y-2 text-xs bg-[#F8F9FB] rounded-xl p-3.5 border border-[#172154]/10">
+                <div className="space-y-2 text-xs bg-paper rounded-xl p-3.5 border border-ink/10">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[#172154]/60">{biText(lang, 'Bank:', 'Ngân hàng:')}</span>
-                    <span className="font-bold text-[#172154]">{payrollQrPayable.bankName} ({bankCodeVal})</span>
+                    <span className="text-ink/60">{biText(lang, 'Bank:', 'Ngân hàng:')}</span>
+                    <span className="font-bold text-ink">{payrollQrPayable.bankName} ({bankCodeVal})</span>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[#172154]/60">{biText(lang, 'Account No:', 'Số tài khoản:')}</span>
+                    <span className="text-ink/60">{biText(lang, 'Account No:', 'Số tài khoản:')}</span>
                     <button
                       type="button"
                       onClick={() => void copyText(payrollQrPayable.bankAccountNumber, 'payroll_acc')}
-                      className="font-mono font-bold text-[#2D3E99] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                      className="font-mono font-bold text-ink-soft hover:underline inline-flex items-center gap-1 cursor-pointer"
                     >
                       {payrollQrPayable.bankAccountNumber}
-                      {copiedId === 'payroll_acc' ? <Check className="w-3.5 h-3.5 text-[#0D9488]" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedId === 'payroll_acc' ? <Check className="w-3.5 h-3.5 text-lagoon" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[#172154]/60">{biText(lang, 'Account Holder:', 'Chủ tài khoản:')}</span>
-                    <span className="font-bold text-[#172154]">{payrollQrPayable.bankAccountHolder}</span>
+                    <span className="text-ink/60">{biText(lang, 'Account Holder:', 'Chủ tài khoản:')}</span>
+                    <span className="font-bold text-ink">{payrollQrPayable.bankAccountHolder}</span>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[#172154]/60">{biText(lang, 'Transfer Memo:', 'Nội dung CK:')}</span>
+                    <span className="text-ink/60">{biText(lang, 'Transfer Memo:', 'Nội dung CK:')}</span>
                     <button
                       type="button"
                       onClick={() => void copyText(memo, 'payroll_memo')}
-                      className="font-mono font-semibold text-[#172154] hover:text-[#6B21A8] inline-flex items-center gap-1 truncate max-w-[220px] cursor-pointer"
+                      className="font-mono font-semibold text-ink hover:text-ink inline-flex items-center gap-1 truncate max-w-[220px] cursor-pointer"
                     >
                       <span className="truncate">{memo}</span>
-                      {copiedId === 'payroll_memo' ? <Check className="w-3.5 h-3.5 text-[#0D9488] shrink-0" /> : <Copy className="w-3.5 h-3.5 shrink-0" />}
+                      {copiedId === 'payroll_memo' ? <Check className="w-3.5 h-3.5 text-lagoon shrink-0" /> : <Copy className="w-3.5 h-3.5 shrink-0" />}
                     </button>
                   </div>
                 </div>
@@ -2489,7 +2489,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                         await handleTogglePayableStatus(payrollQrPayable);
                         setPayrollQrPayable(null);
                       }}
-                      className="px-4 py-2 rounded-xl bg-[#0D9488] hover:bg-[#0f766e] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-lagoon hover:bg-lagoon text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       {biText(lang, 'Mark Payroll Paid', 'Xác nhận Đã Chi Lương')}
@@ -2498,7 +2498,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                   <button
                     type="button"
                     onClick={() => setPayrollQrPayable(null)}
-                    className="px-4 py-2 rounded-xl bg-[#172154] hover:bg-[#2D3E99] text-white text-xs font-bold cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-ink hover:bg-ink-soft text-white text-xs font-bold cursor-pointer"
                   >
                     {biText(lang, 'Close', 'Đóng')}
                   </button>
@@ -2512,18 +2512,18 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
       {/* PAYMENT DUE REMINDER MODAL (EMAIL & ZALO TEXT MESSAGE) */}
       {reminderInvoice && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#172154]/60 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           onClick={() => setReminderInvoice(null)}
         >
           <div
-            className="w-full max-w-2xl bg-white rounded-3xl border-2 border-[#2D3E99]/20 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+            className="w-full max-w-2xl bg-white rounded-3xl border-2 border-ink-soft/20 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-6 py-4 bg-gradient-to-r from-[#2D3E99] to-[#172154] text-white flex items-center justify-between gap-3">
+            <div className="px-6 py-4 bg-gradient-to-r from-ink-soft to-ink text-white flex items-center justify-between gap-3">
               <div>
-                <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#FFD41D] flex items-center gap-1.5">
+                <div className="text-[11px] font-extrabold uppercase tracking-wider text-sun flex items-center gap-1.5">
                   <BellRing className="w-3.5 h-3.5" />
                   {biText(lang, 'PAYMENT DUE REMINDER DISPATCH', 'GỬI NHẮC HỌC PHÍ QUA EMAIL & ZALO')}
                 </div>
@@ -2543,18 +2543,18 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
             <div className="p-6 overflow-y-auto space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#172154] mb-1">
+                  <label className="block text-xs font-bold text-ink mb-1">
                     {biText(lang, 'Parent Email Address', 'Email Phụ huynh')}
                   </label>
                   <input
                     type="email"
                     value={reminderEmailTo}
                     onChange={(e) => setReminderEmailTo(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#172154] mb-1">
+                  <label className="block text-xs font-bold text-ink mb-1">
                     {biText(lang, 'Parent Zalo Phone Number', 'Số điện thoại Zalo Phụ huynh')}
                   </label>
                   <input
@@ -2562,24 +2562,24 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                     value={reminderZaloPhone}
                     onChange={(e) => setReminderZaloPhone(e.target.value)}
                     placeholder="e.g. 0901234567"
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono"
                   />
                 </div>
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-bold text-[#172154]">
+                  <label className="text-xs font-bold text-ink">
                     {biText(lang, 'Reminder Message (Email & Zalo Text)', 'Nội dung tin nhắn nhắc học phí (Email & Zalo)')}
                   </label>
                   <button
                     type="button"
                     onClick={() => void copyText(reminderText, 'zalo_modal_msg')}
-                    className="text-xs font-bold text-[#2D3E99] hover:text-[#E61E64] inline-flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-bold text-ink-soft hover:text-lotus inline-flex items-center gap-1 cursor-pointer"
                   >
                     {copiedId === 'zalo_modal_msg' ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-[#0D9488]" />
+                        <Check className="w-3.5 h-3.5 text-lagoon" />
                         <span>{biText(lang, 'Copied!', 'Đã chép!')}</span>
                       </>
                     ) : (
@@ -2594,20 +2594,20 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                   rows={10}
                   value={reminderText}
                   onChange={(e) => setReminderText(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#2D3E99]/20 text-xs font-mono leading-relaxed bg-[#FDF9EE]/60"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-ink-soft/20 text-xs font-mono leading-relaxed bg-paper/60"
                 />
               </div>
 
               {lastEmailResult && (
-                <div className="p-3.5 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold text-[#0D9488]">
+                <div className="p-3.5 rounded-xl bg-lagoon/10 border border-lagoon/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-semibold text-lagoon">
                     {lastEmailResult.deliveryMode === 'webhook'
                       ? biText(lang, `Delivered via SMTP to ${lastEmailResult.recipientEmail}`, `Đã gửi trực tiếp tới ${lastEmailResult.recipientEmail}`)
                       : biText(lang, `Logged in database. Launch mail client to send to ${lastEmailResult.recipientEmail}:`, `Đã ghi nhận. Bấm mở Email để gửi tới ${lastEmailResult.recipientEmail}:`)}
                   </span>
                   <a
                     href={lastEmailResult.mailtoUrl}
-                    className="px-3 py-1.5 rounded-lg bg-[#2D3E99] text-white font-bold inline-flex items-center gap-1"
+                    className="px-3 py-1.5 rounded-lg bg-ink-soft text-white font-bold inline-flex items-center gap-1"
                   >
                     <Mail className="w-3.5 h-3.5" />
                     {biText(lang, 'Open Mail App', 'Mở ứng dụng Email')}
@@ -2615,12 +2615,12 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-[#2D3E99]/10">
+              <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-ink-soft/10">
                 <button
                   type="button"
                   disabled={busyAction === 'send_email_reminder'}
                   onClick={() => void handleDispatchEmailReminder()}
-                  className="px-4 py-2.5 rounded-xl bg-[#2D3E99] hover:bg-[#1f2c73] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-ink-soft hover:bg-ink text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                 >
                   <Mail className="w-4 h-4" />
                   {busyAction === 'send_email_reminder'

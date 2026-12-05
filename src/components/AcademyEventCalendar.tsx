@@ -1675,8 +1675,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
           labelEn: 'CEFR Assessment',
           labelVi: 'Đánh giá CEFR',
           pillBg: 'bg-rose-100 text-rose-950 border-rose-300 hover:bg-rose-200/80',
-          dotBg: 'bg-[#E61E64]',
-          cardBorder: 'border-l-4 border-l-[#E61E64] bg-rose-50/40',
+          dotBg: 'bg-lotus',
+          cardBorder: 'border-l-4 border-l-lotus bg-rose-50/40',
           icon: Award
         };
       case 'academy_milestone':
@@ -1743,41 +1743,41 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
   ];
 
   return (
-    <div className="bg-white rounded-2xl border border-[#172154]/10 overflow-hidden">
+    <div className="bg-white rounded-2xl border border-ink/10 overflow-hidden">
       {/* Top Header */}
-      <div className="bg-white px-6 py-6 border-b border-[#172154]/10">
+      <div className="bg-white px-6 py-6 border-b border-ink/10">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-semibold uppercase tracking-wider text-[#172154]/60">
-              <span className="inline-flex items-center gap-1.5 text-[#FF6B00]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-semibold uppercase tracking-wider text-ink/60">
+              <span className="inline-flex items-center gap-1.5 text-lantern">
                 <CalendarIcon className="w-3.5 h-3.5" />
                 {biText(lang, 'Academy Event Calendar', 'Lịch Học & Sự kiện LiLab')}
               </span>
               {canManageCalendar ? (
                 <>
-                  <span className="text-[#172154]/25">·</span>
-                  <span className="normal-case text-[#0F766E]">
+                  <span className="text-ink/25">·</span>
+                  <span className="normal-case text-lagoon">
                     {biText(lang, 'Admin Schedule Controls Active', 'Quản trị Lịch đang bật')}
                   </span>
                 </>
               ) : isTeacherUser ? (
                 <>
-                  <span className="text-[#172154]/25">·</span>
-                  <span className="normal-case text-[#172154]/70">
+                  <span className="text-ink/25">·</span>
+                  <span className="normal-case text-ink/70">
                     {biText(lang, 'Faculty View', 'Lịch Giáo viên')}
                   </span>
                 </>
               ) : null}
             </div>
 
-            <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#172154]">
+            <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-ink">
               {biText(
                 lang,
                 'Monthly Class Schedules, CEFR Assessments & Milestones',
                 'Lịch Học Hàng tháng, Đánh giá CEFR & Cột mốc Học viện'
               )}
             </h2>
-            <p className="text-xs sm:text-sm text-[#172154]/65 max-w-3xl">
+            <p className="text-xs sm:text-sm text-ink/65 max-w-3xl">
               {canManageCalendar
                 ? biText(
                     lang,
@@ -1800,7 +1800,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                   type="button"
                   disabled={isSyncingMaster}
                   onClick={() => void handleSyncLilabMasterSchedule()}
-                  className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#FAF5FF] hover:bg-[#6B21A8] text-[#6B21A8] hover:text-white border border-[#6B21A8]/25 flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shrink-0 disabled:opacity-50"
+                  className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-mist hover:bg-ink text-ink hover:text-white border border-ink/25 flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shrink-0 disabled:opacity-50"
                   title={biText(
                     lang,
                     'Sync all 13 LiLab group classes (26 weekly sessions across Phòng 1–3)',
@@ -1815,7 +1815,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                 <button
                   type="button"
                   onClick={() => openQuickClassScheduler(selectedDate)}
-                  className="px-4 py-2 rounded-lg text-xs font-semibold bg-[#FF6B00] hover:bg-[#E05A00] text-white flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shrink-0"
+                  className="px-4 py-2 rounded-lg text-xs font-semibold bg-lantern hover:bg-lantern-deep text-white flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shrink-0"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
                   {biText(lang, '+ Schedule Class', '+ Xếp Lịch Lớp')}
@@ -1823,7 +1823,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                 <button
                   type="button"
                   onClick={() => openCreateEventModal(selectedDate)}
-                  className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-[#F8F9FB] text-[#172154] border border-[#172154]/15 flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shrink-0"
+                  className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-paper text-ink border border-ink/15 flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shrink-0"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   {biText(lang, 'Add Event', 'Thêm Sự kiện')}
@@ -1852,8 +1852,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                 }
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   isMyClassesActive
-                    ? 'bg-[#2D3E99] text-white border-[#2D3E99] shadow-sm'
-                    : 'bg-[#EEF2FF] hover:bg-[#2D3E99] text-[#2D3E99] hover:text-white border-[#2D3E99]/25'
+                    ? 'bg-ink-soft text-white border-ink-soft shadow-sm'
+                    : 'bg-mist hover:bg-ink-soft text-ink-soft hover:text-white border-ink-soft/25'
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5" />
@@ -1861,8 +1861,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                 <span
                   className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono-num font-bold tabular-nums ${
                     isMyClassesActive
-                      ? 'bg-[#FFD41D] text-[#172154]'
-                      : 'bg-white/90 text-[#2D3E99]'
+                      ? 'bg-sun text-ink'
+                      : 'bg-white/90 text-ink-soft'
                   }`}
                 >
                   {myAssignedClassMonthCount}
@@ -1871,7 +1871,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
             )}
 
             {/* Top Header Day / Week / Month View Switcher */}
-            <div className="inline-flex items-center bg-[#F2F4F8] p-1 rounded-xl border border-[#172154]/10">
+            <div className="inline-flex items-center bg-chalk p-1 rounded-xl border border-ink/10">
               {(
                 [
                   { id: 'day', labelEn: 'Day', labelVi: 'Ngày' },
@@ -1885,8 +1885,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                   onClick={() => setCalendarView(v.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                     calendarView === v.id
-                      ? 'bg-[#172154] text-white shadow-2xs'
-                      : 'text-[#172154]/70 hover:text-[#172154]'
+                      ? 'bg-ink text-white shadow-2xs'
+                      : 'text-ink/70 hover:text-ink'
                   }`}
                 >
                   {lang === 'vi' ? v.labelVi : v.labelEn}
@@ -1894,22 +1894,22 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
               ))}
             </div>
 
-            <div className="flex items-center gap-1 bg-[#F2F4F8] p-1 rounded-xl border border-[#172154]/8">
+            <div className="flex items-center gap-1 bg-chalk p-1 rounded-xl border border-ink/8">
               <button
                 type="button"
                 onClick={handlePrevPeriod}
-                className="px-2 py-1.5 rounded-lg hover:bg-white text-[#172154] font-semibold text-xs flex items-center transition-colors cursor-pointer"
+                className="px-2 py-1.5 rounded-lg hover:bg-white text-ink font-semibold text-xs flex items-center transition-colors cursor-pointer"
                 title={biText(lang, 'Previous', 'Trước')}
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <span className="px-2.5 text-xs sm:text-sm font-semibold text-[#172154] min-w-[140px] text-center">
+              <span className="px-2.5 text-xs sm:text-sm font-semibold text-ink min-w-[140px] text-center">
                 {monthTitle}
               </span>
               <button
                 type="button"
                 onClick={handleNextPeriod}
-                className="px-2 py-1.5 rounded-lg hover:bg-white text-[#172154] font-semibold text-xs flex items-center transition-colors cursor-pointer"
+                className="px-2 py-1.5 rounded-lg hover:bg-white text-ink font-semibold text-xs flex items-center transition-colors cursor-pointer"
                 title={biText(lang, 'Next', 'Tiếp theo')}
               >
                 <ChevronRight className="w-4 h-4" />
@@ -1917,7 +1917,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
               <button
                 type="button"
                 onClick={handleJumpToday}
-                className="ml-1 px-2.5 py-1.5 rounded-lg bg-white border border-[#172154]/12 hover:border-[#FF6B00]/50 text-[11px] font-semibold text-[#172154] whitespace-nowrap cursor-pointer"
+                className="ml-1 px-2.5 py-1.5 rounded-lg bg-white border border-ink/12 hover:border-lantern/50 text-[11px] font-semibold text-ink whitespace-nowrap cursor-pointer"
               >
                 {biText(lang, 'Today', 'Hôm nay')}
               </button>
@@ -1926,36 +1926,36 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
         </div>
 
         {/* Summary KPI Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-[#172154]/8">
-          <div className="bg-[#F8F9FB] rounded-xl px-4 py-3 border border-[#172154]/8">
-            <div className="text-[11px] font-medium text-[#172154]/60">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-ink/8">
+          <div className="bg-paper rounded-xl px-4 py-3 border border-ink/8">
+            <div className="text-[11px] font-medium text-ink/60">
               {biText(lang, 'Events This Month', 'Sự kiện Trong Tháng')}
             </div>
-            <div className="text-lg font-mono-num font-bold text-[#172154] mt-0.5 tabular-nums">
+            <div className="text-lg font-mono-num font-bold text-ink mt-0.5 tabular-nums">
               {upcomingMonthEvents.length}
             </div>
           </div>
-          <div className="bg-[#F8F9FB] rounded-xl px-4 py-3 border border-[#172154]/8">
-            <div className="text-[11px] font-medium text-[#172154]/60">
+          <div className="bg-paper rounded-xl px-4 py-3 border border-ink/8">
+            <div className="text-[11px] font-medium text-ink/60">
               {biText(lang, 'Class Sessions', 'Buổi Học Lớp')}
             </div>
-            <div className="text-lg font-mono-num font-bold text-[#2D3E99] mt-0.5 tabular-nums">
+            <div className="text-lg font-mono-num font-bold text-ink-soft mt-0.5 tabular-nums">
               {upcomingMonthEvents.filter((e) => e.eventType === 'class_session').length}
             </div>
           </div>
-          <div className="bg-[#F8F9FB] rounded-xl px-4 py-3 border border-[#172154]/8">
-            <div className="text-[11px] font-medium text-[#172154]/60">
+          <div className="bg-paper rounded-xl px-4 py-3 border border-ink/8">
+            <div className="text-[11px] font-medium text-ink/60">
               {biText(lang, 'CEFR Assessments', 'Kỳ Đánh giá CEFR')}
             </div>
-            <div className="text-lg font-mono-num font-bold text-[#FF6B00] mt-0.5 tabular-nums">
+            <div className="text-lg font-mono-num font-bold text-lantern mt-0.5 tabular-nums">
               {upcomingMonthEvents.filter((e) => e.eventType === 'cefr_assessment').length}
             </div>
           </div>
-          <div className="bg-[#F8F9FB] rounded-xl px-4 py-3 border border-[#172154]/8">
-            <div className="text-[11px] font-medium text-[#172154]/60">
+          <div className="bg-paper rounded-xl px-4 py-3 border border-ink/8">
+            <div className="text-[11px] font-medium text-ink/60">
               {biText(lang, 'Milestones & Workshops', 'Cột mốc & Hội thảo')}
             </div>
-            <div className="text-lg font-mono-num font-bold text-[#0F766E] mt-0.5 tabular-nums">
+            <div className="text-lg font-mono-num font-bold text-lagoon mt-0.5 tabular-nums">
               {
                 upcomingMonthEvents.filter(
                   (e) => e.eventType === 'academy_milestone' || e.eventType === 'parent_workshop'
@@ -2000,7 +2000,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
       {canManageCalendar && movingEvent && (
         <div className="bg-amber-100 border-b-2 border-amber-400 px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-950">
           <div className="flex items-center gap-2 font-bold">
-            <MoveRight className="w-4 h-4 text-[#E61E64] animate-pulse shrink-0" />
+            <MoveRight className="w-4 h-4 text-lotus animate-pulse shrink-0" />
             <span>
               {biText(
                 lang,
@@ -2020,9 +2020,9 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
       )}
 
       {/* Filter Bar */}
-      <div className="px-6 py-3.5 bg-[#FDF9EE] border-b border-[#2D3E99]/12 flex flex-wrap items-center justify-between gap-3">
+      <div className="px-6 py-3.5 bg-paper border-b border-ink-soft/12 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#172154]/60 flex items-center gap-1 mr-1">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-ink/60 flex items-center gap-1 mr-1">
             <Filter className="w-3.5 h-3.5" />
             {biText(lang, 'Filter:', 'Lọc:')}
           </span>
@@ -2033,15 +2033,15 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
               aria-pressed={isMyClassesActive}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 border cursor-pointer ${
                 isMyClassesActive
-                  ? 'bg-[#FF6B00] text-white border-[#FF6B00] shadow-xs'
-                  : 'bg-[#EEF2FF] text-[#2D3E99] border-[#2D3E99]/25 hover:bg-[#2D3E99] hover:text-white'
+                  ? 'bg-lantern text-white border-lantern shadow-xs'
+                  : 'bg-mist text-ink-soft border-ink-soft/25 hover:bg-ink-soft hover:text-white'
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
               <span>{biText(lang, 'My Classes', 'Lớp của tôi')}</span>
               <span
                 className={`px-1.5 py-0.5 rounded text-[10px] font-mono-num tabular-nums ${
-                  isMyClassesActive ? 'bg-white/25 text-white' : 'bg-white text-[#2D3E99]'
+                  isMyClassesActive ? 'bg-white/25 text-white' : 'bg-white text-ink-soft'
                 }`}
               >
                 {myAssignedClassMonthCount}
@@ -2050,9 +2050,9 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
           )}
           {(
             [
-              { id: 'all', labelEn: 'All Events', labelVi: 'Tất cả', dot: 'bg-[#2D3E99]' },
+              { id: 'all', labelEn: 'All Events', labelVi: 'Tất cả', dot: 'bg-ink-soft' },
               { id: 'class_session', labelEn: 'Class Schedules', labelVi: 'Lịch học Lớp', dot: 'bg-indigo-600' },
-              { id: 'cefr_assessment', labelEn: 'CEFR Assessments', labelVi: 'Đánh giá CEFR', dot: 'bg-[#E61E64]' },
+              { id: 'cefr_assessment', labelEn: 'CEFR Assessments', labelVi: 'Đánh giá CEFR', dot: 'bg-lotus' },
               { id: 'academy_milestone', labelEn: 'Academy Milestones', labelVi: 'Cột mốc Học viện', dot: 'bg-amber-500' },
               { id: 'parent_workshop', labelEn: 'Parent Workshops', labelVi: 'Hội thảo Phụ huynh', dot: 'bg-emerald-600' }
             ] as const
@@ -2068,13 +2068,13 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 border cursor-pointer ${
                   isChipActive
-                    ? 'bg-[#2D3E99] text-white border-[#2D3E99] shadow-xs'
-                    : 'bg-white text-[#172154]/80 border-[#2D3E99]/15 hover:bg-stone-50'
+                    ? 'bg-ink-soft text-white border-ink-soft shadow-xs'
+                    : 'bg-white text-ink/80 border-ink-soft/15 hover:bg-stone-50'
                 }`}
               >
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    isChipActive ? 'bg-[#FFD41D]' : f.dot
+                    isChipActive ? 'bg-sun' : f.dot
                   }`}
                 />
                 {lang === 'vi' ? f.labelVi : f.labelEn}
@@ -2087,7 +2087,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
           <select
             value={selectedRoomFilter}
             onChange={(e) => setSelectedRoomFilter(e.target.value)}
-            className="px-2.5 py-1.5 rounded-lg bg-white border border-[#2D3E99]/20 text-xs font-semibold text-[#172154]"
+            className="px-2.5 py-1.5 rounded-lg bg-white border border-ink-soft/20 text-xs font-semibold text-ink"
             title={biText(lang, 'Filter calendar by room', 'Lọc lịch theo phòng học')}
           >
             <option value="all">{biText(lang, 'All Rooms (Phòng 1–4)', 'Tất cả Phòng (Phòng 1–4)')}</option>
@@ -2101,7 +2101,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
             <select
               value={adminTeacherFilter}
               onChange={(e) => setAdminTeacherFilter(e.target.value)}
-              className="px-2.5 py-1.5 rounded-lg bg-white border border-[#2D3E99]/20 text-xs font-semibold text-[#172154]"
+              className="px-2.5 py-1.5 rounded-lg bg-white border border-ink-soft/20 text-xs font-semibold text-ink"
               title={biText(lang, 'Preview calendar for a specific teacher', 'Xem lịch theo từng giáo viên')}
             >
               <option value="all">{biText(lang, 'All Teachers', 'Tất cả Giáo viên')}</option>
@@ -2116,7 +2116,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
             <select
               value={adminStudentFilter}
               onChange={(e) => setAdminStudentFilter(e.target.value)}
-              className="px-2.5 py-1.5 rounded-lg bg-white border border-[#2D3E99]/20 text-xs font-semibold text-[#172154]"
+              className="px-2.5 py-1.5 rounded-lg bg-white border border-ink-soft/20 text-xs font-semibold text-ink"
               title={biText(lang, 'Preview calendar for a specific student', 'Xem lịch theo từng học viên')}
             >
               <option value="all">{biText(lang, 'All Students', 'Tất cả Học viên')}</option>
@@ -2127,21 +2127,21 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
               ))}
             </select>
           )}
-          <span className="text-[11px] font-medium text-[#6B21A8] bg-[#FAF5FF] border border-[#6B21A8]/15 px-2.5 py-1 rounded-lg">
+          <span className="text-[11px] font-medium text-ink bg-mist border border-ink/15 px-2.5 py-1 rounded-lg">
             {biText(lang, 'Phòng 4: Coach 1:1 (By Appt)', 'Phòng 4: Coach 1:1 (Theo lịch hẹn)')}
           </span>
-          <div className="text-xs text-[#172154]/70 font-medium">
+          <div className="text-xs text-ink/70 font-medium">
             {biText(lang, 'Selected Date:', 'Ngày đang chọn:')}{' '}
-            <strong className="font-mono-num text-[#2D3E99]">{selectedDate}</strong>
+            <strong className="font-mono-num text-ink-soft">{selectedDate}</strong>
           </div>
         </div>
       </div>
 
       {/* Active "My Classes" Filter Indicator Banner */}
       {isMyClassesActive && (
-        <div className="px-6 py-2.5 bg-[#EEF2FF] border-b border-[#2D3E99]/15 flex flex-wrap items-center justify-between gap-2 text-xs text-[#172154]">
+        <div className="px-6 py-2.5 bg-mist border-b border-ink-soft/15 flex flex-wrap items-center justify-between gap-2 text-xs text-ink">
           <div className="flex items-center gap-2 font-semibold">
-            <BookOpen className="w-4 h-4 text-[#2D3E99] shrink-0" />
+            <BookOpen className="w-4 h-4 text-ink-soft shrink-0" />
             {upcomingMonthEvents.length > 0 ? (
               <span>
                 {isTeacherUser
@@ -2175,7 +2175,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
           <button
             type="button"
             onClick={() => setMyClassesOnly(false)}
-            className="px-2.5 py-1 rounded-lg bg-white hover:bg-[#2D3E99] text-[#2D3E99] hover:text-white border border-[#2D3E99]/25 text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap"
+            className="px-2.5 py-1 rounded-lg bg-white hover:bg-ink-soft text-ink-soft hover:text-white border border-ink-soft/25 text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap"
           >
             {biText(lang, 'Show All Events', 'Xem tất cả sự kiện')}
           </button>
@@ -2183,30 +2183,30 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
       )}
 
       {/* Main Grid + Selected Day / Upcoming Inspector Layout */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 divide-y xl:divide-y-0 xl:divide-x divide-[#2D3E99]/12">
+      <div className="grid grid-cols-1 xl:grid-cols-12 divide-y xl:divide-y-0 xl:divide-x divide-ink-soft/12">
         {/* LEFT 8 COLS: MONTH / WEEK (TIME GRID) / DAY (ROOMS) CALENDAR */}
         <div className="xl:col-span-8 p-4 sm:p-6">
           {/* Grid Navigation, View Switcher & Admin Drag Scope Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-[#2D3E99]/12">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-ink-soft/12">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={handlePrevPeriod}
-                className="px-3 py-1.5 rounded-xl bg-[#FDF9EE] hover:bg-[#2D3E99] text-[#2D3E99] hover:text-white border border-[#2D3E99]/20 font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer shadow-2xs"
+                className="px-3 py-1.5 rounded-xl bg-paper hover:bg-ink-soft text-ink-soft hover:text-white border border-ink-soft/20 font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer shadow-2xs"
                 title={biText(lang, 'Previous', 'Trước')}
               >
                 <ChevronLeft className="w-4 h-4" />
                 <span>{biText(lang, 'Prev', 'Trước')}</span>
               </button>
 
-              <h3 className="font-display text-sm sm:text-base font-extrabold text-[#2D3E99] px-1.5">
+              <h3 className="font-display text-sm sm:text-base font-extrabold text-ink-soft px-1.5">
                 {monthTitle}
               </h3>
 
               <button
                 type="button"
                 onClick={handleNextPeriod}
-                className="px-3 py-1.5 rounded-xl bg-[#FDF9EE] hover:bg-[#2D3E99] text-[#2D3E99] hover:text-white border border-[#2D3E99]/20 font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer shadow-2xs"
+                className="px-3 py-1.5 rounded-xl bg-paper hover:bg-ink-soft text-ink-soft hover:text-white border border-ink-soft/20 font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer shadow-2xs"
                 title={biText(lang, 'Next', 'Tiếp')}
               >
                 <span>{biText(lang, 'Next', 'Tiếp')}</span>
@@ -2216,14 +2216,14 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
 
             <div className="flex flex-wrap items-center gap-2">
               {/* View Switcher: Day / Week / Month */}
-              <div className="inline-flex items-center bg-[#F2F4F8] p-0.5 rounded-xl border border-[#172154]/10">
+              <div className="inline-flex items-center bg-chalk p-0.5 rounded-xl border border-ink/10">
                 <button
                   type="button"
                   onClick={() => setCalendarView('day')}
                   className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer ${
                     calendarView === 'day'
-                      ? 'bg-[#6B21A8] text-white shadow-2xs'
-                      : 'text-[#172154]/65 hover:text-[#172154]'
+                      ? 'bg-ink text-white shadow-2xs'
+                      : 'text-ink/65 hover:text-ink'
                   }`}
                 >
                   <Rows3 className="w-3.5 h-3.5" />
@@ -2234,8 +2234,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                   onClick={() => setCalendarView('week')}
                   className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer ${
                     calendarView === 'week'
-                      ? 'bg-[#6B21A8] text-white shadow-2xs'
-                      : 'text-[#172154]/65 hover:text-[#172154]'
+                      ? 'bg-ink text-white shadow-2xs'
+                      : 'text-ink/65 hover:text-ink'
                   }`}
                 >
                   <Columns3 className="w-3.5 h-3.5" />
@@ -2246,8 +2246,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                   onClick={() => setCalendarView('month')}
                   className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer ${
                     calendarView === 'month'
-                      ? 'bg-white text-[#2D3E99] shadow-2xs'
-                      : 'text-[#172154]/65 hover:text-[#172154]'
+                      ? 'bg-white text-ink-soft shadow-2xs'
+                      : 'text-ink/65 hover:text-ink'
                   }`}
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
@@ -2258,14 +2258,14 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
               {/* Admin Drag-and-Drop Scope Toggle */}
               {canManageCalendar && (
                 <div
-                  className="inline-flex items-center bg-[#FAF5FF] p-0.5 rounded-xl border border-[#6B21A8]/25 text-[11px]"
+                  className="inline-flex items-center bg-mist p-0.5 rounded-xl border border-ink/25 text-[11px]"
                   title={biText(
                     lang,
                     'Choose whether dragging a recurring class moves only that date or updates the weekly recurring slot',
                     'Chọn phạm vi khi kéo thả lớp định kỳ: chỉ đổi 1 ngày hoặc đổi cố định hàng tuần'
                   )}
                 >
-                  <span className="px-2 font-bold text-[#6B21A8] hidden sm:inline-flex items-center gap-1">
+                  <span className="px-2 font-bold text-ink hidden sm:inline-flex items-center gap-1">
                     <GripVertical className="w-3 h-3" />
                     {biText(lang, 'Drag:', 'Kéo:')}
                   </span>
@@ -2274,8 +2274,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                     onClick={() => setDragScope('single_date')}
                     className={`px-2 py-1 rounded-lg font-bold transition-colors cursor-pointer ${
                       dragScope === 'single_date'
-                        ? 'bg-[#6B21A8] text-white'
-                        : 'text-[#6B21A8] hover:bg-purple-100/70'
+                        ? 'bg-ink text-white'
+                        : 'text-ink hover:bg-purple-100/70'
                     }`}
                   >
                     {biText(lang, 'This Date', '1 Ngày')}
@@ -2285,8 +2285,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                     onClick={() => setDragScope('weekly_schedule')}
                     className={`px-2 py-1 rounded-lg font-bold transition-colors cursor-pointer ${
                       dragScope === 'weekly_schedule'
-                        ? 'bg-[#6B21A8] text-white'
-                        : 'text-[#6B21A8] hover:bg-purple-100/70'
+                        ? 'bg-ink text-white'
+                        : 'text-ink hover:bg-purple-100/70'
                     }`}
                   >
                     {biText(lang, 'Weekly Slot', 'Cả Tuần')}
@@ -2297,7 +2297,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
               <button
                 type="button"
                 onClick={handleJumpToday}
-                className="px-3 py-1.5 rounded-xl bg-[#2D3E99]/10 hover:bg-[#2D3E99] text-[#2D3E99] hover:text-white text-xs font-bold transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-ink-soft/10 hover:bg-ink-soft text-ink-soft hover:text-white text-xs font-bold transition-colors cursor-pointer"
               >
                 {biText(lang, 'Today', 'Hôm nay')}
               </button>
@@ -2306,7 +2306,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
 
           {/* Active Dragging Indicator Banner for Admins */}
           {canManageCalendar && draggedEvent && (
-            <div className="mb-3 px-3.5 py-2 rounded-xl bg-[#FAF5FF] border border-dashed border-[#6B21A8] text-xs font-semibold text-[#6B21A8] flex flex-wrap items-center justify-between gap-2">
+            <div className="mb-3 px-3.5 py-2 rounded-xl bg-mist border border-dashed border-ink text-xs font-semibold text-ink flex flex-wrap items-center justify-between gap-2">
               <span className="flex items-center gap-1.5">
                 <GripVertical className="w-4 h-4 shrink-0" />
                 {biText(
@@ -2315,7 +2315,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                   `Đang kéo "${draggedEvent.titleVi}" (${draggedEvent.startTime}–${draggedEvent.endTime}) — thả vào ${calendarView === 'month' ? 'ô ngày' : calendarView === 'week' ? 'khung ngày & giờ' : 'phòng & khung giờ'} bất kỳ để đổi lịch.`
                 )}
               </span>
-              <span className="px-2 py-0.5 rounded-md bg-[#6B21A8] text-white text-[10px] font-bold">
+              <span className="px-2 py-0.5 rounded-md bg-ink text-white text-[10px] font-bold">
                 {dragScope === 'weekly_schedule' && draggedEvent.source === 'schedule'
                   ? biText(lang, 'Updates Weekly Slot', 'Đổi Lịch Cố Định Hàng Tuần')
                   : biText(lang, 'Single-Date Move', 'Chỉ Đổi Ngày Này')}
@@ -2330,7 +2330,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                 {weekdayHeaders.map((w) => (
                   <div
                     key={w.en}
-                    className="text-center py-2 rounded-lg bg-[#FDF9EE] border border-[#2D3E99]/10 text-[11px] font-bold uppercase tracking-wider text-[#2D3E99]"
+                    className="text-center py-2 rounded-lg bg-paper border border-ink-soft/10 text-[11px] font-bold uppercase tracking-wider text-ink-soft"
                   >
                     {lang === 'vi' ? w.vi : lang === 'en' ? w.en : `${w.en} / ${w.vi}`}
                   </div>
@@ -2385,15 +2385,15 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                       }}
                       className={`group min-h-[108px] sm:min-h-[124px] rounded-xl border p-2 flex flex-col justify-between transition-all cursor-pointer ${
                         movingEvent
-                          ? 'hover:ring-2 hover:ring-[#E61E64] hover:bg-amber-50/60 border-amber-300'
+                          ? 'hover:ring-2 hover:ring-lotus hover:bg-amber-50/60 border-amber-300'
                           : isDragTarget
-                            ? 'ring-2 ring-dashed ring-[#6B21A8] bg-[#FAF5FF] border-[#6B21A8] scale-[1.01] shadow-sm'
+                            ? 'ring-2 ring-dashed ring-ink bg-mist border-ink scale-[1.01] shadow-sm'
                             : isSelected
-                              ? 'ring-2 ring-[#2D3E99] border-[#2D3E99] bg-indigo-50/30 shadow-xs'
+                              ? 'ring-2 ring-ink-soft border-ink-soft bg-indigo-50/30 shadow-xs'
                               : cell.isToday
-                                ? 'border-[#E61E64]/60 bg-rose-50/20'
+                                ? 'border-lotus/60 bg-rose-50/20'
                                 : cell.isCurrentMonth
-                                  ? 'border-stone-200/90 bg-white hover:border-[#2D3E99]/40 hover:bg-stone-50/50'
+                                  ? 'border-stone-200/90 bg-white hover:border-ink-soft/40 hover:bg-stone-50/50'
                                   : 'border-stone-100 bg-stone-50/50 opacity-55'
                       }`}
                     >
@@ -2402,11 +2402,11 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                         <span
                           className={`inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-mono-num font-bold ${
                             cell.isToday
-                              ? 'bg-[#E61E64] text-white'
+                              ? 'bg-lotus text-white'
                               : isSelected
-                                ? 'bg-[#2D3E99] text-white'
+                                ? 'bg-ink-soft text-white'
                                 : cell.isCurrentMonth
-                                  ? 'text-[#172154]'
+                                  ? 'text-ink'
                                   : 'text-stone-400'
                           }`}
                         >
@@ -2415,17 +2415,17 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
 
                         <div className="flex items-center gap-1">
                           {isDragTarget && (
-                            <span className="px-1.5 py-0.5 rounded bg-[#6B21A8] text-white text-[9px] font-bold">
+                            <span className="px-1.5 py-0.5 rounded bg-ink text-white text-[9px] font-bold">
                               {biText(lang, 'Drop here', 'Thả đây')}
                             </span>
                           )}
                           {movingEvent && !isDragTarget && (
-                            <span className="text-[9px] font-bold text-[#E61E64] opacity-0 group-hover:opacity-100">
+                            <span className="text-[9px] font-bold text-lotus opacity-0 group-hover:opacity-100">
                               {biText(lang, 'Move here', 'Chuyển tới')}
                             </span>
                           )}
                           {cell.events.length > 0 && !movingEvent && !isDragTarget && (
-                            <span className="text-[10px] font-mono-num font-bold text-[#172154]/55">
+                            <span className="text-[10px] font-mono-num font-bold text-ink/55">
                               {cell.events.length}
                             </span>
                           )}
@@ -2437,7 +2437,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                                 setSelectedDate(cell.dateStr);
                                 openQuickClassScheduler(cell.dateStr);
                               }}
-                              className="opacity-0 group-hover:opacity-100 px-1.5 py-0.5 rounded bg-[#2D3E99]/10 hover:bg-[#2D3E99] text-[#2D3E99] hover:text-white text-[9px] font-bold flex items-center gap-0.5 transition-all cursor-pointer"
+                              className="opacity-0 group-hover:opacity-100 px-1.5 py-0.5 rounded bg-ink-soft/10 hover:bg-ink-soft text-ink-soft hover:text-white text-[9px] font-bold flex items-center gap-0.5 transition-all cursor-pointer"
                               title={biText(lang, `Pop a course onto ${cell.dateStr}`, `Xếp lớp vào ngày ${cell.dateStr}`)}
                             >
                               <Plus className="w-2.5 h-2.5" />
@@ -2504,7 +2504,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                               e.stopPropagation();
                               openDayViewPopup(cell.dateStr);
                             }}
-                            className="w-full text-left text-[10px] font-bold text-[#6B21A8] hover:text-[#2D3E99] hover:underline pl-1 cursor-pointer"
+                            className="w-full text-left text-[10px] font-bold text-ink hover:text-ink-soft hover:underline pl-1 cursor-pointer"
                             title={biText(lang, 'Click to open full Day View popup', 'Nhấp để mở cửa sổ Xem Chi tiết Ngày')}
                           >
                             +{cell.events.length - 4} {lang === 'vi' ? 'buổi khác · Xem ngày' : 'more · Day View'}
@@ -2516,7 +2516,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                 })}
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#172154]/65 px-1">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink/65 px-1">
                 <span>
                   {canManageCalendar
                     ? biText(
@@ -2534,14 +2534,14 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                   <button
                     type="button"
                     onClick={() => openDayViewPopup(selectedDate)}
-                    className="font-bold text-[#2D3E99] hover:underline cursor-pointer"
+                    className="font-bold text-ink-soft hover:underline cursor-pointer"
                   >
                     {biText(lang, 'Open Day Popup', 'Mở Cửa sổ Ngày')}
                   </button>
                   <button
                     type="button"
                     onClick={() => setCalendarView('week')}
-                    className="font-bold text-[#6B21A8] hover:underline cursor-pointer"
+                    className="font-bold text-ink hover:underline cursor-pointer"
                   >
                     {biText(lang, 'Week View →', 'Xem Tuần →')}
                   </button>
@@ -2579,12 +2579,12 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
         <div className="xl:col-span-4 p-5 sm:p-6 bg-stone-50/60 flex flex-col justify-between space-y-6">
           {/* Selected Date Panel */}
           <div className="space-y-4">
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#2D3E99]/12">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-ink-soft/12">
               <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#E61E64]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-lotus">
                   {biText(lang, 'Selected Day Schedule', 'Chi tiết Ngày Đang chọn')}
                 </div>
-                <h3 className="font-display text-lg font-bold text-[#2D3E99] font-mono-num mt-0.5">
+                <h3 className="font-display text-lg font-bold text-ink-soft font-mono-num mt-0.5">
                   {selectedDate}
                 </h3>
               </div>
@@ -2594,7 +2594,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                   <button
                     type="button"
                     onClick={() => openQuickClassScheduler(selectedDate)}
-                    className="px-3 py-1.5 rounded-xl bg-[#2D3E99] hover:bg-[#22317d] text-white text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                    className="px-3 py-1.5 rounded-xl bg-ink-soft hover:bg-ink-soft text-white text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
                     {biText(lang, '+ Class', '+ Lớp học')}
@@ -2602,7 +2602,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                   <button
                     type="button"
                     onClick={() => openCreateEventModal(selectedDate)}
-                    className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#FDF9EE] border border-[#2D3E99]/20 text-[#2D3E99] text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                    className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-paper border border-ink-soft/20 text-ink-soft text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     {biText(lang, 'Event', 'Sự kiện')}
@@ -2626,7 +2626,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                     <button
                       type="button"
                       onClick={() => openQuickClassScheduler(selectedDate)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#2D3E99] text-white text-xs font-bold cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-ink-soft text-white text-xs font-bold cursor-pointer"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
                       {biText(lang, 'Pop Course Here', 'Xếp Lớp Vào Ngày Này')}
@@ -2634,7 +2634,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                     <button
                       type="button"
                       onClick={() => openCreateEventModal(selectedDate)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#FFD41D] text-[#172154] text-xs font-bold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sun text-ink text-xs font-bold cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       {biText(lang, 'Add Event', 'Thêm Sự kiện')}
@@ -2662,20 +2662,20 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                         setDragOverDateStr(null);
                       }}
                       onClick={() => openEventPreview(ev)}
-                      className={`p-4 rounded-xl bg-white border border-[#172154]/10 hover:border-[#6B21A8]/40 space-y-2.5 transition-all ${
+                      className={`p-4 rounded-xl bg-white border border-ink/10 hover:border-ink/40 space-y-2.5 transition-all ${
                         canManageCalendar ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
                       } ${draggedEvent?.id === ev.id ? 'opacity-40 scale-[0.98]' : ''}`}
                     >
                       <div className="flex items-center justify-between gap-2 text-[11px]">
-                        <span className="inline-flex items-center gap-1.5 font-semibold text-[#172154]/75">
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-ink/75">
                           {canManageCalendar && (
-                            <GripVertical className="w-3.5 h-3.5 text-[#6B21A8]/60 shrink-0 -ml-1" />
+                            <GripVertical className="w-3.5 h-3.5 text-ink/60 shrink-0 -ml-1" />
                           )}
-                          <IconComp className="w-3.5 h-3.5 text-[#FF6B00] shrink-0" />
+                          <IconComp className="w-3.5 h-3.5 text-lantern shrink-0" />
                           <span>{lang === 'vi' ? st.labelVi : st.labelEn}</span>
                           {ev.status === 'rescheduled' && (
                             <>
-                              <span className="text-[#172154]/25">·</span>
+                              <span className="text-ink/25">·</span>
                               <span className="text-[#B45309] font-semibold">
                                 {biText(lang, 'Rescheduled', 'Đã đổi lịch')}
                               </span>
@@ -2683,29 +2683,29 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                           )}
                         </span>
 
-                        <span className="font-mono-num font-semibold text-[#172154] flex items-center gap-1 tabular-nums shrink-0">
-                          <Clock className="w-3 h-3 text-[#172154]/45" />
+                        <span className="font-mono-num font-semibold text-ink flex items-center gap-1 tabular-nums shrink-0">
+                          <Clock className="w-3 h-3 text-ink/45" />
                           {ev.startTime}–{ev.endTime}
                         </span>
                       </div>
 
                       <div>
-                        <h4 className="font-display text-sm font-bold text-[#172154] leading-snug">
+                        <h4 className="font-display text-sm font-bold text-ink leading-snug">
                           {lang === 'vi' ? ev.titleVi : ev.titleEn}
                         </h4>
                         {lang === 'bi' && (
-                          <div className="text-xs text-[#172154]/55 mt-0.5">{ev.titleVi}</div>
+                          <div className="text-xs text-ink/55 mt-0.5">{ev.titleVi}</div>
                         )}
                       </div>
 
-                      <p className="text-xs text-[#172154]/70 leading-relaxed line-clamp-2">
+                      <p className="text-xs text-ink/70 leading-relaxed line-clamp-2">
                         {lang === 'vi' ? ev.descriptionVi : ev.descriptionEn}
                       </p>
 
                       {(ev.teacherName || (ev.studentNames && ev.studentNames.length > 0)) && (
-                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-[#172154]/65">
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-ink/65">
                           {ev.teacherName && (
-                            <span className="font-medium text-[#172154]">
+                            <span className="font-medium text-ink">
                               {biText(lang, 'Teacher:', 'GV:')} {ev.teacherName}
                             </span>
                           )}
@@ -2717,12 +2717,12 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                         </div>
                       )}
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#172154]/8 text-[11px] text-[#172154]/65">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-ink/8 text-[11px] text-ink/65">
                         <span className="flex items-center gap-1 font-medium">
-                          <MapPin className="w-3 h-3 text-[#172154]/45" />
+                          <MapPin className="w-3 h-3 text-ink/45" />
                           {ev.location}
                         </span>
-                        <span className="inline-flex items-center gap-1 font-semibold text-[#FF6B00]">
+                        <span className="inline-flex items-center gap-1 font-semibold text-lantern">
                           <Eye className="w-3 h-3" />
                           {biText(lang, 'Preview', 'Xem chi tiết')}
                         </span>
@@ -2731,7 +2731,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                       {/* Admin Quick Move / Edit / Delete Controls (Universal for ALL event types) */}
                       {canManageCalendar && (
                         <div
-                          className="space-y-2 pt-2 border-t border-[#172154]/8"
+                          className="space-y-2 pt-2 border-t border-ink/8"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <div className="flex flex-wrap items-center justify-end gap-1.5">
@@ -2740,8 +2740,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                               onClick={() => setMovingEvent(movingEvent?.id === ev.id ? null : ev)}
                               className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border flex items-center gap-1 cursor-pointer ${
                                 movingEvent?.id === ev.id
-                                  ? 'bg-[#FF6B00] text-white border-[#FF6B00]'
-                                  : 'bg-white hover:bg-[#F8F9FB] text-[#172154] border-[#172154]/15'
+                                  ? 'bg-lantern text-white border-lantern'
+                                  : 'bg-white hover:bg-paper text-ink border-ink/15'
                               }`}
                             >
                               <MoveRight className="w-3.5 h-3.5" />
@@ -2752,7 +2752,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                             <button
                               type="button"
                               onClick={() => openRescheduleModal(ev)}
-                              className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#FAF5FF] hover:bg-[#6B21A8] text-[#6B21A8] hover:text-white border border-[#6B21A8]/25 flex items-center gap-1 cursor-pointer transition-colors"
+                              className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-mist hover:bg-ink text-ink hover:text-white border border-ink/25 flex items-center gap-1 cursor-pointer transition-colors"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                               {biText(lang, 'Edit', 'Sửa')}
@@ -2766,7 +2766,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                                   void handleDeleteEvent(ev, 'single_date');
                                 }
                               }}
-                              className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-[#E61E64]/8 text-[#E61E64] border border-[#E61E64]/20 flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-lotus/8 text-lotus border border-lotus/20 flex items-center gap-1 cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                               {biText(lang, 'Delete', 'Xóa')}
@@ -2791,7 +2791,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                                   type="button"
                                   disabled={isSaving}
                                   onClick={() => void handleDeleteEvent(ev, 'weekly_series')}
-                                  className="px-2 py-1 rounded-md bg-[#E61E64] hover:bg-[#c51754] text-white font-bold cursor-pointer"
+                                  className="px-2 py-1 rounded-md bg-lotus hover:bg-[#c51754] text-white font-bold cursor-pointer"
                                 >
                                   {biText(lang, 'All Weeks', 'Cả lịch tuần')}
                                 </button>
@@ -2815,10 +2815,10 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
           </div>
 
           {/* Upcoming Assessments & Milestones List for the Month */}
-          <div className="space-y-3 pt-4 border-t border-[#2D3E99]/12">
+          <div className="space-y-3 pt-4 border-t border-ink-soft/12">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#2D3E99] flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#E61E64]" />
+              <h4 className="text-xs font-bold uppercase tracking-wider text-ink-soft flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-lotus" />
                 {biText(
                   lang,
                   'Key Assessments & Milestones This Month',
@@ -2837,12 +2837,12 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                     <div
                       key={ev.id}
                       onClick={() => openEventPreview(ev)}
-                      className="p-3 rounded-xl bg-white border border-stone-200 hover:border-[#2D3E99]/40 transition-all cursor-pointer flex items-center justify-between gap-3"
+                      className="p-3 rounded-xl bg-white border border-stone-200 hover:border-ink-soft/40 transition-all cursor-pointer flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
                           <span className={`w-2 h-2 rounded-full shrink-0 ${st.dotBg}`} />
-                          <span className="font-mono-num text-[11px] font-bold text-[#2D3E99]">
+                          <span className="font-mono-num text-[11px] font-bold text-ink-soft">
                             {ev.eventDate} · {ev.startTime}
                           </span>
                           {ev.status === 'rescheduled' && (
@@ -2851,7 +2851,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                             </span>
                           )}
                         </div>
-                        <div className="text-xs font-bold text-[#172154] truncate mt-0.5">
+                        <div className="text-xs font-bold text-ink truncate mt-0.5">
                           {lang === 'vi' ? ev.titleVi : ev.titleEn}
                         </div>
                       </div>
@@ -2860,7 +2860,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                         <button
                           type="button"
                           onClick={() => openEventPreview(ev)}
-                          className="p-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-[#2D3E99] cursor-pointer"
+                          className="p-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-ink-soft cursor-pointer"
                           title={biText(lang, 'Preview Event', 'Xem chi tiết')}
                         >
                           <Eye className="w-3.5 h-3.5" />
@@ -2905,7 +2905,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             {/* Popup Header */}
-            <div className="bg-gradient-to-r from-[#172154] to-[#2D3E99] text-white px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 shrink-0">
+            <div className="bg-gradient-to-r from-ink to-ink-soft text-white px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 shrink-0">
               <div className="flex flex-wrap items-center gap-3">
                 <div className="flex items-center gap-1 bg-white/10 p-1 rounded-xl">
                   <button
@@ -2935,7 +2935,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
 
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-2 py-0.5 rounded-md bg-[#FFD41D] text-[#172154] text-[10px] font-bold uppercase tracking-wider">
+                    <span className="px-2 py-0.5 rounded-md bg-sun text-ink text-[10px] font-bold uppercase tracking-wider">
                       {biText(lang, 'Day View Popup', 'Chi Tiết Cả Ngày')}
                     </span>
                     <span className="px-2 py-0.5 rounded-md bg-white/15 text-white font-mono-num text-[11px] font-bold">
@@ -2960,7 +2960,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                     onClick={() => setDayPopupTab('timeline')}
                     className={`px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1 cursor-pointer transition-colors ${
                       dayPopupTab === 'timeline'
-                        ? 'bg-white text-[#172154]'
+                        ? 'bg-white text-ink'
                         : 'text-white/85 hover:text-white'
                     }`}
                   >
@@ -2972,7 +2972,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                     onClick={() => setDayPopupTab('list')}
                     className={`px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1 cursor-pointer transition-colors ${
                       dayPopupTab === 'list'
-                        ? 'bg-white text-[#172154]'
+                        ? 'bg-white text-ink'
                         : 'text-white/85 hover:text-white'
                     }`}
                   >
@@ -2986,7 +2986,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                     <button
                       type="button"
                       onClick={() => openQuickClassScheduler(dayPopupDate)}
-                      className="px-3 py-1.5 rounded-xl bg-[#FF6B00] hover:bg-[#e55f00] text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl bg-lantern hover:bg-[#e55f00] text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
                       {biText(lang, '+ Class', '+ Lớp')}
@@ -3029,8 +3029,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
 
             {/* Admin Drag Scope Strip inside Day Popup */}
             {canManageCalendar && dayPopupTab === 'timeline' && (
-              <div className="px-5 py-2.5 bg-[#FAF5FF] border-b border-[#6B21A8]/15 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
-                <span className="text-[#6B21A8] font-semibold flex items-center gap-1.5">
+              <div className="px-5 py-2.5 bg-mist border-b border-ink/15 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+                <span className="text-ink font-semibold flex items-center gap-1.5">
                   <GripVertical className="w-3.5 h-3.5" />
                   {biText(
                     lang,
@@ -3038,14 +3038,14 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                     'Kéo thả lớp theo chiều dọc để đổi giờ, kéo ngang để đổi phòng (Phòng 1–4), hoặc kéo cạnh dưới để chỉnh thời lượng.'
                   )}
                 </span>
-                <div className="inline-flex items-center bg-white p-0.5 rounded-lg border border-[#6B21A8]/25 text-[11px]">
+                <div className="inline-flex items-center bg-white p-0.5 rounded-lg border border-ink/25 text-[11px]">
                   <button
                     type="button"
                     onClick={() => setDragScope('single_date')}
                     className={`px-2 py-0.5 rounded-md font-bold cursor-pointer ${
                       dragScope === 'single_date'
-                        ? 'bg-[#6B21A8] text-white'
-                        : 'text-[#6B21A8] hover:bg-purple-50'
+                        ? 'bg-ink text-white'
+                        : 'text-ink hover:bg-purple-50'
                     }`}
                   >
                     {biText(lang, 'This Date', '1 Ngày')}
@@ -3055,8 +3055,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                     onClick={() => setDragScope('weekly_schedule')}
                     className={`px-2 py-0.5 rounded-md font-bold cursor-pointer ${
                       dragScope === 'weekly_schedule'
-                        ? 'bg-[#6B21A8] text-white'
-                        : 'text-[#6B21A8] hover:bg-purple-50'
+                        ? 'bg-ink text-white'
+                        : 'text-ink hover:bg-purple-50'
                     }`}
                   >
                     {biText(lang, 'Weekly Slot', 'Cả Tuần')}
@@ -3106,7 +3106,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                       <button
                         type="button"
                         onClick={() => openQuickClassScheduler(dayPopupDate)}
-                        className="px-4 py-2 rounded-xl bg-[#2D3E99] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-ink-soft text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
                         {biText(lang, 'Schedule Class on This Day', 'Xếp Lớp Vào Ngày Này')}
@@ -3114,7 +3114,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                       <button
                         type="button"
                         onClick={() => openCreateEventModal(dayPopupDate)}
-                        className="px-4 py-2 rounded-xl bg-[#FFD41D] text-[#172154] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-sun text-ink text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         {biText(lang, 'Add Event', 'Thêm Sự kiện')}
@@ -3131,12 +3131,12 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                       <div
                         key={ev.id}
                         onClick={() => openEventPreview(ev)}
-                        className={`p-4 rounded-2xl bg-white border border-stone-200 hover:border-[#6B21A8]/45 shadow-2xs transition-all cursor-pointer flex flex-col justify-between gap-2.5 ${st.cardBorder}`}
+                        className={`p-4 rounded-2xl bg-white border border-stone-200 hover:border-ink/45 shadow-2xs transition-all cursor-pointer flex flex-col justify-between gap-2.5 ${st.cardBorder}`}
                       >
                         <div className="space-y-2">
                           <div className="flex items-center justify-between gap-2 text-[11px]">
-                            <span className="inline-flex items-center gap-1.5 font-bold text-[#172154]/80">
-                              <IconComp className="w-3.5 h-3.5 text-[#FF6B00]" />
+                            <span className="inline-flex items-center gap-1.5 font-bold text-ink/80">
+                              <IconComp className="w-3.5 h-3.5 text-lantern" />
                               {lang === 'vi' ? st.labelVi : st.labelEn}
                               {ev.status === 'rescheduled' && (
                                 <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">
@@ -3144,30 +3144,30 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                                 </span>
                               )}
                             </span>
-                            <span className="font-mono-num font-bold text-[#2D3E99] bg-white px-2 py-0.5 rounded-lg border border-[#2D3E99]/15 flex items-center gap-1">
+                            <span className="font-mono-num font-bold text-ink-soft bg-white px-2 py-0.5 rounded-lg border border-ink-soft/15 flex items-center gap-1">
                               <Clock className="w-3 h-3" />
                               {ev.startTime}–{ev.endTime}
                             </span>
                           </div>
 
                           <div>
-                            <h4 className="font-display text-sm font-bold text-[#172154]">
+                            <h4 className="font-display text-sm font-bold text-ink">
                               {lang === 'vi' ? ev.titleVi : ev.titleEn}
                             </h4>
-                            <p className="text-xs text-[#172154]/70 mt-0.5 line-clamp-2">
+                            <p className="text-xs text-ink/70 mt-0.5 line-clamp-2">
                               {lang === 'vi' ? ev.descriptionVi : ev.descriptionEn}
                             </p>
                           </div>
                         </div>
 
                         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-200/80 text-[11px]">
-                          <div className="flex flex-wrap items-center gap-2 text-[#172154]/75 font-semibold">
+                          <div className="flex flex-wrap items-center gap-2 text-ink/75 font-semibold">
                             <span className="inline-flex items-center gap-1">
-                              <MapPin className="w-3 h-3 text-[#6B21A8]" />
+                              <MapPin className="w-3 h-3 text-ink" />
                               {ev.location}
                             </span>
                             {ev.teacherName && (
-                              <span className="text-[#172154]/60">· {ev.teacherName}</span>
+                              <span className="text-ink/60">· {ev.teacherName}</span>
                             )}
                           </div>
 
@@ -3178,7 +3178,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                             <button
                               type="button"
                               onClick={() => openEventPreview(ev)}
-                              className="px-2.5 py-1 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[#2D3E99] font-bold flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-ink-soft font-bold flex items-center gap-1 cursor-pointer"
                             >
                               <Eye className="w-3 h-3" />
                               {biText(lang, 'Details', 'Xem')}
@@ -3188,7 +3188,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => openRescheduleModal(ev)}
-                                  className="px-2.5 py-1 rounded-lg bg-[#FAF5FF] hover:bg-[#6B21A8] text-[#6B21A8] hover:text-white border border-[#6B21A8]/25 font-bold flex items-center gap-1 cursor-pointer transition-colors"
+                                  className="px-2.5 py-1 rounded-lg bg-mist hover:bg-ink text-ink hover:text-white border border-ink/25 font-bold flex items-center gap-1 cursor-pointer transition-colors"
                                 >
                                   <Edit3 className="w-3 h-3" />
                                   {biText(lang, 'Edit', 'Sửa')}
@@ -3196,7 +3196,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => void handleDeleteEvent(ev, 'single_date')}
-                                  className="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 text-[#E61E64] border border-[#E61E64]/20 font-bold cursor-pointer"
+                                  className="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 text-lotus border border-lotus/20 font-bold cursor-pointer"
                                   title={biText(lang, 'Remove from this date', 'Xóa khỏi ngày này')}
                                 >
                                   <Trash2 className="w-3 h-3" />
@@ -3226,10 +3226,10 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             {/* Preview Header */}
-            <div className="bg-gradient-to-r from-[#172154] to-[#2D3E99] text-white px-6 py-5 flex items-start justify-between gap-4">
+            <div className="bg-gradient-to-r from-ink to-ink-soft text-white px-6 py-5 flex items-start justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-md bg-[#FFD41D] text-[#172154] text-[11px] font-bold uppercase tracking-wider">
+                  <span className="px-2.5 py-0.5 rounded-md bg-sun text-ink text-[11px] font-bold uppercase tracking-wider">
                     {lang === 'vi'
                       ? eventTypeStyle(previewEvent.eventType).labelVi
                       : eventTypeStyle(previewEvent.eventType).labelEn}
@@ -3263,13 +3263,13 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
             {/* Preview Body */}
             <div className="p-6 space-y-5">
               {/* Key Info Grid */}
-              <div className="grid grid-cols-2 gap-3 bg-[#FDF9EE] p-4 rounded-2xl border border-[#2D3E99]/15 text-xs">
+              <div className="grid grid-cols-2 gap-3 bg-paper p-4 rounded-2xl border border-ink-soft/15 text-xs">
                 <div className="space-y-1">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#172154]/60">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-ink/60">
                     {biText(lang, 'Date & Time', 'Ngày & Giờ')}
                   </div>
-                  <div className="font-mono-num font-bold text-[#2D3E99] flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#E61E64]" />
+                  <div className="font-mono-num font-bold text-ink-soft flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-lotus" />
                     <span>
                       {previewEvent.eventDate} · {previewEvent.startTime}–{previewEvent.endTime}
                     </span>
@@ -3277,57 +3277,57 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                 </div>
 
                 <div className="space-y-1">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#172154]/60">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-ink/60">
                     {biText(lang, 'Location / Room', 'Địa điểm / Phòng')}
                   </div>
-                  <div className="font-bold text-[#172154] flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#2D3E99]" />
+                  <div className="font-bold text-ink flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-ink-soft" />
                     <span>{previewEvent.location}</span>
                   </div>
                 </div>
 
                 {previewEvent.cefrLevel && (
                   <div className="space-y-1">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#172154]/60">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-ink/60">
                       {biText(lang, 'Target Level / Group', 'Cấp độ CEFR / Nhóm')}
                     </div>
-                    <div className="font-bold text-[#E61E64]">{previewEvent.cefrLevel}</div>
+                    <div className="font-bold text-lotus">{previewEvent.cefrLevel}</div>
                   </div>
                 )}
 
                 {previewEvent.className && (
                   <div className="space-y-1">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#172154]/60">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-ink/60">
                       {biText(lang, 'Course / Class', 'Khoá học / Lớp')}
                     </div>
-                    <div className="font-bold text-[#172154]">{previewEvent.className}</div>
+                    <div className="font-bold text-ink">{previewEvent.className}</div>
                   </div>
                 )}
 
                 {previewEvent.teacherName && (
-                  <div className="space-y-1 col-span-2 pt-2 border-t border-[#2D3E99]/10">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#172154]/60">
+                  <div className="space-y-1 col-span-2 pt-2 border-t border-ink-soft/10">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-ink/60">
                       {biText(lang, 'Assigned Teacher', 'Giáo viên Phụ trách')}
                     </div>
-                    <div className="font-bold text-[#2D3E99]">
+                    <div className="font-bold text-ink-soft">
                       {previewEvent.teacherName}
                       {previewEvent.teacherEmail ? (
-                        <span className="font-normal text-[#172154]/65"> · {previewEvent.teacherEmail}</span>
+                        <span className="font-normal text-ink/65"> · {previewEvent.teacherEmail}</span>
                       ) : null}
                     </div>
                   </div>
                 )}
 
                 {previewEvent.studentNames && previewEvent.studentNames.length > 0 && (
-                  <div className="space-y-1 col-span-2 pt-2 border-t border-[#2D3E99]/10">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#172154]/60">
+                  <div className="space-y-1 col-span-2 pt-2 border-t border-ink-soft/10">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-ink/60">
                       {biText(
                         lang,
                         `Assigned Students (${previewEvent.studentNames.length})`,
                         `Học viên Tham gia (${previewEvent.studentNames.length})`
                       )}
                     </div>
-                    <div className="font-semibold text-[#172154] leading-relaxed">
+                    <div className="font-semibold text-ink leading-relaxed">
                       {previewEvent.studentNames.join(' · ')}
                     </div>
                   </div>
@@ -3349,13 +3349,13 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
 
               {/* Bilingual Descriptions */}
               <div className="space-y-2.5">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#2D3E99]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-ink-soft">
                   {biText(lang, 'Event Details & Notes', 'Chi tiết Sự kiện & Hướng dẫn')}
                 </div>
-                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2 text-xs sm:text-sm text-[#172154] leading-relaxed">
+                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2 text-xs sm:text-sm text-ink leading-relaxed">
                   <p>{previewEvent.descriptionEn}</p>
                   {previewEvent.descriptionVi && previewEvent.descriptionVi !== previewEvent.descriptionEn && (
-                    <p className="text-xs text-[#172154]/75 pt-2 border-t border-stone-200/80 italic">
+                    <p className="text-xs text-ink/75 pt-2 border-t border-stone-200/80 italic">
                       {previewEvent.descriptionVi}
                     </p>
                   )}
@@ -3366,8 +3366,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
               {canManageCalendar && (
                 <div className="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#172154] flex items-center gap-1.5">
-                      <CalendarClock className="w-4 h-4 text-[#E61E64]" />
+                    <span className="text-xs font-bold text-ink flex items-center gap-1.5">
+                      <CalendarClock className="w-4 h-4 text-lotus" />
                       {biText(
                         lang,
                         'Admin Quick Reschedule (Date & Time)',
@@ -3381,7 +3381,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                         setPreviewEvent(null);
                         setMovingEvent(ev);
                       }}
-                      className="text-[11px] font-bold text-[#2D3E99] hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-[11px] font-bold text-ink-soft hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <MoveRight className="w-3.5 h-3.5" />
                       {biText(lang, 'Or click a date on grid', 'Hoặc chọn ô trên lưới lịch')}
@@ -3400,7 +3400,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                           startTime: minutesToTimeStr(s)
                         });
                       }}
-                      className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-purple-100 border border-[#6B21A8]/25 text-[11px] font-bold text-[#6B21A8] cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-purple-100 border border-ink/25 text-[11px] font-bold text-ink cursor-pointer"
                     >
                       -30m
                     </button>
@@ -3414,7 +3414,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                           startTime: minutesToTimeStr(s)
                         });
                       }}
-                      className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-purple-100 border border-[#6B21A8]/25 text-[11px] font-bold text-[#6B21A8] cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-purple-100 border border-ink/25 text-[11px] font-bold text-ink cursor-pointer"
                     >
                       +30m
                     </button>
@@ -3424,7 +3424,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                       onClick={() =>
                         void handleMoveEventToDate(previewEvent, addDaysToYmd(previewEvent.eventDate, -1))
                       }
-                      className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-100 border border-indigo-200 text-[11px] font-bold text-[#172154] cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-100 border border-indigo-200 text-[11px] font-bold text-ink cursor-pointer"
                     >
                       -1 {biText(lang, 'Day', 'Ngày')}
                     </button>
@@ -3434,7 +3434,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                       onClick={() =>
                         void handleMoveEventToDate(previewEvent, addDaysToYmd(previewEvent.eventDate, 1))
                       }
-                      className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-100 border border-indigo-200 text-[11px] font-bold text-[#172154] cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-100 border border-indigo-200 text-[11px] font-bold text-ink cursor-pointer"
                     >
                       +1 {biText(lang, 'Day', 'Ngày')}
                     </button>
@@ -3444,7 +3444,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                       onClick={() =>
                         void handleMoveEventToDate(previewEvent, addDaysToYmd(previewEvent.eventDate, 7))
                       }
-                      className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-100 border border-indigo-200 text-[11px] font-bold text-[#172154] cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-100 border border-indigo-200 text-[11px] font-bold text-ink cursor-pointer"
                     >
                       +1 {biText(lang, 'Week', 'Tuần')}
                     </button>
@@ -3456,20 +3456,20 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                       type="date"
                       value={quickMoveTargetDate}
                       onChange={(e) => setQuickMoveTargetDate(e.target.value)}
-                      className="flex-1 min-w-[130px] px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-white text-xs font-mono-num font-bold text-[#2D3E99]"
+                      className="flex-1 min-w-[130px] px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-white text-xs font-mono-num font-bold text-ink-soft"
                     />
                     <input
                       type="time"
                       value={quickMoveStartTime}
                       onChange={(e) => setQuickMoveStartTime(e.target.value)}
-                      className="w-[100px] px-2 py-1.5 rounded-lg border border-indigo-300 bg-white text-xs font-mono-num font-semibold text-[#172154]"
+                      className="w-[100px] px-2 py-1.5 rounded-lg border border-indigo-300 bg-white text-xs font-mono-num font-semibold text-ink"
                     />
                     <span className="text-xs font-bold text-stone-400">–</span>
                     <input
                       type="time"
                       value={quickMoveEndTime}
                       onChange={(e) => setQuickMoveEndTime(e.target.value)}
-                      className="w-[100px] px-2 py-1.5 rounded-lg border border-indigo-300 bg-white text-xs font-mono-num font-semibold text-[#172154]"
+                      className="w-[100px] px-2 py-1.5 rounded-lg border border-indigo-300 bg-white text-xs font-mono-num font-semibold text-ink"
                     />
                     <button
                       type="button"
@@ -3487,7 +3487,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                           endTime: quickMoveEndTime || previewEvent.endTime
                         })
                       }
-                      className="px-3 py-1.5 rounded-lg bg-[#2D3E99] hover:bg-[#1f2c73] text-white text-xs font-bold flex items-center gap-1 disabled:opacity-40 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-ink-soft hover:bg-ink text-white text-xs font-bold flex items-center gap-1 disabled:opacity-40 cursor-pointer"
                     >
                       <span>{biText(lang, 'Move', 'Dời')}</span>
                       <ArrowRight className="w-3 h-3" />
@@ -3504,7 +3504,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                   <button
                     type="button"
                     onClick={() => openRescheduleModal(previewEvent)}
-                    className="px-4 py-2 rounded-xl bg-[#FFD41D] hover:bg-[#f5c800] text-[#172154] text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                    className="px-4 py-2 rounded-xl bg-sun hover:bg-[#f5c800] text-ink text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-2xs"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                     {biText(lang, 'Edit Event / Schedule', 'Chỉnh sửa Thông tin / Lịch')}
@@ -3549,7 +3549,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
               <button
                 type="button"
                 onClick={() => setPreviewEvent(null)}
-                className="px-4 py-2 rounded-xl bg-[#172154] hover:bg-[#2D3E99] text-white text-xs font-bold cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-ink hover:bg-ink-soft text-white text-xs font-bold cursor-pointer"
               >
                 {biText(lang, 'Close Preview', 'Đóng Cửa sổ')}
               </button>
@@ -3562,9 +3562,9 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
       {canManageCalendar && showEventModal && (
         <div className="fixed inset-0 z-[60] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-stone-200 overflow-hidden">
-            <div className="bg-[#172154] text-white px-6 py-4 flex items-center justify-between">
+            <div className="bg-ink text-white px-6 py-4 flex items-center justify-between">
               <div>
-                <div className="text-[10px] font-bold uppercase tracking-widest text-[#FFD41D]">
+                <div className="text-[10px] font-bold uppercase tracking-widest text-sun">
                   {modalMode === 'reschedule'
                     ? biText(
                         lang,
@@ -3595,8 +3595,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
             <form onSubmit={handleSaveEvent} className="p-6 space-y-4">
               {/* Recurring Schedule Scope Selector when editing a weekly class schedule */}
               {modalMode === 'reschedule' && editingEventSource === 'schedule' && (
-                <div className="p-3.5 rounded-2xl bg-[#FAF5FF] border border-[#6B21A8]/20 space-y-2">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#6B21A8] flex items-center gap-1.5">
+                <div className="p-3.5 rounded-2xl bg-mist border border-ink/20 space-y-2">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-ink flex items-center gap-1.5">
                     <Repeat className="w-3.5 h-3.5" />
                     {biText(lang, 'Recurring Weekly Class — Choose Edit Scope', 'Lịch Học Định Kỳ Hàng Tuần — Chọn Phạm Vi Sửa')}
                   </div>
@@ -3606,8 +3606,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                       onClick={() => setEditScope('weekly_schedule')}
                       className={`px-3 py-2 rounded-xl text-xs font-bold border text-left cursor-pointer transition-colors ${
                         editScope === 'weekly_schedule'
-                          ? 'bg-[#6B21A8] text-white border-[#6B21A8]'
-                          : 'bg-white text-[#172154] border-[#6B21A8]/20 hover:bg-purple-50'
+                          ? 'bg-ink text-white border-ink'
+                          : 'bg-white text-ink border-ink/20 hover:bg-purple-50'
                       }`}
                     >
                       <div>{biText(lang, 'Edit Weekly Recurring Slot', 'Sửa Lịch Cố Định Hàng Tuần')}</div>
@@ -3620,8 +3620,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                       onClick={() => setEditScope('single_date')}
                       className={`px-3 py-2 rounded-xl text-xs font-bold border text-left cursor-pointer transition-colors ${
                         editScope === 'single_date'
-                          ? 'bg-[#6B21A8] text-white border-[#6B21A8]'
-                          : 'bg-white text-[#172154] border-[#6B21A8]/20 hover:bg-purple-50'
+                          ? 'bg-ink text-white border-ink'
+                          : 'bg-white text-ink border-ink/20 hover:bg-purple-50'
                       }`}
                     >
                       <div>{biText(lang, `Edit Only ${originalDateForReschedule}`, `Chỉ Sửa Ngày ${originalDateForReschedule}`)}</div>
@@ -3654,7 +3654,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                     <select
                       value={formDayOfWeek}
                       onChange={(e) => setFormDayOfWeek(e.target.value as ClassSchedule['dayOfWeek'])}
-                      className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold text-[#6B21A8] bg-white"
+                      className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold text-ink bg-white"
                     >
                       {WEEKDAY_OPTIONS.map((d) => (
                         <option key={d} value={d}>
@@ -3673,7 +3673,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                       max={52}
                       value={formWeekNumber}
                       onChange={(e) => setFormWeekNumber(Number(e.target.value) || 1)}
-                      className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono-num font-bold text-[#2D3E99]"
+                      className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono-num font-bold text-ink-soft"
                     />
                   </div>
                 </div>
@@ -3686,7 +3686,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                     <select
                       value={formEventType}
                       onChange={(e) => setFormEventType(e.target.value as AcademyEventType)}
-                      className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold text-[#172154]"
+                      className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold text-ink"
                     >
                       <option value="cefr_assessment">CEFR Assessment Date (Lịch Đánh giá CEFR)</option>
                       <option value="academy_milestone">Academy Milestone (Cột mốc Học viện)</option>
@@ -3705,7 +3705,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                       required
                       value={formEventDate}
                       onChange={(e) => setFormEventDate(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono-num font-bold text-[#2D3E99]"
+                      className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono-num font-bold text-ink-soft"
                     />
                   </div>
                 </div>
@@ -3840,16 +3840,16 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
               </div>
 
               {formEventType === 'class_session' && (teachers.length > 0 || students.length > 0) && (
-                <div className="p-3.5 rounded-2xl bg-[#FDF9EE] border border-[#2D3E99]/15 space-y-3">
+                <div className="p-3.5 rounded-2xl bg-paper border border-ink-soft/15 space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#2D3E99]">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-ink-soft">
                       {biText(
                         lang,
                         'Calendar Visibility: Assigned Teacher & Students',
                         'Hiển thị trên Lịch: Giáo viên & Học viên phụ trách'
                       )}
                     </div>
-                    <span className="text-[11px] font-semibold text-[#172154]/70 font-mono-num">
+                    <span className="text-[11px] font-semibold text-ink/70 font-mono-num">
                       {formStudentIds.length} {biText(lang, 'students', 'học viên')}
                     </span>
                   </div>
@@ -3862,7 +3862,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                       <select
                         value={formTeacherEmail}
                         onChange={(e) => setFormTeacherEmail(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-semibold text-[#172154]"
+                        className="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-semibold text-ink"
                       >
                         <option value="">
                           {biText(lang, '— All Teachers / Unassigned —', '— Tất cả Giáo viên / Chưa gán —')}
@@ -3890,7 +3890,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                           <button
                             type="button"
                             onClick={() => setFormStudentIds([])}
-                            className="text-[10px] font-bold text-[#E61E64] hover:underline cursor-pointer"
+                            className="text-[10px] font-bold text-lotus hover:underline cursor-pointer"
                           >
                             {biText(lang, 'Clear all', 'Bỏ chọn tất cả')}
                           </button>
@@ -3917,9 +3917,9 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                                         : [...prev, st.id]
                                     )
                                   }
-                                  className="rounded border-stone-300 text-[#2D3E99] focus:ring-[#2D3E99]"
+                                  className="rounded border-stone-300 text-ink-soft focus:ring-ink-soft"
                                 />
-                                <span className="font-semibold text-[#172154] truncate">
+                                <span className="font-semibold text-ink truncate">
                                   {st.fullName}
                                 </span>
                               </span>
@@ -3973,9 +3973,9 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#2D3E99] hover:bg-[#1f2c73] text-white shadow-sm flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl text-xs font-bold bg-ink-soft hover:bg-ink text-white shadow-sm flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-[#FFD41D]" />
+                  <CheckCircle2 className="w-4 h-4 text-sun" />
                   {isSaving
                     ? biText(lang, 'Saving...', 'Đang lưu...')
                     : modalMode === 'reschedule'

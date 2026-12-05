@@ -92,13 +92,13 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
   const isMc = program.code === 'MC-01' || program.id === 'prog_mc_skills';
 
   const headerIcon = isMusic ? (
-    <Music className="w-5 h-5 text-[#FF6B00]" />
+    <Music className="w-5 h-5 text-lantern" />
   ) : isCulture ? (
-    <Globe className="w-5 h-5 text-[#0D9488]" />
+    <Globe className="w-5 h-5 text-lagoon" />
   ) : isMc ? (
-    <Mic className="w-5 h-5 text-[#E61E64]" />
+    <Mic className="w-5 h-5 text-lotus" />
   ) : (
-    <GraduationCap className="w-5 h-5 text-[#2D3E99]" />
+    <GraduationCap className="w-5 h-5 text-ink-soft" />
   );
 
   const highlightsEn =
@@ -137,18 +137,18 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#172154]/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-ink/60 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="course-detail-modal-title"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl max-h-[90vh] bg-white rounded-2xl shadow-2xl border border-[#172154]/12 flex flex-col overflow-hidden"
+        className="relative w-full max-w-3xl max-h-[90vh] bg-white rounded-2xl shadow-2xl border border-ink/12 flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Modal Header */}
-        <div className="bg-[#172154] text-white px-5 sm:px-7 py-5 flex items-start justify-between gap-4 shrink-0">
+        <div className="bg-ink text-white px-5 sm:px-7 py-5 flex items-start justify-between gap-4 shrink-0">
           <div className="flex items-start gap-3.5 min-w-0">
             {pceLevel?.lilabCharacterImg ? (
               <img
@@ -167,7 +167,7 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
                 <span className="px-2 py-0.5 rounded-md bg-white/15 text-white font-mono">
                   {program.code}
                 </span>
-                <span className="px-2 py-0.5 rounded-md bg-[#FF6B00] text-white">
+                <span className="px-2 py-0.5 rounded-md bg-lantern text-white">
                   {selection.categoryLabelEn
                     ? biText(
                         lang,
@@ -212,15 +212,15 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
         <div className="flex-1 overflow-y-auto px-5 sm:px-7 py-5 space-y-5 bg-[#FAFBFD]">
           {/* Tuition & Core Specs Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
-            <div className="sm:col-span-5 bg-white rounded-xl p-4 border border-[#172154]/10 flex flex-col justify-between">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#525E80]">
+            <div className="sm:col-span-5 bg-white rounded-xl p-4 border border-ink/10 flex flex-col justify-between">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-muted">
                 {biText(lang, 'Course Tuition', 'Học Phí Trọn Khóa')}
               </div>
               <div className="mt-1">
-                <div className="font-display text-2xl font-extrabold text-[#E61E64] tabular-nums">
+                <div className="font-display text-2xl font-extrabold text-lotus tabular-nums">
                   {formatVnd(program.tuitionVnd)}
                 </div>
-                <div className="text-xs text-[#525E80] mt-0.5 tabular-nums">
+                <div className="text-xs text-muted mt-0.5 tabular-nums">
                   {program.weeksCount} {biText(lang, 'weeks', 'tuần')}
                   {pceLevel ? ` · ${pceLevel.hoursPerLevel}h` : ''}
                   {perSessionVnd
@@ -230,14 +230,14 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
               </div>
             </div>
 
-            <div className="sm:col-span-7 bg-white rounded-xl p-4 border border-[#172154]/10 grid grid-cols-2 gap-3 text-xs">
+            <div className="sm:col-span-7 bg-white rounded-xl p-4 border border-ink/10 grid grid-cols-2 gap-3 text-xs">
               <div className="flex items-start gap-2">
-                <Users className="w-4 h-4 text-[#0D9488] shrink-0 mt-0.5" />
+                <Users className="w-4 h-4 text-lagoon shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-[11px] text-[#525E80] font-medium">
+                  <div className="text-[11px] text-muted font-medium">
                     {biText(lang, 'Age & Class Size', 'Độ tuổi & Sĩ số')}
                   </div>
-                  <div className="font-bold text-[#172154]">
+                  <div className="font-bold text-ink">
                     {pceLevel ? biText(lang, pceLevel.ageRangeEn, pceLevel.ageRangeVi) : program.ageRange}
                     {' · '}
                     {biText(
@@ -250,12 +250,12 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
               </div>
 
               <div className="flex items-start gap-2">
-                <Clock className="w-4 h-4 text-[#2D3E99] shrink-0 mt-0.5" />
+                <Clock className="w-4 h-4 text-ink-soft shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-[11px] text-[#525E80] font-medium">
+                  <div className="text-[11px] text-muted font-medium">
                     {biText(lang, 'Schedule', 'Lịch học')}
                   </div>
-                  <div className="font-bold text-[#172154]">
+                  <div className="font-bold text-ink">
                     {program.scheduleSummary ||
                       (pceLevel
                         ? `${pceLevel.sessionsPerWeek} ${biText(lang, 'sessions/wk', 'buổi/tuần')} × ${pceLevel.hoursPerSession}h`
@@ -265,12 +265,12 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
               </div>
 
               <div className="flex items-start gap-2">
-                <GraduationCap className="w-4 h-4 text-[#6B21A8] shrink-0 mt-0.5" />
+                <GraduationCap className="w-4 h-4 text-ink shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-[11px] text-[#525E80] font-medium">
+                  <div className="text-[11px] text-muted font-medium">
                     {biText(lang, 'Faculty / Instructor', 'Giáo viên phụ trách')}
                   </div>
-                  <div className="font-bold text-[#172154]">
+                  <div className="font-bold text-ink">
                     {program.teacherName ||
                       biText(
                         lang,
@@ -282,21 +282,21 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
               </div>
 
               <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-[#E61E64] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-lotus shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-[11px] text-[#525E80] font-medium">
+                  <div className="text-[11px] text-muted font-medium">
                     {biText(lang, 'Campus / Location', 'Cơ sở học')}
                   </div>
-                  <div className="font-bold text-[#172154]">
+                  <div className="font-bold text-ink">
                     {program.location || 'C002 ParcSpring, 537 Nguyễn Duy Trinh, TP Thủ Đức'}
                   </div>
                 </div>
               </div>
 
               {(program.enrollmentDate || program.startDate) && (
-                <div className="col-span-2 flex items-center gap-2 pt-2 border-t border-[#172154]/8">
-                  <Calendar className="w-4 h-4 text-[#FF6B00] shrink-0" />
-                  <span className="text-[#172154]">
+                <div className="col-span-2 flex items-center gap-2 pt-2 border-t border-ink/8">
+                  <Calendar className="w-4 h-4 text-lantern shrink-0" />
+                  <span className="text-ink">
                     {program.enrollmentDate && (
                       <>
                         <strong>{biText(lang, 'Enrollment Open:', 'Mở tuyển sinh:')}</strong>{' '}
@@ -318,16 +318,16 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
 
           {/* Full Bilingual Overview */}
           {(descEn || descVi) && (
-            <div className="bg-white rounded-xl p-5 border border-[#172154]/10 space-y-2">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-[#2D3E99] flex items-center gap-1.5">
+            <div className="bg-white rounded-xl p-5 border border-ink/10 space-y-2">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-ink-soft flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5" />
                 {biText(lang, 'Course Overview', 'Tổng Quan Khóa Học')}
               </div>
-              <p className="text-sm text-[#172154]/85 leading-relaxed">
+              <p className="text-sm text-ink/85 leading-relaxed">
                 {lang === 'vi' ? descVi || descEn : descEn || descVi}
               </p>
               {lang === 'bi' && descEn && descVi && descEn !== descVi && (
-                <p className="text-xs text-[#525E80] leading-relaxed pt-1 border-t border-[#172154]/8">
+                <p className="text-xs text-muted leading-relaxed pt-1 border-t border-ink/8">
                   {descVi}
                 </p>
               )}
@@ -335,8 +335,8 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
           )}
 
           {/* Key Highlights & Learning Outcomes */}
-          <div className="bg-white rounded-xl p-5 border border-[#172154]/10 space-y-3">
-            <div className="text-xs font-extrabold uppercase tracking-wider text-[#0F766E] flex items-center gap-1.5">
+          <div className="bg-white rounded-xl p-5 border border-ink/10 space-y-3">
+            <div className="text-xs font-extrabold uppercase tracking-wider text-lagoon flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               {biText(
                 lang,
@@ -348,22 +348,22 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
               {(lang === 'vi' ? highlightsVi : highlightsEn).map((item, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-2 text-xs sm:text-sm text-[#172154] bg-[#F8F9FB] rounded-lg p-3 border border-[#172154]/6"
+                  className="flex items-start gap-2 text-xs sm:text-sm text-ink bg-paper rounded-lg p-3 border border-ink/6"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-[#0D9488] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-lagoon shrink-0 mt-0.5" />
                   <span className="leading-snug">{item}</span>
                 </li>
               ))}
             </ul>
 
             {(selection.showcaseEn || selection.showcaseVi) && (
-              <div className="p-3.5 rounded-xl bg-[#FFF8F1] border border-[#FF6B00]/20 flex items-start gap-2.5 text-xs">
-                <Award className="w-4 h-4 text-[#FF6B00] shrink-0 mt-0.5" />
+              <div className="p-3.5 rounded-xl bg-[#FFF8F1] border border-lantern/20 flex items-start gap-2.5 text-xs">
+                <Award className="w-4 h-4 text-lantern shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#172154]">
+                  <strong className="text-ink">
                     {biText(lang, 'End-of-Course Showcase:', 'Sản phẩm & Biểu diễn cuối khóa:')}
                   </strong>{' '}
-                  <span className="text-[#172154]/85">
+                  <span className="text-ink/85">
                     {biText(
                       lang,
                       selection.showcaseEn || selection.showcaseVi || '',
@@ -377,9 +377,9 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
 
           {/* Full PCE-Kids Syllabus & Textbooks (when viewing a PCE-Kids level) */}
           {pceLevel && (
-            <div className="bg-white rounded-xl p-5 border border-[#172154]/10 space-y-3.5">
+            <div className="bg-white rounded-xl p-5 border border-ink/10 space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="text-xs font-extrabold uppercase tracking-wider text-[#6B21A8] flex items-center gap-1.5">
+                <div className="text-xs font-extrabold uppercase tracking-wider text-ink flex items-center gap-1.5">
                   <Layers className="w-3.5 h-3.5" />
                   {biText(
                     lang,
@@ -387,7 +387,7 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
                     `Học Phần Chi Tiết & Giáo Trình (Cấp độ ${pceLevel.levelNumber}/13)`
                   )}
                 </div>
-                <span className="text-[11px] font-mono font-bold text-[#6B21A8] bg-[#FAF5FF] border border-[#6B21A8]/20 px-2.5 py-0.5 rounded-md tabular-nums">
+                <span className="text-[11px] font-mono font-bold text-ink bg-mist border border-ink/20 px-2.5 py-0.5 rounded-md tabular-nums">
                   {pceLevel.hoursPerLevel}h · {biText(lang, 'Cumulative', 'Tích lũy')}: {pceLevel.cumulativeHours}h
                 </span>
               </div>
@@ -396,12 +396,12 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
                 {pceLevel.textbooks.map((tb, idx) => (
                   <div
                     key={idx}
-                    className="px-3 py-1.5 rounded-lg bg-[#F0FDFA] border border-[#0D9488]/20 text-xs font-semibold text-[#0F766E] flex items-center gap-1.5"
+                    className="px-3 py-1.5 rounded-lg bg-[#F0FDFA] border border-lagoon/20 text-xs font-semibold text-lagoon flex items-center gap-1.5"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
                     <span>{tb.title}</span>
                     {tb.publisher && (
-                      <span className="text-[11px] text-[#0F766E]/70">({tb.publisher})</span>
+                      <span className="text-[11px] text-lagoon/70">({tb.publisher})</span>
                     )}
                   </div>
                 ))}
@@ -412,21 +412,21 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
                   {pceLevel.syllabus.map((mod, mIdx) => (
                     <div
                       key={mIdx}
-                      className="p-3 rounded-lg bg-[#F8F9FB] border border-[#172154]/8 space-y-1"
+                      className="p-3 rounded-lg bg-paper border border-ink/8 space-y-1"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-[#172154]">
+                        <span className="text-xs font-bold text-ink">
                           {mod.unitCode}: {biText(lang, mod.titleEn, mod.titleVi)}
                         </span>
                       </div>
-                      <div className="text-xs text-[#525E80]">
-                        <strong className="text-[#172154]/80">
+                      <div className="text-xs text-muted">
+                        <strong className="text-ink/80">
                           {biText(lang, 'Language Focus:', 'Trọng tâm ngôn ngữ:')}
                         </strong>{' '}
                         {biText(lang, mod.languageFocusEn, mod.languageFocusVi)}
                       </div>
                       {(mod.activitiesAndProjectsEn || mod.activitiesAndProjectsVi) && (
-                        <div className="text-xs text-[#6B21A8]">
+                        <div className="text-xs text-ink">
                           <strong>{biText(lang, 'Project & Activities:', 'Dự án & Hoạt động:')}</strong>{' '}
                           {biText(lang, mod.activitiesAndProjectsEn, mod.activitiesAndProjectsVi)}
                         </div>
@@ -440,7 +440,7 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
         </div>
 
         {/* Sticky Modal Footer — Parent Notes + Direct Enroll CTA */}
-        <div className="bg-white border-t border-[#172154]/10 px-5 sm:px-7 py-4 space-y-3 shrink-0">
+        <div className="bg-white border-t border-ink/10 px-5 sm:px-7 py-4 space-y-3 shrink-0">
           {!existingEnrollment && (
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
               <input
@@ -452,17 +452,17 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
                   'Optional note for LiLab Admissions (preferred days, sibling discount, questions)...',
                   'Ghi chú cho Tư vấn Tuyển sinh LiLab (lịch học mong muốn, ưu đãi anh chị em, câu hỏi)...'
                 )}
-                className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#172154]/15 bg-[#F8F9FB] focus:bg-white focus:border-[#0D9488] focus:outline-none text-xs text-[#172154]"
+                className="flex-1 px-3.5 py-2.5 rounded-xl border border-ink/15 bg-paper focus:bg-white focus:border-lagoon focus:outline-none text-xs text-ink"
               />
             </div>
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="text-xs text-[#525E80]">
+            <div className="text-xs text-muted">
               {activeStudent ? (
                 <span>
                   {biText(lang, 'Enrolling Student:', 'Đăng ký cho bé:')}{' '}
-                  <strong className="text-[#172154]">{activeStudent.fullName}</strong>
+                  <strong className="text-ink">{activeStudent.fullName}</strong>
                 </span>
               ) : (
                 <span>
@@ -479,13 +479,13 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2.5 rounded-xl border border-[#172154]/15 bg-white hover:bg-[#F8F9FB] text-[#172154] text-xs font-bold cursor-pointer transition-colors"
+                className="px-4 py-2.5 rounded-xl border border-ink/15 bg-white hover:bg-paper text-ink text-xs font-bold cursor-pointer transition-colors"
               >
                 {biText(lang, 'Close', 'Đóng')}
               </button>
 
               {existingEnrollment ? (
-                <div className="px-4 py-2.5 rounded-xl bg-[#0D9488]/12 border border-[#0D9488]/25 text-[#0F766E] text-xs font-bold flex items-center gap-1.5">
+                <div className="px-4 py-2.5 rounded-xl bg-lagoon/12 border border-lagoon/25 text-lagoon text-xs font-bold flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>
                     {biText(
@@ -503,7 +503,7 @@ export const ParentCourseDetailModal: React.FC<ParentCourseDetailModalProps> = (
                     onClose();
                     onProceedToCheckout(program);
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-[#E61E64] hover:bg-[#c81655] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm cursor-pointer transition-colors disabled:opacity-60 whitespace-nowrap"
+                  className="px-5 py-2.5 rounded-xl bg-lotus hover:bg-lotus text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm cursor-pointer transition-colors disabled:opacity-60 whitespace-nowrap"
                 >
                   <QrCode className="w-4 h-4" />
                   <span>

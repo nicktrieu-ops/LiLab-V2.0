@@ -460,24 +460,24 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
   return (
     <div className="space-y-6">
       {/* CREATIVE TALENT SPECIALTY PROGRAMS (MUSIC & POETRY · CULTURAL EXPLORATION · MC SKILLS) */}
-      <div className="bg-white border border-[#172154]/10 rounded-2xl p-5 sm:p-6 space-y-5 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#172154]/8 pb-4">
+      <div className="bg-white border border-ink/10 rounded-2xl p-5 sm:p-6 space-y-5 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/8 pb-4">
           <div className="space-y-1">
-            <div className="text-xs font-bold text-[#FF6B00] uppercase tracking-wider">
+            <div className="text-xs font-bold text-lantern uppercase tracking-wider">
               {biText(
                 lang,
                 'LILAB CREATIVE TALENT SPECIALTY PROGRAMS · LIVE IN CATALOG & PARENT PORTAL',
                 'CHƯƠNG TRÌNH TÀI NĂNG SÁNG TẠO LILAB · ĐANG HIỂN THỊ TRÊN CỔNG PHỤ HUYNH'
               )}
             </div>
-            <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#172154]">
+            <h3 className="font-display text-xl sm:text-2xl font-extrabold text-ink">
               {biText(
                 lang,
                 'Music & Poetry · Cultural Exploration · Junior MC Skills',
                 'Âm Nhạc & Thơ Ca · Khám Phá Văn Hoá · Kỹ Năng MC Nhí'
               )}
             </h3>
-            <p className="text-xs text-[#525E80]">
+            <p className="text-xs text-muted">
               {biText(
                 lang,
                 'Boutique 8–10 week English creative talent tracks synced with Promo Popup, Class Scheduler, and Parent Portal.',
@@ -491,9 +491,9 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
               type="button"
               disabled={busyAction === 'publish_specialty_courses'}
               onClick={handlePublishSpecialtyTalentPrograms}
-              className="px-3.5 py-2 rounded-xl bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
+              className="px-3.5 py-2 rounded-xl bg-lantern hover:bg-lantern-deep text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
             >
-              <Megaphone className="w-3.5 h-3.5 text-[#FFD41D]" />
+              <Megaphone className="w-3.5 h-3.5 text-sun" />
               <span>
                 {busyAction === 'publish_specialty_courses'
                   ? biText(lang, 'Syncing...', 'Đang đồng bộ...')
@@ -516,17 +516,17 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
             const isCulture = sp.id === 'prog_cultural_exploration';
 
             const iconBg = isMusic
-              ? 'bg-[#FFF5EE] text-[#FF6B00] border-[#FF6B00]/20'
+              ? 'bg-[#FFF5EE] text-lantern border-lantern/20'
               : isCulture
-                ? 'bg-[#F0FDFA] text-[#0D9488] border-[#0D9488]/20'
-                : 'bg-[#FDF2F8] text-[#E61E64] border-[#E61E64]/20';
+                ? 'bg-[#F0FDFA] text-lagoon border-lagoon/20'
+                : 'bg-[#FDF2F8] text-lotus border-lotus/20';
 
             const IconComponent = isMusic ? Music : isCulture ? Globe : Mic;
 
             return (
               <div
                 key={sp.id}
-                className="rounded-xl border border-[#172154]/12 bg-[#FAFBFD] p-4 flex flex-col justify-between space-y-4 hover:border-[#172154]/25 transition-colors"
+                className="rounded-xl border border-ink/12 bg-[#FAFBFD] p-4 flex flex-col justify-between space-y-4 hover:border-ink/25 transition-colors"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-2.5">
@@ -535,10 +535,10 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                         <IconComponent className="w-5 h-5" />
                       </div>
                       <div>
-                        <div className="text-[11px] font-mono font-bold text-[#172154]">
+                        <div className="text-[11px] font-mono font-bold text-ink">
                           {activeData.code} · {activeData.cefrTarget}
                         </div>
-                        <div className="text-[11px] text-[#525E80]">
+                        <div className="text-[11px] text-muted">
                           {activeData.ageRange} · {activeData.weeksCount} {biText(lang, 'weeks', 'tuần')}
                         </div>
                       </div>
@@ -562,32 +562,32 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                   </div>
 
                   <div>
-                    <h4 className="font-display text-base font-extrabold text-[#172154] leading-snug">
+                    <h4 className="font-display text-base font-extrabold text-ink leading-snug">
                       {lang === 'vi' ? activeData.titleVi || activeData.titleEn : activeData.titleEn}
                     </h4>
                     <div className="mt-1 flex items-baseline gap-1.5">
-                      <span className="font-display text-lg font-extrabold text-[#E61E64] tabular-nums">
+                      <span className="font-display text-lg font-extrabold text-lotus tabular-nums">
                         {formatVnd(activeData.tuitionVnd)}
                       </span>
-                      <span className="text-[11px] text-[#525E80]">
+                      <span className="text-[11px] text-muted">
                         / {activeData.weeksCount} {biText(lang, 'sessions', 'buổi')}
                       </span>
                     </div>
                   </div>
 
-                  <p className="text-xs text-[#525E80] leading-relaxed line-clamp-3">
+                  <p className="text-xs text-muted leading-relaxed line-clamp-3">
                     {lang === 'vi'
                       ? activeData.descriptionVi || activeData.descriptionEn
                       : activeData.descriptionEn}
                   </p>
 
-                  <div className="p-2.5 rounded-lg bg-white border border-[#172154]/8 space-y-1 text-[11px] text-[#172154]">
+                  <div className="p-2.5 rounded-lg bg-white border border-ink/8 space-y-1 text-[11px] text-ink">
                     <div className="flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-[#525E80] shrink-0" />
+                      <Clock className="w-3.5 h-3.5 text-muted shrink-0" />
                       <span className="truncate">{activeData.scheduleSummary}</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <Users className="w-3.5 h-3.5 text-[#525E80] shrink-0" />
+                      <Users className="w-3.5 h-3.5 text-muted shrink-0" />
                       <span>
                         {biText(
                           lang,
@@ -597,7 +597,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                       </span>
                     </div>
                     {detailMeta && (
-                      <div className="text-[11px] text-[#0F766E] font-medium pt-0.5 line-clamp-1">
+                      <div className="text-[11px] text-lagoon font-medium pt-0.5 line-clamp-1">
                         {biText(lang, 'Showcase:', 'Cuối khoá:')}{' '}
                         {biText(lang, detailMeta.showcaseEn, detailMeta.showcaseVi)}
                       </div>
@@ -605,14 +605,14 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 pt-2 border-t border-[#172154]/8">
+                <div className="flex items-center gap-2 pt-2 border-t border-ink/8">
                   <button
                     type="button"
                     onClick={() => {
                       handleEditProgram(activeData);
                       programFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }}
-                    className="flex-1 py-2 px-3 rounded-lg bg-[#172154] hover:bg-[#233275] text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
+                    className="flex-1 py-2 px-3 rounded-lg bg-ink hover:bg-[#233275] text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                     <span>{biText(lang, 'Edit Pricing & Schedule', 'Sửa Giá & Lịch')}</span>
@@ -621,7 +621,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenPromoPopup(activeData.id)}
-                      className="p-2 rounded-lg border border-[#172154]/15 bg-white hover:bg-[#F2F4F8] text-[#172154] cursor-pointer transition-colors shrink-0"
+                      className="p-2 rounded-lg border border-ink/15 bg-white hover:bg-chalk text-ink cursor-pointer transition-colors shrink-0"
                       title={biText(lang, 'Preview in Promo Popup', 'Xem trên Cửa sổ Popup')}
                     >
                       <Eye className="w-4 h-4" />
@@ -635,24 +635,24 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
       </div>
 
       {/* THE PCE-KIDS FRAMEWORK · 13-LEVEL CONTINUOUS PATHWAY (AGES 3–16) */}
-      <div className="bg-white border border-[#172154]/10 rounded-2xl p-5 sm:p-6 space-y-5 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#172154]/8 pb-4">
+      <div className="bg-white border border-ink/10 rounded-2xl p-5 sm:p-6 space-y-5 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/8 pb-4">
           <div className="space-y-1">
-            <div className="text-xs font-bold text-[#E61E64] uppercase tracking-wider">
+            <div className="text-xs font-bold text-lotus uppercase tracking-wider">
               {biText(
                 lang,
                 'THE PCE-KIDS FRAMEWORK · 13-LEVEL CONTINUOUS PATHWAY (AGES 3–16)',
                 'KHUNG CHƯƠNG TRÌNH PCE-KIDS · LỘ TRÌNH 13 CẤP ĐỘ XUYÊN SUỐT (3–16 TUỔI)'
               )}
             </div>
-            <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#172154]">
+            <h3 className="font-display text-xl sm:text-2xl font-extrabold text-ink">
               {biText(
                 lang,
                 'Enroll in Next-Level PCE-Kids Courses (Little Explorers · Young Discoverers · Future Leaders)',
                 'Đăng Ký Khóa Học Lên Cấp PCE-Kids (Mầm Non · Tiểu Học · Thiếu Niên)'
               )}
             </h3>
-            <p className="text-xs text-[#525E80]">
+            <p className="text-xs text-muted">
               {biText(
                 lang,
                 'All 13 official PCE-Kids courses with Cambridge milestones, textbooks, character artwork, and one-click publishing to Active Branch Catalog.',
@@ -666,9 +666,9 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
               type="button"
               disabled={busyAction === 'publish_specialty_courses'}
               onClick={handlePublishSpecialtyTalentPrograms}
-              className="px-3.5 py-2 rounded-xl bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
+              className="px-3.5 py-2 rounded-xl bg-lantern hover:bg-lantern-deep text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
             >
-              <Megaphone className="w-3.5 h-3.5 text-[#FFD41D]" />
+              <Megaphone className="w-3.5 h-3.5 text-sun" />
               <span>
                 {busyAction === 'publish_specialty_courses'
                   ? biText(lang, 'Publishing...', 'Đang xuất bản...')
@@ -683,9 +683,9 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
               type="button"
               disabled={busyAction === 'publish_popup_courses'}
               onClick={handlePublishPopupSignatureCourses}
-              className="px-3.5 py-2 rounded-xl bg-[#6B21A8] hover:bg-[#581C87] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
+              className="px-3.5 py-2 rounded-xl bg-ink hover:bg-ink text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#FFD41D]" />
+              <Sparkles className="w-3.5 h-3.5 text-sun" />
               <span>
                 {busyAction === 'publish_popup_courses'
                   ? biText(lang, 'Publishing...', 'Đang xuất bản...')
@@ -693,20 +693,20 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
               </span>
             </button>
             <div className="relative min-w-[200px]">
-              <Search className="w-3.5 h-3.5 text-[#525E80] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={pceSearch}
                 onChange={(e) => setPceSearch(e.target.value)}
                 placeholder={biText(lang, 'Filter PCE levels, codes, textbooks...', 'Tìm kiếm cấp độ, giáo trình...')}
-                className="w-full pl-8 pr-3 py-2 text-xs rounded-lg border border-[#172154]/15 bg-[#F8F9FB] focus:bg-white text-[#172154] focus:outline-none focus:border-[#6B21A8]"
+                className="w-full pl-8 pr-3 py-2 text-xs rounded-lg border border-ink/15 bg-paper focus:bg-white text-ink focus:outline-none focus:border-ink"
               />
             </div>
           </div>
         </div>
 
         {/* Division Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#F2F4F8] border border-[#172154]/8">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-chalk border border-ink/8">
           {[
             { id: 'all' as const, label: biText(lang, 'All 13 Levels (Ages 3–16)', 'Tất Cả 13 Cấp Độ (3–16 Tuổi)') },
             {
@@ -728,8 +728,8 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
               onClick={() => setSelectedDivision(divOpt.id)}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 selectedDivision === divOpt.id
-                  ? 'bg-[#6B21A8] text-white shadow-sm'
-                  : 'text-[#525E80] hover:text-[#172154]'
+                  ? 'bg-ink text-white shadow-sm'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               {divOpt.label}
@@ -745,7 +745,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
             return (
               <div
                 key={lvl.code}
-                className="bg-white border border-[#172154]/10 rounded-xl p-5 flex flex-col justify-between space-y-4 hover:border-[#6B21A8]/40 transition-all shadow-sm"
+                className="bg-white border border-ink/10 rounded-xl p-5 flex flex-col justify-between space-y-4 hover:border-ink/40 transition-all shadow-sm"
               >
                 <div className="space-y-3">
                   <div className="flex items-center gap-3.5">
@@ -754,26 +754,26 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                       alt={lvl.titleEn}
                       loading="lazy"
                       decoding="async"
-                      className="w-14 h-14 aspect-square rounded-xl bg-[#F8F9FB] p-1.5 border border-[#172154]/10 object-contain shrink-0"
+                      className="w-14 h-14 aspect-square rounded-xl bg-paper p-1.5 border border-ink/10 object-contain shrink-0"
                     />
                     <div className="min-w-0">
-                      <div className="text-[11px] font-mono-num font-bold text-[#6B21A8] tabular-nums">
+                      <div className="text-[11px] font-mono-num font-bold text-ink tabular-nums">
                         Lv.{lvl.levelNumber}/13 · {lvl.code} · {lvl.cefrBand}
                       </div>
-                      <h4 className="font-display text-base font-bold text-[#172154] leading-snug line-clamp-1">
+                      <h4 className="font-display text-base font-bold text-ink leading-snug line-clamp-1">
                         {biText(lang, lvl.titleEn, lvl.titleVi)}
                       </h4>
-                      <div className="text-[11px] text-[#525E80]">
+                      <div className="text-[11px] text-muted">
                         {biText(lang, lvl.ageRangeEn, lvl.ageRangeVi)} · {lvl.durationWeeks}w ({lvl.hoursPerLevel}h · {lvl.cumulativeHours}h)
                       </div>
                     </div>
                   </div>
 
-                  <p className="text-xs text-[#525E80] leading-relaxed line-clamp-2">
+                  <p className="text-xs text-muted leading-relaxed line-clamp-2">
                     {biText(lang, lvl.summaryEn, lvl.summaryVi)}
                   </p>
 
-                  <div className="text-[11px] text-[#0D9488] font-semibold flex items-center gap-1">
+                  <div className="text-[11px] text-lagoon font-semibold flex items-center gap-1">
                     <BookOpen className="w-3.5 h-3.5" />
                     <span className="truncate">
                       {biText(lang, 'Textbooks:', 'Giáo trình:')}{' '}
@@ -783,33 +783,33 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
 
                   {/* Expandable Syllabus Detail */}
                   {isExpanded && (
-                    <div className="mt-3 p-3.5 rounded-xl bg-[#F8F9FB] border border-[#172154]/10 space-y-2 text-xs text-[#172154]">
-                      <div className="font-bold text-[#6B21A8] flex items-center justify-between">
+                    <div className="mt-3 p-3.5 rounded-xl bg-paper border border-ink/10 space-y-2 text-xs text-ink">
+                      <div className="font-bold text-ink flex items-center justify-between">
                         <span>{biText(lang, 'Modules & Learning Units', 'Học Phần & Mục Tiêu')}</span>
                         <span className="text-[10px] font-mono-num">{lvl.sessionsPerWeek} sessions/wk</span>
                       </div>
                       <div className="space-y-1 text-[11px]">
                         {lvl.syllabus.map((mod, mIdx: number) => (
-                          <div key={mIdx} className="p-2 rounded bg-white border border-[#172154]/6">
-                            <span className="font-semibold text-[#172154]">{mod.unitCode}: {biText(lang, mod.titleEn, mod.titleVi)}</span>
-                            <span className="text-[#525E80] block text-[10px] mt-0.5">{biText(lang, mod.languageFocusEn, mod.languageFocusVi)}</span>
+                          <div key={mIdx} className="p-2 rounded bg-white border border-ink/6">
+                            <span className="font-semibold text-ink">{mod.unitCode}: {biText(lang, mod.titleEn, mod.titleVi)}</span>
+                            <span className="text-muted block text-[10px] mt-0.5">{biText(lang, mod.languageFocusEn, mod.languageFocusVi)}</span>
                           </div>
                         ))}
                       </div>
-                      <div className="p-2 rounded bg-[#FAF5FF] border border-[#6B21A8]/20 text-[11px]">
-                        <span className="font-bold text-[#6B21A8]">{biText(lang, 'Capstone:', 'Dự án tốt nghiệp:')} </span>
+                      <div className="p-2 rounded bg-mist border border-ink/20 text-[11px]">
+                        <span className="font-bold text-ink">{biText(lang, 'Capstone:', 'Dự án tốt nghiệp:')} </span>
                         <span>{biText(lang, lvl.syllabus[0]?.activitiesAndProjectsEn || 'Portfolio Showcase', lvl.syllabus[0]?.activitiesAndProjectsVi || 'Triển lãm Portfolio')}</span>
                       </div>
                     </div>
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-[#172154]/10 space-y-2.5">
+                <div className="pt-3 border-t border-ink/10 space-y-2.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-[#525E80] font-medium text-[11px] truncate max-w-[160px]">
+                    <span className="text-muted font-medium text-[11px] truncate max-w-[160px]">
                       {biText(lang, lvl.cambridgeMilestoneEn, lvl.cambridgeMilestoneVi)}
                     </span>
-                    <span className="font-mono-num font-bold text-[#172154] tabular-nums">
+                    <span className="font-mono-num font-bold text-ink tabular-nums">
                       {formatVnd(lvl.tuitionVnd)}
                     </span>
                   </div>
@@ -825,7 +825,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                         type="button"
                         disabled={busyAction === `publish_${lvl.code}`}
                         onClick={() => void handlePublishPceCourseToBranch(lvl)}
-                        className="flex-1 py-2 px-3 rounded-xl bg-[#6B21A8] hover:bg-[#581C87] text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-sm disabled:opacity-60"
+                        className="flex-1 py-2 px-3 rounded-xl bg-ink hover:bg-ink text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-sm disabled:opacity-60"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>
@@ -839,7 +839,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                     <button
                       type="button"
                       onClick={() => setExpandedPceCode(isExpanded ? null : lvl.code)}
-                      className="p-2 rounded-xl border border-[#172154]/12 text-[#172154] hover:bg-[#F2F4F8] transition-colors cursor-pointer shrink-0"
+                      className="p-2 rounded-xl border border-ink/12 text-ink hover:bg-chalk transition-colors cursor-pointer shrink-0"
                       title={biText(lang, 'View syllabus & modules', 'Xem học phần')}
                     >
                       {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -868,18 +868,18 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
           )}
           action={
             <div className="flex flex-wrap items-center gap-3">
-              <div className="px-3.5 py-2 rounded-lg bg-[#F8F9FB] border border-[#172154]/10 text-xs whitespace-nowrap">
-                <span className="text-[#172154]/60">{biText(lang, 'Active:', 'Đang mở:')} </span>
-                <strong className="font-mono-num text-[#172154] tabular-nums">{activeCount}</strong>
-                <span className="mx-2 text-[#172154]/25">·</span>
-                <span className="text-[#172154]/60">{biText(lang, 'In Popup:', 'Trên Popup:')} </span>
-                <strong className="font-mono-num text-[#6B21A8] tabular-nums">{popupCount}</strong>
+              <div className="px-3.5 py-2 rounded-lg bg-paper border border-ink/10 text-xs whitespace-nowrap">
+                <span className="text-ink/60">{biText(lang, 'Active:', 'Đang mở:')} </span>
+                <strong className="font-mono-num text-ink tabular-nums">{activeCount}</strong>
+                <span className="mx-2 text-ink/25">·</span>
+                <span className="text-ink/60">{biText(lang, 'In Popup:', 'Trên Popup:')} </span>
+                <strong className="font-mono-num text-ink tabular-nums">{popupCount}</strong>
               </div>
               {onOpenPromoPopup && (
                 <button
                   type="button"
                   onClick={() => onOpenPromoPopup()}
-                  className="px-4 py-2 rounded-lg bg-[#6B21A8] hover:bg-[#581C87] text-white text-xs font-semibold flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors shadow-sm"
+                  className="px-4 py-2 rounded-lg bg-ink hover:bg-ink text-white text-xs font-semibold flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors shadow-sm"
                 >
                   <Megaphone className="w-3.5 h-3.5" />
                   {biText(lang, 'Preview Popup Window', 'Xem Cửa Sổ Popup')}
@@ -895,11 +895,11 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
         <form
           ref={programFormRef}
           onSubmit={(e) => void handleAddProgram(e)}
-          className="lg:col-span-5 bg-white border border-[#172154]/10 rounded-2xl p-6 space-y-4"
+          className="lg:col-span-5 bg-white border border-ink/10 rounded-2xl p-6 space-y-4"
         >
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-display text-lg font-bold text-[#172154] flex items-center gap-2">
-              <Plus className="w-4 h-4 text-[#FF6B00]" />
+            <h3 className="font-display text-lg font-bold text-ink flex items-center gap-2">
+              <Plus className="w-4 h-4 text-lantern" />
               {editingProgramId
                 ? biText(lang, 'Edit Program / Course', 'Chỉnh sửa Chương trình / Khóa học')
                 : biText(lang, 'Add New Program / Course', 'Thêm Chương trình / Khóa học Mới')}
@@ -908,7 +908,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
               <button
                 type="button"
                 onClick={handleResetProgramForm}
-                className="text-xs font-semibold text-[#E61E64] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-lotus hover:underline cursor-pointer"
               >
                 {biText(lang, 'Cancel Edit', 'Hủy sửa')}
               </button>
@@ -916,9 +916,9 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
           </div>
 
           {/* AI Bilingual Draft Helper */}
-          <div className="p-3 rounded-xl bg-[#F8F9FB] border border-[#172154]/10 space-y-2">
-            <div className="text-xs font-semibold text-[#172154] flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#FF6B00]" />
+          <div className="p-3 rounded-xl bg-paper border border-ink/10 space-y-2">
+            <div className="text-xs font-semibold text-ink flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-lantern" />
               {biText(lang, 'AI Bilingual Course Writer', 'AI hỗ trợ viết tên & mô tả song ngữ')}
             </div>
             <div className="flex gap-2">
@@ -931,13 +931,13 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                   'e.g. Summer Public Speaking & Drama',
                   'VD: Hùng biện & Kịch nghệ Mùa hè'
                 )}
-                className="flex-1 px-2.5 py-1.5 rounded-lg border border-[#172154]/15 bg-white text-xs"
+                className="flex-1 px-2.5 py-1.5 rounded-lg border border-ink/15 bg-white text-xs"
               />
               <button
                 type="button"
                 onClick={() => void handleAiAssistProgram()}
                 disabled={busyAction === 'ai_prog'}
-                className="px-3 py-1.5 rounded-lg bg-[#172154] hover:bg-[#23306d] text-white text-xs font-semibold cursor-pointer shrink-0 whitespace-nowrap"
+                className="px-3 py-1.5 rounded-lg bg-ink hover:bg-[#23306d] text-white text-xs font-semibold cursor-pointer shrink-0 whitespace-nowrap"
               >
                 {busyAction === 'ai_prog' ? '…' : 'AI Draft'}
               </button>
@@ -947,7 +947,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
           {/* Program Name (EN & VI) */}
           <div className="space-y-2.5">
             <div>
-              <label className="block text-xs font-semibold text-[#172154] mb-1">
+              <label className="block text-xs font-semibold text-ink mb-1">
                 {biText(lang, 'Program Name (English) *', 'Tên Chương trình / Khóa học (Tiếng Anh) *')}
               </label>
               <input
@@ -956,11 +956,11 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                 value={progTitleEn}
                 onChange={(e) => setProgTitleEn(e.target.value)}
                 placeholder="e.g. Creative Storytelling & Cambridge Movers"
-                className="w-full px-3 py-2 rounded-lg border border-[#172154]/15 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink/15 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#172154] mb-1">
+              <label className="block text-xs font-semibold text-ink mb-1">
                 {biText(lang, 'Program Name (Vietnamese)', 'Tên Chương trình / Khóa học (Tiếng Việt)')}
               </label>
               <input
@@ -968,7 +968,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                 value={progTitleVi}
                 onChange={(e) => setProgTitleVi(e.target.value)}
                 placeholder="VD: Kể chuyện Sáng tạo & Luyện thi Cambridge Movers"
-                className="w-full px-3 py-2 rounded-lg border border-[#172154]/15 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink/15 text-sm"
               />
             </div>
           </div>
@@ -976,7 +976,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
           {/* Code + Price */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-[#172154] mb-1">
+              <label className="block text-xs font-semibold text-ink mb-1">
                 {biText(lang, 'Course Code', 'Mã khóa học')}
               </label>
               <input
@@ -984,13 +984,13 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                 value={progCode}
                 onChange={(e) => setProgCode(e.target.value)}
                 placeholder={`LL-${String(programs.length + 1).padStart(2, '0')}`}
-                className="w-full px-3 py-2 rounded-lg border border-[#172154]/15 text-sm font-mono uppercase"
+                className="w-full px-3 py-2 rounded-lg border border-ink/15 text-sm font-mono uppercase"
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-[#172154] mb-1">
+              <label className="block text-xs font-semibold text-ink mb-1">
                 {biText(lang, 'Price / Tuition (VND) *', 'Học phí (VNĐ) *')}
-                <span className="ml-1.5 font-mono-num text-[#FF6B00] tabular-nums">
+                <span className="ml-1.5 font-mono-num text-lantern tabular-nums">
                   ({formatVnd(Number(progTuition) || 0)})
                 </span>
               </label>
@@ -1001,7 +1001,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                 required
                 value={progTuition}
                 onChange={(e) => setProgTuition(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-lg border border-[#172154]/15 text-sm font-mono-num tabular-nums"
+                className="w-full px-3 py-2 rounded-lg border border-ink/15 text-sm font-mono-num tabular-nums"
               />
             </div>
           </div>
@@ -1009,7 +1009,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
           {/* Teacher Assignment */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-[#172154] mb-1">
+              <label className="block text-xs font-semibold text-ink mb-1">
                 {biText(lang, 'Select Teacher', 'Chọn Giáo viên')}
               </label>
               <select
@@ -1020,7 +1020,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                   const found = teachers.find((tc) => tc.id === tid);
                   if (found) setProgTeacherName(found.fullName);
                 }}
-                className="w-full px-3 py-2 rounded-lg border border-[#172154]/15 text-sm bg-white"
+                className="w-full px-3 py-2 rounded-lg border border-ink/15 text-sm bg-white"
               >
                 <option value="">
                   {biText(lang, '-- Pick from faculty or type --', '-- Chọn giáo viên hoặc tự nhập --')}
@@ -1033,7 +1033,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#172154] mb-1">
+              <label className="block text-xs font-semibold text-ink mb-1">
                 {biText(lang, 'Teacher Display Name', 'Tên Giáo viên hiển thị')}
               </label>
               <input
@@ -1045,7 +1045,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                   'e.g. Ms. Sarah / 100% Foreign Teachers',
                   'VD: Cô Sarah · 100% GV nước ngoài'
                 )}
-                className="w-full px-3 py-2 rounded-lg border border-[#172154]/15 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink/15 text-sm"
               />
             </div>
           </div>
@@ -1053,7 +1053,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
           {/* Enrollment Date, Start Date & Class Size */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-[#172154] mb-1">
+              <label className="block text-xs font-semibold text-ink mb-1">
                 {biText(lang, 'Enrollment Date *', 'Ngày tuyển sinh *')}
               </label>
               <input
@@ -1061,22 +1061,22 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                 required
                 value={progEnrollmentDate}
                 onChange={(e) => setProgEnrollmentDate(e.target.value)}
-                className="w-full px-2.5 py-2 rounded-lg border border-[#172154]/15 text-sm font-mono-num"
+                className="w-full px-2.5 py-2 rounded-lg border border-ink/15 text-sm font-mono-num"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#172154] mb-1">
+              <label className="block text-xs font-semibold text-ink mb-1">
                 {biText(lang, 'Class Start Date', 'Ngày khai giảng')}
               </label>
               <input
                 type="date"
                 value={progStartDate}
                 onChange={(e) => setProgStartDate(e.target.value)}
-                className="w-full px-2.5 py-2 rounded-lg border border-[#172154]/15 text-sm font-mono-num"
+                className="w-full px-2.5 py-2 rounded-lg border border-ink/15 text-sm font-mono-num"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#172154] mb-1">
+              <label className="block text-xs font-semibold text-ink mb-1">
                 {biText(lang, 'Class Size (Max)', 'Sĩ số tối đa')}
               </label>
               <input
@@ -1086,7 +1086,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                 required
                 value={progMaxClassSize}
                 onChange={(e) => setProgMaxClassSize(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-lg border border-[#172154]/15 text-sm font-mono-num tabular-nums"
+                className="w-full px-3 py-2 rounded-lg border border-ink/15 text-sm font-mono-num tabular-nums"
               />
             </div>
           </div>
@@ -1094,7 +1094,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
           {/* Age Range, Weeks & CEFR */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-[#172154] mb-1">
+              <label className="block text-xs font-semibold text-ink mb-1">
                 {biText(lang, 'Age Range', 'Độ tuổi')}
               </label>
               <input
@@ -1102,11 +1102,11 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                 value={progAgeRange}
                 onChange={(e) => setProgAgeRange(e.target.value)}
                 placeholder="7 - 12 years"
-                className="w-full px-3 py-2 rounded-lg border border-[#172154]/15 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink/15 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#172154] mb-1">
+              <label className="block text-xs font-semibold text-ink mb-1">
                 {biText(lang, 'Weeks', 'Số tuần')}
               </label>
               <input
@@ -1115,11 +1115,11 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                 max={104}
                 value={progWeeksCount}
                 onChange={(e) => setProgWeeksCount(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-lg border border-[#172154]/15 text-sm font-mono-num tabular-nums"
+                className="w-full px-3 py-2 rounded-lg border border-ink/15 text-sm font-mono-num tabular-nums"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#172154] mb-1">
+              <label className="block text-xs font-semibold text-ink mb-1">
                 {biText(lang, 'CEFR Target', 'Mục tiêu CEFR')}
               </label>
               <input
@@ -1127,7 +1127,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                 value={progCefr}
                 onChange={(e) => setProgCefr(e.target.value)}
                 placeholder="A1 Movers"
-                className="w-full px-3 py-2 rounded-lg border border-[#172154]/15 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink/15 text-sm"
               />
             </div>
           </div>
@@ -1135,7 +1135,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
           {/* Schedule & Campus Location */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-[#172154] mb-1">
+              <label className="block text-xs font-semibold text-ink mb-1">
                 {biText(lang, 'Schedule Summary', 'Lịch học dự kiến')}
               </label>
               <input
@@ -1143,11 +1143,11 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                 value={progScheduleSummary}
                 onChange={(e) => setProgScheduleSummary(e.target.value)}
                 placeholder="Sat & Sun 09:00–10:30"
-                className="w-full px-3 py-2 rounded-lg border border-[#172154]/15 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink/15 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#172154] mb-1">
+              <label className="block text-xs font-semibold text-ink mb-1">
                 {biText(lang, 'Campus / Room', 'Cơ sở / Phòng học')}
               </label>
               <input
@@ -1155,7 +1155,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                 value={progLocation}
                 onChange={(e) => setProgLocation(e.target.value)}
                 placeholder="C002 ParcSpring Campus"
-                className="w-full px-3 py-2 rounded-lg border border-[#172154]/15 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink/15 text-sm"
               />
             </div>
           </div>
@@ -1163,7 +1163,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
           {/* Descriptions */}
           <div className="space-y-2.5">
             <div>
-              <label className="block text-xs font-semibold text-[#172154] mb-1">
+              <label className="block text-xs font-semibold text-ink mb-1">
                 {biText(lang, 'Description (English)', 'Mô tả khóa học (Tiếng Anh)')}
               </label>
               <textarea
@@ -1171,11 +1171,11 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                 value={progDescEn}
                 onChange={(e) => setProgDescEn(e.target.value)}
                 placeholder="Describe learning outcomes, activities, and what makes this LiLab course special…"
-                className="w-full px-3 py-2 rounded-lg border border-[#172154]/15 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink/15 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#172154] mb-1">
+              <label className="block text-xs font-semibold text-ink mb-1">
                 {biText(lang, 'Description (Vietnamese)', 'Mô tả khóa học (Tiếng Việt)')}
               </label>
               <textarea
@@ -1183,25 +1183,25 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                 value={progDescVi}
                 onChange={(e) => setProgDescVi(e.target.value)}
                 placeholder="Mô tả mục tiêu học tập, hoạt động trải nghiệm và điểm nổi bật của khóa học…"
-                className="w-full px-3 py-2 rounded-lg border border-[#172154]/15 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-ink/15 text-sm"
               />
             </div>
           </div>
 
           {/* Publishing Controls */}
-          <div className="p-3.5 rounded-xl bg-[#F8F9FB] border border-[#172154]/10 space-y-2.5">
+          <div className="p-3.5 rounded-xl bg-paper border border-ink/10 space-y-2.5">
             <label className="flex items-start gap-2.5 cursor-pointer text-xs">
               <input
                 type="checkbox"
                 checked={progShowInPopup}
                 onChange={(e) => setProgShowInPopup(e.target.checked)}
-                className="mt-0.5 rounded border-[#172154]/30 accent-[#FF6B00]"
+                className="mt-0.5 rounded border-ink/30 accent-lantern"
               />
               <span>
-                <strong className="text-[#172154]">
+                <strong className="text-ink">
                   {biText(lang, 'Feature in Promo Popup Window', 'Hiển thị ngay trên Cửa Sổ Popup Khai Giảng')}
                 </strong>
-                <span className="block text-[#172154]/60">
+                <span className="block text-ink/60">
                   {biText(
                     lang,
                     'Once saved, this program appears automatically in the announcement popup window.',
@@ -1216,17 +1216,17 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                 type="checkbox"
                 checked={progIsActive}
                 onChange={(e) => setProgIsActive(e.target.checked)}
-                className="mt-0.5 rounded border-[#172154]/30 accent-[#FF6B00]"
+                className="mt-0.5 rounded border-ink/30 accent-lantern"
               />
               <span>
-                <strong className="text-[#172154]">
+                <strong className="text-ink">
                   {biText(
                     lang,
                     'Open in Parent "Enroll in Courses"',
                     'Mở đăng ký trong mục "Đăng Ký Khóa Học" của Phụ huynh'
                   )}
                 </strong>
-                <span className="block text-[#172154]/60">
+                <span className="block text-ink/60">
                   {biText(
                     lang,
                     'Allows parents to view full details and select this course to enroll their child.',
@@ -1240,7 +1240,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
           <button
             type="submit"
             disabled={busyAction === 'prog'}
-            className="w-full py-2.5 px-4 rounded-xl bg-[#FF6B00] hover:bg-[#E05A00] text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="w-full py-2.5 px-4 rounded-xl bg-lantern hover:bg-lantern-deep text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             <CheckCircle2 className="w-4 h-4" />
             {busyAction === 'prog'
@@ -1253,9 +1253,9 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
 
         {/* Right: Live Published Programs & Courses Directory */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="bg-white border border-[#172154]/10 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-white border border-ink/10 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="relative flex-1 min-w-[200px]">
-              <Search className="w-4 h-4 text-[#172154]/40 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-ink/40 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={progSearch}
@@ -1265,10 +1265,10 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                   'Search by program name, code, or teacher…',
                   'Tìm theo tên khóa học, mã lớp, giáo viên…'
                 )}
-                className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#172154]/12 text-sm bg-[#F8F9FB]"
+                className="w-full pl-9 pr-3 py-2 rounded-lg border border-ink/12 text-sm bg-paper"
               />
             </div>
-            <span className="text-xs font-medium text-[#172154]/60 tabular-nums">
+            <span className="text-xs font-medium text-ink/60 tabular-nums">
               {filteredPrograms.length} / {programs.length} {biText(lang, 'programs', 'chương trình')}
             </span>
           </div>
@@ -1293,18 +1293,18 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                     key={prog.id}
                     className={`bg-white rounded-xl p-5 border transition-colors space-y-3.5 ${
                       editingProgramId === prog.id
-                        ? 'border-[#FF6B00] ring-2 ring-[#FF6B00]/15'
-                        : 'border-[#172154]/10 hover:border-[#172154]/22'
+                        ? 'border-lantern ring-2 ring-lantern/15'
+                        : 'border-ink/10 hover:border-ink/22'
                     }`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="space-y-1 flex-1 min-w-[220px]">
-                        <div className="text-[11px] font-medium text-[#172154]/65 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                          <span className="font-mono font-bold text-[#172154]">{prog.code}</span>
+                        <div className="text-[11px] font-medium text-ink/65 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                          <span className="font-mono font-bold text-ink">{prog.code}</span>
                           <span>·</span>
                           <span>{prog.cefrTarget}</span>
                           <span>·</span>
-                          <span className={isActiveOn ? 'text-[#0F766E] font-semibold' : 'text-[#172154]/50'}>
+                          <span className={isActiveOn ? 'text-lagoon font-semibold' : 'text-ink/50'}>
                             {isActiveOn
                               ? biText(lang, 'Open in Parent Enroll', 'Mở cho Phụ huynh')
                               : biText(lang, 'Paused', 'Tạm ẩn')}
@@ -1312,14 +1312,14 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                           {isPopupOn && isActiveOn && (
                             <>
                               <span>·</span>
-                              <span className="text-[#FF6B00] font-semibold inline-flex items-center gap-1">
+                              <span className="text-lantern font-semibold inline-flex items-center gap-1">
                                 <Megaphone className="w-3 h-3" />
                                 {biText(lang, 'Featured in Popup', 'Đang trên Popup')}
                               </span>
                             </>
                           )}
                         </div>
-                        <h4 className="font-display text-lg font-bold text-[#172154]">
+                        <h4 className="font-display text-lg font-bold text-ink">
                           {lang === 'vi'
                             ? prog.titleVi || prog.titleEn
                             : lang === 'en'
@@ -1329,17 +1329,17 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                       </div>
 
                       <div className="text-right shrink-0">
-                        <div className="font-display text-lg font-bold text-[#172154] tabular-nums">
+                        <div className="font-display text-lg font-bold text-ink tabular-nums">
                           {formatVnd(prog.tuitionVnd)}
                         </div>
-                        <div className="text-[11px] text-[#172154]/55">
+                        <div className="text-[11px] text-ink/55">
                           {prog.weeksCount} {biText(lang, 'weeks', 'tuần')} · {prog.ageRange}
                         </div>
                       </div>
                     </div>
 
                     {(prog.descriptionEn || prog.descriptionVi) && (
-                      <p className="text-xs sm:text-sm text-[#172154]/75 leading-relaxed line-clamp-2">
+                      <p className="text-xs sm:text-sm text-ink/75 leading-relaxed line-clamp-2">
                         {lang === 'vi'
                           ? prog.descriptionVi || prog.descriptionEn
                           : prog.descriptionEn || prog.descriptionVi}
@@ -1347,44 +1347,44 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                     )}
 
                     {/* Structured Course Metadata */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 p-3 rounded-lg bg-[#F8F9FB] border border-[#172154]/8 text-xs">
-                      <div className="flex items-center gap-1.5 text-[#172154]">
-                        <GraduationCap className="w-3.5 h-3.5 text-[#172154]/55 shrink-0" />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 p-3 rounded-lg bg-paper border border-ink/8 text-xs">
+                      <div className="flex items-center gap-1.5 text-ink">
+                        <GraduationCap className="w-3.5 h-3.5 text-ink/55 shrink-0" />
                         <span className="truncate">
                           <strong>{biText(lang, 'Teacher:', 'GV:')}</strong>{' '}
                           {prog.teacherName || biText(lang, 'TBA', 'Đang cập nhật')}
                         </span>
                       </div>
-                      <div className="flex items-center gap-1.5 text-[#172154]">
-                        <Calendar className="w-3.5 h-3.5 text-[#172154]/55 shrink-0" />
+                      <div className="flex items-center gap-1.5 text-ink">
+                        <Calendar className="w-3.5 h-3.5 text-ink/55 shrink-0" />
                         <span>
                           <strong>{biText(lang, 'Enroll:', 'Tuyển sinh:')}</strong>{' '}
                           {prog.enrollmentDate || biText(lang, 'Open now', 'Đang mở')}
                         </span>
                       </div>
-                      <div className="flex items-center gap-1.5 text-[#172154]">
-                        <Users className="w-3.5 h-3.5 text-[#172154]/55 shrink-0" />
+                      <div className="flex items-center gap-1.5 text-ink">
+                        <Users className="w-3.5 h-3.5 text-ink/55 shrink-0" />
                         <span>
                           <strong>{biText(lang, 'Class Size:', 'Sĩ số:')}</strong>{' '}
                           {prog.maxClassSize ? `${prog.maxClassSize} ${biText(lang, 'students', 'HV')}` : '10 HV'}
                         </span>
                       </div>
                       {prog.scheduleSummary && (
-                        <div className="flex items-center gap-1.5 text-[#172154]/75 sm:col-span-2">
-                          <Clock className="w-3.5 h-3.5 text-[#172154]/50 shrink-0" />
+                        <div className="flex items-center gap-1.5 text-ink/75 sm:col-span-2">
+                          <Clock className="w-3.5 h-3.5 text-ink/50 shrink-0" />
                           <span>{prog.scheduleSummary}</span>
                         </div>
                       )}
                       {prog.location && (
-                        <div className="flex items-center gap-1.5 text-[#172154]/70">
-                          <MapPin className="w-3.5 h-3.5 text-[#172154]/50 shrink-0" />
+                        <div className="flex items-center gap-1.5 text-ink/70">
+                          <MapPin className="w-3.5 h-3.5 text-ink/50 shrink-0" />
                           <span className="truncate">{prog.location}</span>
                         </div>
                       )}
                     </div>
 
                     {/* Card Actions */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#172154]/8">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-ink/8">
                       <div className="flex flex-wrap items-center gap-2">
                         <button
                           type="button"
@@ -1392,8 +1392,8 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                           onClick={() => void handleToggleProgramFlag(prog, 'showInPromoPopup')}
                           className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
                             isPopupOn
-                              ? 'bg-[#FF6B00] text-white hover:bg-[#E05A00]'
-                              : 'bg-[#F8F9FB] border border-[#172154]/12 text-[#172154] hover:border-[#FF6B00]/50'
+                              ? 'bg-lantern text-white hover:bg-lantern-deep'
+                              : 'bg-paper border border-ink/12 text-ink hover:border-lantern/50'
                           }`}
                         >
                           <Megaphone className="w-3.5 h-3.5" />
@@ -1406,7 +1406,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                           type="button"
                           disabled={busyAction === `prog_toggle_${prog.id}`}
                           onClick={() => void handleToggleProgramFlag(prog, 'isActive')}
-                          className="px-3 py-1.5 rounded-lg border border-[#172154]/12 bg-white hover:bg-[#F8F9FB] text-[#172154] text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                          className="px-3 py-1.5 rounded-lg border border-ink/12 bg-white hover:bg-paper text-ink text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
                         >
                           {isActiveOn
                             ? biText(lang, 'Pause Enrollment', 'Tạm đóng')
@@ -1419,7 +1419,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                           <button
                             type="button"
                             onClick={() => onOpenPromoPopup(prog.id)}
-                            className="px-2.5 py-1.5 rounded-lg border border-[#172154]/12 text-[#172154] hover:bg-[#F8F9FB] text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                            className="px-2.5 py-1.5 rounded-lg border border-ink/12 text-ink hover:bg-paper text-xs font-semibold flex items-center gap-1 cursor-pointer"
                           >
                             <Eye className="w-3.5 h-3.5" />
                             {biText(lang, 'Popup', 'Popup')}
@@ -1428,7 +1428,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                         <button
                           type="button"
                           onClick={() => handleEditProgram(prog)}
-                          className="px-2.5 py-1.5 rounded-lg border border-[#172154]/12 text-[#172154] hover:bg-[#F8F9FB] text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-lg border border-ink/12 text-ink hover:bg-paper text-xs font-semibold flex items-center gap-1 cursor-pointer"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                           {biText(lang, 'Edit', 'Sửa')}
@@ -1439,14 +1439,14 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                               type="button"
                               disabled={busyAction === `prog_del_${prog.id}`}
                               onClick={() => void handleDeleteProgram(prog.id)}
-                              className="px-2.5 py-1.5 rounded-lg bg-[#E61E64] text-white text-xs font-semibold cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg bg-lotus text-white text-xs font-semibold cursor-pointer"
                             >
                               {biText(lang, 'Confirm', 'Xóa')}
                             </button>
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteProgId(null)}
-                              className="px-2 py-1.5 rounded-lg bg-[#F2F4F8] text-[#172154] text-xs font-semibold cursor-pointer"
+                              className="px-2 py-1.5 rounded-lg bg-chalk text-ink text-xs font-semibold cursor-pointer"
                             >
                               {biText(lang, 'Cancel', 'Hủy')}
                             </button>
@@ -1455,7 +1455,7 @@ export const AdminProgramsPanel: React.FC<AdminProgramsPanelProps> = ({
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteProgId(prog.id)}
-                            className="px-2.5 py-1.5 rounded-lg border border-[#E61E64]/20 text-[#E61E64] hover:bg-[#E61E64]/8 text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                            className="px-2.5 py-1.5 rounded-lg border border-lotus/20 text-lotus hover:bg-lotus/8 text-xs font-semibold flex items-center gap-1 cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                             {biText(lang, 'Delete', 'Xóa')}

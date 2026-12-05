@@ -828,14 +828,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#172154]/10 no-print">
-        <div className="flex items-center gap-2.5 text-xs font-medium text-[#172154]/75">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-ink/10 no-print">
+        <div className="flex items-center gap-2.5 text-xs font-medium text-ink/75">
           <ProfileAvatar
             src={teacherDoc?.photoUrl || currentUser.photoUrl}
             name={teacherDoc?.fullName || currentUser.displayName}
             size="xs"
           />
-          <span className="font-semibold text-[#2563EB]">
+          <span className="font-semibold text-ink-soft">
             {tabs.find((item) => item.id === activeTab)?.label}
           </span>
           <span aria-hidden="true">·</span>
@@ -846,7 +846,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         <button
           type="button"
           onClick={() => void handlePrintTeacherPdf()}
-          className="px-3.5 py-2 rounded-lg bg-[#2563EB] text-white text-xs font-semibold hover:bg-[#1D4ED8] transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+          className="px-3.5 py-2 rounded-lg bg-ink-soft text-white text-xs font-semibold hover:bg-ink-soft transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
         >
           <Printer className="w-3.5 h-3.5" />
           {biText(lang, 'Print / Export PDF Report', 'In / Xuất PDF Phân tích')}
@@ -854,8 +854,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       </div>
 
       {banner && (
-        <div className="p-3.5 rounded-xl bg-[#56BEB8]/12 border border-[#56BEB8]/40 text-sm font-medium text-[#172154] flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-[#0F766E]" />
+        <div className="p-3.5 rounded-xl bg-lagoon-soft/12 border border-lagoon-soft/40 text-sm font-medium text-ink flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-lagoon" />
           <span>{banner}</span>
         </div>
       )}
@@ -876,10 +876,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       {activeTab === 'assess' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 no-print">
-            <form onSubmit={handleSaveAssessment} className="lg:col-span-8 bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-5">
+            <form onSubmit={handleSaveAssessment} className="lg:col-span-8 bg-white border border-ink-soft/12 rounded-xl p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="font-display text-xl font-bold text-[#2D3E99]">
+                <h3 className="font-display text-xl font-bold text-ink-soft">
                   {editingAssessmentId
                     ? biText(lang, 'Editing Published Student Report', 'Đang chỉnh sửa Báo cáo Học viên')
                     : biText(lang, 'Student Assessment Studio · Cambridge CEFR -/+', 'Đánh giá Học viên · Cambridge CEFR -/+')}
@@ -890,20 +890,20 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   <button
                     type="button"
                     onClick={resetFormToCreate}
-                    className="px-2.5 py-1 rounded-lg border border-[#2D3E99]/20 text-xs font-semibold text-[#172154] hover:bg-slate-50 flex items-center gap-1 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg border border-ink-soft/20 text-xs font-semibold text-ink hover:bg-slate-50 flex items-center gap-1 cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                     {biText(lang, 'Cancel Edit', 'Hủy sửa')}
                   </button>
                 )}
-                <span className="font-mono-num text-sm font-bold text-[#E61E64]">
+                <span className="font-mono-num text-sm font-bold text-lotus">
                   {formatCefrLabel(cefrLevel, cefrMod)}
                 </span>
               </div>
             </div>
 
             {students.length === 0 ? (
-              <div className="p-4 rounded-xl bg-[#FDF9EE] border border-[#2D3E99]/15 text-sm text-[#172154]/80">
+              <div className="p-4 rounded-xl bg-paper border border-ink-soft/15 text-sm text-ink/80">
                 {biText(
                   lang,
                   'No students are assigned to your teacher email yet. An Admin can assign students to your class in the Admin Console.',
@@ -919,7 +919,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       value={selectedStudentId}
                       disabled={Boolean(editingAssessmentId)}
                       onChange={(e) => handleStudentSelect(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white disabled:opacity-60"
+                      className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white disabled:opacity-60"
                     >
                       {students.map((st) => (
                         <option key={st.id} value={st.id}>{st.fullName}</option>
@@ -931,7 +931,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     <select
                       value={selectedClassId}
                       onChange={(e) => setSelectedClassId(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white"
+                      className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
                     >
                       {classes.map((c) => (
                         <option key={c.id} value={c.id}>{c.name}</option>
@@ -944,21 +944,21 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       type="text"
                       value={termLabel}
                       onChange={(e) => setTermLabel(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                      className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                     />
                   </div>
                 </div>
 
                 {/* Cambridge CEFR Level + -/+ Modifier */}
-                <div className="p-4 rounded-xl bg-[#FDF9EE] border border-[#2D3E99]/12 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="p-4 rounded-xl bg-paper border border-ink-soft/12 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-[#2D3E99] mb-1">
+                    <label className="block text-xs font-semibold text-ink-soft mb-1">
                       Cambridge English CEFR Level
                     </label>
                     <select
                       value={cefrLevel}
                       onChange={(e) => setCefrLevel(e.target.value as CefrLevel)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white font-semibold"
+                      className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white font-semibold"
                     >
                       {CEFR_LEVELS.map((l) => (
                         <option key={l} value={l}>{l}</option>
@@ -966,7 +966,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#E61E64] mb-1">
+                    <label className="block text-xs font-semibold text-lotus mb-1">
                       Level Modifier (- / Standard / +)
                     </label>
                     <div className="grid grid-cols-3 gap-1.5">
@@ -977,8 +977,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                           onClick={() => setCefrMod(m)}
                           className={`py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                             cefrMod === m
-                              ? 'bg-[#E61E64] text-white border-[#E61E64]'
-                              : 'bg-white text-[#172154] border-[#2D3E99]/20'
+                              ? 'bg-lotus text-white border-lotus'
+                              : 'bg-white text-ink border-ink-soft/20'
                           }`}
                         >
                           {m === 'standard' ? 'Standard' : m}
@@ -991,19 +991,19 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 {/* Language & Holistic Scores */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {[
-                    { label: t.speaking, val: speakingScore, set: setSpeakingScore, color: 'accent-[#2D3E99]' },
-                    { label: t.reading, val: readingScore, set: setReadingScore, color: 'accent-[#2D3E99]' },
-                    { label: t.writing, val: writingScore, set: setWritingScore, color: 'accent-[#2D3E99]' },
+                    { label: t.speaking, val: speakingScore, set: setSpeakingScore, color: 'accent-ink-soft' },
+                    { label: t.reading, val: readingScore, set: setReadingScore, color: 'accent-ink-soft' },
+                    { label: t.writing, val: writingScore, set: setWritingScore, color: 'accent-ink-soft' },
                     { label: t.vocabulary, val: vocabularyScore, set: setVocabularyScore, color: 'accent-[#2596BE]' },
                     { label: t.comprehension, val: comprehensionScore, set: setComprehensionScore, color: 'accent-[#0EA5E9]' },
-                    { label: t.social, val: socialScore, set: setSocialScore, color: 'accent-[#E61E64]' },
-                    { label: t.emotional, val: emotionalScore, set: setEmotionalScore, color: 'accent-[#E61E64]' },
-                    { label: t.mental, val: mentalScore, set: setMentalScore, color: 'accent-[#56BEB8]' },
+                    { label: t.social, val: socialScore, set: setSocialScore, color: 'accent-lotus' },
+                    { label: t.emotional, val: emotionalScore, set: setEmotionalScore, color: 'accent-lotus' },
+                    { label: t.mental, val: mentalScore, set: setMentalScore, color: 'accent-lagoon-soft' },
                   ].map((item) => (
                     <div key={item.label} className="space-y-1">
                       <div className="flex justify-between text-xs font-semibold">
                         <span>{item.label}</span>
-                        <span className="font-mono-num text-[#2D3E99]">{item.val}/100</span>
+                        <span className="font-mono-num text-ink-soft">{item.val}/100</span>
                       </div>
                       <input
                         type="range"
@@ -1025,7 +1025,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       type="button"
                       onClick={handleTranslateComment}
                       disabled={busy || !commentEn.trim()}
-                      className="text-xs font-semibold text-[#2D3E99] hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-semibold text-ink-soft hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <Languages className="w-3.5 h-3.5" />
                       Translate EN → VI
@@ -1036,7 +1036,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     value={commentEn}
                     onChange={(e) => setCommentEn(e.target.value)}
                     placeholder="Observe speaking confidence, reading fluency, kindness in group play..."
-                    className="w-full p-3 rounded-lg border border-[#2D3E99]/20 text-sm"
+                    className="w-full p-3 rounded-lg border border-ink-soft/20 text-sm"
                   />
                   <label className="block text-xs font-semibold">Nhận xét của Giáo viên (Tiếng Việt)</label>
                   <textarea
@@ -1044,7 +1044,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     value={commentVi}
                     onChange={(e) => setCommentVi(e.target.value)}
                     placeholder="Nhận xét bằng tiếng Việt cho phụ huynh..."
-                    className="w-full p-3 rounded-lg border border-[#2D3E99]/20 text-sm"
+                    className="w-full p-3 rounded-lg border border-ink-soft/20 text-sm"
                   />
                 </div>
 
@@ -1053,7 +1053,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     type="button"
                     onClick={handleAiInsight}
                     disabled={busy}
-                    className="px-4 py-2.5 rounded-xl bg-[#FFD41D] text-[#172154] text-xs font-bold hover:bg-[#f0c50c] flex items-center gap-2 cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl bg-sun text-ink text-xs font-bold hover:bg-[#f0c50c] flex items-center gap-2 cursor-pointer"
                   >
                     <Sparkles className="w-4 h-4" />
                     {includedQuickNotesCount > 0
@@ -1067,7 +1067,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   <button
                     type="submit"
                     disabled={busy}
-                    className="px-5 py-2.5 rounded-xl bg-[#2D3E99] text-white text-sm font-semibold hover:bg-[#22317d] cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-ink-soft text-white text-sm font-semibold hover:bg-ink-soft cursor-pointer"
                   >
                     {editingAssessmentId
                       ? biText(lang, 'Update Student Report', 'Cập nhật Báo cáo')
@@ -1076,15 +1076,15 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 </div>
 
                 {(aiInsightEn || aiInsightVi) && (
-                  <div className="p-5 rounded-2xl bg-[#FDF9EE] border-2 border-[#56BEB8] space-y-2.5">
-                    <div className="font-display text-base sm:text-lg font-extrabold text-[#2D3E99]">
+                  <div className="p-5 rounded-2xl bg-paper border-2 border-lagoon-soft space-y-2.5">
+                    <div className="font-display text-base sm:text-lg font-extrabold text-ink-soft">
                       AI Holistic Insight (EN & VI)
                     </div>
                     {aiInsightEn && (
-                      <p className="text-base leading-relaxed font-medium text-[#172154]">{aiInsightEn}</p>
+                      <p className="text-base leading-relaxed font-medium text-ink">{aiInsightEn}</p>
                     )}
                     {aiInsightVi && (
-                      <p className="text-base leading-relaxed font-medium text-[#172154]/85">{aiInsightVi}</p>
+                      <p className="text-base leading-relaxed font-medium text-ink/85">{aiInsightVi}</p>
                     )}
                   </div>
                 )}
@@ -1093,9 +1093,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           </form>
 
             {/* Published Reports Selector with Edit & Delete */}
-            <div className="lg:col-span-4 bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-3">
+            <div className="lg:col-span-4 bg-white border border-ink-soft/12 rounded-xl p-6 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h4 className="font-display text-base font-bold text-[#2D3E99]">
+                <h4 className="font-display text-base font-bold text-ink-soft">
                   {biText(lang, 'Published Reports', 'Báo cáo đã xuất bản')} ({assessments.length})
                 </h4>
                 {assessments.length > 0 && !confirmDeleteAllReports && (
@@ -1103,7 +1103,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     type="button"
                     onClick={() => setConfirmDeleteAllReports(true)}
                     disabled={busy}
-                    className="px-2.5 py-1 rounded-md bg-[#E61E64]/10 text-[#E61E64] text-xs font-semibold hover:bg-[#E61E64] hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
+                    className="px-2.5 py-1 rounded-md bg-lotus/10 text-lotus text-xs font-semibold hover:bg-lotus hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
                   >
                     <Trash2 className="w-3 h-3" />
                     {biText(lang, 'Delete All', 'Xóa tất cả')}
@@ -1111,7 +1111,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 )}
               </div>
               {confirmDeleteAllReports && assessments.length > 0 && (
-                <div className="p-2.5 rounded-lg bg-[#E61E64]/10 border border-[#E61E64]/30 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="p-2.5 rounded-lg bg-lotus/10 border border-lotus/30 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-[#b0134a]">
                     {biText(lang, `Delete all ${assessments.length} reports?`, `Xóa tất cả ${assessments.length} báo cáo?`)}
                   </span>
@@ -1119,7 +1119,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     <button
                       type="button"
                       onClick={() => setConfirmDeleteAllReports(false)}
-                      className="px-2 py-1 rounded bg-white border border-[#2D3E99]/20 font-semibold cursor-pointer"
+                      className="px-2 py-1 rounded bg-white border border-ink-soft/20 font-semibold cursor-pointer"
                     >
                       {biText(lang, 'Cancel', 'Hủy')}
                     </button>
@@ -1127,23 +1127,23 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       type="button"
                       onClick={handleDeleteAllReports}
                       disabled={busy}
-                      className="px-2.5 py-1 rounded bg-[#E61E64] text-white font-semibold cursor-pointer"
+                      className="px-2.5 py-1 rounded bg-lotus text-white font-semibold cursor-pointer"
                     >
                       {biText(lang, 'Confirm', 'Xác nhận')}
                     </button>
                   </div>
                 </div>
               )}
-              <p className="text-xs text-[#172154]/65">
+              <p className="text-xs text-ink/65">
                 {biText(
                   lang,
                   'Inspect visual charts, edit scores/comments, or delete published reports.',
                   'Xem biểu đồ, chỉnh sửa điểm/nhận xét, hoặc xóa báo cáo đã xuất bản.'
                 )}
               </p>
-              <div className="divide-y divide-[#2D3E99]/10 text-sm max-h-[460px] overflow-y-auto">
+              <div className="divide-y divide-ink-soft/10 text-sm max-h-[460px] overflow-y-auto">
                 {assessments.length === 0 ? (
-                  <p className="text-xs text-[#172154]/60 py-3">
+                  <p className="text-xs text-ink/60 py-3">
                     {biText(lang, 'No reports published yet.', 'Chưa có báo cáo nào được lưu.')}
                   </p>
                 ) : (
@@ -1153,7 +1153,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     <div
                       key={a.id}
                       className={`py-2.5 px-2 rounded-lg transition-colors space-y-1.5 ${
-                        editingAssessmentId === a.id ? 'bg-[#FFD41D]/15' : 'hover:bg-[#FDF9EE]'
+                        editingAssessmentId === a.id ? 'bg-sun/15' : 'hover:bg-paper'
                       }`}
                     >
                       <button
@@ -1171,11 +1171,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             />
                             <span className="truncate">{a.studentName}</span>
                           </span>
-                          <span className="font-mono-num text-[#E61E64] shrink-0">
+                          <span className="font-mono-num text-lotus shrink-0">
                             {formatCefrLabel(a.cefrLevel, a.cefrModifier)}
                           </span>
                         </div>
-                        <div className="text-xs text-[#172154]/70 font-mono-num">
+                        <div className="text-xs text-ink/70 font-mono-num">
                           {a.termLabel} · Eng {a.speakingScore}/{a.readingScore}/{a.writingScore}/{a.vocabularyScore ?? 0}/{a.comprehensionScore ?? 0} · SEM {a.socialScore}/{a.emotionalScore}/{a.mentalScore}
                         </div>
                       </button>
@@ -1183,7 +1183,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                         <button
                           type="button"
                           onClick={() => void handlePrintTeacherPdf(a)}
-                          className="px-2.5 py-1 rounded-md bg-[#56BEB8]/20 text-[#172154] text-xs font-semibold hover:bg-[#56BEB8] transition-colors flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1 rounded-md bg-lagoon-soft/20 text-ink text-xs font-semibold hover:bg-lagoon-soft transition-colors flex items-center gap-1 cursor-pointer"
                         >
                           <Printer className="w-3 h-3" />
                           {biText(lang, 'Print PDF', 'In PDF')}
@@ -1191,7 +1191,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                         <button
                           type="button"
                           onClick={() => loadAssessmentIntoView(a, true)}
-                          className="px-2.5 py-1 rounded-md bg-[#2D3E99]/10 text-[#2D3E99] text-xs font-semibold hover:bg-[#2D3E99] hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1 rounded-md bg-ink-soft/10 text-ink-soft text-xs font-semibold hover:bg-ink-soft hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
                         >
                           <Pencil className="w-3 h-3" />
                           {biText(lang, 'Edit', 'Sửa')}
@@ -1200,7 +1200,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                           type="button"
                           onClick={() => handleDeleteAssessment(a)}
                           disabled={busy}
-                          className="px-2.5 py-1 rounded-md bg-[#E61E64]/10 text-[#E61E64] text-xs font-semibold hover:bg-[#E61E64] hover:text-white transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                          className="px-2.5 py-1 rounded-md bg-lotus/10 text-lotus text-xs font-semibold hover:bg-lotus hover:text-white transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50"
                         >
                           <Trash2 className="w-3 h-3" />
                           {biText(lang, 'Delete', 'Xóa')}
@@ -1216,8 +1216,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
           {/* QUICK NOTES: DAILY OBSERVATIONS PER STUDENT */}
           {activeStudent && (
-            <div className="bg-white border border-[#2D3E99]/12 rounded-2xl p-6 space-y-4 no-print">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2D3E99]/10 pb-3">
+            <div className="bg-white border border-ink-soft/12 rounded-2xl p-6 space-y-4 no-print">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-soft/10 pb-3">
                 <div className="flex items-center gap-3">
                   <ProfileAvatar
                     src={activeStudent.photoUrl}
@@ -1226,14 +1226,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     size="md"
                   />
                   <div>
-                    <h4 className="font-display text-lg font-bold text-[#2D3E99]">
+                    <h4 className="font-display text-lg font-bold text-ink-soft">
                       {biText(
                         lang,
                         `Quick Notes · Daily Observations for ${activeStudent.fullName}`,
                         `Ghi chú nhanh · Quan sát hằng ngày cho ${activeStudent.fullName}`
                       )}
                     </h4>
-                    <p className="text-xs text-[#172154]/70">
+                    <p className="text-xs text-ink/70">
                       {biText(
                         lang,
                         `${includedQuickNotesCount} active observation${includedQuickNotesCount === 1 ? '' : 's'} will automatically feed into Gemini student report generation.`,
@@ -1246,7 +1246,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   type="button"
                   onClick={handleAiInsight}
                   disabled={busy}
-                  className="px-4 py-2 rounded-xl bg-[#FFD41D] text-[#172154] text-xs font-bold hover:bg-[#f0c50c] transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl bg-sun text-ink text-xs font-bold hover:bg-[#f0c50c] transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <Sparkles className="w-4 h-4" />
                   {biText(
@@ -1266,7 +1266,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     type="date"
                     value={qnDate}
                     onChange={(e) => setQnDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-xs bg-white font-mono-num"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-xs bg-white font-mono-num"
                   />
                 </div>
                 <div className="md:col-span-2">
@@ -1276,7 +1276,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   <select
                     value={qnCategory}
                     onChange={(e) => setQnCategory(e.target.value as QuickNoteCategory)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-xs bg-white font-semibold"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-xs bg-white font-semibold"
                   >
                     {quickNoteCategories.map((cat) => (
                       <option key={cat.id} value={cat.id}>
@@ -1299,14 +1299,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       `e.g. Voluntarily retold "The Lion and the Mouse" using new phonics words and helped a classmate...`,
                       `VD: Tự tin kể lại câu chuyện tuần và chủ động giúp bạn trong hoạt động nhóm...`
                     )}
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm bg-white"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
                   />
                 </div>
                 <div className="md:col-span-2">
                   <button
                     type="submit"
                     disabled={busy || !qnText.trim()}
-                    className="w-full px-4 py-2 rounded-lg bg-[#E61E64] text-white text-xs font-bold hover:bg-[#c91654] transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    className="w-full px-4 py-2 rounded-lg bg-lotus text-white text-xs font-bold hover:bg-[#c91654] transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     <Plus className="w-4 h-4" />
                     {biText(lang, 'Add Note', 'Thêm ghi chú')}
@@ -1315,7 +1315,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </form>
 
               {activeStudentQuickNotes.length === 0 ? (
-                <div className="p-4 rounded-xl bg-[#FDF9EE] border border-[#2D3E99]/10 text-xs text-[#172154]/70">
+                <div className="p-4 rounded-xl bg-paper border border-ink-soft/10 text-xs text-ink/70">
                   {biText(
                     lang,
                     `No daily observations logged for ${activeStudent.fullName} yet. Add quick classroom moments above so Gemini can weave them into your next assessment report.`,
@@ -1333,7 +1333,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                         key={note.id}
                         className={`p-3 rounded-xl border transition-colors ${
                           isIncluded
-                            ? 'bg-[#FDF9EE] border-[#2D3E99]/15'
+                            ? 'bg-paper border-ink-soft/15'
                             : 'bg-slate-50 border-slate-200 opacity-70'
                         }`}
                       >
@@ -1343,12 +1343,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                               type="date"
                               value={editQnDate}
                               onChange={(e) => setEditQnDate(e.target.value)}
-                              className="px-2.5 py-1.5 rounded-lg border border-[#2D3E99]/20 text-xs bg-white font-mono-num"
+                              className="px-2.5 py-1.5 rounded-lg border border-ink-soft/20 text-xs bg-white font-mono-num"
                             />
                             <select
                               value={editQnCategory}
                               onChange={(e) => setEditQnCategory(e.target.value as QuickNoteCategory)}
-                              className="px-2.5 py-1.5 rounded-lg border border-[#2D3E99]/20 text-xs bg-white font-semibold"
+                              className="px-2.5 py-1.5 rounded-lg border border-ink-soft/20 text-xs bg-white font-semibold"
                             >
                               {quickNoteCategories.map((cat) => (
                                 <option key={cat.id} value={cat.id}>
@@ -1360,13 +1360,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                               type="text"
                               value={editQnText}
                               onChange={(e) => setEditQnText(e.target.value)}
-                              className="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg border border-[#2D3E99]/20 text-xs bg-white"
+                              className="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg border border-ink-soft/20 text-xs bg-white"
                             />
                             <button
                               type="button"
                               onClick={() => handleSaveEditQuickNote(note)}
                               disabled={busy || !editQnText.trim()}
-                              className="px-3 py-1.5 rounded-lg bg-[#2D3E99] text-white text-xs font-semibold flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                              className="px-3 py-1.5 rounded-lg bg-ink-soft text-white text-xs font-semibold flex items-center gap-1 cursor-pointer disabled:opacity-50"
                             >
                               <Check className="w-3.5 h-3.5" />
                               {biText(lang, 'Save', 'Lưu')}
@@ -1374,7 +1374,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             <button
                               type="button"
                               onClick={() => setEditingQuickNoteId(null)}
-                              className="px-2.5 py-1.5 rounded-lg border border-[#2D3E99]/20 bg-white text-xs font-semibold cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg border border-ink-soft/20 bg-white text-xs font-semibold cursor-pointer"
                             >
                               {biText(lang, 'Cancel', 'Hủy')}
                             </button>
@@ -1383,17 +1383,17 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                           <div className="flex flex-wrap items-start justify-between gap-3">
                             <div className="space-y-1 flex-1 min-w-[220px]">
                               <div className="flex flex-wrap items-center gap-2 text-xs">
-                                <span className="font-mono-num font-bold text-[#2D3E99]">
+                                <span className="font-mono-num font-bold text-ink-soft">
                                   {note.observationDate}
                                 </span>
-                                <span className="px-2 py-0.5 rounded bg-[#2D3E99]/10 text-[#2D3E99] font-semibold">
+                                <span className="px-2 py-0.5 rounded bg-ink-soft/10 text-ink-soft font-semibold">
                                   {catLabel}
                                 </span>
                                 {note.className && (
-                                  <span className="text-[#172154]/60">{note.className}</span>
+                                  <span className="text-ink/60">{note.className}</span>
                                 )}
                               </div>
-                              <p className="text-sm text-[#172154] leading-snug">{note.noteText}</p>
+                              <p className="text-sm text-ink leading-snug">{note.noteText}</p>
                             </div>
                             <div className="flex items-center gap-1.5 shrink-0">
                               <button
@@ -1401,7 +1401,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                 onClick={() => handleToggleIncludeQuickNote(note)}
                                 className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                                   isIncluded
-                                    ? 'bg-[#56BEB8]/20 text-[#172154] hover:bg-[#56BEB8]/35'
+                                    ? 'bg-lagoon-soft/20 text-ink hover:bg-lagoon-soft/35'
                                     : 'bg-slate-200 text-slate-600 hover:bg-slate-300'
                                 }`}
                               >
@@ -1412,7 +1412,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                               <button
                                 type="button"
                                 onClick={() => startEditQuickNote(note)}
-                                className="px-2 py-1 rounded-md bg-[#2D3E99]/10 text-[#2D3E99] text-xs font-semibold hover:bg-[#2D3E99] hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
+                                className="px-2 py-1 rounded-md bg-ink-soft/10 text-ink-soft text-xs font-semibold hover:bg-ink-soft hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
                               >
                                 <Pencil className="w-3 h-3" />
                                 {biText(lang, 'Edit', 'Sửa')}
@@ -1421,7 +1421,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                 type="button"
                                 onClick={() => handleDeleteQuickNote(note)}
                                 disabled={busy}
-                                className="px-2 py-1 rounded-md bg-[#E61E64]/10 text-[#E61E64] text-xs font-semibold hover:bg-[#E61E64] hover:text-white transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                                className="px-2 py-1 rounded-md bg-lotus/10 text-lotus text-xs font-semibold hover:bg-lotus hover:text-white transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50"
                               >
                                 <Trash2 className="w-3 h-3" />
                                 {biText(lang, 'Delete', 'Xóa')}
@@ -1438,24 +1438,24 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           )}
 
           {/* Printable 3-Chart Visual Data Analysis Panel */}
-          <div className="bg-white border border-[#2D3E99]/12 rounded-2xl p-6 space-y-5 print-only-clean">
-            <div className="flex flex-wrap items-center justify-between gap-5 border-b border-[#2D3E99]/12 pb-5">
+          <div className="bg-white border border-ink-soft/12 rounded-2xl p-6 space-y-5 print-only-clean">
+            <div className="flex flex-wrap items-center justify-between gap-5 border-b border-ink-soft/12 pb-5">
               <div className="flex items-center gap-5 min-w-0">
                 <ProfileAvatar
                   src={activeStudent?.photoUrl}
                   fallbackSrc={activeStudent ? (activeStudent.gender === 'boy' ? '/assets/lila_boy.png' : '/assets/lila_girl.png') : '/assets/lila_girl.png'}
                   name={activeStudent?.fullName || currentUser.displayName}
                   size="2xl"
-                  className="report-student-avatar shadow-md ring-4 ring-[#2D3E99]/10"
+                  className="report-student-avatar shadow-md ring-4 ring-ink-soft/10"
                 />
                 <div className="space-y-1 min-w-0">
-                  <div className="text-xs sm:text-sm font-bold text-[#56BEB8]">
+                  <div className="text-xs sm:text-sm font-bold text-lagoon-soft">
                     LiLab Creative Talent Academy · {teacherDoc?.fullName || currentUser.displayName}
                   </div>
-                  <div className="font-display text-3xl sm:text-4xl font-extrabold text-[#2D3E99] tracking-tight truncate report-student-name">
+                  <div className="font-display text-3xl sm:text-4xl font-extrabold text-ink-soft tracking-tight truncate report-student-name">
                     {activeStudent?.fullName || currentUser.displayName}
                   </div>
-                  <h3 className="font-display text-base sm:text-lg font-bold text-[#172154]/80">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-ink/80">
                     {biText(
                       lang,
                       'Student Visual Data Analysis (Radial Map · Quadrant Map · Bar Graph)',
@@ -1481,7 +1481,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
                     compareMode
                       ? 'bg-[#D97706] text-white hover:bg-[#b45309]'
-                      : 'bg-[#FDF9EE] text-[#2D3E99] border border-[#2D3E99]/25 hover:bg-[#2D3E99]/10'
+                      : 'bg-paper text-ink-soft border border-ink-soft/25 hover:bg-ink-soft/10'
                   }`}
                 >
                   <TrendingUp className="w-4 h-4" />
@@ -1492,7 +1492,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => void handlePrintTeacherPdf()}
-                  className="px-4 py-2 rounded-lg bg-[#2D3E99] text-white text-xs font-semibold hover:bg-[#22317d] flex items-center gap-2 cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-ink-soft text-white text-xs font-semibold hover:bg-ink-soft flex items-center gap-2 cursor-pointer"
                 >
                   <Printer className="w-4 h-4" />
                   {biText(lang, 'Print / Export PDF Report', 'In / Xuất PDF Báo cáo')}
@@ -1501,7 +1501,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             </div>
 
             {activeStudentAssessments.length < 2 && activeStudent && (
-              <div className="text-xs text-[#172154]/65 bg-[#FDF9EE]/80 border border-[#2D3E99]/10 rounded-lg px-3.5 py-2 no-print">
+              <div className="text-xs text-ink/65 bg-paper/80 border border-ink-soft/10 rounded-lg px-3.5 py-2 no-print">
                 {biText(
                   lang,
                   `Publish at least 2 report dates for ${activeStudent.fullName} to unlock side-by-side radial & quadrant progression overlays (${activeStudentAssessments.length}/2).`,
@@ -1511,7 +1511,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             )}
 
             {compareMode && activeStudentAssessments.length >= 2 && (
-              <div className="bg-[#FDF9EE] border border-[#D97706]/35 rounded-xl p-4 space-y-3 no-print">
+              <div className="bg-paper border border-[#D97706]/35 rounded-xl p-4 space-y-3 no-print">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="text-xs font-bold text-[#B45309] flex items-center gap-1.5">
                     <TrendingUp className="w-4 h-4" />
@@ -1522,7 +1522,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     )}
                   </div>
                   {compareFromReport && compareToReport && compareFromReport.id === compareToReport.id && (
-                    <span className="text-xs font-semibold text-[#E61E64]">
+                    <span className="text-xs font-semibold text-lotus">
                       {biText(
                         lang,
                         'Select two different report dates to visualize growth.',
@@ -1540,7 +1540,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     <select
                       value={compareFromReport?.id || ''}
                       onChange={(e) => setCompareFromId(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#D97706]/40 bg-white text-xs font-semibold text-[#172154]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#D97706]/40 bg-white text-xs font-semibold text-ink"
                     >
                       {activeStudentAssessments.map((a) => (
                         <option key={`from-${a.id}`} value={a.id}>
@@ -1551,13 +1551,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-[#2D3E99] mb-1">
+                    <label className="block text-[11px] font-bold text-ink-soft mb-1">
                       {biText(lang, 'To Report Date (Indigo-Teal Solid)', 'Đến Ngày Báo cáo (Xanh liền nét)')}
                     </label>
                     <select
                       value={compareToReport?.id || ''}
                       onChange={(e) => setCompareToId(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/35 bg-white text-xs font-semibold text-[#172154]"
+                      className="w-full px-3 py-2 rounded-lg border border-ink-soft/35 bg-white text-xs font-semibold text-ink"
                     >
                       {activeStudentAssessments.map((a) => (
                         <option key={`to-${a.id}`} value={a.id}>
@@ -1614,44 +1614,44 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             />
 
             {(displayCommentEn || displayCommentVi || displayAiInsightEn || displayAiInsightVi) && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-[#2D3E99]/12">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-ink-soft/12">
                 {(displayCommentEn || displayCommentVi) && (
-                  <div className="p-5 sm:p-6 rounded-2xl bg-[#FDF9EE] border-2 border-[#2D3E99]/15 space-y-2.5 report-narrative-card">
-                    <div className="font-display text-lg sm:text-xl font-extrabold text-[#2D3E99] report-narrative-title">
+                  <div className="p-5 sm:p-6 rounded-2xl bg-paper border-2 border-ink-soft/15 space-y-2.5 report-narrative-card">
+                    <div className="font-display text-lg sm:text-xl font-extrabold text-ink-soft report-narrative-title">
                       Teacher Narrative
                     </div>
                     {displayCommentEn && (
-                      <p className="text-base sm:text-lg leading-relaxed font-medium text-[#172154] report-narrative-body">
+                      <p className="text-base sm:text-lg leading-relaxed font-medium text-ink report-narrative-body">
                         {displayCommentEn}
                       </p>
                     )}
                     {displayCommentVi && (
-                      <p className="text-base sm:text-lg leading-relaxed font-medium text-[#172154]/85 report-narrative-body">
+                      <p className="text-base sm:text-lg leading-relaxed font-medium text-ink/85 report-narrative-body">
                         {displayCommentVi}
                       </p>
                     )}
                   </div>
                 )}
                 {(displayAiInsightEn || displayAiInsightVi) && (
-                  <div className="p-5 sm:p-6 rounded-2xl bg-[#56BEB8]/12 border-2 border-[#56BEB8]/45 space-y-2.5 report-narrative-card">
-                    <div className="font-display text-lg sm:text-xl font-extrabold text-[#172154] report-narrative-title">
+                  <div className="p-5 sm:p-6 rounded-2xl bg-lagoon-soft/12 border-2 border-lagoon-soft/45 space-y-2.5 report-narrative-card">
+                    <div className="font-display text-lg sm:text-xl font-extrabold text-ink report-narrative-title">
                       AI Holistic Insight
                     </div>
                     {lang === 'bi' ? (
                       <>
                         {displayAiInsightEn && (
-                          <p className="text-base sm:text-lg leading-relaxed font-medium text-[#172154] report-narrative-body">
+                          <p className="text-base sm:text-lg leading-relaxed font-medium text-ink report-narrative-body">
                             {displayAiInsightEn}
                           </p>
                         )}
                         {displayAiInsightVi && (
-                          <p className="text-base sm:text-lg leading-relaxed font-medium text-[#172154]/85 report-narrative-body">
+                          <p className="text-base sm:text-lg leading-relaxed font-medium text-ink/85 report-narrative-body">
                             {displayAiInsightVi}
                           </p>
                         )}
                       </>
                     ) : (
-                      <p className="text-base sm:text-lg leading-relaxed font-medium text-[#172154] report-narrative-body">
+                      <p className="text-base sm:text-lg leading-relaxed font-medium text-ink report-narrative-body">
                         {lang === 'vi' ? displayAiInsightVi || displayAiInsightEn : displayAiInsightEn || displayAiInsightVi}
                       </p>
                     )}
@@ -1677,17 +1677,17 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       {/* TAB 2: MY CLASSES & STUDENTS */}
       {activeTab === 'classes' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-4">
-            <h3 className="font-display text-lg font-bold text-[#2D3E99]">
+          <div className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-4">
+            <h3 className="font-display text-lg font-bold text-ink-soft">
               {lang === 'vi' ? 'Lớp học phụ trách' : 'My Assigned Classes'} ({classes.length})
             </h3>
-            <div className="divide-y divide-[#2D3E99]/10">
+            <div className="divide-y divide-ink-soft/10">
               {classes.map((c) => (
                 <div key={c.id} className="py-3 space-y-1">
-                  <div className="font-semibold text-[#172154]">{c.name}</div>
-                  <div className="text-xs text-[#172154]/70">
+                  <div className="font-semibold text-ink">{c.name}</div>
+                  <div className="text-xs text-ink/70">
                     {c.programTitle} · {c.room} · {c.scheduleText} ·{' '}
-                    <span className="font-mono-num text-[#E61E64]">
+                    <span className="font-mono-num text-lotus">
                       {formatCefrLabel(c.cefrLevel, c.cefrModifier)}
                     </span>
                   </div>
@@ -1696,11 +1696,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             </div>
           </div>
 
-          <div className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-4">
-            <h3 className="font-display text-lg font-bold text-[#E61E64]">
+          <div className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-4">
+            <h3 className="font-display text-lg font-bold text-lotus">
               {biText(lang, 'My Students, CEFR & Quick Notes', 'Danh sách Học viên, CEFR & Ghi chú nhanh')} ({students.length})
             </h3>
-            <div className="divide-y divide-[#2D3E99]/10">
+            <div className="divide-y divide-ink-soft/10">
               {students.map((st) => {
                 const stNotes = quickNotes.filter((n) => n.studentId === st.id);
                 const isOpen = rosterQuickNoteStudentId === st.id;
@@ -1716,17 +1716,17 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                         />
                         <div className="min-w-0">
                           <div className="font-semibold truncate">{st.fullName} ({st.age}y)</div>
-                          <div className="text-xs text-[#172154]/65 truncate">Parent: {st.parentName} · {st.parentEmail}</div>
+                          <div className="text-xs text-ink/65 truncate">Parent: {st.parentName} · {st.parentEmail}</div>
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="font-mono-num font-bold text-[#2D3E99]">
+                        <span className="font-mono-num font-bold text-ink-soft">
                           {formatCefrLabel(st.cefrLevel, st.cefrModifier)}
                         </span>
                         <button
                           type="button"
                           onClick={() => setRosterQuickNoteStudentId(isOpen ? null : st.id)}
-                          className="px-2.5 py-1 rounded-lg bg-[#FDF9EE] border border-[#2D3E99]/20 text-xs font-semibold text-[#2D3E99] hover:bg-[#2D3E99] hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1 rounded-lg bg-paper border border-ink-soft/20 text-xs font-semibold text-ink-soft hover:bg-ink-soft hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
                         >
                           <StickyNote className="w-3 h-3" />
                           {biText(lang, `Quick Notes (${stNotes.length})`, `Ghi chú (${stNotes.length})`)}
@@ -1737,25 +1737,25 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             handleStudentSelect(st.id);
                             setActiveTab('assess');
                           }}
-                          className="px-2.5 py-1 rounded-lg bg-[#56BEB8]/20 text-[#172154] text-xs font-semibold hover:bg-[#56BEB8] transition-colors cursor-pointer"
+                          className="px-2.5 py-1 rounded-lg bg-lagoon-soft/20 text-ink text-xs font-semibold hover:bg-lagoon-soft transition-colors cursor-pointer"
                         >
                           {biText(lang, 'Open Report', 'Tạo báo cáo')}
                         </button>
                       </div>
                     </div>
                     {isOpen && (
-                      <div className="p-3 rounded-xl bg-[#FDF9EE] border border-[#2D3E99]/15 space-y-2.5 text-xs">
+                      <div className="p-3 rounded-xl bg-paper border border-ink-soft/15 space-y-2.5 text-xs">
                         <form onSubmit={(e) => handleSaveQuickNote(e, st.id)} className="flex flex-wrap gap-2">
                           <input
                             type="date"
                             value={qnDate}
                             onChange={(e) => setQnDate(e.target.value)}
-                            className="px-2 py-1.5 rounded border border-[#2D3E99]/20 bg-white font-mono-num"
+                            className="px-2 py-1.5 rounded border border-ink-soft/20 bg-white font-mono-num"
                           />
                           <select
                             value={qnCategory}
                             onChange={(e) => setQnCategory(e.target.value as QuickNoteCategory)}
-                            className="px-2 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="px-2 py-1.5 rounded border border-ink-soft/20 bg-white"
                           >
                             {quickNoteCategories.map((cat) => (
                               <option key={cat.id} value={cat.id}>{cat.label}</option>
@@ -1767,27 +1767,27 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             value={qnText}
                             onChange={(e) => setQnText(e.target.value)}
                             placeholder={biText(lang, `Quick note for ${st.fullName}...`, `Ghi chú nhanh cho ${st.fullName}...`)}
-                            className="flex-1 min-w-[180px] px-2.5 py-1.5 rounded border border-[#2D3E99]/20 bg-white"
+                            className="flex-1 min-w-[180px] px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           />
                           <button
                             type="submit"
                             disabled={busy || !qnText.trim()}
-                            className="px-3 py-1.5 rounded bg-[#E61E64] text-white font-semibold cursor-pointer"
+                            className="px-3 py-1.5 rounded bg-lotus text-white font-semibold cursor-pointer"
                           >
                             {biText(lang, 'Save', 'Lưu')}
                           </button>
                         </form>
                         {stNotes.length > 0 && (
-                          <div className="space-y-1.5 max-h-40 overflow-y-auto pt-1 border-t border-[#2D3E99]/10">
+                          <div className="space-y-1.5 max-h-40 overflow-y-auto pt-1 border-t border-ink-soft/10">
                             {stNotes.map((n) => (
-                              <div key={n.id} className="flex items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded border border-[#2D3E99]/10">
+                              <div key={n.id} className="flex items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded border border-ink-soft/10">
                                 <span>
-                                  <strong className="font-mono-num text-[#2D3E99]">{n.observationDate}</strong> [{n.category}]: {n.noteText}
+                                  <strong className="font-mono-num text-ink-soft">{n.observationDate}</strong> [{n.category}]: {n.noteText}
                                 </span>
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteQuickNote(n)}
-                                  className="text-[#E61E64] hover:underline cursor-pointer shrink-0"
+                                  className="text-lotus hover:underline cursor-pointer shrink-0"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
                                 </button>
@@ -1819,21 +1819,21 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             assessments={assessments}
           />
 
-          <div className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-4">
-            <h3 className="font-display text-lg font-bold text-[#2D3E99]">
+          <div className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-4">
+            <h3 className="font-display text-lg font-bold text-ink-soft">
               {lang === 'vi' ? 'Lịch giảng dạy hàng tuần' : 'Weekly Teaching Schedule'}
             </h3>
             {schedules.length === 0 ? (
-              <p className="text-sm text-[#172154]/70">No scheduled sessions yet.</p>
+              <p className="text-sm text-ink/70">No scheduled sessions yet.</p>
             ) : (
-              <div className="divide-y divide-[#2D3E99]/10">
+              <div className="divide-y divide-ink-soft/10">
                 {schedules.map((s) => (
                   <div key={s.id} className="py-3.5 flex flex-wrap items-center justify-between gap-4">
                     <div>
-                      <div className="font-semibold text-[#172154]">
+                      <div className="font-semibold text-ink">
                         {s.dayOfWeek} · <span className="font-mono-num">{s.startTime}–{s.endTime}</span> · {s.className}
                       </div>
-                      <div className="text-xs text-[#172154]/70">
+                      <div className="text-xs text-ink/70">
                         Week {s.weekNumber}: {lang === 'vi' ? s.topicVi : s.topicEn} · {s.room} · Status: {s.status}
                       </div>
                     </div>
@@ -1842,8 +1842,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       onClick={() => handleCompleteSession(s)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                         s.status === 'completed'
-                          ? 'bg-[#56BEB8]/20 text-[#172154]'
-                          : 'bg-[#2D3E99] text-white'
+                          ? 'bg-lagoon-soft/20 text-ink'
+                          : 'bg-ink-soft text-white'
                       }`}
                     >
                       {s.status === 'completed' ? 'Completed' : 'Mark Completed'}
@@ -1859,52 +1859,52 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       {/* TAB 4: PROFILE & PAY INFO */}
       {activeTab === 'profile' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-4">
-            <div className="flex items-center gap-3.5 pb-2 border-b border-[#2D3E99]/10">
+          <div className="lg:col-span-5 bg-white border border-ink-soft/12 rounded-xl p-6 space-y-4">
+            <div className="flex items-center gap-3.5 pb-2 border-b border-ink-soft/10">
               <ProfileAvatar
                 src={teacherDoc?.photoUrl || currentUser.photoUrl}
                 name={teacherDoc?.fullName || currentUser.displayName}
                 size="lg"
               />
               <div>
-                <h3 className="font-display text-lg font-bold text-[#2D3E99]">
+                <h3 className="font-display text-lg font-bold text-ink-soft">
                   {lang === 'vi' ? 'Thông tin Thu nhập & Hợp đồng' : 'Compensation & Pay Summary'}
                 </h3>
-                <div className="text-xs text-[#172154]/70">
+                <div className="text-xs text-ink/70">
                   {teacherDoc?.fullName || currentUser.displayName} · {teacherDoc?.cefrCertification || 'CEFR Faculty'}
                 </div>
               </div>
             </div>
             <div className="space-y-3 text-sm">
-              <div className="flex justify-between py-2 border-b border-[#2D3E99]/10">
-                <span className="text-[#172154]/70">Teacher</span>
+              <div className="flex justify-between py-2 border-b border-ink-soft/10">
+                <span className="text-ink/70">Teacher</span>
                 <span className="font-semibold">{teacherDoc?.fullName || currentUser.displayName}</span>
               </div>
-              <div className="flex justify-between py-2 border-b border-[#2D3E99]/10">
-                <span className="text-[#172154]/70">Specialty</span>
+              <div className="flex justify-between py-2 border-b border-ink-soft/10">
+                <span className="text-ink/70">Specialty</span>
                 <span className="font-semibold">{teacherDoc?.specialty || 'English & Values'}</span>
               </div>
-              <div className="flex justify-between py-2 border-b border-[#2D3E99]/10">
-                <span className="text-[#172154]/70">Hourly Rate</span>
-                <span className="font-mono-num font-bold text-[#2D3E99]">
+              <div className="flex justify-between py-2 border-b border-ink-soft/10">
+                <span className="text-ink/70">Hourly Rate</span>
+                <span className="font-mono-num font-bold text-ink-soft">
                   {formatVnd(teacherDoc?.hourlyRateVnd || 0)}
                 </span>
               </div>
-              <div className="flex justify-between py-2 border-b border-[#2D3E99]/10">
-                <span className="text-[#172154]/70">Monthly Base</span>
-                <span className="font-mono-num font-bold text-[#E61E64]">
+              <div className="flex justify-between py-2 border-b border-ink-soft/10">
+                <span className="text-ink/70">Monthly Base</span>
+                <span className="font-mono-num font-bold text-lotus">
                   {formatVnd(teacherDoc?.monthlyBaseVnd || 0)}
                 </span>
               </div>
               <div className="flex justify-between py-2">
-                <span className="text-[#172154]/70">Pay Status</span>
+                <span className="text-ink/70">Pay Status</span>
                 <span className="font-semibold">{teacherDoc?.payStatus || 'active'}</span>
               </div>
             </div>
           </div>
 
-          <form onSubmit={handleSaveProfileBank} className="lg:col-span-7 bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-4">
-            <h3 className="font-display text-lg font-bold text-[#2D3E99]">
+          <form onSubmit={handleSaveProfileBank} className="lg:col-span-7 bg-white border border-ink-soft/12 rounded-xl p-6 space-y-4">
+            <h3 className="font-display text-lg font-bold text-ink-soft">
               {lang === 'vi' ? 'Cập nhật Hồ sơ & Tài khoản Ngân hàng' : 'Update Profile & Bank Account'}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1913,28 +1913,28 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 value={editPhone}
                 onChange={(e) => setEditPhone(e.target.value)}
                 placeholder="Phone"
-                className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
               />
               <input
                 type="text"
                 value={editBankName}
                 onChange={(e) => setEditBankName(e.target.value)}
                 placeholder="Bank Name"
-                className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
               />
               <input
                 type="text"
                 value={editBankNum}
                 onChange={(e) => setEditBankNum(e.target.value)}
                 placeholder="Account Number"
-                className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono-num"
+                className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono-num"
               />
               <input
                 type="text"
                 value={editBankHolder}
                 onChange={(e) => setEditBankHolder(e.target.value)}
                 placeholder="Account Holder"
-                className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
               />
             </div>
             <textarea
@@ -1942,19 +1942,19 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               value={editBioEn}
               onChange={(e) => setEditBioEn(e.target.value)}
               placeholder="Bio (English)"
-              className="w-full p-3 rounded-lg border border-[#2D3E99]/20 text-sm"
+              className="w-full p-3 rounded-lg border border-ink-soft/20 text-sm"
             />
             <textarea
               rows={2}
               value={editBioVi}
               onChange={(e) => setEditBioVi(e.target.value)}
               placeholder="Giới thiệu (Tiếng Việt)"
-              className="w-full p-3 rounded-lg border border-[#2D3E99]/20 text-sm"
+              className="w-full p-3 rounded-lg border border-ink-soft/20 text-sm"
             />
             <button
               type="submit"
               disabled={busy || !teacherDoc}
-              className="px-5 py-2.5 rounded-lg bg-[#2D3E99] text-white text-sm font-semibold cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 rounded-lg bg-ink-soft text-white text-sm font-semibold cursor-pointer disabled:opacity-50"
             >
               {lang === 'vi' ? 'Lưu thông tin' : 'Save Changes'}
             </button>
@@ -1987,9 +1987,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             onCut={(e) => e.preventDefault()}
             onDragStart={(e) => e.preventDefault()}
           >
-            <div className="bg-[#FDF9EE] border border-[#2D3E99]/15 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#172154]">
-              <span className="font-semibold flex items-center gap-2 text-[#2D3E99]">
-                <ShieldCheck className="w-4 h-4 text-[#E61E64]" />
+            <div className="bg-paper border border-ink-soft/15 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-ink">
+              <span className="font-semibold flex items-center gap-2 text-ink-soft">
+                <ShieldCheck className="w-4 h-4 text-lotus" />
                 {biText(
                   lang,
                   'Resource Library · Read-Only Class Study Guides (Downloads, exports & copying are disabled to protect curriculum copyright).',
@@ -1999,25 +1999,25 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             </div>
 
             {geminiNotes.map((note) => (
-              <div key={note.id} className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 space-y-3">
+              <div key={note.id} className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-3">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <div className="text-xs font-semibold text-[#E61E64]">
+                    <div className="text-xs font-semibold text-lotus">
                       Week {note.weekNumber} · {note.programTitle}
                     </div>
-                    <h3 className="font-display text-lg font-bold text-[#2D3E99] mt-0.5">{note.title}</h3>
+                    <h3 className="font-display text-lg font-bold text-ink-soft mt-0.5">{note.title}</h3>
                   </div>
                   <button
                     type="button"
                     onClick={() => setActiveReadOnlyNote(note)}
-                    className="px-3.5 py-1.5 rounded-lg bg-[#2D3E99] text-white text-xs font-semibold hover:bg-[#22307a] flex items-center gap-1.5 cursor-pointer shrink-0"
+                    className="px-3.5 py-1.5 rounded-lg bg-ink-soft text-white text-xs font-semibold hover:bg-[#22307a] flex items-center gap-1.5 cursor-pointer shrink-0"
                   >
-                    <Lock className="w-3.5 h-3.5 text-[#FFD41D]" />
+                    <Lock className="w-3.5 h-3.5 text-sun" />
                     {biText(lang, 'Read Material (Read-Only)', 'Xem Tài liệu (Chỉ đọc)')}
                   </button>
                 </div>
-                <p className="text-sm text-[#172154]/85">{lang === 'vi' ? note.summaryVi : note.summaryEn}</p>
-                <div className="text-xs text-[#172154]/75 pt-2 border-t border-[#2D3E99]/10 space-y-1">
+                <p className="text-sm text-ink/85">{lang === 'vi' ? note.summaryVi : note.summaryEn}</p>
+                <div className="text-xs text-ink/75 pt-2 border-t border-ink-soft/10 space-y-1">
                   <div><strong>Key English:</strong> {note.keyVocabulary?.join(', ')}</div>
                   {note.phonicsFocus && <div><strong>Phonics:</strong> {note.phonicsFocus}</div>}
                   {note.grammarFocus && <div><strong>Grammar:</strong> {note.grammarFocus}</div>}

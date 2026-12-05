@@ -499,54 +499,54 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
   const renderMethodBadge = (method: string) => {
     if (method === 'qr_transfer') {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#FFD41D]/25 text-[#172154] text-[11px] font-bold">
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sun/25 text-ink text-[11px] font-bold">
           <QrCode className="w-3 h-3" /> QR
         </span>
       );
     }
     if (method === 'direct_debit') {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#2D3E99]/10 text-[#2D3E99] text-[11px] font-bold">
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-ink-soft/10 text-ink-soft text-[11px] font-bold">
           <Building2 className="w-3 h-3" /> Bank
         </span>
       );
     }
     if (method === 'credit_card') {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#E61E64]/10 text-[#E61E64] text-[11px] font-bold">
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-lotus/10 text-lotus text-[11px] font-bold">
           <CreditCard className="w-3 h-3" /> Card
         </span>
       );
     }
-    return <span className="text-[11px] font-semibold text-[#172154]/65">{method}</span>;
+    return <span className="text-[11px] font-semibold text-ink/65">{method}</span>;
   };
 
   return (
     <div className="space-y-5">
       {/* Ledger Overview Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="bg-white border border-[#0D9488]/25 rounded-xl p-4">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-[#0D9488] flex items-center gap-1.5">
+        <div className="bg-white border border-lagoon/25 rounded-xl p-4">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-lagoon flex items-center gap-1.5">
             <CheckCircle2 className="w-3.5 h-3.5" />
             {biText(lang, 'Completed Transactions', 'Giao dịch Hoàn tất')}
           </div>
-          <div className="font-display text-xl font-extrabold text-[#172154] mt-1 tabular-nums">
+          <div className="font-display text-xl font-extrabold text-ink mt-1 tabular-nums">
             {formatVnd(totals.completedVnd)}
           </div>
-          <div className="text-xs text-[#172154]/65 mt-0.5">
+          <div className="text-xs text-ink/65 mt-0.5">
             {totals.completedCount} {biText(lang, 'settled payments in Firestore', 'giao dịch đã thanh toán')}
           </div>
         </div>
 
-        <div className="bg-white border border-[#E61E64]/25 rounded-xl p-4">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-[#E61E64] flex items-center gap-1.5">
+        <div className="bg-white border border-lotus/25 rounded-xl p-4">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-lotus flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5" />
             {biText(lang, 'Pending Invoices', 'Hóa đơn Chờ thu')}
           </div>
-          <div className="font-display text-xl font-extrabold text-[#172154] mt-1 tabular-nums">
+          <div className="font-display text-xl font-extrabold text-ink mt-1 tabular-nums">
             {formatVnd(totals.pendingVnd)}
           </div>
-          <div className="text-xs text-[#172154]/65 mt-0.5">
+          <div className="text-xs text-ink/65 mt-0.5">
             {totals.pendingCount} {biText(lang, 'unpaid / overdue balances', 'hóa đơn chưa thu / quá hạn')}
           </div>
         </div>
@@ -556,39 +556,39 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
             <BellRing className="w-3.5 h-3.5" />
             {biText(lang, 'Automated Reminder Logs', 'Lịch sử Nhắc tự động')}
           </div>
-          <div className="font-display text-xl font-extrabold text-[#172154] mt-1 tabular-nums">
+          <div className="font-display text-xl font-extrabold text-ink mt-1 tabular-nums">
             {totals.reminderCount}
           </div>
-          <div className="text-xs text-[#172154]/65 mt-0.5">
+          <div className="text-xs text-ink/65 mt-0.5">
             {biText(lang, 'Zalo & Email dispatch records', 'Tin nhắn Zalo & Email đã ghi nhận')}
           </div>
         </div>
 
-        <div className="bg-white border border-[#2D3E99]/20 rounded-xl p-4">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-[#2D3E99] flex items-center gap-1.5">
+        <div className="bg-white border border-ink-soft/20 rounded-xl p-4">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-ink-soft flex items-center gap-1.5">
             <User className="w-3.5 h-3.5" />
             {biText(lang, 'Parents in Ledger', 'Phụ huynh trong Sổ cái')}
           </div>
-          <div className="font-display text-xl font-extrabold text-[#172154] mt-1 tabular-nums">
+          <div className="font-display text-xl font-extrabold text-ink mt-1 tabular-nums">
             {totals.parentCount}
           </div>
-          <div className="text-xs text-[#172154]/65 mt-0.5">
+          <div className="text-xs text-ink/65 mt-0.5">
             {biText(lang, 'Live Firestore audit trail', 'Đồng bộ trực tiếp từ Firestore')}
           </div>
         </div>
       </div>
 
       {/* Filter & View Controls */}
-      <div className="bg-white border border-[#2D3E99]/15 rounded-2xl p-4 space-y-3">
+      <div className="bg-white border border-ink-soft/15 rounded-2xl p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5 p-1 bg-[#FDF9EE] border border-[#2D3E99]/15 rounded-xl">
+          <div className="flex items-center gap-1.5 p-1 bg-paper border border-ink-soft/15 rounded-xl">
             <button
               type="button"
               onClick={() => setViewMode('by_parent')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
                 viewMode === 'by_parent'
-                  ? 'bg-[#2D3E99] text-white'
-                  : 'text-[#172154]/75 hover:bg-white'
+                  ? 'bg-ink-soft text-white'
+                  : 'text-ink/75 hover:bg-white'
               }`}
             >
               <User className="w-3.5 h-3.5" />
@@ -599,8 +599,8 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
               onClick={() => setViewMode('timeline')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
                 viewMode === 'timeline'
-                  ? 'bg-[#2D3E99] text-white'
-                  : 'text-[#172154]/75 hover:bg-white'
+                  ? 'bg-ink-soft text-white'
+                  : 'text-ink/75 hover:bg-white'
               }`}
             >
               <History className="w-3.5 h-3.5" />
@@ -623,8 +623,8 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
                 onClick={() => setEntryFilter(f.id)}
                 className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border cursor-pointer transition-colors ${
                   entryFilter === f.id
-                    ? 'bg-[#E61E64] text-white border-[#E61E64]'
-                    : 'bg-white text-[#172154]/75 border-[#2D3E99]/15 hover:bg-[#FDF9EE]'
+                    ? 'bg-lotus text-white border-lotus'
+                    : 'bg-white text-ink/75 border-ink-soft/15 hover:bg-paper'
                 }`}
               >
                 {f.label}
@@ -635,9 +635,9 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
               <button
                 type="button"
                 onClick={onNavigateToAnalytics}
-                className="px-3 py-1.5 rounded-lg bg-[#56BEB8]/15 hover:bg-[#56BEB8]/25 text-[#172154] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-lagoon-soft/15 hover:bg-lagoon-soft/25 text-ink text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
               >
-                <TrendingUp className="w-3.5 h-3.5 text-[#2D3E99]" />
+                <TrendingUp className="w-3.5 h-3.5 text-ink-soft" />
                 {biText(lang, 'Visual Analytics', 'Biểu đồ Phân tích')}
               </button>
             )}
@@ -645,7 +645,7 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
             <button
               type="button"
               onClick={handleExportLedgerCsv}
-              className="px-3 py-1.5 rounded-lg bg-[#2D3E99]/10 hover:bg-[#2D3E99] text-[#2D3E99] hover:text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="px-3 py-1.5 rounded-lg bg-ink-soft/10 hover:bg-ink-soft text-ink-soft hover:text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               {biText(lang, 'Export Ledger CSV', 'Xuất Sổ cái CSV')}
@@ -655,7 +655,7 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
           <div className="md:col-span-7 relative">
-            <Search className="w-4 h-4 text-[#172154]/45 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-ink/45 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
@@ -665,14 +665,14 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
                 'Search parent email, student, invoice #, bank name, or transfer reference...',
                 'Tìm theo email phụ huynh, học viên, mã hóa đơn, ngân hàng, mã giao dịch...'
               )}
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#2D3E99]/20 text-xs bg-[#FDF9EE]/40"
+              className="w-full pl-9 pr-3 py-2 rounded-xl border border-ink-soft/20 text-xs bg-paper/40"
             />
           </div>
           <div className="md:col-span-5">
             <select
               value={selectedParentEmail}
               onChange={(e) => setSelectedParentEmail(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-[#2D3E99]/20 text-xs bg-white font-medium"
+              className="w-full px-3 py-2 rounded-xl border border-ink-soft/20 text-xs bg-white font-medium"
             >
               <option value="all">
                 {biText(lang, `All Parents (${parentSummaries.length})`, `Tất cả Phụ huynh (${parentSummaries.length})`)}
@@ -689,12 +689,12 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
 
       {/* Main Ledger Body */}
       {loadingLedger ? (
-        <div className="bg-white border border-[#2D3E99]/12 rounded-2xl p-10 text-center text-sm text-[#2D3E99] font-semibold">
+        <div className="bg-white border border-ink-soft/12 rounded-2xl p-10 text-center text-sm text-ink-soft font-semibold">
           {biText(lang, 'Loading live Firestore transaction ledger...', 'Đang tải sổ cái lịch sử giao dịch từ Firestore...')}
         </div>
       ) : viewMode === 'by_parent' ? (
         filteredParents.length === 0 ? (
-          <div className="bg-white border border-[#2D3E99]/12 rounded-2xl p-10 text-center text-sm text-[#172154]/65">
+          <div className="bg-white border border-ink-soft/12 rounded-2xl p-10 text-center text-sm text-ink/65">
             {biText(
               lang,
               'No parent transaction records match your current filter.',
@@ -712,27 +712,27 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
               return (
                 <div
                   key={parent.parentEmail}
-                  className="bg-white border border-[#2D3E99]/15 rounded-2xl overflow-hidden shadow-xs"
+                  className="bg-white border border-ink-soft/15 rounded-2xl overflow-hidden shadow-xs"
                 >
                   {/* Parent Summary Header */}
                   <button
                     type="button"
                     onClick={() => toggleParentExpanded(parent.parentEmail)}
-                    className="w-full text-left px-5 py-4 bg-[#FDF9EE]/70 hover:bg-[#FDF9EE] border-b border-[#2D3E99]/10 flex flex-wrap items-center justify-between gap-4 cursor-pointer transition-colors"
+                    className="w-full text-left px-5 py-4 bg-paper/70 hover:bg-paper border-b border-ink-soft/10 flex flex-wrap items-center justify-between gap-4 cursor-pointer transition-colors"
                   >
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-display text-base font-extrabold text-[#2D3E99]">
+                        <span className="font-display text-base font-extrabold text-ink-soft">
                           {parent.parentDisplayName}
                         </span>
-                        <span className="text-xs font-mono text-[#172154]/70">{parent.parentEmail}</span>
+                        <span className="text-xs font-mono text-ink/70">{parent.parentEmail}</span>
                         {parent.parentPhone && (
                           <span className="px-2 py-0.5 rounded bg-[#0068FF]/10 text-[#0068FF] text-[11px] font-mono font-bold">
                             Zalo: {parent.parentPhone}
                           </span>
                         )}
                       </div>
-                      <div className="flex flex-wrap items-center gap-3 text-xs text-[#172154]/70">
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-ink/70">
                         {parent.studentNames.length > 0 && (
                           <span>
                             <strong>{biText(lang, 'Student(s):', 'Học viên:')}</strong>{' '}
@@ -750,18 +750,18 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
 
                     <div className="flex flex-wrap items-center gap-3">
                       <div className="text-right">
-                        <div className="text-[10px] font-bold uppercase text-[#0D9488]">
+                        <div className="text-[10px] font-bold uppercase text-lagoon">
                           {biText(lang, 'Paid', 'Đã thu')} ({parent.completedTransactions.length})
                         </div>
-                        <div className="font-mono text-sm font-extrabold text-[#0D9488] tabular-nums">
+                        <div className="font-mono text-sm font-extrabold text-lagoon tabular-nums">
                           {formatVnd(parent.totalCollectedVnd)}
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="text-[10px] font-bold uppercase text-[#E61E64]">
+                        <div className="text-[10px] font-bold uppercase text-lotus">
                           {biText(lang, 'Pending', 'Chờ thu')} ({parent.pendingInvoices.length})
                         </div>
-                        <div className="font-mono text-sm font-extrabold text-[#E61E64] tabular-nums">
+                        <div className="font-mono text-sm font-extrabold text-lotus tabular-nums">
                           {formatVnd(parent.totalPendingVnd)}
                         </div>
                       </div>
@@ -773,7 +773,7 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
                           {parent.reminderLogs.length}
                         </div>
                       </div>
-                      <span className="p-1.5 rounded-lg bg-white border border-[#2D3E99]/15 text-[#2D3E99]">
+                      <span className="p-1.5 rounded-lg bg-white border border-ink-soft/15 text-ink-soft">
                         {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                       </span>
                     </div>
@@ -784,16 +784,16 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
                     <div className="p-5 grid grid-cols-1 lg:grid-cols-3 gap-4">
                       {/* 1. Completed Transactions */}
                       {showCompleted && (
-                        <div className="rounded-xl border border-[#0D9488]/20 bg-[#0D9488]/[0.03] p-4 space-y-3">
+                        <div className="rounded-xl border border-lagoon/20 bg-lagoon/[0.03] p-4 space-y-3">
                           <div className="flex items-center justify-between">
-                            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0D9488] flex items-center gap-1.5">
+                            <h4 className="text-xs font-extrabold uppercase tracking-wider text-lagoon flex items-center gap-1.5">
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               {biText(lang, 'Completed Transactions', 'Giao dịch Đã thanh toán')} (
                               {parent.completedTransactions.length})
                             </h4>
                           </div>
                           {parent.completedTransactions.length === 0 ? (
-                            <p className="text-xs text-[#172154]/55">
+                            <p className="text-xs text-ink/55">
                               {biText(lang, 'No completed payments yet.', 'Chưa có giao dịch hoàn tất.')}
                             </p>
                           ) : (
@@ -801,28 +801,28 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
                               {parent.completedTransactions.map((inv) => (
                                 <div
                                   key={inv.id}
-                                  className="p-3 rounded-lg bg-white border border-[#0D9488]/20 text-xs space-y-1"
+                                  className="p-3 rounded-lg bg-white border border-lagoon/20 text-xs space-y-1"
                                 >
                                   <div className="flex items-center justify-between gap-2">
-                                    <span className="font-mono font-bold text-[#2D3E99]">
+                                    <span className="font-mono font-bold text-ink-soft">
                                       {inv.invoiceNumber}
                                     </span>
-                                    <span className="font-mono font-extrabold text-[#0D9488] tabular-nums">
+                                    <span className="font-mono font-extrabold text-lagoon tabular-nums">
                                       {formatVnd(inv.amountVnd)}
                                     </span>
                                   </div>
-                                  <div className="font-semibold text-[#172154]">
+                                  <div className="font-semibold text-ink">
                                     {inv.studentName} · {inv.programTitle}
                                   </div>
                                   <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                                     {renderMethodBadge(inv.paymentMethod)}
                                     {inv.payerBankName && (
-                                      <span className="text-[11px] text-[#172154]/75">
+                                      <span className="text-[11px] text-ink/75">
                                         {inv.payerBankName}
                                       </span>
                                     )}
                                   </div>
-                                  <div className="text-[11px] font-mono text-[#172154]/60">
+                                  <div className="text-[11px] font-mono text-ink/60">
                                     {inv.paymentReference ? `Ref: ${inv.paymentReference} · ` : ''}
                                     {toIsoAndMs(inv.paidAt || inv.updatedAt, inv.dueDate).iso}
                                   </div>
@@ -835,14 +835,14 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
 
                       {/* 2. Pending Invoices */}
                       {showPending && (
-                        <div className="rounded-xl border border-[#E61E64]/20 bg-[#E61E64]/[0.03] p-4 space-y-3">
-                          <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#E61E64] flex items-center gap-1.5">
+                        <div className="rounded-xl border border-lotus/20 bg-lotus/[0.03] p-4 space-y-3">
+                          <h4 className="text-xs font-extrabold uppercase tracking-wider text-lotus flex items-center gap-1.5">
                             <Receipt className="w-3.5 h-3.5" />
                             {biText(lang, 'Pending Invoices', 'Hóa đơn Chờ thu')} (
                             {parent.pendingInvoices.length})
                           </h4>
                           {parent.pendingInvoices.length === 0 ? (
-                            <p className="text-xs text-[#172154]/55">
+                            <p className="text-xs text-ink/55">
                               {biText(lang, 'All invoices are settled!', 'Tất cả hóa đơn đã được thanh toán!')}
                             </p>
                           ) : (
@@ -850,24 +850,24 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
                               {parent.pendingInvoices.map((inv) => (
                                 <div
                                   key={inv.id}
-                                  className="p-3 rounded-lg bg-white border border-[#E61E64]/20 text-xs space-y-1.5"
+                                  className="p-3 rounded-lg bg-white border border-lotus/20 text-xs space-y-1.5"
                                 >
                                   <div className="flex items-center justify-between gap-2">
-                                    <span className="font-mono font-bold text-[#2D3E99]">
+                                    <span className="font-mono font-bold text-ink-soft">
                                       {inv.invoiceNumber}
                                     </span>
-                                    <span className="font-mono font-extrabold text-[#E61E64] tabular-nums">
+                                    <span className="font-mono font-extrabold text-lotus tabular-nums">
                                       {formatVnd(inv.amountVnd)}
                                     </span>
                                   </div>
-                                  <div className="font-semibold text-[#172154]">
+                                  <div className="font-semibold text-ink">
                                     {inv.studentName} · {inv.programTitle}
                                   </div>
-                                  <div className="flex items-center justify-between text-[11px] text-[#172154]/70 font-mono">
+                                  <div className="flex items-center justify-between text-[11px] text-ink/70 font-mono">
                                     <span>
                                       {biText(lang, 'Due:', 'Hạn:')} {inv.dueDate}
                                     </span>
-                                    <span className="uppercase font-bold text-[#E61E64]">
+                                    <span className="uppercase font-bold text-lotus">
                                       {inv.status.replace('_', ' ')}
                                     </span>
                                   </div>
@@ -875,14 +875,14 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
                                     <button
                                       type="button"
                                       onClick={() => void onMarkInvoicePaid(inv)}
-                                      className="px-2 py-1 rounded bg-[#0D9488] hover:bg-[#0f766e] text-white text-[11px] font-bold cursor-pointer"
+                                      className="px-2 py-1 rounded bg-lagoon hover:bg-lagoon text-white text-[11px] font-bold cursor-pointer"
                                     >
                                       {biText(lang, 'Mark Paid', 'Đánh dấu Đã thu')}
                                     </button>
                                     <button
                                       type="button"
                                       onClick={() => onOpenReminder(inv)}
-                                      className="px-2 py-1 rounded bg-[#FFD41D] hover:bg-[#f0c50c] text-[#172154] text-[11px] font-bold cursor-pointer"
+                                      className="px-2 py-1 rounded bg-sun hover:bg-[#f0c50c] text-ink text-[11px] font-bold cursor-pointer"
                                     >
                                       {biText(lang, 'Remind Email/Zalo', 'Nhắc Email/Zalo')}
                                     </button>
@@ -903,7 +903,7 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
                             {parent.reminderLogs.length})
                           </h4>
                           {parent.reminderLogs.length === 0 ? (
-                            <p className="text-xs text-[#172154]/55">
+                            <p className="text-xs text-ink/55">
                               {biText(lang, 'No reminders dispatched yet.', 'Chưa có lịch sử nhắc học phí.')}
                             </p>
                           ) : (
@@ -918,7 +918,7 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
                                       className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${
                                         log.channel === 'zalo'
                                           ? 'bg-[#0068FF]/12 text-[#0068FF]'
-                                          : 'bg-[#2D3E99]/12 text-[#2D3E99]'
+                                          : 'bg-ink-soft/12 text-ink-soft'
                                       }`}
                                     >
                                       {log.channel === 'zalo' ? (
@@ -928,17 +928,17 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
                                       )}
                                       {log.channel}
                                     </span>
-                                    <span className="font-mono text-[10px] text-[#172154]/60">
+                                    <span className="font-mono text-[10px] text-ink/60">
                                       {toIsoAndMs(log.sentAt || log.createdAt).iso}
                                     </span>
                                   </div>
-                                  <div className="font-semibold text-[#172154]">
+                                  <div className="font-semibold text-ink">
                                     {log.invoiceNumber} · {log.studentName} ({formatVnd(log.amountVnd)})
                                   </div>
-                                  <div className="text-[11px] text-[#172154]/70 line-clamp-2">
+                                  <div className="text-[11px] text-ink/70 line-clamp-2">
                                     {log.messagePreview}
                                   </div>
-                                  <div className="text-[10px] font-mono text-[#172154]/55">
+                                  <div className="text-[10px] font-mono text-ink/55">
                                     {log.parentPhone || log.parentEmail} · {log.deliveryMode.replace(/_/g, ' ')}
                                   </div>
                                 </div>
@@ -956,15 +956,15 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
         )
       ) : (
         /* Chronological Timeline View */
-        <div className="bg-white border border-[#2D3E99]/15 rounded-2xl overflow-hidden">
+        <div className="bg-white border border-ink-soft/15 rounded-2xl overflow-hidden">
           {timelineEntries.length === 0 ? (
-            <div className="p-10 text-center text-sm text-[#172154]/65">
+            <div className="p-10 text-center text-sm text-ink/65">
               {biText(lang, 'No ledger entries match your filter.', 'Không có bản ghi nào phù hợp.')}
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#FDF9EE] border-b border-[#2D3E99]/12 text-[11px] uppercase tracking-wider text-[#172154]/70">
+                <thead className="bg-paper border-b border-ink-soft/12 text-[11px] uppercase tracking-wider text-ink/70">
                   <tr>
                     <th className="py-3 px-4">{biText(lang, 'Type', 'Loại')}</th>
                     <th className="py-3 px-4">{biText(lang, 'Date / Time', 'Thời gian')}</th>
@@ -975,16 +975,16 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
                     <th className="py-3 px-4">{biText(lang, 'Reference / Log', 'Mã GD / Nội dung')}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#2D3E99]/8">
+                <tbody className="divide-y divide-ink-soft/8">
                   {timelineEntries.map((row) => (
-                    <tr key={row.id} className="hover:bg-[#FDF9EE]/50">
+                    <tr key={row.id} className="hover:bg-paper/50">
                       <td className="py-3 px-4">
                         <span
                           className={`inline-flex px-2 py-0.5 rounded font-bold text-[10px] uppercase ${
                             row.entryType === 'completed'
-                              ? 'bg-[#0D9488]/12 text-[#0D9488]'
+                              ? 'bg-lagoon/12 text-lagoon'
                               : row.entryType === 'pending'
-                              ? 'bg-[#E61E64]/12 text-[#E61E64]'
+                              ? 'bg-lotus/12 text-lotus'
                               : 'bg-[#0068FF]/12 text-[#0068FF]'
                           }`}
                         >
@@ -995,29 +995,29 @@ export const AdminTransactionLedger: React.FC<AdminTransactionLedgerProps> = ({
                             : biText(lang, 'Reminder', 'Nhắc phí')}
                         </span>
                       </td>
-                      <td className="py-3 px-4 font-mono text-[#172154]/75 whitespace-nowrap">
+                      <td className="py-3 px-4 font-mono text-ink/75 whitespace-nowrap">
                         {row.timestampIso}
                       </td>
                       <td className="py-3 px-4">
-                        <div className="font-bold text-[#172154]">{row.studentName}</div>
-                        <div className="text-[11px] text-[#172154]/65">{row.parentEmail}</div>
+                        <div className="font-bold text-ink">{row.studentName}</div>
+                        <div className="text-[11px] text-ink/65">{row.parentEmail}</div>
                       </td>
                       <td className="py-3 px-4">
-                        <div className="font-mono font-bold text-[#2D3E99]">{row.invoiceNumber}</div>
-                        <div className="text-[11px] text-[#172154]/70">{row.programTitle}</div>
+                        <div className="font-mono font-bold text-ink-soft">{row.invoiceNumber}</div>
+                        <div className="text-[11px] text-ink/70">{row.programTitle}</div>
                       </td>
-                      <td className="py-3 px-4 text-right font-mono font-extrabold text-[#172154] tabular-nums whitespace-nowrap">
+                      <td className="py-3 px-4 text-right font-mono font-extrabold text-ink tabular-nums whitespace-nowrap">
                         {formatVnd(row.amountVnd)}
                       </td>
                       <td className="py-3 px-4 whitespace-nowrap">
                         <div>{renderMethodBadge(row.methodOrChannel)}</div>
-                        <div className="text-[10px] text-[#172154]/60 mt-0.5">{row.bankOrPhone}</div>
+                        <div className="text-[10px] text-ink/60 mt-0.5">{row.bankOrPhone}</div>
                       </td>
                       <td className="py-3 px-4 max-w-xs">
-                        <div className="text-[11px] text-[#172154]/80 line-clamp-2">
+                        <div className="text-[11px] text-ink/80 line-clamp-2">
                           {row.referenceOrPreview}
                         </div>
-                        <div className="text-[10px] font-mono text-[#172154]/50 mt-0.5">
+                        <div className="text-[10px] font-mono text-ink/50 mt-0.5">
                           {row.statusLabel}
                         </div>
                       </td>

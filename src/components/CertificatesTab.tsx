@@ -734,14 +734,14 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
   // Loading state
   if ((isLoading || !certsLoaded) && students.length === 0) {
     return (
-      <div className="bg-white rounded-xl border border-[#172154]/10 p-10 text-center space-y-3">
-        <div className="w-12 h-12 rounded-xl bg-[#F8F9FB] border border-[#172154]/10 text-[#2D3E99] flex items-center justify-center mx-auto animate-pulse">
+      <div className="bg-white rounded-xl border border-ink/10 p-10 text-center space-y-3">
+        <div className="w-12 h-12 rounded-xl bg-paper border border-ink/10 text-ink-soft flex items-center justify-center mx-auto animate-pulse">
           <Award className="w-6 h-6" />
         </div>
-        <h3 className="font-display text-lg font-extrabold text-[#172154]">
+        <h3 className="font-display text-lg font-extrabold text-ink">
           {biText(lang, 'Loading Official Certificates...', 'Đang Tải Hồ Sơ Chứng Nhận...')}
         </h3>
-        <p className="text-sm text-[#172154]/65 max-w-md mx-auto">
+        <p className="text-sm text-ink/65 max-w-md mx-auto">
           {biText(
             lang,
             'Retrieving student profiles and officially issued LiLab certificates.',
@@ -754,14 +754,14 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
 
   if (!activeStudent) {
     return (
-      <div className="bg-white rounded-xl border border-[#172154]/10 p-10 text-center space-y-3">
-        <div className="w-12 h-12 rounded-xl bg-[#F8F9FB] border border-[#172154]/10 text-[#2D3E99] flex items-center justify-center mx-auto">
+      <div className="bg-white rounded-xl border border-ink/10 p-10 text-center space-y-3">
+        <div className="w-12 h-12 rounded-xl bg-paper border border-ink/10 text-ink-soft flex items-center justify-center mx-auto">
           <Award className="w-6 h-6" />
         </div>
-        <h3 className="font-display text-lg font-extrabold text-[#172154]">
+        <h3 className="font-display text-lg font-extrabold text-ink">
           {biText(lang, 'No Student Profile Linked', 'Chưa Có Hồ Sơ Học Viên Liên Kết')}
         </h3>
-        <p className="text-sm text-[#172154]/65 max-w-md mx-auto">
+        <p className="text-sm text-ink/65 max-w-md mx-auto">
           {biText(
             lang,
             'Once a student profile is linked to this account, all official LiLab certificates will appear here.',
@@ -803,19 +803,19 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
       <div className="space-y-3">
         {/* Live Preview Toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-3 px-1 no-print">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#172154]/70">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink/70">
             {!isAdminMode && selectedIssuedCert ? (
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#0F766E]">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-lagoon">
                 <Lock className="w-3.5 h-3.5" />
                 {biText(lang, 'Official Read-Only Record', 'Bản Chính Thức (Chỉ Xem & In)')}
               </span>
             ) : isAdminMode && adminEditorMode === 'existing' && selectedIssuedCert ? (
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#0F766E]">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-lagoon">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 {biText(lang, 'Officially Issued Certificate', 'Chứng Nhận Đã Cấp Phát')}
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#FF6B00]">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-lantern">
                 <Award className="w-3.5 h-3.5" />
                 {biText(lang, 'Admin Draft Preview (Not Yet Issued)', 'Bản Nháp Quản Trị (Chưa Cấp Phát)')}
               </span>
@@ -823,19 +823,19 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
             <span aria-hidden="true">·</span>
             <span>Landscape A4</span>
             <span aria-hidden="true">·</span>
-            <span className="font-mono-num tabular-nums font-semibold text-[#172154]">
+            <span className="font-mono-num tabular-nums font-semibold text-ink">
               {metrics.serialId}
             </span>
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-white border border-[#172154]/10 rounded-lg">
+          <div className="flex items-center gap-1 p-1 bg-white border border-ink/10 rounded-lg">
             <button
               type="button"
               onClick={() => setPreviewMode('sheet')}
               className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
                 previewMode === 'sheet'
-                  ? 'bg-[#172154] text-white'
-                  : 'text-[#172154]/75 hover:text-[#172154]'
+                  ? 'bg-ink text-white'
+                  : 'text-ink/75 hover:text-ink'
               }`}
             >
               <Eye className="w-3.5 h-3.5" />
@@ -846,8 +846,8 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
               onClick={() => setPreviewMode('canvas')}
               className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
                 previewMode === 'canvas'
-                  ? 'bg-[#172154] text-white'
-                  : 'text-[#172154]/75 hover:text-[#172154]'
+                  ? 'bg-ink text-white'
+                  : 'text-ink/75 hover:text-ink'
               }`}
             >
               <FileImage className="w-3.5 h-3.5" />
@@ -858,9 +858,9 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
 
         {/* Exact Canvas Preview Mode */}
         {previewMode === 'canvas' && (
-          <div className="rounded-xl overflow-hidden border border-[#172154]/10 bg-white no-print">
+          <div className="rounded-xl overflow-hidden border border-ink/10 bg-white no-print">
             {isRenderingCanvas || !canvasPreviewUrl ? (
-              <div className="aspect-[2339/1654] w-full flex flex-col items-center justify-center bg-[#FDF9EE] text-sm font-semibold text-[#2D3E99] gap-2">
+              <div className="aspect-[2339/1654] w-full flex flex-col items-center justify-center bg-paper text-sm font-semibold text-ink-soft gap-2">
                 <span>
                   {biText(
                     lang,
@@ -883,7 +883,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
         {/* Printable Certificate Sheet (Always in DOM for Printing) */}
         <div
           id="lilab-certificate-print-stage"
-          className={`certificate-print-root rounded-xl overflow-hidden border border-[#172154]/12 transition-opacity duration-150 ${
+          className={`certificate-print-root rounded-xl overflow-hidden border border-ink/12 transition-opacity duration-150 ${
             previewMode === 'canvas' ? 'hidden print:block' : 'block'
           }`}
           style={{ backgroundColor: activePalette.bgCanvas }}
@@ -891,7 +891,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
           {/* Top Tri-Color Brand Strip */}
           <div className="h-2.5 w-full flex">
             <div className="w-[65%]" style={{ backgroundColor: activePalette.primary }} />
-            <div className="w-[17%] bg-[#FFD41D]" />
+            <div className="w-[17%] bg-sun" />
             <div className="w-[18%]" style={{ backgroundColor: activePalette.accent }} />
           </div>
 
@@ -1003,7 +1003,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                     >
                       {payload.studentName}
                     </div>
-                    <div className="w-56 max-w-full h-1.5 rounded-full bg-[#FFD41D] mx-auto mt-2" />
+                    <div className="w-56 max-w-full h-1.5 rounded-full bg-sun mx-auto mt-2" />
                   </div>
 
                   <div className="w-20 sm:w-24 flex justify-center shrink-0">
@@ -1022,7 +1022,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                   style={{ backgroundColor: activePalette.primary }}
                 >
                   <div className="sm:col-span-7 text-center sm:text-left">
-                    <div className="text-[11px] font-semibold text-[#FFD41D]">
+                    <div className="text-[11px] font-semibold text-sun">
                       {activeLang === 'vi'
                         ? 'Trình độ Cambridge CEFR Đạt Được'
                         : activeLang === 'bi'
@@ -1038,7 +1038,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                   </div>
 
                   <div className="sm:col-span-5 text-center sm:text-right sm:border-l sm:border-white/25 sm:pl-4">
-                    <div className="text-[11px] font-semibold text-[#FFD41D]">
+                    <div className="text-[11px] font-semibold text-sun">
                       {activeLang === 'vi'
                         ? 'Ngày Hoàn Thành'
                         : activeLang === 'bi'
@@ -1065,7 +1065,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                 </div>
 
                 {/* Citation Text */}
-                <p className="text-center text-xs sm:text-sm text-[#172154]/85 leading-relaxed max-w-2xl mx-auto mb-5">
+                <p className="text-center text-xs sm:text-sm text-ink/85 leading-relaxed max-w-2xl mx-auto mb-5">
                   {activeLang === 'vi'
                     ? payload.citationVi
                     : activeLang === 'bi'
@@ -1137,8 +1137,8 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                     >
                       {payload.teacherName}
                     </div>
-                    <div className="h-px bg-[#172154]/40 w-44 mx-auto mb-1.5" />
-                    <div className="text-xs font-extrabold text-[#172154]">
+                    <div className="h-px bg-ink/40 w-44 mx-auto mb-1.5" />
+                    <div className="text-xs font-extrabold text-ink">
                       {payload.teacherName}
                     </div>
                     <div className="text-[11px] text-slate-500">
@@ -1157,7 +1157,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                         borderColor: activePalette.sealRing,
                       }}
                     >
-                      <span className="text-[9px] font-extrabold tracking-wider text-[#FFD41D] uppercase">
+                      <span className="text-[9px] font-extrabold tracking-wider text-sun uppercase">
                         {activeLang === 'vi'
                           ? metrics.honorTier.shortSealVi
                           : metrics.honorTier.shortSealEn}
@@ -1167,7 +1167,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                           ? `${metrics.compositeScore}%`
                           : metrics.cefrLevel.split(' ')[0]}
                       </span>
-                      <span className="text-[9px] font-bold text-[#FDF9EE] tracking-widest">
+                      <span className="text-[9px] font-bold text-paper tracking-widest">
                         LILAB SEAL
                       </span>
                     </div>
@@ -1181,8 +1181,8 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                     >
                       {payload.directorName}
                     </div>
-                    <div className="h-px bg-[#172154]/40 w-44 mx-auto mb-1.5" />
-                    <div className="text-xs font-extrabold text-[#172154]">
+                    <div className="h-px bg-ink/40 w-44 mx-auto mb-1.5" />
+                    <div className="text-xs font-extrabold text-ink">
                       {payload.directorName}
                     </div>
                     <div className="text-[11px] text-slate-500">
@@ -1194,11 +1194,11 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                 {/* Verification Footer */}
                 <div className="mt-6 pt-3 border-t border-slate-200/80 text-center text-[11px] text-slate-500 font-medium">
                   {activeLang === 'vi' ? 'Ngày hoàn thành' : 'Completed on'}:{' '}
-                  <span className="font-mono-num tabular-nums font-bold text-[#172154]">
+                  <span className="font-mono-num tabular-nums font-bold text-ink">
                     {formattedCompletionDate}
                   </span>{' '}
                   · LiLab Creative Talent Academy · ParcSpring, TP.HCM ·{' '}
-                  <span className="font-mono-num tabular-nums font-bold text-[#2D3E99]">
+                  <span className="font-mono-num tabular-nums font-bold text-ink-soft">
                     {metrics.serialId}
                   </span>
                 </div>
@@ -1209,7 +1209,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
           {/* Bottom Tri-Color Brand Strip */}
           <div className="h-2.5 w-full flex">
             <div className="w-[65%]" style={{ backgroundColor: activePalette.primary }} />
-            <div className="w-[17%] bg-[#FFD41D]" />
+            <div className="w-[17%] bg-sun" />
             <div className="w-[18%]" style={{ backgroundColor: activePalette.accent }} />
           </div>
         </div>
@@ -1224,27 +1224,27 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
     return (
       <div className="space-y-5">
         {toastMsg && (
-          <div className="no-print bg-[#ECFDF5] border border-[#0F766E]/25 text-[#0F766E] px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2">
+          <div className="no-print bg-[#ECFDF5] border border-lagoon/25 text-lagoon px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{toastMsg}</span>
           </div>
         )}
 
         {/* Header Bar */}
-        <div className="no-print bg-white rounded-xl border border-[#172154]/10 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="no-print bg-white rounded-xl border border-ink/10 p-5 flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#172154] tracking-tight">
+              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-ink tracking-tight">
                 {biText(lang, 'Official Certificate Collection', 'Bộ Sưu Tập Chứng Nhận Chính Thức')}
               </h2>
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0F766E] bg-[#ECFDF5] border border-[#0F766E]/20 px-2.5 py-0.5 rounded-md">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-lagoon bg-[#ECFDF5] border border-lagoon/20 px-2.5 py-0.5 rounded-md">
                 <Lock className="w-3 h-3" />
                 {biText(lang, 'View & Print Only', 'Chỉ Xem & In')}
               </span>
             </div>
-            <p className="text-xs text-[#172154]/65">
+            <p className="text-xs text-ink/65">
               {activeStudent.fullName} · {formatCefrLabel(activeStudent.cefrLevel, activeStudent.cefrModifier)} ·{' '}
-              <span className="font-mono-num tabular-nums font-semibold text-[#172154]">
+              <span className="font-mono-num tabular-nums font-semibold text-ink">
                 {studentIssuedCertificates.length}{' '}
                 {biText(
                   lang,
@@ -1260,7 +1260,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
               <button
                 type="button"
                 onClick={handlePrintCertificate}
-                className="px-3.5 py-2 rounded-lg bg-white border border-[#172154]/15 hover:border-[#172154]/35 text-[#172154] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-3.5 py-2 rounded-lg bg-white border border-ink/15 hover:border-ink/35 text-ink text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <Printer className="w-4 h-4" />
                 <span>{biText(lang, 'Print', 'In Chứng Nhận')}</span>
@@ -1269,7 +1269,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                 type="button"
                 onClick={handleDownloadPng}
                 disabled={busyExport !== null}
-                className="px-3.5 py-2 rounded-lg bg-white border border-[#172154]/15 hover:border-[#172154]/35 text-[#172154] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
+                className="px-3.5 py-2 rounded-lg bg-white border border-ink/15 hover:border-ink/35 text-ink text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
               >
                 <FileImage className="w-4 h-4" />
                 <span>
@@ -1297,8 +1297,8 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
 
         {/* Multi-child Read-Only Switcher (for Parents with more than 1 student) */}
         {students.length > 1 && (
-          <div className="no-print bg-white rounded-xl border border-[#172154]/10 p-3 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-[#172154]/60 px-2">
+          <div className="no-print bg-white rounded-xl border border-ink/10 p-3 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-ink/60 px-2">
               {biText(lang, 'Student Portfolio:', 'Hồ Sơ Học Viên:')}
             </span>
             {students.map((stu) => {
@@ -1311,8 +1311,8 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                   onClick={() => handleSelectStudent(stu.id)}
                   className={`flex items-center gap-2.5 px-3 py-1.5 rounded-lg border text-left transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-[#FFF5EE] border-[#FF6B00] text-[#172154]'
-                      : 'bg-white border-[#172154]/10 text-[#172154]/75 hover:border-[#172154]/25'
+                      ? 'bg-[#FFF5EE] border-lantern text-ink'
+                      : 'bg-white border-ink/10 text-ink/75 hover:border-ink/25'
                   }`}
                 >
                   <ProfileAvatar
@@ -1323,7 +1323,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                   />
                   <div className="min-w-0">
                     <div className="text-xs font-bold truncate">{stu.fullName}</div>
-                    <div className="text-[11px] text-[#172154]/60 font-mono-num tabular-nums">
+                    <div className="text-[11px] text-ink/60 font-mono-num tabular-nums">
                       {count} {biText(lang, count === 1 ? 'certificate' : 'certificates', 'chứng nhận')}
                     </div>
                   </div>
@@ -1335,18 +1335,18 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
 
         {/* Empty State if Admin has not issued any certificates for this student yet */}
         {studentIssuedCertificates.length === 0 ? (
-          <div className="bg-white rounded-xl border border-[#172154]/10 p-10 sm:p-12 text-center space-y-3">
-            <div className="w-14 h-14 rounded-2xl bg-[#F8F9FB] border border-[#172154]/10 text-[#2D3E99] flex items-center justify-center mx-auto">
+          <div className="bg-white rounded-xl border border-ink/10 p-10 sm:p-12 text-center space-y-3">
+            <div className="w-14 h-14 rounded-2xl bg-paper border border-ink/10 text-ink-soft flex items-center justify-center mx-auto">
               <Award className="w-7 h-7" />
             </div>
-            <h3 className="font-display text-lg font-extrabold text-[#172154]">
+            <h3 className="font-display text-lg font-extrabold text-ink">
               {biText(
                 lang,
                 `No Official Certificates Issued for ${activeStudent.fullName} Yet`,
                 `Chưa Có Chứng Nhận Chính Thức Nào Được Cấp Cho ${activeStudent.fullName}`
               )}
             </h3>
-            <p className="text-sm text-[#172154]/65 max-w-lg mx-auto leading-relaxed">
+            <p className="text-sm text-ink/65 max-w-lg mx-auto leading-relaxed">
               {biText(
                 lang,
                 'Certificates are officially reviewed and issued exclusively by the LiLab Creative Talent Academy Administration. Once issued, every certificate earned by this student will be collected here for viewing, printing, and downloading.',
@@ -1358,15 +1358,15 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
             {/* Left Collection List (Strictly Read-Only Selection) */}
             <div className="xl:col-span-4 space-y-3 no-print">
-              <div className="bg-white rounded-xl border border-[#172154]/10 p-4 space-y-3">
-                <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#172154]/8">
+              <div className="bg-white rounded-xl border border-ink/10 p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-ink/8">
                   <div className="flex items-center gap-2">
-                    <FileCheck2 className="w-4 h-4 text-[#FF6B00]" />
-                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#172154]">
+                    <FileCheck2 className="w-4 h-4 text-lantern" />
+                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink">
                       {biText(lang, 'Earned Certificates', 'Chứng Nhận Đã Đạt Được')}
                     </h3>
                   </div>
-                  <span className="text-xs font-mono-num tabular-nums font-bold text-[#172154]/70">
+                  <span className="text-xs font-mono-num tabular-nums font-bold text-ink/70">
                     {studentIssuedCertificates.length}
                   </span>
                 </div>
@@ -1384,8 +1384,8 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                         onClick={() => setSelectedCertId(cert.id)}
                         className={`w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer ${
                           isActive
-                            ? 'bg-[#FFF5EE] border-[#FF6B00]'
-                            : 'bg-white border-[#172154]/10 hover:border-[#172154]/25'
+                            ? 'bg-[#FFF5EE] border-lantern'
+                            : 'bg-white border-ink/10 hover:border-ink/25'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
@@ -1394,20 +1394,20 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                               className="w-2.5 h-2.5 rounded-full shrink-0"
                               style={{ backgroundColor: themeDot }}
                             />
-                            <span className="text-xs font-extrabold text-[#172154] line-clamp-2">
+                            <span className="text-xs font-extrabold text-ink line-clamp-2">
                               {lang === 'vi' ? cert.awardTitleVi : cert.awardTitleEn}
                             </span>
                           </div>
                           {isActive && (
-                            <CheckCircle2 className="w-4 h-4 text-[#FF6B00] shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-4 h-4 text-lantern shrink-0 mt-0.5" />
                           )}
                         </div>
 
-                        <div className="mt-2 text-[11px] font-semibold text-[#2D3E99]">
+                        <div className="mt-2 text-[11px] font-semibold text-ink-soft">
                           {cert.cefrDisplay} · {cert.termLabel}
                         </div>
 
-                        <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#172154]/60 font-mono-num tabular-nums">
+                        <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-ink/60 font-mono-num tabular-nums">
                           <span>{formatCompletionDate(cert.issueDate, lang)}</span>
                           <span aria-hidden="true">·</span>
                           <span>{cert.serialId}</span>
@@ -1417,8 +1417,8 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                   })}
                 </div>
 
-                <div className="pt-2.5 border-t border-[#172154]/8 text-[11px] text-[#172154]/60 flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#0F766E] shrink-0" />
+                <div className="pt-2.5 border-t border-ink/8 text-[11px] text-ink/60 flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-lagoon shrink-0" />
                   <span>
                     {biText(
                       lang,
@@ -1444,27 +1444,27 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
   return (
     <div className="space-y-5">
       {toastMsg && (
-        <div className="no-print bg-[#ECFDF5] border border-[#0F766E]/25 text-[#0F766E] px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2">
+        <div className="no-print bg-[#ECFDF5] border border-lagoon/25 text-lagoon px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{toastMsg}</span>
         </div>
       )}
 
       {/* Admin Action Header */}
-      <div className="no-print bg-white rounded-xl border border-[#172154]/10 p-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="no-print bg-white rounded-xl border border-ink/10 p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#172154] tracking-tight">
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-ink tracking-tight">
               {biText(lang, 'Official Certificate Issuance Studio', 'Cấp Phát Chứng Nhận Chính Thức')}
             </h2>
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2D3E99] bg-[#F0F4FF] border border-[#2D3E99]/15 px-2.5 py-0.5 rounded-md">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-soft bg-[#F0F4FF] border border-ink-soft/15 px-2.5 py-0.5 rounded-md">
               <ShieldCheck className="w-3 h-3" />
               {biText(lang, 'Admin Only', 'Chỉ Quản Trị Viên')}
             </span>
           </div>
-          <p className="text-xs text-[#172154]/65">
+          <p className="text-xs text-ink/65">
             {activeStudent.fullName} · {formatCefrLabel(activeStudent.cefrLevel, activeStudent.cefrModifier)} ·{' '}
-            <span className="font-mono-num tabular-nums font-semibold text-[#172154]">
+            <span className="font-mono-num tabular-nums font-semibold text-ink">
               {studentIssuedCertificates.length}{' '}
               {biText(lang, 'issued to this student', 'đã cấp cho học viên này')}
             </span>
@@ -1476,7 +1476,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
             type="button"
             onClick={handlePrintCertificate}
             disabled={!payload}
-            className="px-3 py-2 rounded-lg bg-white border border-[#172154]/15 hover:border-[#172154]/35 text-[#172154] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
+            className="px-3 py-2 rounded-lg bg-white border border-ink/15 hover:border-ink/35 text-ink text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
           >
             <Printer className="w-4 h-4" />
             <span>{biText(lang, 'Print', 'In')}</span>
@@ -1485,7 +1485,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
             type="button"
             onClick={handleDownloadPng}
             disabled={!payload || busyExport !== null}
-            className="px-3 py-2 rounded-lg bg-white border border-[#172154]/15 hover:border-[#172154]/35 text-[#172154] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
+            className="px-3 py-2 rounded-lg bg-white border border-ink/15 hover:border-ink/35 text-ink text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
           >
             <FileImage className="w-4 h-4" />
             <span>{busyExport === 'png' ? '...' : 'PNG'}</span>
@@ -1494,7 +1494,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
             type="button"
             onClick={handleDownloadPdf}
             disabled={!payload || busyExport !== null}
-            className="px-3 py-2 rounded-lg bg-white border border-[#172154]/15 hover:border-[#172154]/35 text-[#172154] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
+            className="px-3 py-2 rounded-lg bg-white border border-ink/15 hover:border-ink/35 text-ink text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
           >
             <Download className="w-4 h-4" />
             <span>{busyExport === 'pdf' ? '...' : 'PDF'}</span>
@@ -1522,24 +1522,24 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
         {/* Left Controls & Student Issued Registry */}
         <div className="xl:col-span-4 space-y-4 no-print order-2 xl:order-1">
           {/* 1. Student Selector */}
-          <div className="bg-white rounded-xl border border-[#172154]/10 p-4 space-y-3">
+          <div className="bg-white rounded-xl border border-ink/10 p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#172154]">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-ink">
                 {biText(lang, '1. Select Student', '1. Chọn Học Viên')}
               </span>
-              <span className="text-[11px] font-mono-num tabular-nums text-[#172154]/60">
+              <span className="text-[11px] font-mono-num tabular-nums text-ink/60">
                 {students.length} {biText(lang, 'students', 'học viên')}
               </span>
             </div>
 
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#172154]/45 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-ink/45 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={studentSearch}
                 onChange={(e) => setStudentSearch(e.target.value)}
                 placeholder={biText(lang, 'Search student or CEFR level...', 'Tìm học viên hoặc trình độ CEFR...')}
-                className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-[#172154]/15 text-xs focus:outline-none focus:border-[#FF6B00]"
+                className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-ink/15 text-xs focus:outline-none focus:border-lantern"
               />
             </div>
 
@@ -1554,8 +1554,8 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                     onClick={() => handleSelectStudent(stu.id)}
                     className={`w-full flex items-center justify-between gap-2 p-2 rounded-lg border text-left transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#FFF5EE] border-[#FF6B00]'
-                        : 'bg-white border-[#172154]/8 hover:border-[#172154]/20'
+                        ? 'bg-[#FFF5EE] border-lantern'
+                        : 'bg-white border-ink/8 hover:border-ink/20'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -1566,13 +1566,13 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                         size="sm"
                       />
                       <div className="min-w-0">
-                        <div className="text-xs font-bold text-[#172154] truncate">{stu.fullName}</div>
-                        <div className="text-[11px] text-[#172154]/60 truncate">
+                        <div className="text-xs font-bold text-ink truncate">{stu.fullName}</div>
+                        <div className="text-[11px] text-ink/60 truncate">
                           {formatCefrLabel(stu.cefrLevel, stu.cefrModifier)}
                         </div>
                       </div>
                     </div>
-                    <span className="text-[11px] font-mono-num tabular-nums font-semibold text-[#2D3E99] shrink-0">
+                    <span className="text-[11px] font-mono-num tabular-nums font-semibold text-ink-soft shrink-0">
                       {issuedCount} {biText(lang, 'cert', 'CN')}
                     </span>
                   </button>
@@ -1582,9 +1582,9 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
           </div>
 
           {/* 2. Student's Issued Certificates Collection */}
-          <div className="bg-white rounded-xl border border-[#172154]/10 p-4 space-y-3">
+          <div className="bg-white rounded-xl border border-ink/10 p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#172154]">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-ink">
                 {biText(lang, '2. Issued Collection', '2. Chứng Nhận Đã Cấp')}
               </span>
               <button
@@ -1592,8 +1592,8 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                 onClick={handleAdminStartNewDraft}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
                   adminEditorMode === 'new'
-                    ? 'bg-[#FF6B00] text-white'
-                    : 'bg-[#F8F9FB] border border-[#172154]/15 text-[#172154] hover:border-[#FF6B00]'
+                    ? 'bg-lantern text-white'
+                    : 'bg-paper border border-ink/15 text-ink hover:border-lantern'
                 }`}
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -1602,7 +1602,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
             </div>
 
             {studentIssuedCertificates.length === 0 ? (
-              <p className="text-xs text-[#172154]/60 bg-[#F8F9FB] rounded-lg p-3 border border-[#172154]/8">
+              <p className="text-xs text-ink/60 bg-paper rounded-lg p-3 border border-ink/8">
                 {biText(
                   lang,
                   `No official certificates issued yet for ${activeStudent.fullName}. Configure the details below and click "Issue Official Certificate".`,
@@ -1619,8 +1619,8 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                       key={cert.id}
                       className={`rounded-lg border p-2.5 transition-colors ${
                         isEditingThis
-                          ? 'bg-[#FFF5EE] border-[#FF6B00]'
-                          : 'bg-white border-[#172154]/10 hover:border-[#172154]/25'
+                          ? 'bg-[#FFF5EE] border-lantern'
+                          : 'bg-white border-ink/10 hover:border-ink/25'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -1629,10 +1629,10 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                           onClick={() => handleAdminLoadIssuedCert(cert)}
                           className="text-left min-w-0 flex-1 cursor-pointer"
                         >
-                          <div className="text-xs font-bold text-[#172154] truncate">
+                          <div className="text-xs font-bold text-ink truncate">
                             {lang === 'vi' ? cert.awardTitleVi : cert.awardTitleEn}
                           </div>
-                          <div className="text-[11px] text-[#172154]/65 font-mono-num tabular-nums mt-0.5">
+                          <div className="text-[11px] text-ink/65 font-mono-num tabular-nums mt-0.5">
                             {cert.cefrDisplay} · {cert.issueDate} · {cert.serialId}
                           </div>
                         </button>
@@ -1650,7 +1650,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteId(null)}
-                              className="px-1.5 py-0.5 rounded border border-[#172154]/15 text-[10px] font-semibold text-[#172154] cursor-pointer"
+                              className="px-1.5 py-0.5 rounded border border-ink/15 text-[10px] font-semibold text-ink cursor-pointer"
                             >
                               {biText(lang, 'No', 'Huỷ')}
                             </button>
@@ -1660,7 +1660,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                             type="button"
                             onClick={() => setConfirmDeleteId(cert.id)}
                             title={biText(lang, 'Revoke certificate', 'Thu hồi chứng nhận')}
-                            className="p-1 text-[#172154]/45 hover:text-red-600 cursor-pointer shrink-0"
+                            className="p-1 text-ink/45 hover:text-red-600 cursor-pointer shrink-0"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -1674,8 +1674,8 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
           </div>
 
           {/* 3. Certificate Parameters (Admin Only) */}
-          <div className="bg-white rounded-xl border border-[#172154]/10 p-4 space-y-3.5">
-            <div className="text-xs font-extrabold uppercase tracking-wider text-[#172154]">
+          <div className="bg-white rounded-xl border border-ink/10 p-4 space-y-3.5">
+            <div className="text-xs font-extrabold uppercase tracking-wider text-ink">
               {adminEditorMode === 'existing' && selectedIssuedCert
                 ? biText(lang, '3. Edit Issued Certificate', '3. Sửa Chứng Nhận Đã Cấp')
                 : biText(lang, '3. Configure New Certificate', '3. Cấu Hình Chứng Nhận Mới')}
@@ -1683,7 +1683,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
 
             {adminEditorMode === 'new' && (
               <div>
-                <label className="block text-[11px] font-bold text-[#172154]/70 mb-1">
+                <label className="block text-[11px] font-bold text-ink/70 mb-1">
                   {biText(lang, 'Assessment Record Source', 'Nguồn Đánh Giá Cambridge')}
                 </label>
                 <select
@@ -1692,7 +1692,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                     setSelectedAssessmentId(e.target.value);
                     setHasManualDateOverride(false);
                   }}
-                  className="w-full px-3 py-1.5 rounded-lg border border-[#172154]/15 text-xs bg-white"
+                  className="w-full px-3 py-1.5 rounded-lg border border-ink/15 text-xs bg-white"
                 >
                   <option value="latest">
                     {biText(lang, 'Latest Assessment (Auto)', 'Đánh Giá Gần Nhất (Tự Động)')}
@@ -1710,8 +1710,8 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
             )}
 
             <div>
-              <label className="flex items-center gap-1.5 text-[11px] font-bold text-[#172154]/70 mb-1">
-                <Calendar className="w-3.5 h-3.5 text-[#FF6B00]" />
+              <label className="flex items-center gap-1.5 text-[11px] font-bold text-ink/70 mb-1">
+                <Calendar className="w-3.5 h-3.5 text-lantern" />
                 {biText(lang, 'Date of Completion', 'Ngày Hoàn Thành')}
               </label>
               <input
@@ -1721,13 +1721,13 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                   setIssueDate(e.target.value);
                   setHasManualDateOverride(true);
                 }}
-                className="w-full px-3 py-1.5 rounded-lg border border-[#172154]/15 text-xs font-mono-num tabular-nums"
+                className="w-full px-3 py-1.5 rounded-lg border border-ink/15 text-xs font-mono-num tabular-nums"
               />
             </div>
 
             <div>
-              <label className="flex items-center gap-1.5 text-[11px] font-bold text-[#172154]/70 mb-1.5">
-                <Palette className="w-3.5 h-3.5 text-[#2D3E99]" />
+              <label className="flex items-center gap-1.5 text-[11px] font-bold text-ink/70 mb-1.5">
+                <Palette className="w-3.5 h-3.5 text-ink-soft" />
                 {biText(lang, 'Certificate Theme', 'Chủ Đề Thiết Kế')}
               </label>
               <div className="grid grid-cols-3 gap-1.5">
@@ -1741,8 +1741,8 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                       onClick={() => setTheme(tid)}
                       className={`p-2 rounded-lg border text-left transition-all cursor-pointer ${
                         active
-                          ? 'border-[#FF6B00] bg-[#FFF5EE]'
-                          : 'border-[#172154]/10 bg-white hover:border-[#172154]/25'
+                          ? 'border-lantern bg-[#FFF5EE]'
+                          : 'border-ink/10 bg-white hover:border-ink/25'
                       }`}
                     >
                       <div className="flex items-center gap-1 mb-1">
@@ -1755,7 +1755,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                           style={{ backgroundColor: tPal.secondary }}
                         />
                       </div>
-                      <div className="text-[10px] font-bold text-[#172154] truncate">
+                      <div className="text-[10px] font-bold text-ink truncate">
                         {lang === 'vi' ? tPal.nameVi : tPal.nameEn}
                       </div>
                     </button>
@@ -1765,7 +1765,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-[#172154]/70 mb-1.5">
+              <label className="block text-[11px] font-bold text-ink/70 mb-1.5">
                 {biText(lang, 'Certificate Language', 'Ngôn Ngữ Trên Chứng Nhận')}
               </label>
               <div className="grid grid-cols-3 gap-1.5">
@@ -1776,8 +1776,8 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                     onClick={() => setCertLang(code)}
                     className={`py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                       certLang === code
-                        ? 'bg-[#172154] text-white border-[#172154]'
-                        : 'bg-white text-[#172154]/75 border-[#172154]/15 hover:border-[#172154]/35'
+                        ? 'bg-ink text-white border-ink'
+                        : 'bg-white text-ink/75 border-ink/15 hover:border-ink/35'
                     }`}
                   >
                     {code === 'bi' ? 'EN+VI' : code.toUpperCase()}
@@ -1786,39 +1786,39 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-[#172154]/8">
-              <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#172154] cursor-pointer">
+            <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-ink/8">
+              <label className="inline-flex items-center gap-2 text-xs font-semibold text-ink cursor-pointer">
                 <input
                   type="checkbox"
                   checked={showScores}
                   onChange={(e) => setShowScores(e.target.checked)}
-                  className="rounded border-[#172154]/30 accent-[#FF6B00]"
+                  className="rounded border-ink/30 accent-lantern"
                 />
                 <span>{biText(lang, 'Show 8-Skill Scorecard', 'Hiện Bảng Điểm 8 Kỹ Năng')}</span>
               </label>
-              <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#172154] cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-xs font-semibold text-ink cursor-pointer">
                 <input
                   type="checkbox"
                   checked={showStudentPhoto}
                   onChange={(e) => setShowStudentPhoto(e.target.checked)}
-                  className="rounded border-[#172154]/30 accent-[#FF6B00]"
+                  className="rounded border-ink/30 accent-lantern"
                 />
                 <span>{biText(lang, 'Show Student Portrait', 'Hiện Ảnh Học Viên')}</span>
               </label>
             </div>
 
             {/* Wording & Signatories */}
-            <div className="pt-2 border-t border-[#172154]/8 space-y-2.5">
+            <div className="pt-2 border-t border-ink/8 space-y-2.5">
               <button
                 type="button"
                 onClick={() => setShowAdminCustomize((prev) => !prev)}
-                className="w-full flex items-center justify-between text-xs font-bold text-[#2D3E99] cursor-pointer"
+                className="w-full flex items-center justify-between text-xs font-bold text-ink-soft cursor-pointer"
               >
                 <span className="flex items-center gap-2">
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#FF6B00]" />
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-lantern" />
                   {biText(lang, 'Wording & Signatories', 'Nội Dung & Người Ký')}
                 </span>
-                <span className="text-[11px] text-[#FF6B00]">
+                <span className="text-[11px] text-lantern">
                   {showAdminCustomize ? biText(lang, 'Hide', 'Ẩn') : biText(lang, 'Edit', 'Sửa')}
                 </span>
               </button>
@@ -1826,7 +1826,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
               {showAdminCustomize && (
                 <div className="space-y-2.5 pt-1">
                   <div>
-                    <label className="block text-[11px] font-bold text-[#172154]/70 mb-1">
+                    <label className="block text-[11px] font-bold text-ink/70 mb-1">
                       {biText(lang, 'Award Title Preset', 'Mẫu Tiêu Đề Chứng Nhận')}
                     </label>
                     <select
@@ -1838,7 +1838,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                           setAwardTitleVi(found.vi);
                         }
                       }}
-                      className="w-full px-3 py-1.5 rounded-lg border border-[#172154]/15 text-xs bg-white"
+                      className="w-full px-3 py-1.5 rounded-lg border border-ink/15 text-xs bg-white"
                     >
                       {DEFAULT_AWARD_TITLES.map((item) => (
                         <option key={item.en} value={item.en}>
@@ -1850,18 +1850,18 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-[11px] font-bold text-[#172154]/70 mb-1">
+                      <label className="block text-[11px] font-bold text-ink/70 mb-1">
                         {biText(lang, 'Director Signatory', 'Giám Đốc Ký Tên')}
                       </label>
                       <input
                         type="text"
                         value={directorName}
                         onChange={(e) => setDirectorName(e.target.value)}
-                        className="w-full px-2.5 py-1.5 rounded-lg border border-[#172154]/15 text-xs"
+                        className="w-full px-2.5 py-1.5 rounded-lg border border-ink/15 text-xs"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-[#172154]/70 mb-1">
+                      <label className="block text-[11px] font-bold text-ink/70 mb-1">
                         {biText(lang, 'Lead Teacher', 'Giáo Viên Phụ Trách')}
                       </label>
                       <input
@@ -1869,13 +1869,13 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                         value={customTeacherName}
                         onChange={(e) => setCustomTeacherName(e.target.value)}
                         placeholder={activeAssessment?.teacherName || 'LiLab Faculty'}
-                        className="w-full px-2.5 py-1.5 rounded-lg border border-[#172154]/15 text-xs"
+                        className="w-full px-2.5 py-1.5 rounded-lg border border-ink/15 text-xs"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-[#172154]/70 mb-1">
+                    <label className="block text-[11px] font-bold text-ink/70 mb-1">
                       {biText(lang, 'Citation (English)', 'Lời Vinh Danh (Tiếng Anh)')}
                     </label>
                     <textarea
@@ -1883,12 +1883,12 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                       value={customCitationEn}
                       onChange={(e) => setCustomCitationEn(e.target.value)}
                       placeholder={payload?.citationEn}
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-[#172154]/15 text-xs"
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-ink/15 text-xs"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-[#172154]/70 mb-1">
+                    <label className="block text-[11px] font-bold text-ink/70 mb-1">
                       {biText(lang, 'Citation (Vietnamese)', 'Lời Vinh Danh (Tiếng Việt)')}
                     </label>
                     <textarea
@@ -1896,7 +1896,7 @@ export const CertificatesTab: React.FC<CertificatesTabProps> = ({
                       value={customCitationVi}
                       onChange={(e) => setCustomCitationVi(e.target.value)}
                       placeholder={payload?.citationVi}
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-[#172154]/15 text-xs"
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-ink/15 text-xs"
                     />
                   </div>
                 </div>

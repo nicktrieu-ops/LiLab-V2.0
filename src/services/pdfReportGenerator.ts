@@ -383,7 +383,7 @@ export async function exportStudentReportPdf(
   ctx.fillText(displayStudentName, textStartX, y + 122);
 
   // Subtitle details
-  ctx.fillStyle = '#172154';
+  ctx.fillStyle = '#1A2462';
   ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
   const metaParts: string[] = [];
   if (data.studentAge) metaParts.push(`${data.studentAge} yrs old`);
@@ -502,7 +502,7 @@ export async function exportStudentReportPdf(
     const lx = radarCx + Math.cos(angle) * (radarR + 34);
     const ly = radarCy + Math.sin(angle) * (radarR + 28);
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#172154';
+    ctx.fillStyle = '#1A2462';
     ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
     ctx.fillText(`${ax.label}`, lx, ly - 4);
     ctx.fillStyle = '#E61E64';
@@ -614,7 +614,7 @@ export async function exportStudentReportPdf(
   ctx.stroke();
 
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#172154';
+  ctx.fillStyle = '#1A2462';
   ctx.font = '800 15px "Plus Jakarta Sans", sans-serif';
   ctx.fillText(`(${engAvg}, ${wholeAvg})`, dotX, dotY - 22);
   ctx.textAlign = 'left';
@@ -643,7 +643,7 @@ export async function exportStudentReportPdf(
   axes.forEach((ax, idx) => {
     const rowY = barStartY + idx * barRowH;
     const isWellbeing = idx >= 5;
-    ctx.fillStyle = '#172154';
+    ctx.fillStyle = '#1A2462';
     ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
     ctx.fillText(ax.label, c3X + 24, rowY + 20);
 
@@ -660,7 +660,7 @@ export async function exportStudentReportPdf(
 
     // Score text
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#172154';
+    ctx.fillStyle = '#1A2462';
     ctx.font = '800 16px "JetBrains Mono", sans-serif';
     ctx.fillText(`${ax.score}`, c3X + chartW - 20, rowY + 21);
     ctx.textAlign = 'left';
@@ -738,7 +738,7 @@ export async function exportStudentReportPdf(
     activeCtx.font = '800 30px "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif';
     activeCtx.fillText(title, MARGIN + padX, y + padY + 26);
 
-    activeCtx.fillStyle = '#172154';
+    activeCtx.fillStyle = '#1A2462';
     activeCtx.font = bodyFont;
     let textY = y + padY + 76;
     for (const line of allLines) {
@@ -783,7 +783,7 @@ export async function exportStudentReportPdf(
       aiParas,
       '#F0FDFA',
       '#0D9488',
-      '#172154'
+      '#1A2462'
     );
   }
 

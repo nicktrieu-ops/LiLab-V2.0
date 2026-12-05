@@ -638,7 +638,7 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
       ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
       ctx.fillText('LiLab Mind Map Studio', 28, 38);
 
-      ctx.fillStyle = '#172154';
+      ctx.fillStyle = '#1A2462';
       ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'right';
       ctx.fillText(`${mapTitle} · ${studentName}`, width - 28, 38);
@@ -703,7 +703,7 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
           ctx.stroke();
         }
 
-        ctx.fillStyle = isRoot ? '#FFFFFF' : '#172154';
+        ctx.fillStyle = isRoot ? '#FFFFFF' : '#1A2462';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         const displayLabel = node.label.length > 32 ? `${node.label.slice(0, 30)}…` : node.label;
@@ -726,16 +726,16 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
   return (
     <div className="space-y-4">
       {toast && (
-        <div className="bg-[#FFF5EE] border border-[#FF6B00]/30 text-[#C2410C] px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 shrink-0 text-[#FF6B00]" />
+        <div className="bg-[#FFF5EE] border border-lantern/30 text-[#C2410C] px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-lantern" />
           <span>{toast}</span>
         </div>
       )}
 
       {/* Top Studio Bar */}
-      <div className="bg-white rounded-2xl border border-[#172154]/10 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl border border-ink/10 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3 min-w-0 flex-1">
-          <div className="w-10 h-10 rounded-xl bg-[#FFF5EE] border border-[#FF6B00]/20 text-[#FF6B00] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#FFF5EE] border border-lantern/20 text-lantern flex items-center justify-center shrink-0">
             <Network className="w-5 h-5" />
           </div>
           <div className="min-w-0 flex-1 max-w-md">
@@ -744,15 +744,15 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
               value={mapTitle}
               onChange={(e) => setMapTitle(e.target.value)}
               placeholder={biText(lang, 'Mind Map Title...', 'Tên Sơ Đồ Tư Duy...')}
-              className="w-full font-display text-base sm:text-lg font-extrabold text-[#172154] bg-transparent border-b border-transparent hover:border-[#172154]/15 focus:border-[#FF6B00] focus:outline-none pb-0.5 truncate"
+              className="w-full font-display text-base sm:text-lg font-extrabold text-ink bg-transparent border-b border-transparent hover:border-ink/15 focus:border-lantern focus:outline-none pb-0.5 truncate"
             />
-            <div className="flex items-center gap-2 text-xs text-[#172154]/60 mt-0.5">
+            <div className="flex items-center gap-2 text-xs text-ink/60 mt-0.5">
               <input
                 type="text"
                 value={topicTag}
                 onChange={(e) => setTopicTag(e.target.value)}
                 placeholder={biText(lang, 'Lesson / Topic tag', 'Chủ đề bài học')}
-                className="w-36 bg-transparent text-xs font-semibold text-[#FF6B00] focus:outline-none"
+                className="w-36 bg-transparent text-xs font-semibold text-lantern focus:outline-none"
               />
               <span aria-hidden="true">·</span>
               <span className="font-mono-num tabular-nums">
@@ -768,16 +768,16 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
           <button
             type="button"
             onClick={() => setNodes((prev) => autoLayoutRadial(prev))}
-            className="px-3 py-2 rounded-xl bg-white border border-[#172154]/15 hover:border-[#FF6B00] text-[#172154] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="px-3 py-2 rounded-xl bg-white border border-ink/15 hover:border-lantern text-ink text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#FF6B00]" />
+            <Sparkles className="w-3.5 h-3.5 text-lantern" />
             <span>{biText(lang, 'Auto-Arrange', 'Sắp xếp gọn')}</span>
           </button>
           <button
             type="button"
             onClick={handleExportPng}
             disabled={busyExport}
-            className="px-3.5 py-2 rounded-xl bg-white border border-[#172154]/15 hover:border-[#172154]/35 text-[#172154] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
+            className="px-3.5 py-2 rounded-xl bg-white border border-ink/15 hover:border-ink/35 text-ink text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             <span>{biText(lang, 'Export PNG', 'Xuất PNG')}</span>
@@ -786,7 +786,7 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
             type="button"
             onClick={() => void handleSaveMap()}
             disabled={busySave}
-            className="px-4 py-2 rounded-xl bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
+            className="px-4 py-2 rounded-xl bg-lantern hover:bg-lantern-deep text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
           >
             <Save className="w-3.5 h-3.5" />
             <span>
@@ -803,8 +803,8 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
         {/* Left Sidebar: Templates & Saved Maps */}
         <div className="xl:col-span-3 space-y-4">
           {/* Quick Starter Templates */}
-          <div className="bg-white rounded-2xl border border-[#172154]/10 p-4 space-y-2.5">
-            <div className="text-xs font-extrabold text-[#172154]">
+          <div className="bg-white rounded-2xl border border-ink/10 p-4 space-y-2.5">
+            <div className="text-xs font-extrabold text-ink">
               {biText(lang, 'Start a New Mind Map', 'Bắt Đầu Sơ Đồ Mới')}
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -820,7 +820,7 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
                   key={tpl.id}
                   type="button"
                   onClick={() => handleLoadTemplate(tpl.id)}
-                  className="px-2.5 py-2 rounded-xl border border-[#172154]/12 bg-[#F8F9FB] hover:bg-[#FFF5EE] hover:border-[#FF6B00]/45 text-xs font-semibold text-[#172154] text-left cursor-pointer transition-colors"
+                  className="px-2.5 py-2 rounded-xl border border-ink/12 bg-paper hover:bg-[#FFF5EE] hover:border-lantern/45 text-xs font-semibold text-ink text-left cursor-pointer transition-colors"
                 >
                   {tpl.label}
                 </button>
@@ -829,22 +829,22 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
           </div>
 
           {/* Saved Mind Maps List */}
-          <div className="bg-white rounded-2xl border border-[#172154]/10 p-4 space-y-3">
+          <div className="bg-white rounded-2xl border border-ink/10 p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-extrabold text-[#172154]">
+              <span className="text-xs font-extrabold text-ink">
                 {biText(lang, 'My Saved Maps', 'Sơ Đồ Đã Lưu')}
               </span>
-              <span className="text-xs font-mono-num tabular-nums text-[#172154]/60">
+              <span className="text-xs font-mono-num tabular-nums text-ink/60">
                 {savedMaps.length}
               </span>
             </div>
 
             {!mapsLoaded ? (
-              <div className="text-xs text-[#172154]/55 py-4 text-center">
+              <div className="text-xs text-ink/55 py-4 text-center">
                 {biText(lang, 'Loading saved maps...', 'Đang tải sơ đồ...')}
               </div>
             ) : savedMaps.length === 0 ? (
-              <p className="text-xs text-[#172154]/60 bg-[#F8F9FB] rounded-xl p-3 border border-[#172154]/8 leading-relaxed">
+              <p className="text-xs text-ink/60 bg-paper rounded-xl p-3 border border-ink/8 leading-relaxed">
                 {biText(
                   lang,
                   'No saved mind maps yet. Brainstorm on the canvas and click "Save Map" to build your collection!',
@@ -860,8 +860,8 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
                       key={rec.id}
                       className={`rounded-xl border p-3 transition-colors ${
                         isActive
-                          ? 'bg-[#FFF5EE] border-[#FF6B00]'
-                          : 'bg-white border-[#172154]/10 hover:border-[#172154]/25'
+                          ? 'bg-[#FFF5EE] border-lantern'
+                          : 'bg-white border-ink/10 hover:border-ink/25'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -870,10 +870,10 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
                           onClick={() => handleOpenSavedMap(rec)}
                           className="text-left min-w-0 flex-1 cursor-pointer"
                         >
-                          <div className="text-xs font-bold text-[#172154] truncate">
+                          <div className="text-xs font-bold text-ink truncate">
                             {rec.title}
                           </div>
-                          <div className="text-[11px] text-[#172154]/60 mt-0.5 font-mono-num tabular-nums">
+                          <div className="text-[11px] text-ink/60 mt-0.5 font-mono-num tabular-nums">
                             {rec.topicTag} · {rec.nodeCount} {biText(lang, 'nodes', 'nhánh')}
                           </div>
                         </button>
@@ -890,7 +890,7 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteId(null)}
-                              className="px-1.5 py-0.5 rounded border border-[#172154]/15 text-[10px] font-semibold cursor-pointer"
+                              className="px-1.5 py-0.5 rounded border border-ink/15 text-[10px] font-semibold cursor-pointer"
                             >
                               {biText(lang, 'No', 'Huỷ')}
                             </button>
@@ -899,7 +899,7 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(rec.id)}
-                            className="p-1 text-[#172154]/40 hover:text-red-600 cursor-pointer shrink-0"
+                            className="p-1 text-ink/40 hover:text-red-600 cursor-pointer shrink-0"
                             title={biText(lang, 'Delete map', 'Xoá sơ đồ')}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -915,20 +915,20 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
         </div>
 
         {/* Right Main Interactive Canvas */}
-        <div className="xl:col-span-9 flex flex-col bg-white rounded-2xl border border-[#172154]/10 overflow-hidden">
+        <div className="xl:col-span-9 flex flex-col bg-white rounded-2xl border border-ink/10 overflow-hidden">
           {/* Selected Node Inspector + Zoom Controls */}
-          <div className="px-4 py-2.5 border-b border-[#172154]/10 bg-[#F8F9FB] flex flex-wrap items-center justify-between gap-3">
+          <div className="px-4 py-2.5 border-b border-ink/10 bg-paper flex flex-wrap items-center justify-between gap-3">
             {/* Selected Node Controls */}
             {selectedNode && (
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="text-xs font-semibold text-[#172154]/70">
+                <span className="text-xs font-semibold text-ink/70">
                   {biText(lang, 'Selected:', 'Đang chọn:')}
                 </span>
-                <span className="text-xs font-extrabold text-[#172154] max-w-[160px] truncate">
+                <span className="text-xs font-extrabold text-ink max-w-[160px] truncate">
                   {selectedNode.label}
                 </span>
 
-                <div className="flex items-center gap-1 pl-2 border-l border-[#172154]/12">
+                <div className="flex items-center gap-1 pl-2 border-l border-ink/12">
                   {BRANCH_COLORS.map((c) => (
                     <button
                       key={c.hex}
@@ -937,7 +937,7 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
                       title={lang === 'vi' ? c.labelVi : c.labelEn}
                       className={`w-5 h-5 rounded-full transition-transform cursor-pointer ${
                         selectedNode.color === c.hex
-                          ? 'ring-2 ring-offset-1 ring-[#172154] scale-110'
+                          ? 'ring-2 ring-offset-1 ring-ink scale-110'
                           : 'hover:scale-110'
                       }`}
                       style={{ backgroundColor: c.hex }}
@@ -948,7 +948,7 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
                 <button
                   type="button"
                   onClick={() => handleAddChildBranch(selectedNode)}
-                  className="px-2.5 py-1 rounded-lg bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                  className="px-2.5 py-1 rounded-lg bg-lantern hover:bg-lantern-deep text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{biText(lang, 'Add Branch', 'Thêm Nhánh')}</span>
@@ -968,22 +968,22 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
             )}
 
             {/* Zoom & Pan Controls */}
-            <div className="flex items-center gap-1 bg-white border border-[#172154]/12 rounded-lg p-0.5">
+            <div className="flex items-center gap-1 bg-white border border-ink/12 rounded-lg p-0.5">
               <button
                 type="button"
                 onClick={() => setZoom((z) => Math.max(0.55, Number((z - 0.1).toFixed(2))))}
-                className="p-1.5 text-[#172154]/75 hover:text-[#172154] cursor-pointer"
+                className="p-1.5 text-ink/75 hover:text-ink cursor-pointer"
                 title={biText(lang, 'Zoom Out', 'Thu nhỏ')}
               >
                 <ZoomOut className="w-3.5 h-3.5" />
               </button>
-              <span className="text-[11px] font-mono-num tabular-nums font-bold text-[#172154] px-1.5">
+              <span className="text-[11px] font-mono-num tabular-nums font-bold text-ink px-1.5">
                 {Math.round(zoom * 100)}%
               </span>
               <button
                 type="button"
                 onClick={() => setZoom((z) => Math.min(1.6, Number((z + 0.1).toFixed(2))))}
-                className="p-1.5 text-[#172154]/75 hover:text-[#172154] cursor-pointer"
+                className="p-1.5 text-ink/75 hover:text-ink cursor-pointer"
                 title={biText(lang, 'Zoom In', 'Phóng to')}
               >
                 <ZoomIn className="w-3.5 h-3.5" />
@@ -994,7 +994,7 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
                   setZoom(1);
                   setPan({ x: 0, y: 0 });
                 }}
-                className="p-1.5 text-[#172154]/75 hover:text-[#FF6B00] border-l border-[#172154]/10 cursor-pointer"
+                className="p-1.5 text-ink/75 hover:text-lantern border-l border-ink/10 cursor-pointer"
                 title={biText(lang, 'Reset View', 'Đặt lại khung nhìn')}
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -1005,7 +1005,7 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
                   setZoom(0.85);
                   setPan({ x: 0, y: 0 });
                 }}
-                className="p-1.5 text-[#172154]/75 hover:text-[#FF6B00] cursor-pointer"
+                className="p-1.5 text-ink/75 hover:text-lantern cursor-pointer"
                 title={biText(lang, 'Fit View', 'Vừa khung hình')}
               >
                 <Maximize2 className="w-3.5 h-3.5" />
@@ -1080,9 +1080,9 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
                     className={`group absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 transition-shadow ${
                       isRoot
                         ? 'px-5 py-3 rounded-2xl text-white font-display font-extrabold text-sm sm:text-base shadow-md'
-                        : 'px-4 py-2 rounded-full bg-white text-[#172154] font-semibold text-xs sm:text-sm shadow-xs'
+                        : 'px-4 py-2 rounded-full bg-white text-ink font-semibold text-xs sm:text-sm shadow-xs'
                     } ${
-                      isSelected ? 'ring-2 ring-offset-2 ring-[#172154] z-20' : 'z-10 hover:z-20'
+                      isSelected ? 'ring-2 ring-offset-2 ring-ink z-20' : 'z-10 hover:z-20'
                     }`}
                     style={{
                       left: `${node.x}px`,
@@ -1113,7 +1113,7 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
                         className={`bg-transparent outline-none min-w-[90px] w-full ${
                           isRoot
                             ? 'text-white placeholder:text-white/70 font-bold'
-                            : 'text-[#172154] font-semibold'
+                            : 'text-ink font-semibold'
                         }`}
                       />
                     ) : (
@@ -1131,7 +1131,7 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
                       className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-transform hover:scale-110 cursor-pointer ${
                         isRoot
                           ? 'bg-white/25 hover:bg-white/40 text-white'
-                          : 'bg-[#F8F9FB] hover:bg-[#FF6B00] text-[#172154] hover:text-white border border-[#172154]/15'
+                          : 'bg-paper hover:bg-lantern text-ink hover:text-white border border-ink/15'
                       }`}
                     >
                       <Plus className="w-3.5 h-3.5" />
@@ -1142,8 +1142,8 @@ export const StudentMindMapStudio: React.FC<StudentMindMapStudioProps> = ({
             </div>
 
             {/* Bottom Subtle Hint */}
-            <div className="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-white/95 border border-[#172154]/10 text-[11px] font-medium text-[#172154]/70 flex items-center gap-2 pointer-events-none">
-              <GitBranch className="w-3.5 h-3.5 text-[#FF6B00]" />
+            <div className="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-white/95 border border-ink/10 text-[11px] font-medium text-ink/70 flex items-center gap-2 pointer-events-none">
+              <GitBranch className="w-3.5 h-3.5 text-lantern" />
               <span>
                 {biText(
                   lang,

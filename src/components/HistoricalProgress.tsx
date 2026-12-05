@@ -452,7 +452,7 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
     return (
       <span
         className={`inline-flex items-center gap-0.5 text-xs font-mono-num font-bold ${
-          isUp ? 'text-[#0F766E]' : isDown ? 'text-[#E61E64]' : 'text-[#172154]/60'
+          isUp ? 'text-lagoon' : isDown ? 'text-lotus' : 'text-ink/60'
         }`}
       >
         {isUp ? <TrendingUp className="w-3.5 h-3.5" /> : isDown ? <TrendingDown className="w-3.5 h-3.5" /> : null}
@@ -462,9 +462,9 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
   };
 
   return (
-    <div className="bg-white border border-[#2D3E99]/12 rounded-2xl p-6 space-y-5 print-only-clean">
+    <div className="bg-white border border-ink-soft/12 rounded-2xl p-6 space-y-5 print-only-clean">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-5 border-b border-[#2D3E99]/12 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-5 border-b border-ink-soft/12 pb-5">
         <div className="flex items-center gap-5 min-w-0">
           <ProfileAvatar
             src={displayPhotoUrl}
@@ -477,19 +477,19 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
             }
             name={displayStudentName}
             size="2xl"
-            className="report-student-avatar shadow-md ring-4 ring-[#2D3E99]/10"
+            className="report-student-avatar shadow-md ring-4 ring-ink-soft/10"
           />
           <div className="min-w-0 space-y-1">
-            <div className="text-xs sm:text-sm font-bold text-[#E61E64] flex items-center gap-1.5">
+            <div className="text-xs sm:text-sm font-bold text-lotus flex items-center gap-1.5">
               <Calendar className="w-4 h-4" />
               <span>
                 {biText(lang, 'Historical Progress · Last 6 Months', 'Lịch sử Tiến bộ · 6 Tháng Gần nhất')}
               </span>
             </div>
-            <div className="font-display text-3xl sm:text-4xl font-extrabold text-[#2D3E99] tracking-tight truncate report-student-name">
+            <div className="font-display text-3xl sm:text-4xl font-extrabold text-ink-soft tracking-tight truncate report-student-name">
               {displayStudentName}
             </div>
-            <h3 className="font-display text-base sm:text-lg font-bold text-[#172154]/80 truncate">
+            <h3 className="font-display text-base sm:text-lg font-bold text-ink/80 truncate">
               {biText(
                 lang,
                 '6-Month Score Trajectory',
@@ -508,7 +508,7 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
                 setLocalStudentId(e.target.value);
                 setHoveredId(null);
               }}
-              className="px-3 py-2 rounded-lg border border-[#2D3E99]/20 bg-white text-xs font-semibold text-[#172154]"
+              className="px-3 py-2 rounded-lg border border-ink-soft/20 bg-white text-xs font-semibold text-ink"
             >
               {studentOptions.map((st) => (
                 <option key={st.id} value={st.id}>
@@ -519,7 +519,7 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
           )}
 
           {/* View Mode Selector */}
-          <div className="flex items-center p-1 bg-[#FDF9EE] border border-[#2D3E99]/15 rounded-xl">
+          <div className="flex items-center p-1 bg-paper border border-ink-soft/15 rounded-xl">
             {(
               [
                 { id: 'summary', label: biText(lang, 'Summary', 'Tổng quan') },
@@ -534,8 +534,8 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
                 onClick={() => setViewMode(mode.id)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                   viewMode === mode.id
-                    ? 'bg-[#2D3E99] text-white'
-                    : 'text-[#172154]/75 hover:text-[#2D3E99]'
+                    ? 'bg-ink-soft text-white'
+                    : 'text-ink/75 hover:text-ink-soft'
                 }`}
               >
                 {mode.label}
@@ -547,12 +547,12 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
 
       {/* KPI Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="p-3.5 rounded-xl bg-[#FDF9EE] border border-[#2D3E99]/12 space-y-1">
-          <div className="text-[11px] font-semibold text-[#172154]/65">
+        <div className="p-3.5 rounded-xl bg-paper border border-ink-soft/12 space-y-1">
+          <div className="text-[11px] font-semibold text-ink/65">
             {biText(lang, 'Latest Composite', 'Điểm Tổng hợp Mới nhất')}
           </div>
           <div className="flex items-baseline justify-between gap-2">
-            <span className="font-mono-num text-xl font-bold text-[#2D3E99]">
+            <span className="font-mono-num text-xl font-bold text-ink-soft">
               {latestPt ? `${latestPt.overallAvg}/100` : '—'}
             </span>
             {renderDeltaBadge(overallDelta)}
@@ -560,7 +560,7 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
         </div>
 
         <div className="p-3.5 rounded-xl bg-[#F0F9FF] border border-[#0EA5E9]/20 space-y-1">
-          <div className="text-[11px] font-semibold text-[#172154]/65">
+          <div className="text-[11px] font-semibold text-ink/65">
             {biText(lang, 'English 5-Skill Avg', 'TB 5 Kỹ năng Tiếng Anh')}
           </div>
           <div className="flex items-baseline justify-between gap-2">
@@ -571,12 +571,12 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-[#FDF2F8] border border-[#E61E64]/20 space-y-1">
-          <div className="text-[11px] font-semibold text-[#172154]/65">
+        <div className="p-3.5 rounded-xl bg-[#FDF2F8] border border-lotus/20 space-y-1">
+          <div className="text-[11px] font-semibold text-ink/65">
             {biText(lang, 'Whole-Child SEM Avg', 'TB 3 Mặt Toàn diện')}
           </div>
           <div className="flex items-baseline justify-between gap-2">
-            <span className="font-mono-num text-xl font-bold text-[#E61E64]">
+            <span className="font-mono-num text-xl font-bold text-lotus">
               {latestPt ? `${latestPt.wholeAvg}/100` : '—'}
             </span>
             {renderDeltaBadge(wholeDelta)}
@@ -584,14 +584,14 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
         </div>
 
         <div className="p-3.5 rounded-xl bg-[#ECFDF5] border border-[#10B981]/25 space-y-1">
-          <div className="text-[11px] font-semibold text-[#172154]/65">
+          <div className="text-[11px] font-semibold text-ink/65">
             {biText(lang, '6-Month Peak & Reports', 'Đỉnh 6 tháng & Số báo cáo')}
           </div>
           <div className="flex items-baseline justify-between gap-2">
-            <span className="font-mono-num text-xl font-bold text-[#0F766E]">
+            <span className="font-mono-num text-xl font-bold text-lagoon">
               {sixMonthPoints.length > 0 ? `${peakOverall}/100` : '—'}
             </span>
-            <span className="text-xs font-semibold text-[#172154]/70 font-mono-num">
+            <span className="text-xs font-semibold text-ink/70 font-mono-num">
               {sixMonthPoints.length} {biText(lang, 'reports', 'báo cáo')}
               {totalForStudent > sixMonthPoints.length ? ` / ${totalForStudent}` : ''}
             </span>
@@ -601,20 +601,20 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
 
       {/* Main Line Chart Canvas */}
       {loading ? (
-        <div className="h-64 rounded-xl bg-[#FDF9EE]/70 border border-[#2D3E99]/10 flex items-center justify-center text-sm text-[#172154]/65">
+        <div className="h-64 rounded-xl bg-paper/70 border border-ink-soft/10 flex items-center justify-center text-sm text-ink/65">
           {biText(lang, 'Loading Firebase assessment history...', 'Đang tải lịch sử đánh giá từ Firebase...')}
         </div>
       ) : plottedPoints.length === 0 ? (
-        <div className="p-8 rounded-xl bg-[#FDF9EE]/70 border border-dashed border-[#2D3E99]/25 text-center space-y-2">
-          <Layers className="w-8 h-8 text-[#2D3E99]/40 mx-auto" />
-          <div className="font-display text-base font-bold text-[#2D3E99]">
+        <div className="p-8 rounded-xl bg-paper/70 border border-dashed border-ink-soft/25 text-center space-y-2">
+          <Layers className="w-8 h-8 text-ink-soft/40 mx-auto" />
+          <div className="font-display text-base font-bold text-ink-soft">
             {biText(
               lang,
               'No assessments found in the last 6 months',
               'Chưa có báo cáo đánh giá nào trong 6 tháng gần đây'
             )}
           </div>
-          <p className="text-xs text-[#172154]/70 max-w-md mx-auto">
+          <p className="text-xs text-ink/70 max-w-md mx-auto">
             {biText(
               lang,
               `Once a teacher publishes CEFR & holistic assessments for ${displayStudentName}, their 6-month score trajectory will chart automatically here.`,
@@ -636,7 +636,7 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
                   className={`px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                     isHidden
                       ? 'bg-slate-50 border-slate-200 text-slate-400 opacity-65'
-                      : 'bg-white border-[#2D3E99]/15 text-[#172154] shadow-2xs'
+                      : 'bg-white border-ink-soft/15 text-ink shadow-2xs'
                   }`}
                 >
                   <span
@@ -651,7 +651,7 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
 
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
             {/* SVG Line Chart */}
-            <div className="xl:col-span-9 bg-[#FDF9EE]/55 border border-[#2D3E99]/12 rounded-xl p-3 overflow-x-auto">
+            <div className="xl:col-span-9 bg-paper/55 border border-ink-soft/12 rounded-xl p-3 overflow-x-auto">
               <svg
                 viewBox={`0 0 ${svgW} ${svgH}`}
                 className="w-full min-w-[560px] h-auto select-none"
@@ -702,7 +702,7 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
                         x={padL - 10}
                         y={y + 4}
                         textAnchor="end"
-                        className="fill-[#172154]/65 text-[11px] font-mono-num font-semibold"
+                        className="fill-ink/65 text-[11px] font-mono-num font-semibold"
                       >
                         {tick}
                       </text>
@@ -728,7 +728,7 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
                         x={x}
                         y={padT + plotH + 22}
                         textAnchor={i === 0 ? 'start' : i === monthTicks.length - 1 ? 'end' : 'middle'}
-                        className="fill-[#172154]/70 text-[11px] font-semibold"
+                        className="fill-ink/70 text-[11px] font-semibold"
                       >
                         {t.label}
                       </text>
@@ -825,8 +825,8 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
               </svg>
 
               {plottedPoints.length === 1 && (
-                <div className="mt-2 px-3 py-2 rounded-lg bg-white/85 border border-[#2D3E99]/10 text-xs text-[#172154]/75 flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-[#E61E64] shrink-0" />
+                <div className="mt-2 px-3 py-2 rounded-lg bg-white/85 border border-ink-soft/10 text-xs text-ink/75 flex items-center gap-2">
+                  <Sparkles className="w-3.5 h-3.5 text-lotus shrink-0" />
                   <span>
                     {biText(
                       lang,
@@ -839,19 +839,19 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
             </div>
 
             {/* Selected / Hovered Report Snapshot Inspector */}
-            <div className="xl:col-span-3 bg-[#FDF9EE] border border-[#2D3E99]/12 rounded-xl p-4 space-y-3">
+            <div className="xl:col-span-3 bg-paper border border-ink-soft/12 rounded-xl p-4 space-y-3">
               {activeInspectPt ? (
                 <>
-                  <div className="border-b border-[#2D3E99]/10 pb-2.5">
-                    <div className="text-[11px] font-bold text-[#E61E64] uppercase tracking-wide">
+                  <div className="border-b border-ink-soft/10 pb-2.5">
+                    <div className="text-[11px] font-bold text-lotus uppercase tracking-wide">
                       {activeInspectPt.dateLabel}
                     </div>
-                    <div className="font-display text-sm font-bold text-[#2D3E99] mt-0.5">
+                    <div className="font-display text-sm font-bold text-ink-soft mt-0.5">
                       {activeInspectPt.assessment.termLabel}
                     </div>
-                    <div className="text-xs text-[#172154]/70 mt-0.5">
+                    <div className="text-xs text-ink/70 mt-0.5">
                       {activeInspectPt.assessment.className} ·{' '}
-                      <span className="font-mono-num font-bold text-[#E61E64]">
+                      <span className="font-mono-num font-bold text-lotus">
                         {formatCefrLabel(
                           activeInspectPt.assessment.cefrLevel,
                           activeInspectPt.assessment.cefrModifier
@@ -870,23 +870,23 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
                           : null;
                       return (
                         <div key={`insp-${ser.key}`} className="flex items-center justify-between gap-2">
-                          <span className="flex items-center gap-1.5 text-[#172154]/85 truncate">
+                          <span className="flex items-center gap-1.5 text-ink/85 truncate">
                             <span
                               className="w-2.5 h-2.5 rounded-full shrink-0"
                               style={{ backgroundColor: ser.color }}
                             />
                             <span className="truncate">{ser.label}</span>
                           </span>
-                          <span className="font-mono-num font-bold text-[#172154] shrink-0">
+                          <span className="font-mono-num font-bold text-ink shrink-0">
                             {val}
                             {diff !== null && (
                               <span
                                 className={`ml-1 text-[10px] ${
                                   diff > 0
-                                    ? 'text-[#0F766E]'
+                                    ? 'text-lagoon'
                                     : diff < 0
-                                      ? 'text-[#E61E64]'
-                                      : 'text-[#172154]/50'
+                                      ? 'text-lotus'
+                                      : 'text-ink/50'
                                 }`}
                               >
                                 ({diff > 0 ? `+${diff}` : diff})
@@ -899,8 +899,8 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
                   </div>
 
                   {plottedPoints.length > 1 && (
-                    <div className="pt-2 border-t border-[#2D3E99]/10 space-y-1">
-                      <div className="text-[11px] font-semibold text-[#172154]/60">
+                    <div className="pt-2 border-t border-ink-soft/10 space-y-1">
+                      <div className="text-[11px] font-semibold text-ink/60">
                         {biText(lang, 'Jump to Report Point:', 'Chọn nhanh mốc báo cáo:')}
                       </div>
                       <div className="flex flex-wrap gap-1">
@@ -913,8 +913,8 @@ export const HistoricalProgress: React.FC<HistoricalProgressProps> = ({
                               onClick={() => setHoveredId(p.assessment.id)}
                               className={`px-2 py-0.5 rounded text-[11px] font-mono-num font-semibold cursor-pointer ${
                                 selected
-                                  ? 'bg-[#2D3E99] text-white'
-                                  : 'bg-white border border-[#2D3E99]/15 text-[#172154]/80 hover:border-[#2D3E99]'
+                                  ? 'bg-ink-soft text-white'
+                                  : 'bg-white border border-ink-soft/15 text-ink/80 hover:border-ink-soft'
                               }`}
                             >
                               {p.dateLabel}

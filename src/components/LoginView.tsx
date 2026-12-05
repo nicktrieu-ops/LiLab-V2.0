@@ -6,13 +6,24 @@ import {
   signInWithPopup,
   updateProfile,
 } from 'firebase/auth';
-import { BookOpen, Languages, LogIn, MessageSquare, ShieldCheck, UserPlus } from 'lucide-react';
+import { LogIn, ShieldCheck, UserPlus } from 'lucide-react';
 import { auth, googleProvider } from '../firebase';
 import { biText, TRANSLATIONS } from '../i18n';
 import type { LangCode } from '../types';
-import { AcademyContactSection, LILAB_CONTACT } from './AcademyContactSection';
+import { AcademyContactSection } from './AcademyContactSection';
 import { ErrorBoundary } from './ErrorBoundary';
-import { LangSwitch, OfferStrip, PortalLoader } from './ui/Primitives';
+import { PortalLoader } from './ui/Primitives';
+import {
+  CourseFinder,
+  CtaPill,
+  ProgramCards,
+  scrollToId,
+  SiteFooter,
+  SiteNav,
+  UtilityBar,
+  WhyLiLab,
+  type ProgramInterest,
+} from './landing/LandingSections';
 
 const FiveYearTimeline = lazy(() =>
   import('./FiveYearTimeline').then((m) => ({ default: m.FiveYearTimeline }))
@@ -52,6 +63,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
   const [mascotHatsImgOk, setMascotHatsImgOk] = useState(true);
   const [logoImgOk, setLogoImgOk] = useState(true);
   const [week01ViewerOpen, setWeek01ViewerOpen] = useState(false);
+  const [interest, setInterest] = useState<ProgramInterest>('all');
 
   const handleGoogleAuth = async () => {
     setErrorMsg(null);
@@ -130,54 +142,19 @@ export const LoginView: React.FC<LoginViewProps> = ({
 
   return (
     <div className="min-h-screen flex flex-col bg-paper text-ink">
-      <header className="bg-white/90 backdrop-blur border-b border-ink/10 sticky top-0 z-20">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-6">
-          {logoImgOk ? (
-            <img
-              src="/assets/lilab_logo.png"
-              alt="LiLab Creative Talent Academy"
-              referrerPolicy="no-referrer"
-              onError={() => setLogoImgOk(false)}
-              className="h-9 w-auto object-contain shrink-0"
-            />
-          ) : (
-            <span className="text-xl font-extrabold text-ink whitespace-nowrap shrink-0">LiLab</span>
-          )}
+      <UtilityBar lang={lang} onToggleLang={onToggleLang} />
+      <SiteNav
+        lang={lang}
+        logoOk={logoImgOk}
+        onLogoError={() => setLogoImgOk(false)}
+        onOpenAi={onOpenAi}
+        onOpenWeek01={() => setWeek01ViewerOpen(true)}
+        onOpenPromo={onOpenPromo}
+      />
 
-          <nav aria-label={biText(lang, 'Try before you sign in', 'Dùng thử trước khi đăng nhập')} className="hidden md:flex items-center gap-1 text-sm font-semibold text-muted">
-            <button
-              type="button"
-              onClick={() => onOpenAi('chat')}
-              className="px-3 py-2 rounded-lg hover:text-ink hover:bg-chalk transition-colors whitespace-nowrap cursor-pointer inline-flex items-center gap-2"
-            >
-              <MessageSquare className="w-4 h-4" />
-              {t.aiChatTab}
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenAi('translate')}
-              className="px-3 py-2 rounded-lg hover:text-ink hover:bg-chalk transition-colors whitespace-nowrap cursor-pointer inline-flex items-center gap-2"
-            >
-              <Languages className="w-4 h-4" />
-              {t.translatorTab}
-            </button>
-            <button
-              type="button"
-              onClick={() => setWeek01ViewerOpen(true)}
-              className="px-3 py-2 rounded-lg hover:text-ink hover:bg-chalk transition-colors whitespace-nowrap cursor-pointer inline-flex items-center gap-2"
-            >
-              <BookOpen className="w-4 h-4" />
-              {biText(lang, 'Read Week 01', 'Đọc thử Tuần 01')}
-            </button>
-          </nav>
-
-          <LangSwitch value={lang} onChange={onToggleLang} />
-        </div>
-      </header>
-
-      <main className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-10 flex-1 space-y-5">
+      <main className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-6 flex-1">
         {/* Storybook cover: the one bold moment on the page */}
-        <section className="lilab-cover rounded-[28px] text-white overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 sm:p-10 lg:p-12">
+        <section className="lilab-cover rounded-[28px] text-white overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-8 px-6 pt-6 pb-16 sm:px-10 sm:pt-10 sm:pb-20 lg:px-12 lg:pt-12">
           <div className="lg:col-span-7 flex flex-col gap-8">
             <div className="space-y-5 max-w-[34rem]">
               <p className="inline-flex items-center gap-2 text-sm font-semibold text-sun">
@@ -198,6 +175,28 @@ export const LoginView: React.FC<LoginViewProps> = ({
                   'Lịch học, báo cáo Cambridge CEFR, ghi chú lớp và học phí cho phụ huynh, giáo viên và học viên LiLab, bằng tiếng Việt và tiếng Anh.'
                 )}
               </p>
+              <ul className="flex flex-wrap gap-2 pt-1">
+                {[
+                  biText(lang, 'International teachers', 'Giáo viên nước ngoài'),
+                  biText(lang, 'Max 10 per class', 'Tối đa 10 bé/lớp'),
+                  biText(lang, 'Cambridge CEFR reports', 'Báo cáo chuẩn Cambridge'),
+                ].map((chip) => (
+                  <li key={chip} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-[13px] font-semibold">
+                    <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-sun" />
+                    {chip}
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <CtaPill onClick={onOpenPromo}>{biText(lang, 'Book a free trial', 'Đăng ký học thử miễn phí')}</CtaPill>
+                <button
+                  type="button"
+                  onClick={() => scrollToId('chuong-trinh')}
+                  className="inline-flex items-center px-5 py-2.5 rounded-full border-2 border-white/70 text-sm font-bold hover:bg-white hover:text-ink transition-colors cursor-pointer"
+                >
+                  {biText(lang, 'See programs', 'Xem chương trình học')}
+                </button>
+              </div>
             </div>
 
             <figure className="hidden sm:flex items-end gap-5 mt-auto">
@@ -228,7 +227,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
           </div>
 
           {/* Sign-in card */}
-          <div className="lg:col-span-5 flex flex-col justify-center">
+          <div id="dang-nhap" className="lg:col-span-5 flex flex-col justify-center scroll-mt-24">
           <div className="bg-white text-ink rounded-[22px] p-5 sm:p-8 space-y-6 shadow-[0_24px_60px_-20px_rgba(10,14,40,0.55)]">
             {pendingVerificationEmail ? (
               <div className="space-y-4">
@@ -430,7 +429,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                   )}
 
                   {infoMsg && (
-                    <div className="p-3 rounded-xl bg-[#F0FDFA] border border-[#99F6E4] text-xs text-[#0F766E] leading-relaxed">
+                    <div className="p-3 rounded-xl bg-[#F0FDFA] border border-[#99F6E4] text-xs text-lagoon leading-relaxed">
                       {infoMsg}
                     </div>
                   )}
@@ -457,47 +456,26 @@ export const LoginView: React.FC<LoginViewProps> = ({
           </div>
         </section>
 
-        <OfferStrip
-          title={biText(lang, 'Big Skills, Big Heart: new classes for ages 7–12', 'Big Skills, Big Heart: khai giảng lớp mới cho bé 7–12 tuổi')}
-          detail={biText(
-            lang,
-            'Small groups with international teachers. Register on Zalo 0707 547 187.',
-            'Lớp nhỏ cùng giáo viên nước ngoài. Đăng ký qua Zalo 0707 547 187.'
-          )}
-          actionLabel={biText(lang, 'See courses and fees', 'Xem khoá học và học phí')}
-          onAction={onOpenPromo}
-        />
+        <CourseFinder lang={lang} interest={interest} onInterest={setInterest} />
+        <ProgramCards lang={lang} interest={interest} onInterest={setInterest} onOpenPromo={onOpenPromo} />
+        <WhyLiLab lang={lang} />
+
+        <section id="lo-trinh" className="py-14 sm:py-20 scroll-mt-24" aria-label={biText(lang, '5-year roadmap', 'Lộ trình 5 năm')}>
+          <ErrorBoundary variant="section" sectionLabel="5-Year Learning Roadmap">
+            <Suspense
+              fallback={<PortalLoader label={biText(lang, 'Loading the roadmap…', 'Đang tải lộ trình…')} />}
+            >
+              <FiveYearTimeline lang={lang} variant="template" />
+            </Suspense>
+          </ErrorBoundary>
+        </section>
+
+        <section id="lien-he" className="pb-14 sm:pb-20 scroll-mt-24" aria-label={biText(lang, 'Contact', 'Liên hệ')}>
+          <AcademyContactSection lang={lang} variant="card" />
+        </section>
       </main>
 
-      {/* Lazy-loaded 5-Year Learning & Development Roadmap */}
-      <section className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 pb-8">
-        <ErrorBoundary variant="section" sectionLabel="5-Year Learning Roadmap">
-          <Suspense
-            fallback={
-              <PortalLoader
-                label={biText(lang, 'Loading 5-Year Curriculum Roadmap...', 'Đang tải Lộ trình 5 Năm...')}
-              />
-            }
-          >
-            <FiveYearTimeline lang={lang} variant="template" />
-          </Suspense>
-        </ErrorBoundary>
-      </section>
-
-      {/* Admissions & Consultation Contact Info */}
-      <section className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 pb-10">
-        <AcademyContactSection lang={lang} variant="card" />
-      </section>
-
-      {/* Clean High-Contrast Footer */}
-      <footer className="bg-ink text-white/70 mt-auto">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-4 text-xs">
-          <span>
-            © 2026 LiLab Creative Talent Academy. Hotline / Zalo {LILAB_CONTACT.hotlineDisplay}
-          </span>
-          <span>{LILAB_CONTACT.address}</span>
-        </div>
-      </footer>
+      <SiteFooter lang={lang} onOpenPromo={onOpenPromo} />
 
       {week01ViewerOpen && (
         <Suspense fallback={null}>

@@ -1180,10 +1180,10 @@ function drawStoryActorOnCanvas(
   ctx.scale((actor.flipX ? -1 : 1) * s * squashX, s * squashY);
 
   const drawEyes = (ey = -10, spread = 13) => {
-    ctx.fillStyle = '#172154';
+    ctx.fillStyle = '#1A2462';
     if (blink) {
       ctx.lineWidth = 2.5;
-      ctx.strokeStyle = '#172154';
+      ctx.strokeStyle = '#1A2462';
       ctx.beginPath();
       ctx.moveTo(-spread - 5, ey);
       ctx.lineTo(-spread + 5, ey);
@@ -1384,7 +1384,7 @@ function drawStoryActorOnCanvas(
     ctx.closePath();
     ctx.fill();
     // Graduation cap
-    ctx.fillStyle = '#172154';
+    ctx.fillStyle = '#1A2462';
     ctx.beginPath();
     ctx.moveTo(0, -36);
     ctx.lineTo(28, -26);
@@ -1420,7 +1420,7 @@ function drawStoryActorOnCanvas(
     ctx.fill();
     ctx.stroke();
     // Visor
-    ctx.fillStyle = '#172154';
+    ctx.fillStyle = '#1A2462';
     drawRoundedRectPath(ctx, -20, -26, 40, 18, 6);
     ctx.fill();
     // Glowing eyes
@@ -1488,7 +1488,7 @@ function drawStoryActorOnCanvas(
     const by = Math.max(cy - 68 * s - bh - 12, 14);
 
     ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
-    ctx.strokeStyle = '#172154';
+    ctx.strokeStyle = '#1A2462';
     ctx.lineWidth = 2;
     drawRoundedRectPath(ctx, bx, by, bw, bh, 14);
     ctx.fill();
@@ -1504,7 +1504,7 @@ function drawStoryActorOnCanvas(
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = '#172154';
+    ctx.fillStyle = '#1A2462';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     lines.forEach((line, idx) => {
@@ -2589,20 +2589,20 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
   return (
     <div className="space-y-6">
       {/* Studio Workspace Header & Mode Switcher */}
-      <div className="bg-white rounded-2xl border border-[#172154]/10 p-5 sm:p-6">
+      <div className="bg-white rounded-2xl border border-ink/10 p-5 sm:p-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="text-xs font-medium text-[#525E80]">
+            <div className="text-xs font-medium text-muted">
               {biText(
                 lang,
                 'Student Creative Lab · Write Original Stories & Direct Animated Movies',
                 'Phòng Sáng Tạo Học Viên · Tự Viết Truyện & Làm Phim Hoạt Hình'
               )}
             </div>
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#172154]">
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-ink">
               {biText(lang, 'Kids Animation & Story Studio', 'Xưởng Hoạt Hình & Sáng Tác Truyện Nhí')}
             </h2>
-            <p className="text-sm text-[#525E80] max-w-2xl">
+            <p className="text-sm text-muted max-w-2xl">
               {biText(
                 lang,
                 'Write your own original stories, pick animated heroes, listen with a natural human storyteller voice, and export pictures or animated movies.',
@@ -2612,7 +2612,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 self-start lg:self-center">
-            <div className="inline-flex flex-wrap items-center p-1 bg-[#F2F4F8] rounded-xl border border-[#172154]/10">
+            <div className="inline-flex flex-wrap items-center p-1 bg-chalk rounded-xl border border-ink/10">
               {(
                 [
                   { id: 'explore', labelEn: 'Explore Worlds', labelVi: 'Khám Phá', icon: Compass },
@@ -2635,8 +2635,8 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                     }}
                     className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       active
-                        ? 'bg-[#FF6B00] text-white shadow-xs'
-                        : 'text-[#172154]/75 hover:text-[#172154]'
+                        ? 'bg-lantern text-white shadow-xs'
+                        : 'text-ink/75 hover:text-ink'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -2660,13 +2660,13 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
       {studioMode === 'explore' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Interactive Visual Stage (8 cols) */}
-          <div className="lg:col-span-8 bg-white rounded-2xl border border-[#172154]/10 overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-[#172154]/10 flex flex-wrap items-center justify-between gap-2">
+          <div className="lg:col-span-8 bg-white rounded-2xl border border-ink/10 overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-ink/10 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="font-display text-base sm:text-lg font-bold text-[#172154]">
+                <h3 className="font-display text-base sm:text-lg font-bold text-ink">
                   {lang === 'vi' ? activeExploreWorld.nameVi : activeExploreWorld.nameEn}
                 </h3>
-                <div className="text-xs text-[#525E80]">
+                <div className="text-xs text-muted">
                   {lang === 'vi' ? activeExploreWorld.subtitleVi : activeExploreWorld.subtitleEn}
                   {' · '}
                   {biText(lang, 'Tap glowing markers to discover vocabulary', 'Chạm vào các điểm sáng để khám phá từ vựng')}
@@ -2675,7 +2675,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
               <button
                 type="button"
                 onClick={() => handleLaunchWorldInStudio(activeExploreWorld.id)}
-                className="px-4 py-2 rounded-xl bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="px-4 py-2 rounded-xl bg-lantern hover:bg-lantern-deep text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Film className="w-3.5 h-3.5" />
                 {biText(lang, 'Animate This Story', 'Làm Phim Truyện Này')}
@@ -2711,10 +2711,10 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                     style={{ left: `${hs.x}%`, top: `${hs.y}%` }}
                     className={`absolute -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center font-bold text-sm transition-transform cursor-pointer border-2 shadow-md ${
                       isSelected
-                        ? 'bg-[#FF6B00] text-white border-white scale-115'
+                        ? 'bg-lantern text-white border-white scale-115'
                         : isDiscovered
                           ? 'bg-emerald-600 text-white border-white hover:scale-110'
-                          : 'bg-[#172154]/90 text-[#FFD41D] border-white hover:scale-110'
+                          : 'bg-ink/90 text-sun border-white hover:scale-110'
                     }`}
                     aria-label={hs.wordEn}
                   >
@@ -2724,10 +2724,10 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
               })}
 
               {/* Bottom Discovery Caption Overlay */}
-              <div className="absolute bottom-3 left-3 right-3 bg-[#172154]/88 backdrop-blur-xs text-white rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="absolute bottom-3 left-3 right-3 bg-ink/88 backdrop-blur-xs text-white rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-0.5 min-w-0">
                   <div className="text-sm font-bold flex flex-wrap items-center gap-2">
-                    <span className="text-[#FFD41D]">{activeExploreHotspot.wordEn}</span>
+                    <span className="text-sun">{activeExploreHotspot.wordEn}</span>
                     <span className="text-white/50">·</span>
                     <span>{activeExploreHotspot.wordVi}</span>
                     <span className="text-xs font-mono-num text-white/75">{activeExploreHotspot.phonics}</span>
@@ -2767,12 +2767,12 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
           </div>
 
           {/* Right Column: Story Worlds Picker (4 cols) */}
-          <div className="lg:col-span-4 bg-white rounded-2xl border border-[#172154]/10 p-5 space-y-4">
+          <div className="lg:col-span-4 bg-white rounded-2xl border border-ink/10 p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-base font-bold text-[#172154]">
+              <h3 className="font-display text-base font-bold text-ink">
                 {biText(lang, 'Choose a Story World', 'Chọn Thế Giới Truyện')}
               </h3>
-              <span className="text-xs font-mono-num text-[#525E80] tabular-nums">
+              <span className="text-xs font-mono-num text-muted tabular-nums">
                 {discoveredHotspots.length} / {STORY_WORLDS.length * 3} {biText(lang, 'found', 'đã mở')}
               </span>
             </div>
@@ -2791,8 +2791,8 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                     }}
                     className={`w-full text-left rounded-xl border overflow-hidden transition-all cursor-pointer flex items-center gap-3 p-2 ${
                       selected
-                        ? 'border-[#FF6B00] bg-[#FFF5EE]'
-                        : 'border-[#172154]/10 hover:border-[#172154]/25 bg-white'
+                        ? 'border-lantern bg-[#FFF5EE]'
+                        : 'border-ink/10 hover:border-ink/25 bg-white'
                     }`}
                   >
                     <div
@@ -2807,10 +2807,10 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="text-xs font-bold text-[#172154] truncate">
+                      <div className="text-xs font-bold text-ink truncate">
                         {lang === 'vi' ? world.nameVi : world.nameEn}
                       </div>
-                      <div className="text-[11px] text-[#525E80] mt-0.5 truncate">
+                      <div className="text-[11px] text-muted mt-0.5 truncate">
                         {lang === 'vi' ? world.subtitleVi : world.subtitleEn}
                       </div>
                     </div>
@@ -2819,14 +2819,14 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
               })}
             </div>
 
-            <div className="pt-3 border-t border-[#172154]/10 space-y-2.5">
-              <div className="text-xs font-semibold text-[#172154]">
+            <div className="pt-3 border-t border-ink/10 space-y-2.5">
+              <div className="text-xs font-semibold text-ink">
                 {biText(lang, 'Want to write your own brand-new story?', 'Bé muốn tự sáng tác câu chuyện của riêng mình?')}
               </div>
               <button
                 type="button"
                 onClick={() => setStudioMode('write')}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full px-4 py-2.5 rounded-xl bg-lantern hover:bg-lantern-deep text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <PenLine className="w-4 h-4" />
                 {biText(lang, 'Create My Own Story', 'Tự Viết Truyện Của Em')}
@@ -2834,7 +2834,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
               <button
                 type="button"
                 onClick={() => setStudioMode('create')}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#2D3E99] hover:bg-[#1E2B70] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full px-4 py-2.5 rounded-xl bg-ink-soft hover:bg-[#1E2B70] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Wand2 className="w-4 h-4" />
                 {biText(lang, 'Open Animation Studio', 'Mở Xưởng Hoạt Hình')}
@@ -2849,20 +2849,20 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
         <div className="space-y-6">
           {/* Top Author Card: Story Title, Lesson, Voice Narrator & Optional AI Co-Writer */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7 bg-white rounded-2xl border border-[#172154]/10 p-5 sm:p-6 space-y-5">
+            <div className="lg:col-span-7 bg-white rounded-2xl border border-ink/10 p-5 sm:p-6 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <div className="text-xs font-bold text-[#FF6B00] uppercase tracking-wider">
+                  <div className="text-xs font-bold text-lantern uppercase tracking-wider">
                     {biText(lang, 'Step 1 · Your Original Storybook', 'Bước 1 · Cuốn Truyện Của Riêng Em')}
                   </div>
-                  <h3 className="font-display text-lg font-bold text-[#172154] mt-0.5">
+                  <h3 className="font-display text-lg font-bold text-ink mt-0.5">
                     {biText(lang, 'Name Your Story & Pick Your Natural Voice', 'Đặt Tên Truyện & Chọn Giọng Kể Tự Nhiên')}
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={handleStartBlankStory}
-                  className="px-3 py-1.5 rounded-lg bg-[#F2F4F8] hover:bg-[#E2E8F0] text-[#172154] text-xs font-semibold cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-chalk hover:bg-[#E2E8F0] text-ink text-xs font-semibold cursor-pointer"
                 >
                   {biText(lang, 'Clear Draft', 'Làm mới')}
                 </button>
@@ -2870,7 +2870,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <label className="space-y-1.5 block">
-                  <span className="text-xs font-bold text-[#172154]">
+                  <span className="text-xs font-bold text-ink">
                     {biText(lang, 'Story Title', 'Tên Câu Chuyện')}
                   </span>
                   <input
@@ -2878,12 +2878,12 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                     value={customStoryTitle}
                     onChange={(e) => setCustomStoryTitle(e.target.value)}
                     placeholder={biText(lang, 'e.g. The Dragon Who Loved Painting', 'VD: Chú Rồng Thích Vẽ Tranh')}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#172154]/15 text-sm text-[#172154] focus:border-[#FF6B00] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-ink/15 text-sm text-ink focus:border-lantern focus:outline-none"
                   />
                 </label>
 
                 <label className="space-y-1.5 block">
-                  <span className="text-xs font-bold text-[#172154]">
+                  <span className="text-xs font-bold text-ink">
                     {biText(lang, 'Story Lesson (Be Whole Value)', 'Bài Học Ý Nghĩa (Be Whole)')}
                   </span>
                   <input
@@ -2891,18 +2891,18 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                     value={customStoryMoral}
                     onChange={(e) => setCustomStoryMoral(e.target.value)}
                     placeholder={biText(lang, 'e.g. Kindness makes every friend brave', 'VD: Lòng tốt giúp mọi người thêm dũng cảm')}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#172154]/15 text-sm text-[#172154] focus:border-[#FF6B00] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-ink/15 text-sm text-ink focus:border-lantern focus:outline-none"
                   />
                 </label>
               </div>
 
               {/* Natural Human Voice Narrator Picker */}
-              <div className="space-y-2 pt-2 border-t border-[#172154]/10">
+              <div className="space-y-2 pt-2 border-t border-ink/10">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-[#172154]">
+                  <span className="text-xs font-bold text-ink">
                     {biText(lang, 'Choose Your Natural Human Storyteller Voice', 'Chọn Giọng Kể Chuyện Tự Nhiên')}
                   </span>
-                  <span className="text-[11px] text-[#0D9488] font-semibold">
+                  <span className="text-[11px] text-lagoon font-semibold">
                     {biText(lang, 'Studio Human Voice', 'Giọng Đọc Tự Nhiên')}
                   </span>
                 </div>
@@ -2923,14 +2923,14 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                         }}
                         className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                           active
-                            ? 'border-[#FF6B00] bg-[#FFF5EE] ring-2 ring-[#FF6B00]/15'
-                            : 'border-[#172154]/12 hover:border-[#172154]/30 bg-white'
+                            ? 'border-lantern bg-[#FFF5EE] ring-2 ring-lantern/15'
+                            : 'border-ink/12 hover:border-ink/30 bg-white'
                         }`}
                       >
-                        <div className="text-xs font-bold text-[#172154] truncate">
+                        <div className="text-xs font-bold text-ink truncate">
                           {lang === 'vi' ? vp.labelVi : vp.labelEn}
                         </div>
-                        <div className="text-[11px] text-[#525E80] truncate mt-0.5">
+                        <div className="text-[11px] text-muted truncate mt-0.5">
                           {lang === 'vi' ? vp.descVi : vp.descEn}
                         </div>
                       </button>
@@ -2941,15 +2941,15 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
             </div>
 
             {/* Optional Magic Co-Writer Spark Card */}
-            <div className="lg:col-span-5 bg-white rounded-2xl border border-[#172154]/10 p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="lg:col-span-5 bg-white rounded-2xl border border-ink/10 p-5 sm:p-6 flex flex-col justify-between gap-4">
               <div className="space-y-3">
-                <div className="text-xs font-bold text-[#2D3E99] uppercase tracking-wider">
+                <div className="text-xs font-bold text-ink-soft uppercase tracking-wider">
                   {biText(lang, 'Optional · Magic Story Co-Writer', 'Tùy Chọn · Trợ Lý Gợi Ý Cốt Truyện')}
                 </div>
-                <h3 className="font-display text-base font-bold text-[#172154]">
+                <h3 className="font-display text-base font-bold text-ink">
                   {biText(lang, 'Need Help Starting Your Pages?', 'Cần Gợi Ý Để Khởi Đầu Các Trang Truyện?')}
                 </h3>
-                <p className="text-xs text-[#525E80] leading-relaxed">
+                <p className="text-xs text-muted leading-relaxed">
                   {biText(
                     lang,
                     'Type a short idea below and we will draft 4 starter pages that you can edit, rewrite, and make 100% your own.',
@@ -2965,7 +2965,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                     'Example: A baby sea turtle finds a glowing lantern and invites friends to a moonlit picnic...',
                     'Ví dụ: Chú rùa biển nhỏ tìm thấy chiếc đèn lồng phát sáng và mời các bạn đi dã ngoại dưới ánh trăng...'
                   )}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#172154]/15 text-sm text-[#172154] focus:border-[#2D3E99] focus:outline-none resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-ink/15 text-sm text-ink focus:border-ink-soft focus:outline-none resize-none"
                 />
               </div>
 
@@ -2973,7 +2973,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                 type="button"
                 disabled={isDraftingCustomPages || !customSparkIdea.trim()}
                 onClick={() => void handleDraftCustomPagesWithAi()}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#2D3E99] hover:bg-[#1E2B70] disabled:opacity-50 text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl bg-ink-soft hover:bg-[#1E2B70] disabled:opacity-50 text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 {isDraftingCustomPages ? (
                   <>
@@ -2991,17 +2991,17 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
           </div>
 
           {/* Step 2: Pick Your Cast of Animated Heroes */}
-          <div className="bg-white rounded-2xl border border-[#172154]/10 p-5 sm:p-6 space-y-4">
+          <div className="bg-white rounded-2xl border border-ink/10 p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div className="text-xs font-bold text-[#FF6B00] uppercase tracking-wider">
+                <div className="text-xs font-bold text-lantern uppercase tracking-wider">
                   {biText(lang, 'Step 2 · Cast Your Heroes (Pick 1–3)', 'Bước 2 · Chọn Nhân Vật Chính (1–3 Nhân Vật)')}
                 </div>
-                <h3 className="font-display text-base font-bold text-[#172154] mt-0.5">
+                <h3 className="font-display text-base font-bold text-ink mt-0.5">
                   {biText(lang, 'Who Stars in Your Story?', 'Ai Sẽ Xuất Hiện Trong Truyện Của Em?')}
                 </h3>
               </div>
-              <span className="text-xs font-mono-num text-[#525E80]">
+              <span className="text-xs font-mono-num text-muted">
                 {customCast.length} / 3 {biText(lang, 'selected', 'đã chọn')}
               </span>
             </div>
@@ -3016,8 +3016,8 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                     onClick={() => handleToggleCustomCast(actor.kind)}
                     className={`p-3 rounded-xl border text-center transition-all cursor-pointer ${
                       picked
-                        ? 'border-[#FF6B00] bg-[#FFF5EE] ring-2 ring-[#FF6B00]/15'
-                        : 'border-[#172154]/12 hover:border-[#172154]/30 bg-white'
+                        ? 'border-lantern bg-[#FFF5EE] ring-2 ring-lantern/15'
+                        : 'border-ink/12 hover:border-ink/30 bg-white'
                     }`}
                   >
                     <div
@@ -3026,7 +3026,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                     >
                       {(lang === 'vi' ? actor.labelVi : actor.labelEn).slice(0, 1)}
                     </div>
-                    <div className="text-xs font-bold text-[#172154] truncate">
+                    <div className="text-xs font-bold text-ink truncate">
                       {lang === 'vi' ? actor.labelVi : actor.labelEn}
                     </div>
                   </button>
@@ -3035,10 +3035,10 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
             </div>
 
             {/* Rename & Pick Motion for Chosen Heroes */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-[#172154]/10">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-ink/10">
               {customCast.map((member, idx) => (
-                <div key={member.kind} className="p-3 rounded-xl bg-[#F8F9FB] border border-[#172154]/10 space-y-2">
-                  <div className="text-[11px] font-bold text-[#525E80]">
+                <div key={member.kind} className="p-3 rounded-xl bg-paper border border-ink/10 space-y-2">
+                  <div className="text-[11px] font-bold text-muted">
                     {biText(lang, `Hero #${idx + 1}`, `Nhân vật #${idx + 1}`)}
                   </div>
                   <div className="flex items-center gap-2">
@@ -3050,7 +3050,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                           prev.map((c, i) => (i === idx ? { ...c, customName: e.target.value } : c))
                         )
                       }
-                      className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-white border border-[#172154]/15 text-xs font-semibold text-[#172154]"
+                      className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-white border border-ink/15 text-xs font-semibold text-ink"
                       placeholder={biText(lang, 'Hero name', 'Tên nhân vật')}
                     />
                     <select
@@ -3062,7 +3062,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                           )
                         )
                       }
-                      className="px-2 py-1.5 rounded-lg bg-white border border-[#172154]/15 text-xs font-semibold text-[#172154]"
+                      className="px-2 py-1.5 rounded-lg bg-white border border-ink/15 text-xs font-semibold text-ink"
                     >
                       <option value="hop">{biText(lang, 'Hop', 'Nhảy')}</option>
                       <option value="walk">{biText(lang, 'Walk', 'Đi bộ')}</option>
@@ -3077,13 +3077,13 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
           </div>
 
           {/* Step 3: Write Your Story Pages */}
-          <div className="bg-white rounded-2xl border border-[#172154]/10 p-5 sm:p-6 space-y-4">
+          <div className="bg-white rounded-2xl border border-ink/10 p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div className="text-xs font-bold text-[#FF6B00] uppercase tracking-wider">
+                <div className="text-xs font-bold text-lantern uppercase tracking-wider">
                   {biText(lang, 'Step 3 · Write Your Story Scenes', 'Bước 3 · Viết Từng Trang Truyện Của Em')}
                 </div>
-                <h3 className="font-display text-base font-bold text-[#172154] mt-0.5">
+                <h3 className="font-display text-base font-bold text-ink mt-0.5">
                   {biText(lang, 'Write What Happens & Listen in a Natural Human Voice', 'Viết Diễn Biến Từng Cảnh & Nghe Thử Bằng Giọng Tự Nhiên')}
                 </h3>
               </div>
@@ -3091,7 +3091,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                 type="button"
                 disabled={customPages.length >= 6}
                 onClick={handleAddCustomPage}
-                className="px-3.5 py-2 rounded-xl bg-[#F2F4F8] hover:bg-[#E2E8F0] disabled:opacity-50 text-[#172154] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-chalk hover:bg-[#E2E8F0] disabled:opacity-50 text-ink text-xs font-bold flex items-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 {biText(lang, `Add Page (${customPages.length}/6)`, `Thêm Trang (${customPages.length}/6)`)}
@@ -3100,10 +3100,10 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {customPages.map((pg, idx) => (
-                <div key={pg.id} className="rounded-2xl border border-[#172154]/12 bg-[#FDFBF7] p-4 space-y-3">
+                <div key={pg.id} className="rounded-2xl border border-ink/12 bg-[#FDFBF7] p-4 space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="text-xs font-bold text-[#172154] flex items-center gap-1.5">
-                      <BookOpen className="w-3.5 h-3.5 text-[#FF6B00]" />
+                    <div className="text-xs font-bold text-ink flex items-center gap-1.5">
+                      <BookOpen className="w-3.5 h-3.5 text-lantern" />
                       {lang === 'vi' ? pg.stageLabelVi : pg.stageLabelEn}
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -3115,9 +3115,9 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                             biText(lang, 'Write a sentence first to hear it read aloud!', 'Hãy viết một câu trước để nghe đọc nhé!');
                           void speakTextBilingual(sample, lang === 'vi' ? 'vi' : 'en', voicePersona, setVoiceStatus);
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-white border border-[#172154]/15 hover:border-[#FF6B00] text-[#172154] text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg bg-white border border-ink/15 hover:border-lantern text-ink text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
                       >
-                        <Volume2 className="w-3 h-3 text-[#FF6B00]" />
+                        <Volume2 className="w-3 h-3 text-lantern" />
                         {biText(lang, 'Listen', 'Nghe thử')}
                       </button>
                       {customPages.length > 1 && (
@@ -3147,7 +3147,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                           )
                         }
                         className={`h-11 rounded-lg overflow-hidden border-2 cursor-pointer ${
-                          pg.backdrop === w.id ? 'border-[#FF6B00]' : 'border-transparent opacity-75 hover:opacity-100'
+                          pg.backdrop === w.id ? 'border-lantern' : 'border-transparent opacity-75 hover:opacity-100'
                         }`}
                         title={lang === 'vi' ? w.nameVi : w.nameEn}
                       >
@@ -3157,8 +3157,8 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                     <label
                       className={`h-11 rounded-lg border-2 border-dashed flex flex-col items-center justify-center text-[10px] font-bold cursor-pointer ${
                         pg.backdrop === 'custom'
-                          ? 'border-[#FF6B00] bg-[#FFF5EE] text-[#FF6B00]'
-                          : 'border-[#172154]/20 bg-white text-[#525E80] hover:border-[#FF6B00]'
+                          ? 'border-lantern bg-[#FFF5EE] text-lantern'
+                          : 'border-ink/20 bg-white text-muted hover:border-lantern'
                       }`}
                       title={biText(lang, 'Upload your own drawing', 'Tải tranh vẽ của bé')}
                     >
@@ -3186,7 +3186,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                         ? biText(lang, 'Write how your story begins...', 'Viết phần mở đầu câu chuyện của em...')
                         : biText(lang, 'Write what happens next in this scene...', 'Viết điều gì xảy ra tiếp theo trong cảnh này...')
                     }
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#172154]/15 text-xs text-[#172154] focus:border-[#FF6B00] focus:outline-none resize-none"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-ink/15 text-xs text-ink focus:border-lantern focus:outline-none resize-none"
                   />
 
                   <div className="grid grid-cols-2 gap-2">
@@ -3199,7 +3199,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                         )
                       }
                       placeholder={biText(lang, 'Hero speech bubble...', 'Lời thoại nhân vật...')}
-                      className="px-3 py-1.5 rounded-lg bg-white border border-[#172154]/15 text-xs text-[#172154]"
+                      className="px-3 py-1.5 rounded-lg bg-white border border-ink/15 text-xs text-ink"
                     />
                     <select
                       value={pg.effect}
@@ -3210,7 +3210,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                           )
                         )
                       }
-                      className="px-2.5 py-1.5 rounded-lg bg-white border border-[#172154]/15 text-xs font-semibold text-[#172154]"
+                      className="px-2.5 py-1.5 rounded-lg bg-white border border-ink/15 text-xs font-semibold text-ink"
                     >
                       <option value="sunbeams">{biText(lang, 'FX: Sunbeams', 'Hiệu ứng: Tia Nắng')}</option>
                       <option value="fireflies">{biText(lang, 'FX: Fireflies', 'Hiệu ứng: Đom Đóm')}</option>
@@ -3225,8 +3225,8 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
             </div>
 
             {/* Step 4 Launch Footer */}
-            <div className="pt-4 border-t border-[#172154]/10 flex flex-wrap items-center justify-between gap-3">
-              <div className="text-xs text-[#525E80]">
+            <div className="pt-4 border-t border-ink/10 flex flex-wrap items-center justify-between gap-3">
+              <div className="text-xs text-muted">
                 {biText(
                   lang,
                   'Step 4 · Your story will automatically save to My Gallery and open on the live animation stage!',
@@ -3236,7 +3236,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
               <button
                 type="button"
                 onClick={handleLaunchCustomStory}
-                className="px-6 py-3 rounded-xl bg-[#FF6B00] hover:bg-[#E05A00] text-white text-sm font-bold flex items-center gap-2 transition-colors cursor-pointer"
+                className="px-6 py-3 rounded-xl bg-lantern hover:bg-lantern-deep text-white text-sm font-bold flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <Film className="w-4 h-4" />
                 {biText(lang, 'Animate & Watch My Story', 'Làm Phim & Xem Truyện Của Em')}
@@ -3251,9 +3251,9 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
           {/* LEFT 8 COLS: LIVE ANIMATION STAGE + PLAYBACK + SCENE FILMSTRIP */}
           <div className="xl:col-span-8 space-y-4">
-            <div className="bg-white rounded-2xl border border-[#172154]/10 overflow-hidden">
+            <div className="bg-white rounded-2xl border border-ink/10 overflow-hidden">
               {/* Top Stage Bar */}
-              <div className="px-4 py-3 border-b border-[#172154]/10 flex flex-wrap items-center justify-between gap-2">
+              <div className="px-4 py-3 border-b border-ink/10 flex flex-wrap items-center justify-between gap-2">
                 <div className="min-w-0 flex-1">
                   <input
                     type="text"
@@ -3266,10 +3266,10 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                         titleVi: lang === 'vi' ? val : prev.titleVi,
                       }));
                     }}
-                    className="w-full max-w-md font-display text-base font-bold text-[#172154] bg-transparent border-b border-transparent hover:border-[#172154]/20 focus:border-[#FF6B00] focus:outline-none py-0.5"
+                    className="w-full max-w-md font-display text-base font-bold text-ink bg-transparent border-b border-transparent hover:border-ink/20 focus:border-lantern focus:outline-none py-0.5"
                     aria-label={biText(lang, 'Story title', 'Tên truyện')}
                   />
-                  <div className="text-[11px] text-[#525E80]">
+                  <div className="text-[11px] text-muted">
                     {biText(
                       lang,
                       'Drag any character on the stage to move them · Export PNG image or WEBM animated video',
@@ -3282,7 +3282,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                   <button
                     type="button"
                     onClick={handleStartBlankStory}
-                    className="px-3 py-2 rounded-lg bg-[#FFF5EE] hover:bg-[#FFEDD5] border border-[#FF6B00]/25 text-[#C2410C] text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+                    className="px-3 py-2 rounded-lg bg-[#FFF5EE] hover:bg-[#FFEDD5] border border-lantern/25 text-[#C2410C] text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <PenLine className="w-3.5 h-3.5" />
                     {biText(lang, 'New Story', 'Viết Truyện Mới')}
@@ -3290,7 +3290,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                   <button
                     type="button"
                     onClick={handleSaveProjectToGallery}
-                    className="px-3 py-2 rounded-lg bg-[#F2F4F8] hover:bg-[#E2E8F0] text-[#172154] text-xs font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+                    className="px-3 py-2 rounded-lg bg-chalk hover:bg-[#E2E8F0] text-ink text-xs font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <Save className="w-3.5 h-3.5" />
                     {biText(lang, 'Save', 'Lưu')}
@@ -3299,7 +3299,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                     type="button"
                     onClick={handleSaveSnapshotImage}
                     disabled={isRecordingVideo}
-                    className="px-3 py-2 rounded-lg bg-[#EEF2FF] hover:bg-[#2D3E99] text-[#2D3E99] hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-50"
+                    className="px-3 py-2 rounded-lg bg-mist hover:bg-ink-soft text-ink-soft hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-50"
                   >
                     <Camera className="w-3.5 h-3.5" />
                     {biText(lang, 'Save Picture', 'Lưu Ảnh')}
@@ -3308,7 +3308,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                     type="button"
                     onClick={() => void handleRecordStoryVideo()}
                     disabled={isRecordingVideo}
-                    className="px-3.5 py-2 rounded-lg bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-60"
+                    className="px-3.5 py-2 rounded-lg bg-lantern hover:bg-lantern-deep text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-60"
                   >
                     {isRecordingVideo ? (
                       <>
@@ -3348,7 +3348,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
               </div>
 
               {/* Playback Controls Strip */}
-              <div className="px-4 py-3 bg-[#F8F9FB] border-t border-[#172154]/10 flex flex-wrap items-center justify-between gap-3">
+              <div className="px-4 py-3 bg-paper border-t border-ink/10 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
@@ -3356,8 +3356,8 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                     disabled={isRecordingVideo}
                     className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                       isPlaying
-                        ? 'bg-[#172154] text-white'
-                        : 'bg-[#FF6B00] hover:bg-[#E05A00] text-white'
+                        ? 'bg-ink text-white'
+                        : 'bg-lantern hover:bg-lantern-deep text-white'
                     }`}
                   >
                     {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
@@ -3372,19 +3372,19 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                       setActiveSceneIndex(0);
                       sceneStartTimeRef.current = performance.now();
                     }}
-                    className="px-3 py-2 rounded-xl bg-white border border-[#172154]/15 hover:bg-[#F2F4F8] text-[#172154] text-xs font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                    className="px-3 py-2 rounded-xl bg-white border border-ink/15 hover:bg-chalk text-ink text-xs font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap"
                     title={biText(lang, 'Restart from Scene 1', 'Xem lại từ Cảnh 1')}
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     {biText(lang, 'Restart', 'Từ đầu')}
                   </button>
 
-                  <label className="inline-flex items-center gap-1.5 text-xs font-medium text-[#172154] ml-1 cursor-pointer">
+                  <label className="inline-flex items-center gap-1.5 text-xs font-medium text-ink ml-1 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={playFullMovie}
                       onChange={(e) => setPlayFullMovie(e.target.checked)}
-                      className="rounded accent-[#FF6B00]"
+                      className="rounded accent-lantern"
                     />
                     {biText(lang, 'All scenes', 'Tất cả cảnh')}
                   </label>
@@ -3397,7 +3397,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                     onChange={(e) => setVoicePersona(e.target.value as NaturalVoiceName)}
                     disabled={voiceMode === 'off'}
                     aria-label={biText(lang, 'Natural storyteller voice', 'Giọng kể chuyện tự nhiên')}
-                    className="px-2.5 py-1.5 rounded-lg bg-white border border-[#172154]/15 text-[11px] font-semibold text-[#172154] disabled:opacity-45 cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-lg bg-white border border-ink/15 text-[11px] font-semibold text-ink disabled:opacity-45 cursor-pointer"
                   >
                     {NATURAL_VOICE_PERSONAS.map((vp) => (
                       <option key={vp.id} value={vp.id}>
@@ -3407,11 +3407,11 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                   </select>
 
                   {/* Voice Language Toggle */}
-                  <div className="inline-flex items-center gap-1 bg-white p-1 rounded-lg border border-[#172154]/12 text-[11px] font-semibold">
+                  <div className="inline-flex items-center gap-1 bg-white p-1 rounded-lg border border-ink/12 text-[11px] font-semibold">
                     {voiceStatus === 'loading' ? (
-                      <Loader2 className="w-3.5 h-3.5 text-[#FF6B00] animate-spin ml-1" />
+                      <Loader2 className="w-3.5 h-3.5 text-lantern animate-spin ml-1" />
                     ) : (
-                      <Volume2 className="w-3.5 h-3.5 text-[#525E80] ml-1" />
+                      <Volume2 className="w-3.5 h-3.5 text-muted ml-1" />
                     )}
                     {(['en', 'vi', 'off'] as const).map((vm) => (
                       <button
@@ -3423,8 +3423,8 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                         }}
                         className={`px-2 py-1 rounded cursor-pointer uppercase ${
                           voiceMode === vm
-                            ? 'bg-[#2D3E99] text-white'
-                            : 'text-[#525E80] hover:text-[#172154]'
+                            ? 'bg-ink-soft text-white'
+                            : 'text-muted hover:text-ink'
                         }`}
                       >
                         {vm === 'off' ? biText(lang, 'Mute', 'Tắt') : vm}
@@ -3436,14 +3436,14 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                   <button
                     type="button"
                     onClick={() => setSoundFxOn((prev) => !prev)}
-                    className="px-2.5 py-1.5 rounded-lg bg-white border border-[#172154]/12 text-xs font-semibold text-[#172154] flex items-center gap-1 cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-lg bg-white border border-ink/12 text-xs font-semibold text-ink flex items-center gap-1 cursor-pointer"
                   >
-                    {soundFxOn ? <Volume2 className="w-3.5 h-3.5 text-[#0D9488]" /> : <VolumeX className="w-3.5 h-3.5 text-[#525E80]" />}
+                    {soundFxOn ? <Volume2 className="w-3.5 h-3.5 text-lagoon" /> : <VolumeX className="w-3.5 h-3.5 text-muted" />}
                     {biText(lang, 'SFX', 'Âm thanh')}
                   </button>
 
                   {/* Scene Duration Slider (explicitly labeled with unit) */}
-                  <div className="flex items-center gap-2 text-xs font-medium text-[#172154]">
+                  <div className="flex items-center gap-2 text-xs font-medium text-ink">
                     <span className="whitespace-nowrap">
                       {biText(lang, 'Scene length:', 'Thời lượng:')} <strong className="font-mono-num tabular-nums">{activeScene.durationSec}s</strong>
                     </span>
@@ -3456,7 +3456,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                       onChange={(e) =>
                         updateActiveScene((sc) => ({ ...sc, durationSec: Number(e.target.value) || 5 }))
                       }
-                      className="w-20 accent-[#FF6B00] cursor-pointer"
+                      className="w-20 accent-lantern cursor-pointer"
                     />
                   </div>
                 </div>
@@ -3464,16 +3464,16 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
             </div>
 
             {/* Scene Filmstrip Timeline */}
-            <div className="bg-white rounded-2xl border border-[#172154]/10 p-4 space-y-3">
+            <div className="bg-white rounded-2xl border border-ink/10 p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="text-xs font-bold text-[#172154]">
+                <div className="text-xs font-bold text-ink">
                   {biText(lang, `Storyboard Timeline (${project.scenes.length} Scenes)`, `Dòng Thời Gian Phim (${project.scenes.length} Cảnh)`)}
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={handleDuplicateScene}
-                    className="px-3 py-1.5 rounded-lg bg-[#F2F4F8] hover:bg-[#E2E8F0] text-[#172154] text-xs font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                    className="px-3 py-1.5 rounded-lg bg-chalk hover:bg-[#E2E8F0] text-ink text-xs font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap"
                   >
                     <Copy className="w-3.5 h-3.5" />
                     {biText(lang, 'Duplicate', 'Nhân bản')}
@@ -3481,7 +3481,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                   <button
                     type="button"
                     onClick={handleAddScene}
-                    className="px-3 py-1.5 rounded-lg bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                    className="px-3 py-1.5 rounded-lg bg-lantern hover:bg-lantern-deep text-white text-xs font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     {biText(lang, 'Add Scene', 'Thêm Cảnh')}
@@ -3504,11 +3504,11 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                       }}
                       className={`w-40 shrink-0 rounded-xl border overflow-hidden cursor-pointer transition-all ${
                         isCurrent
-                          ? 'border-[#FF6B00] ring-2 ring-[#FF6B00]/20 bg-[#FFF5EE]'
-                          : 'border-[#172154]/12 hover:border-[#172154]/30 bg-white'
+                          ? 'border-lantern ring-2 ring-lantern/20 bg-[#FFF5EE]'
+                          : 'border-ink/12 hover:border-ink/30 bg-white'
                       }`}
                     >
-                      <div className="relative h-20 bg-[#172154]/10 overflow-hidden">
+                      <div className="relative h-20 bg-ink/10 overflow-hidden">
                         {thumbSrc && (
                           <img
                             src={thumbSrc}
@@ -3517,7 +3517,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                             className="w-full h-full object-cover"
                           />
                         )}
-                        <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#172154]/80 text-white text-[10px] font-mono-num font-bold">
+                        <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-ink/80 text-white text-[10px] font-mono-num font-bold">
                           #{idx + 1} · {sc.durationSec}s
                         </div>
                         {project.scenes.length > 1 && (
@@ -3535,10 +3535,10 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                         )}
                       </div>
                       <div className="p-2">
-                        <div className="text-[11px] font-bold text-[#172154] truncate">
+                        <div className="text-[11px] font-bold text-ink truncate">
                           {lang === 'vi' ? sc.titleVi || sc.titleEn : sc.titleEn}
                         </div>
-                        <div className="text-[10px] text-[#525E80] truncate">
+                        <div className="text-[10px] text-muted truncate">
                           {sc.actors.length} {biText(lang, 'actors', 'nhân vật')} · {sc.effect}
                         </div>
                       </div>
@@ -3550,9 +3550,9 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
           </div>
 
           {/* RIGHT 4 COLS: KID-FRIENDLY DIRECTOR DECK */}
-          <div className="xl:col-span-4 bg-white rounded-2xl border border-[#172154]/10 overflow-hidden">
+          <div className="xl:col-span-4 bg-white rounded-2xl border border-ink/10 overflow-hidden">
             {/* Director Deck Tabs */}
-            <div className="grid grid-cols-4 border-b border-[#172154]/10 bg-[#F8F9FB]">
+            <div className="grid grid-cols-4 border-b border-ink/10 bg-paper">
               {(
                 [
                   { id: 'ai', labelEn: 'AI Story', labelVi: 'Tạo Truyện' },
@@ -3567,8 +3567,8 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                   onClick={() => setDirectorTab(tab.id)}
                   className={`py-3 px-2 text-xs font-bold border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                     directorTab === tab.id
-                      ? 'border-[#FF6B00] text-[#FF6B00] bg-white'
-                      : 'border-transparent text-[#525E80] hover:text-[#172154]'
+                      ? 'border-lantern text-lantern bg-white'
+                      : 'border-transparent text-muted hover:text-ink'
                   }`}
                 >
                   {lang === 'vi' ? tab.labelVi : tab.labelEn}
@@ -3581,10 +3581,10 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
               {directorTab === 'ai' && (
                 <div className="space-y-4">
                   <div>
-                    <h3 className="font-display text-sm font-bold text-[#172154]">
+                    <h3 className="font-display text-sm font-bold text-ink">
                       {biText(lang, 'Turn Your Idea Into an Animated Movie', 'Biến Ý Tưởng Thành Phim Hoạt Hình')}
                     </h3>
-                    <p className="text-xs text-[#525E80] mt-1">
+                    <p className="text-xs text-muted mt-1">
                       {biText(
                         lang,
                         'Type any story idea in English or Vietnamese to create 4 animated scenes with characters, dialogue, and new vocabulary.',
@@ -3602,14 +3602,14 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                       'Example: A friendly dragon and a mouse build a glowing lantern boat to explore the starry moon...',
                       'Ví dụ: Một chú rồng thân thiện và chuột nhắt đóng chiếc thuyền đèn lồng để bay lên mặt trăng...'
                     )}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#172154]/15 text-sm text-[#172154] focus:border-[#FF6B00] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-ink/15 text-sm text-ink focus:border-lantern focus:outline-none"
                   />
 
                   <button
                     type="button"
                     disabled={isGeneratingStory || !storyIdeaInput.trim()}
                     onClick={() => void handleGenerateAiStory()}
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-lantern hover:bg-lantern-deep text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
                   >
                     {isGeneratingStory ? (
                       <>
@@ -3624,8 +3624,8 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                     )}
                   </button>
 
-                  <div className="pt-3 border-t border-[#172154]/10 space-y-2">
-                    <div className="text-xs font-semibold text-[#525E80]">
+                  <div className="pt-3 border-t border-ink/10 space-y-2">
+                    <div className="text-xs font-semibold text-muted">
                       {biText(lang, 'Quick Story Ideas to Try:', 'Ý tưởng gợi ý nhanh:')}
                     </div>
                     <div className="grid grid-cols-1 gap-2">
@@ -3648,7 +3648,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                           type="button"
                           disabled={isGeneratingStory}
                           onClick={() => void handleGenerateAiStory(lang === 'vi' ? idea.vi : idea.en)}
-                          className="text-left px-3 py-2 rounded-xl border border-[#172154]/12 hover:border-[#FF6B00] hover:bg-[#FFF5EE] text-xs text-[#172154] transition-colors cursor-pointer"
+                          className="text-left px-3 py-2 rounded-xl border border-ink/12 hover:border-lantern hover:bg-[#FFF5EE] text-xs text-ink transition-colors cursor-pointer"
                         >
                           {lang === 'vi' ? idea.vi : idea.en}
                         </button>
@@ -3662,7 +3662,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
               {directorTab === 'scene' && (
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <div className="text-xs font-bold text-[#172154]">
+                    <div className="text-xs font-bold text-ink">
                       {biText(lang, 'Visual Story Backdrop', 'Bối Cảnh Truyện')}
                     </div>
                     <div className="grid grid-cols-2 gap-2">
@@ -3673,8 +3673,8 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                           onClick={() => updateActiveScene((sc) => ({ ...sc, backdrop: w.id, effect: w.defaultEffect }))}
                           className={`rounded-xl overflow-hidden border text-left cursor-pointer transition-all ${
                             activeScene.backdrop === w.id
-                              ? 'border-[#FF6B00] ring-2 ring-[#FF6B00]/20'
-                              : 'border-[#172154]/12 hover:border-[#172154]/30'
+                              ? 'border-lantern ring-2 ring-lantern/20'
+                              : 'border-ink/12 hover:border-ink/30'
                           }`}
                         >
                           <div className="h-16 bg-slate-200">
@@ -3685,22 +3685,22 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                               className="w-full h-full object-cover"
                             />
                           </div>
-                          <div className="px-2 py-1.5 text-[11px] font-semibold text-[#172154] truncate">
+                          <div className="px-2 py-1.5 text-[11px] font-semibold text-ink truncate">
                             {lang === 'vi' ? w.nameVi.split('·')[0].trim() : w.nameEn.split('·')[0].trim()}
                           </div>
                         </button>
                       ))}
                     </div>
 
-                    <label className="mt-2 w-full px-3 py-2 rounded-xl border border-dashed border-[#2D3E99]/35 hover:border-[#FF6B00] bg-[#F8F9FB] text-xs font-semibold text-[#2D3E99] flex items-center justify-center gap-1.5 cursor-pointer">
+                    <label className="mt-2 w-full px-3 py-2 rounded-xl border border-dashed border-ink-soft/35 hover:border-lantern bg-paper text-xs font-semibold text-ink-soft flex items-center justify-center gap-1.5 cursor-pointer">
                       <Upload className="w-3.5 h-3.5" />
                       {biText(lang, 'Upload Your Own Drawing / Photo', 'Tải Tranh Vẽ / Ảnh Nền Của Bé')}
                       <input type="file" accept="image/*" onChange={handleCustomBackdropUpload} className="hidden" />
                     </label>
                   </div>
 
-                  <div className="space-y-2 pt-3 border-t border-[#172154]/10">
-                    <div className="text-xs font-bold text-[#172154]">
+                  <div className="space-y-2 pt-3 border-t border-ink/10">
+                    <div className="text-xs font-bold text-ink">
                       {biText(lang, 'Magic Visual Effect', 'Hiệu Ứng Phép Thuật')}
                     </div>
                     <div className="grid grid-cols-3 gap-1.5">
@@ -3720,8 +3720,8 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                           onClick={() => updateActiveScene((sc) => ({ ...sc, effect: fx.id }))}
                           className={`px-2.5 py-2 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
                             activeScene.effect === fx.id
-                              ? 'bg-[#2D3E99] text-white border-[#2D3E99]'
-                              : 'bg-white text-[#172154] border-[#172154]/15 hover:bg-[#F2F4F8]'
+                              ? 'bg-ink-soft text-white border-ink-soft'
+                              : 'bg-white text-ink border-ink/15 hover:bg-chalk'
                           }`}
                         >
                           {lang === 'vi' ? fx.vi : fx.en}
@@ -3730,8 +3730,8 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                     </div>
                   </div>
 
-                  <div className="space-y-2 pt-3 border-t border-[#172154]/10">
-                    <div className="text-xs font-bold text-[#172154]">
+                  <div className="space-y-2 pt-3 border-t border-ink/10">
+                    <div className="text-xs font-bold text-ink">
                       {biText(lang, 'Camera Motion', 'Chuyển Động Máy Quay')}
                     </div>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -3749,8 +3749,8 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                           onClick={() => updateActiveScene((sc) => ({ ...sc, camera: cam.id }))}
                           className={`px-3 py-2 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
                             activeScene.camera === cam.id
-                              ? 'bg-[#FF6B00] text-white border-[#FF6B00]'
-                              : 'bg-white text-[#172154] border-[#172154]/15 hover:bg-[#F2F4F8]'
+                              ? 'bg-lantern text-white border-lantern'
+                              : 'bg-white text-ink border-ink/15 hover:bg-chalk'
                           }`}
                         >
                           {lang === 'vi' ? cam.vi : cam.en}
@@ -3765,7 +3765,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
               {directorTab === 'actors' && (
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <div className="text-xs font-bold text-[#172154]">
+                    <div className="text-xs font-bold text-ink">
                       {biText(lang, 'Tap to Add Animated Actor', 'Chạm Để Thêm Nhân Vật Hoạt Hình')}
                     </div>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -3774,18 +3774,18 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                           key={item.kind}
                           type="button"
                           onClick={() => handleAddActor(item.kind)}
-                          className="px-3 py-2 rounded-lg border border-[#172154]/12 hover:border-[#FF6B00] hover:bg-[#FFF5EE] text-left text-xs font-semibold text-[#172154] flex items-center justify-between gap-2 cursor-pointer transition-colors"
+                          className="px-3 py-2 rounded-lg border border-ink/12 hover:border-lantern hover:bg-[#FFF5EE] text-left text-xs font-semibold text-ink flex items-center justify-between gap-2 cursor-pointer transition-colors"
                         >
                           <span className="truncate">{lang === 'vi' ? item.labelVi : item.labelEn}</span>
-                          <Plus className="w-3.5 h-3.5 text-[#FF6B00] shrink-0" />
+                          <Plus className="w-3.5 h-3.5 text-lantern shrink-0" />
                         </button>
                       ))}
                     </div>
                   </div>
 
                   {/* Active Scene Actors List */}
-                  <div className="space-y-2 pt-3 border-t border-[#172154]/10">
-                    <div className="text-xs font-bold text-[#172154]">
+                  <div className="space-y-2 pt-3 border-t border-ink/10">
+                    <div className="text-xs font-bold text-ink">
                       {biText(lang, `Actors in This Scene (${activeScene.actors.length})`, `Nhân Vật Trong Cảnh (${activeScene.actors.length})`)}
                     </div>
                     <div className="flex flex-wrap gap-1.5">
@@ -3796,8 +3796,8 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                           onClick={() => setSelectedActorId(a.id)}
                           className={`px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
                             selectedActorId === a.id
-                              ? 'bg-[#2D3E99] text-white border-[#2D3E99]'
-                              : 'bg-[#F8F9FB] text-[#172154] border-[#172154]/15'
+                              ? 'bg-ink-soft text-white border-ink-soft'
+                              : 'bg-paper text-ink border-ink/15'
                           }`}
                         >
                           {a.name}
@@ -3808,9 +3808,9 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
 
                   {/* Selected Actor Controls */}
                   {selectedActor && (
-                    <div className="space-y-3 pt-3 border-t border-[#172154]/10">
+                    <div className="space-y-3 pt-3 border-t border-ink/10">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-[#172154]">
+                        <span className="text-xs font-bold text-ink">
                           {biText(lang, `Animate: ${selectedActor.name}`, `Chuyển động: ${selectedActor.name}`)}
                         </span>
                         <div className="flex items-center gap-1.5">
@@ -3824,7 +3824,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                                 ),
                               }))
                             }
-                            className="px-2 py-1 rounded-lg border border-[#172154]/15 text-xs font-semibold text-[#172154] flex items-center gap-1 cursor-pointer hover:bg-[#F2F4F8]"
+                            className="px-2 py-1 rounded-lg border border-ink/15 text-xs font-semibold text-ink flex items-center gap-1 cursor-pointer hover:bg-chalk"
                           >
                             <FlipHorizontal2 className="w-3.5 h-3.5" />
                             {biText(lang, 'Flip', 'Lật')}
@@ -3855,8 +3855,8 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                             }
                             className={`py-1.5 rounded-lg text-[11px] font-semibold capitalize border cursor-pointer ${
                               selectedActor.motion === m
-                                ? 'bg-[#FF6B00] text-white border-[#FF6B00]'
-                                : 'bg-white text-[#172154] border-[#172154]/15'
+                                ? 'bg-lantern text-white border-lantern'
+                                : 'bg-white text-ink border-ink/15'
                             }`}
                           >
                             {m}
@@ -3865,7 +3865,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                       </div>
 
                       <div className="space-y-1">
-                        <div className="flex justify-between text-xs text-[#525E80]">
+                        <div className="flex justify-between text-xs text-muted">
                           <span>{biText(lang, 'Character Size', 'Kích cỡ nhân vật')}</span>
                           <span className="font-mono-num tabular-nums">{Math.round(selectedActor.scale * 100)}%</span>
                         </div>
@@ -3883,12 +3883,12 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                               ),
                             }))
                           }
-                          className="w-full accent-[#FF6B00] cursor-pointer"
+                          className="w-full accent-lantern cursor-pointer"
                         />
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="block text-xs font-semibold text-[#172154]">
+                        <label className="block text-xs font-semibold text-ink">
                           {biText(lang, 'Speech Bubble (English)', 'Bong bóng thoại (Tiếng Anh)')}
                         </label>
                         <input
@@ -3902,9 +3902,9 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                               ),
                             }))
                           }
-                          className="w-full px-3 py-1.5 rounded-lg border border-[#172154]/15 text-xs text-[#172154]"
+                          className="w-full px-3 py-1.5 rounded-lg border border-ink/15 text-xs text-ink"
                         />
-                        <label className="block text-xs font-semibold text-[#172154]">
+                        <label className="block text-xs font-semibold text-ink">
                           {biText(lang, 'Speech Bubble (Vietnamese)', 'Bong bóng thoại (Tiếng Việt)')}
                         </label>
                         <input
@@ -3918,7 +3918,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                               ),
                             }))
                           }
-                          className="w-full px-3 py-1.5 rounded-lg border border-[#172154]/15 text-xs text-[#172154]"
+                          className="w-full px-3 py-1.5 rounded-lg border border-ink/15 text-xs text-ink"
                         />
                       </div>
                     </div>
@@ -3930,59 +3930,59 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
               {directorTab === 'dialogue' && (
                 <div className="space-y-3">
                   <div>
-                    <label className="block text-xs font-semibold text-[#172154] mb-1">
+                    <label className="block text-xs font-semibold text-ink mb-1">
                       {biText(lang, 'Scene Title (English)', 'Tiêu đề cảnh (Tiếng Anh)')}
                     </label>
                     <input
                       type="text"
                       value={activeScene.titleEn}
                       onChange={(e) => updateActiveScene((sc) => ({ ...sc, titleEn: e.target.value }))}
-                      className="w-full px-3 py-2 rounded-lg border border-[#172154]/15 text-xs text-[#172154]"
+                      className="w-full px-3 py-2 rounded-lg border border-ink/15 text-xs text-ink"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#172154] mb-1">
+                    <label className="block text-xs font-semibold text-ink mb-1">
                       {biText(lang, 'Story Narration (English)', 'Lời dẫn chuyện (Tiếng Anh)')}
                     </label>
                     <textarea
                       rows={3}
                       value={activeScene.captionEn}
                       onChange={(e) => updateActiveScene((sc) => ({ ...sc, captionEn: e.target.value }))}
-                      className="w-full px-3 py-2 rounded-lg border border-[#172154]/15 text-xs text-[#172154]"
+                      className="w-full px-3 py-2 rounded-lg border border-ink/15 text-xs text-ink"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#172154] mb-1">
+                    <label className="block text-xs font-semibold text-ink mb-1">
                       {biText(lang, 'Story Narration (Vietnamese)', 'Lời dẫn chuyện (Tiếng Việt)')}
                     </label>
                     <textarea
                       rows={3}
                       value={activeScene.captionVi}
                       onChange={(e) => updateActiveScene((sc) => ({ ...sc, captionVi: e.target.value }))}
-                      className="w-full px-3 py-2 rounded-lg border border-[#172154]/15 text-xs text-[#172154]"
+                      className="w-full px-3 py-2 rounded-lg border border-ink/15 text-xs text-ink"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-xs font-semibold text-[#172154] mb-1">
+                      <label className="block text-xs font-semibold text-ink mb-1">
                         {biText(lang, 'Vocab Word (EN)', 'Từ vựng (EN)')}
                       </label>
                       <input
                         type="text"
                         value={activeScene.vocabWordEn || ''}
                         onChange={(e) => updateActiveScene((sc) => ({ ...sc, vocabWordEn: e.target.value }))}
-                        className="w-full px-3 py-1.5 rounded-lg border border-[#172154]/15 text-xs text-[#172154]"
+                        className="w-full px-3 py-1.5 rounded-lg border border-ink/15 text-xs text-ink"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#172154] mb-1">
+                      <label className="block text-xs font-semibold text-ink mb-1">
                         {biText(lang, 'Meaning (VI)', 'Nghĩa (VI)')}
                       </label>
                       <input
                         type="text"
                         value={activeScene.vocabWordVi || ''}
                         onChange={(e) => updateActiveScene((sc) => ({ ...sc, vocabWordVi: e.target.value }))}
-                        className="w-full px-3 py-1.5 rounded-lg border border-[#172154]/15 text-xs text-[#172154]"
+                        className="w-full px-3 py-1.5 rounded-lg border border-ink/15 text-xs text-ink"
                       />
                     </div>
                   </div>
@@ -3997,26 +3997,26 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
       {studioMode === 'gallery' && (
         <div className="space-y-6">
           {/* Recorded Videos & Exported Pictures */}
-          <div className="bg-white rounded-2xl border border-[#172154]/10 p-6 space-y-4">
+          <div className="bg-white rounded-2xl border border-ink/10 p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-lg font-bold text-[#172154]">
+              <h3 className="font-display text-lg font-bold text-ink">
                 {biText(lang, 'My Created Pictures & Story Videos', 'Ảnh & Video Hoạt Hình Bé Đã Tạo')}
               </h3>
               <button
                 type="button"
                 onClick={() => setStudioMode('create')}
-                className="px-3.5 py-2 rounded-lg bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-semibold cursor-pointer whitespace-nowrap"
+                className="px-3.5 py-2 rounded-lg bg-lantern hover:bg-lantern-deep text-white text-xs font-semibold cursor-pointer whitespace-nowrap"
               >
                 {biText(lang, '+ Create New Scene', '+ Tạo Cảnh Mới')}
               </button>
             </div>
 
             {exportsList.length === 0 ? (
-              <div className="p-8 rounded-xl bg-[#F8F9FB] border border-[#172154]/10 text-center space-y-2">
-                <div className="text-sm font-semibold text-[#172154]">
+              <div className="p-8 rounded-xl bg-paper border border-ink/10 text-center space-y-2">
+                <div className="text-sm font-semibold text-ink">
                   {biText(lang, 'No exported pictures or videos yet', 'Chưa có ảnh hoặc video nào được xuất')}
                 </div>
-                <p className="text-xs text-[#525E80] max-w-md mx-auto">
+                <p className="text-xs text-muted max-w-md mx-auto">
                   {biText(
                     lang,
                     'Open the Animation Studio and click Save Picture (.PNG) or Record Video (.WEBM) to build your own movie reel!',
@@ -4027,7 +4027,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {exportsList.map((item) => (
-                  <div key={item.id} className="rounded-xl border border-[#172154]/10 overflow-hidden bg-[#F8F9FB]">
+                  <div key={item.id} className="rounded-xl border border-ink/10 overflow-hidden bg-paper">
                     <div className="aspect-video bg-[#0F172A]">
                       {item.kind === 'video' ? (
                         <video src={item.url} controls className="w-full h-full object-contain" />
@@ -4042,15 +4042,15 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                     </div>
                     <div className="p-3.5 flex items-center justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="text-xs font-bold text-[#172154] truncate">{item.title}</div>
-                        <div className="text-[11px] text-[#525E80]">
+                        <div className="text-xs font-bold text-ink truncate">{item.title}</div>
+                        <div className="text-[11px] text-muted">
                           {item.kind === 'video' ? 'WEBM Video' : 'PNG Picture'}
                         </div>
                       </div>
                       <a
                         href={item.url}
                         download={`${item.title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.${item.kind === 'video' ? 'webm' : 'png'}`}
-                        className="px-3 py-1.5 rounded-lg bg-[#2D3E99] hover:bg-[#1E2B70] text-white text-xs font-semibold flex items-center gap-1 whitespace-nowrap shrink-0"
+                        className="px-3 py-1.5 rounded-lg bg-ink-soft hover:bg-[#1E2B70] text-white text-xs font-semibold flex items-center gap-1 whitespace-nowrap shrink-0"
                       >
                         <Download className="w-3.5 h-3.5" />
                         {biText(lang, 'Download', 'Tải về')}
@@ -4063,8 +4063,8 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
           </div>
 
           {/* Saved Storyboard Projects */}
-          <div className="bg-white rounded-2xl border border-[#172154]/10 p-6 space-y-4">
-            <h3 className="font-display text-lg font-bold text-[#172154]">
+          <div className="bg-white rounded-2xl border border-ink/10 p-6 space-y-4">
+            <h3 className="font-display text-lg font-bold text-ink">
               {biText(lang, 'Saved Storyboard Projects', 'Dự Án Phim Đã Lưu')}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -4074,7 +4074,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                 return (
                   <div
                     key={proj.id}
-                    className="rounded-xl border border-[#172154]/10 overflow-hidden bg-white flex flex-col"
+                    className="rounded-xl border border-ink/10 overflow-hidden bg-white flex flex-col"
                   >
                     <div className="h-32 bg-slate-100 overflow-hidden">
                       {worldMeta && (
@@ -4088,10 +4088,10 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                     </div>
                     <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                       <div>
-                        <div className="text-sm font-bold text-[#172154]">
+                        <div className="text-sm font-bold text-ink">
                           {lang === 'vi' ? proj.titleVi || proj.titleEn : proj.titleEn}
                         </div>
-                        <div className="text-xs text-[#525E80] mt-0.5">
+                        <div className="text-xs text-muted mt-0.5">
                           {proj.scenes.length} {biText(lang, 'scenes', 'cảnh')} · {lang === 'vi' ? proj.moralVi : proj.moralEn}
                         </div>
                       </div>
@@ -4102,7 +4102,7 @@ export const KidsAnimationStudio: React.FC<KidsAnimationStudioProps> = ({
                           setActiveSceneIndex(0);
                           setStudioMode('create');
                         }}
-                        className="w-full px-3 py-2 rounded-lg bg-[#EEF2FF] hover:bg-[#2D3E99] text-[#2D3E99] hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                        className="w-full px-3 py-2 rounded-lg bg-mist hover:bg-ink-soft text-ink-soft hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                       >
                         <ImageIcon className="w-3.5 h-3.5" />
                         {biText(lang, 'Open in Studio', 'Mở Trong Xưởng')}

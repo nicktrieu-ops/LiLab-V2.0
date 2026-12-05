@@ -1222,30 +1222,30 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
   return (
     <div className="space-y-6">
       {/* 1. XP, Rank & Digital Badges Overview Bar */}
-      <section className="bg-white border border-[#172154]/10 rounded-2xl p-5 space-y-4">
+      <section className="bg-white border border-ink/10 rounded-2xl p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">
-            <div className="w-12 h-12 rounded-2xl bg-[#FFF5EE] border border-[#FF6B00]/20 flex items-center justify-center shrink-0">
-              <Trophy className="w-6 h-6 text-[#FF6B00]" />
+            <div className="w-12 h-12 rounded-2xl bg-[#FFF5EE] border border-lantern/20 flex items-center justify-center shrink-0">
+              <Trophy className="w-6 h-6 text-lantern" />
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-bold text-[#525E80]">
+              <div className="text-xs font-bold text-muted">
                 {biText(lang, `Level ${rank.level}`, `Cấp ${rank.level}`)}
                 {' · '}
-                <span className="text-[#FF6B00]">
+                <span className="text-lantern">
                   {biText(lang, rank.titleEn, rank.titleVi)}
                 </span>
                 {' · '}
-                <span className="tabular-nums text-[#172154]">
+                <span className="tabular-nums text-ink">
                   {completedCount}/{CODE_CHALLENGES.length}{' '}
                   {biText(lang, 'Quests Done', 'Nhiệm vụ')}
                 </span>
               </div>
               <div className="flex items-baseline gap-2.5 mt-0.5">
-                <span className="font-display text-2xl font-extrabold text-[#172154] tabular-nums">
+                <span className="font-display text-2xl font-extrabold text-ink tabular-nums">
                   {progress.xpPoints} XP
                 </span>
-                <span className="text-xs text-[#525E80] tabular-nums">
+                <span className="text-xs text-muted tabular-nums">
                   {rank.level >= CODER_RANKS.length
                     ? biText(lang, 'Top Rank Achieved!', 'Đã đạt cấp bậc cao nhất!')
                     : biText(
@@ -1275,11 +1275,11 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
               onClick={() => setShowBadgeDrawer((v) => !v)}
               className={`px-3.5 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 showBadgeDrawer
-                  ? 'bg-[#172154] text-white border-[#172154]'
-                  : 'bg-[#FFFBEB] text-[#172154] border-[#F59E0B]/35 hover:bg-[#FEF3C7]'
+                  ? 'bg-ink text-white border-ink'
+                  : 'bg-[#FFFBEB] text-ink border-[#F59E0B]/35 hover:bg-[#FEF3C7]'
               }`}
             >
-              <Award className={`w-4 h-4 ${showBadgeDrawer ? 'text-[#FFD41D]' : 'text-[#D97706]'}`} />
+              <Award className={`w-4 h-4 ${showBadgeDrawer ? 'text-sun' : 'text-[#D97706]'}`} />
               {biText(
                 lang,
                 `Digital Badges (${progress.earnedBadgeIds.length}/${DIGITAL_BADGES.length})`,
@@ -1293,7 +1293,7 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
         <div className="space-y-1">
           <div className="h-2.5 w-full rounded-full bg-[#EEF2F7] overflow-hidden">
             <div
-              className="h-full rounded-full bg-[#FF6B00] transition-all duration-300"
+              className="h-full rounded-full bg-lantern transition-all duration-300"
               style={{ width: `${rank.progressPercent}%` }}
             />
           </div>
@@ -1301,12 +1301,12 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
 
         {/* Expandable Digital Badges Trophy Shelf */}
         {showBadgeDrawer && (
-          <div className="pt-4 border-t border-[#172154]/10 space-y-3">
+          <div className="pt-4 border-t border-ink/10 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="font-display text-sm font-bold text-[#172154]">
+              <h3 className="font-display text-sm font-bold text-ink">
                 {biText(lang, 'Your Digital Badge Collection', 'Bộ Sưu Tập Huy Hiệu Số Của Em')}
               </h3>
-              <span className="text-xs text-[#525E80] tabular-nums">
+              <span className="text-xs text-muted tabular-nums">
                 {progress.earnedBadgeIds.length} / {DIGITAL_BADGES.length}{' '}
                 {biText(lang, 'Unlocked', 'Đã mở khóa')}
               </span>
@@ -1319,26 +1319,26 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
                     key={badge.id}
                     className={`rounded-2xl border p-3.5 flex items-center gap-3.5 transition-colors ${
                       unlocked
-                        ? 'bg-white border-[#172154]/12'
-                        : 'bg-[#F8FAFC] border-[#172154]/8 opacity-75'
+                        ? 'bg-white border-ink/12'
+                        : 'bg-paper border-ink/8 opacity-75'
                     }`}
                   >
                     <BadgeMedallionSvg badge={badge} unlocked={unlocked} size={52} />
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-display text-sm font-bold text-[#172154] truncate">
+                        <span className="font-display text-sm font-bold text-ink truncate">
                           {biText(lang, badge.titleEn, badge.titleVi)}
                         </span>
                         {unlocked ? (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#0D9488] shrink-0" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-lagoon shrink-0" />
                         ) : (
                           <Lock className="w-3.5 h-3.5 text-[#94A3B8] shrink-0" />
                         )}
                       </div>
-                      <p className="text-xs text-[#525E80] mt-0.5 leading-snug">
+                      <p className="text-xs text-muted mt-0.5 leading-snug">
                         {biText(lang, badge.descEn, badge.descVi)}
                       </p>
-                      <div className="text-[11px] font-semibold mt-1 text-[#525E80]">
+                      <div className="text-[11px] font-semibold mt-1 text-muted">
                         {unlocked
                           ? biText(lang, 'Earned', 'Đã đạt được')
                           : biText(lang, 'Locked', 'Chưa mở khóa')}
@@ -1355,11 +1355,11 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
       {/* 2. Quest Filter Bar & Horizontal Challenge Selector */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-lg font-bold text-[#172154]">
+          <h2 className="font-display text-lg font-bold text-ink">
             {biText(lang, 'Choose a Coding Quest', 'Chọn Một Nhiệm Vụ Lập Trình')}
           </h2>
 
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-[#F2F4F8] rounded-xl border border-[#172154]/8">
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-chalk rounded-xl border border-ink/8">
             {(
               [
                 { id: 'all', en: 'All Quests', vi: 'Tất cả' },
@@ -1375,8 +1375,8 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
                 onClick={() => setCategoryFilter(tab.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   categoryFilter === tab.id
-                    ? 'bg-white text-[#172154] shadow-xs'
-                    : 'text-[#525E80] hover:text-[#172154]'
+                    ? 'bg-white text-ink shadow-xs'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 {biText(lang, tab.en, tab.vi)}
@@ -1396,33 +1396,33 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
                 onClick={() => handleSelectChallenge(item)}
                 className={`text-left rounded-2xl border p-3.5 transition-colors cursor-pointer flex flex-col justify-between gap-2.5 ${
                   selected
-                    ? 'bg-[#FFF5EE] border-[#FF6B00]'
+                    ? 'bg-[#FFF5EE] border-lantern'
                     : done
-                      ? 'bg-white border-[#0D9488]/30 hover:border-[#0D9488]'
-                      : 'bg-white border-[#172154]/10 hover:border-[#172154]/30'
+                      ? 'bg-white border-lagoon/30 hover:border-lagoon'
+                      : 'bg-white border-ink/10 hover:border-ink/30'
                 }`}
               >
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#525E80]">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-muted">
                     <span>
                       {categoryLabel(item.category)} · {difficultyLabel(item.difficulty)}
                     </span>
                     {done ? (
-                      <span className="inline-flex items-center gap-1 text-[#0D9488] font-bold">
+                      <span className="inline-flex items-center gap-1 text-lagoon font-bold">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         {biText(lang, 'Done', 'Xong')}
                       </span>
                     ) : (
-                      <span className="font-bold text-[#FF6B00] tabular-nums">
+                      <span className="font-bold text-lantern tabular-nums">
                         +{item.xpReward} XP
                       </span>
                     )}
                   </div>
-                  <div className="font-display text-sm font-bold text-[#172154] leading-snug">
+                  <div className="font-display text-sm font-bold text-ink leading-snug">
                     {biText(lang, item.titleEn, item.titleVi)}
                   </div>
                 </div>
-                <div className="text-[11px] text-[#525E80] truncate">
+                <div className="text-[11px] text-muted truncate">
                   {item.concepts.join(' · ')}
                 </div>
               </button>
@@ -1435,37 +1435,37 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* LEFT ZONE: Mission Brief, Live Checklist, Helper Blocks & Code Editor */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="bg-white border border-[#172154]/10 rounded-2xl p-5 space-y-4">
+          <div className="bg-white border border-ink/10 rounded-2xl p-5 space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <div className="text-xs font-bold text-[#525E80]">
+                <div className="text-xs font-bold text-muted">
                   {categoryLabel(activeChallenge.category)}
                   {' · '}
                   {difficultyLabel(activeChallenge.difficulty)}
                   {' · '}
-                  <span className="text-[#FF6B00] tabular-nums">
+                  <span className="text-lantern tabular-nums">
                     +{activeChallenge.xpReward} XP
                   </span>
                 </div>
-                <h3 className="font-display text-xl font-extrabold text-[#172154] mt-0.5">
+                <h3 className="font-display text-xl font-extrabold text-ink mt-0.5">
                   {biText(lang, activeChallenge.titleEn, activeChallenge.titleVi)}
                 </h3>
               </div>
               {isCurrentCompleted && (
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0D9488] shrink-0">
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-lagoon shrink-0">
                   <CheckCircle2 className="w-4 h-4" />
                   {biText(lang, 'Completed', 'Đã hoàn thành')}
                 </span>
               )}
             </div>
 
-            <p className="text-sm text-[#525E80] leading-relaxed">
+            <p className="text-sm text-muted leading-relaxed">
               {biText(lang, activeChallenge.missionEn, activeChallenge.missionVi)}
             </p>
 
             {/* Real-Time Goal Checklist (Icon + Explicit Text) */}
-            <div className="space-y-2 pt-3 border-t border-[#172154]/8">
-              <div className="text-xs font-bold text-[#172154]">
+            <div className="space-y-2 pt-3 border-t border-ink/8">
+              <div className="text-xs font-bold text-ink">
                 {biText(lang, 'Quest Checklist', 'Danh Sách Mục Tiêu')}
               </div>
               <ul className="space-y-2">
@@ -1474,12 +1474,12 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
                     key={goal.id}
                     className={`flex items-start gap-2.5 text-xs rounded-xl px-3 py-2 border ${
                       passed
-                        ? 'bg-[#F0FDFA] border-[#0D9488]/25 text-[#0F766E]'
-                        : 'bg-[#F8FAFC] border-[#172154]/10 text-[#172154]'
+                        ? 'bg-[#F0FDFA] border-lagoon/25 text-lagoon'
+                        : 'bg-paper border-ink/10 text-ink'
                     }`}
                   >
                     {passed ? (
-                      <CheckCircle2 className="w-4 h-4 text-[#0D9488] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-lagoon shrink-0 mt-0.5" />
                     ) : (
                       <Circle className="w-4 h-4 text-[#94A3B8] shrink-0 mt-0.5" />
                     )}
@@ -1492,15 +1492,15 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
             </div>
 
             {/* Kid-Friendly 1-Tap Helper Blocks */}
-            <div className="space-y-2 pt-3 border-t border-[#172154]/8">
+            <div className="space-y-2 pt-3 border-t border-ink/8">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-[#525E80]">
+                <span className="text-xs font-bold text-muted">
                   {biText(lang, 'Quick Helper Blocks (Tap to Insert)', 'Khối Lệnh Gợi Ý (Chạm để Chèn)')}
                 </span>
                 <button
                   type="button"
                   onClick={() => setShowHint((v) => !v)}
-                  className="text-xs font-bold text-[#2563EB] hover:underline inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                  className="text-xs font-bold text-ink-soft hover:underline inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
                 >
                   <Lightbulb className="w-3.5 h-3.5" />
                   {showHint
@@ -1510,7 +1510,7 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
               </div>
 
               {showHint && (
-                <div className="rounded-xl bg-[#EFF6FF] border border-[#2563EB]/20 px-3.5 py-2.5 text-xs text-[#1E3A8A] leading-relaxed">
+                <div className="rounded-xl bg-mist border border-ink-soft/20 px-3.5 py-2.5 text-xs text-[#1E3A8A] leading-relaxed">
                   {biText(lang, activeChallenge.hintEn, activeChallenge.hintVi)}
                 </div>
               )}
@@ -1521,16 +1521,16 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
                     key={block.id}
                     type="button"
                     onClick={() => handleApplyHelperBlock(block)}
-                    className="px-3 py-2 rounded-xl bg-[#FFF5EE] hover:bg-[#FFEDD5] border border-[#FF6B00]/25 text-xs font-bold text-[#172154] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-3 py-2 rounded-xl bg-[#FFF5EE] hover:bg-[#FFEDD5] border border-lantern/25 text-xs font-bold text-ink inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
-                    <Zap className="w-3.5 h-3.5 text-[#FF6B00] shrink-0" />
+                    <Zap className="w-3.5 h-3.5 text-lantern shrink-0" />
                     {biText(lang, block.labelEn, block.labelVi)}
                   </button>
                 ))}
               </div>
 
               {helperNotice && (
-                <p className="text-xs font-medium text-[#0F766E]">{helperNotice}</p>
+                <p className="text-xs font-medium text-lagoon">{helperNotice}</p>
               )}
             </div>
           </div>
@@ -1538,7 +1538,7 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
           {/* Monospace Live Code Editor */}
           <div className="bg-[#0F172A] text-slate-100 rounded-2xl p-4 space-y-3 border border-slate-800">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#FFD41D]">
+              <div className="flex items-center gap-2 text-xs font-bold text-sun">
                 <Code2 className="w-4 h-4" />
                 {biText(lang, 'Your Quest Code Editor', 'Trình Soạn Thảo Code Của Em')}
               </div>
@@ -1558,13 +1558,13 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
               spellCheck={false}
               rows={13}
               aria-label={biText(lang, 'Challenge code editor', 'Trình soạn thảo mã thử thách')}
-              className="w-full rounded-xl bg-[#020617] border border-slate-700 p-3 font-mono text-xs leading-relaxed text-emerald-300 focus:outline-none focus:border-[#FF6B00]"
+              className="w-full rounded-xl bg-[#020617] border border-slate-700 p-3 font-mono text-xs leading-relaxed text-emerald-300 focus:outline-none focus:border-lantern"
             />
 
             <button
               type="button"
               onClick={handleRunAndCheck}
-              className="w-full py-3 px-4 rounded-xl bg-[#FF6B00] hover:bg-[#E05A00] text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full py-3 px-4 rounded-xl bg-lantern hover:bg-lantern-deep text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <Play className="w-4 h-4" />
               {biText(lang, 'Run & Check My Code', 'Chạy & Kiểm Tra Code')}
@@ -1576,40 +1576,40 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
         <div className="lg:col-span-7 space-y-4">
           {/* Celebration / Guidance Feedback Banner */}
           {checkFeedback.status === 'passed' && (
-            <div className="bg-[#F0FDFA] border border-[#0D9488]/35 rounded-2xl p-5 space-y-4">
+            <div className="bg-[#F0FDFA] border border-lagoon/35 rounded-2xl p-5 space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F766E]">
-                    <Sparkles className="w-4 h-4 text-[#0D9488]" />
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-lagoon">
+                    <Sparkles className="w-4 h-4 text-lagoon" />
                     {biText(lang, 'Mission Accomplished!', 'Hoàn Thành Nhiệm Vụ!')}
                   </div>
-                  <h4 className="font-display text-lg font-extrabold text-[#172154]">
+                  <h4 className="font-display text-lg font-extrabold text-ink">
                     {checkFeedback.message}
                   </h4>
                 </div>
                 {checkFeedback.earnedXpNow ? (
-                  <div className="font-display text-xl font-extrabold text-[#FF6B00] tabular-nums">
+                  <div className="font-display text-xl font-extrabold text-lantern tabular-nums">
                     +{checkFeedback.earnedXpNow} XP
                   </div>
                 ) : null}
               </div>
 
               {checkFeedback.newBadgeIds && checkFeedback.newBadgeIds.length > 0 && (
-                <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[#0D9488]/20">
+                <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-lagoon/20">
                   {checkFeedback.newBadgeIds.map((bId) => {
                     const bDef = DIGITAL_BADGES.find((b) => b.id === bId);
                     if (!bDef) return null;
                     return (
                       <div
                         key={bId}
-                        className="flex items-center gap-2.5 bg-white rounded-xl border border-[#172154]/10 px-3 py-2"
+                        className="flex items-center gap-2.5 bg-white rounded-xl border border-ink/10 px-3 py-2"
                       >
                         <BadgeMedallionSvg badge={bDef} unlocked={true} size={38} />
                         <div>
                           <div className="text-[11px] font-bold text-[#D97706]">
                             {biText(lang, 'New Digital Badge Unlocked!', 'Mở Khóa Huy Hiệu Mới!')}
                           </div>
-                          <div className="text-xs font-bold text-[#172154]">
+                          <div className="text-xs font-bold text-ink">
                             {biText(lang, bDef.titleEn, bDef.titleVi)}
                           </div>
                         </div>
@@ -1623,7 +1623,7 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
                 <button
                   type="button"
                   onClick={handleGoNextChallenge}
-                  className="px-4 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05A00] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-lantern hover:bg-lantern-deep text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Play className="w-3.5 h-3.5" />
                   {biText(lang, 'Next Coding Quest', 'Nhiệm Vụ Tiếp Theo')}
@@ -1640,9 +1640,9 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
                       html: currentDraft,
                     })
                   }
-                  className="px-4 py-2.5 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[#172154]/15 text-[#172154] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-white hover:bg-paper border border-ink/15 text-ink text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <Wand2 className="w-3.5 h-3.5 text-[#FF6B00]" />
+                  <Wand2 className="w-3.5 h-3.5 text-lantern" />
                   {biText(lang, 'Remix in App Builder', 'Mở Rộng trong App Builder')}
                 </button>
               </div>
@@ -1662,13 +1662,13 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
           )}
 
           {/* Live Sandboxed Preview Stage */}
-          <div className="bg-white border border-[#172154]/10 rounded-2xl overflow-hidden">
-            <div className="px-4 py-3 border-b border-[#172154]/10 bg-[#F8FAFC] flex items-center justify-between gap-2">
+          <div className="bg-white border border-ink/10 rounded-2xl overflow-hidden">
+            <div className="px-4 py-3 border-b border-ink/10 bg-paper flex items-center justify-between gap-2">
               <div>
-                <div className="font-display text-sm font-bold text-[#172154]">
+                <div className="font-display text-sm font-bold text-ink">
                   {biText(lang, 'Live Quest Preview', 'Màn Hình Xem Trước Nhiệm Vụ')}
                 </div>
-                <div className="text-[11px] text-[#525E80]">
+                <div className="text-[11px] text-muted">
                   {activeChallenge.concepts.join(' · ')}
                 </div>
               </div>
@@ -1681,7 +1681,7 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
                   }));
                   setIframeTick((t) => t + 1);
                 }}
-                className="px-3 py-1.5 rounded-lg bg-white border border-[#172154]/12 hover:bg-[#F2F4F8] text-xs font-semibold text-[#172154] inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-white border border-ink/12 hover:bg-chalk text-xs font-semibold text-ink inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 {biText(lang, 'Refresh Preview', 'Tải lại')}
@@ -1689,7 +1689,7 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
             </div>
 
             <div className="bg-[#EEF2F7] p-3 sm:p-4">
-              <div className="w-full bg-white rounded-2xl overflow-hidden border border-[#172154]/12 shadow-xs">
+              <div className="w-full bg-white rounded-2xl overflow-hidden border border-ink/12 shadow-xs">
                 <iframe
                   key={`quest-stage-${activeChallenge.id}-${iframeTick}`}
                   title={activeChallenge.titleEn}
@@ -1702,7 +1702,7 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
           </div>
 
           {/* Compact Next-Badge Motivation Strip */}
-          <div className="bg-white border border-[#172154]/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-white border border-ink/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               {(() => {
                 const nextLocked =
@@ -1713,15 +1713,15 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
                   <>
                     <BadgeMedallionSvg badge={nextLocked} unlocked={isAllUnlocked} size={42} />
                     <div>
-                      <div className="text-[11px] font-bold text-[#525E80]">
+                      <div className="text-[11px] font-bold text-muted">
                         {isAllUnlocked
                           ? biText(lang, 'All Digital Badges Collected!', 'Đã Sưu Tập Trọn Bộ Huy Hiệu!')
                           : biText(lang, 'Next Badge to Unlock', 'Huy Hiệu Tiếp Theo')}
                       </div>
-                      <div className="text-xs font-bold text-[#172154]">
+                      <div className="text-xs font-bold text-ink">
                         {biText(lang, nextLocked.titleEn, nextLocked.titleVi)}
                         {' — '}
-                        <span className="font-normal text-[#525E80]">
+                        <span className="font-normal text-muted">
                           {biText(lang, nextLocked.descEn, nextLocked.descVi)}
                         </span>
                       </div>
@@ -1733,7 +1733,7 @@ export const VibeCodeChallenges: React.FC<VibeCodeChallengesProps> = ({
             <button
               type="button"
               onClick={() => setShowBadgeDrawer(true)}
-              className="text-xs font-bold text-[#FF6B00] hover:underline cursor-pointer whitespace-nowrap"
+              className="text-xs font-bold text-lantern hover:underline cursor-pointer whitespace-nowrap"
             >
               {biText(lang, 'View All Badges', 'Xem tất cả huy hiệu')}
             </button>

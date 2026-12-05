@@ -158,7 +158,7 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   if (effectiveSrc) {
     return (
       <div
-        className={`${sizeCls} aspect-square rounded-full overflow-hidden shrink-0 border border-[#172154]/12 bg-[#F2F4F8] flex items-center justify-center ${className}`}
+        className={`${sizeCls} aspect-square rounded-full overflow-hidden shrink-0 border border-ink/12 bg-chalk flex items-center justify-center ${className}`}
       >
         <img
           src={effectiveSrc}
@@ -182,7 +182,7 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   return (
     <div
       aria-label={name || 'Profile avatar'}
-      className={`${sizeCls} aspect-square rounded-full shrink-0 border border-[#172154]/12 bg-[#F2F4F8] text-[#2D3E99] font-display font-bold flex items-center justify-center select-none ${className}`}
+      className={`${sizeCls} aspect-square rounded-full shrink-0 border border-ink/12 bg-chalk text-ink-soft font-display font-bold flex items-center justify-center select-none ${className}`}
     >
       {getInitials(name)}
     </div>
@@ -352,25 +352,25 @@ const FaceCropModal: React.FC<FaceCropModalProps> = ({
 
   const modalContent = (
     <div
-      className="fixed inset-0 z-50 bg-[#172154]/65 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-ink/65 backdrop-blur-xs flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-label={biText(lang, 'Adjust photo to face', 'Căn chỉnh ảnh khuôn mặt')}
     >
-      <div className="bg-white border border-[#2D3E99]/20 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#2D3E99]/12 flex items-center justify-between gap-3 bg-[#FDF9EE]">
+      <div className="bg-white border border-ink-soft/20 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+        <div className="px-5 py-4 border-b border-ink-soft/12 flex items-center justify-between gap-3 bg-paper">
           <div>
-            <h4 className="font-display text-base font-bold text-[#2D3E99]">
+            <h4 className="font-display text-base font-bold text-ink-soft">
               {biText(lang, 'Move & Resize to Face', 'Di chuyển & Thu phóng Khuôn mặt')}
             </h4>
             {name && (
-              <p className="text-xs text-[#172154]/70 truncate">{name}</p>
+              <p className="text-xs text-ink/70 truncate">{name}</p>
             )}
           </div>
           <button
             type="button"
             onClick={onCancel}
-            className="p-1.5 rounded-lg text-[#172154]/70 hover:bg-[#2D3E99]/10 hover:text-[#2D3E99] cursor-pointer"
+            className="p-1.5 rounded-lg text-ink/70 hover:bg-ink-soft/10 hover:text-ink-soft cursor-pointer"
             aria-label={biText(lang, 'Close', 'Đóng')}
           >
             <X className="w-4 h-4" />
@@ -386,7 +386,7 @@ const FaceCropModal: React.FC<FaceCropModalProps> = ({
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}
               style={{ width: CROP_FRAME_SIZE, height: CROP_FRAME_SIZE }}
-              className="relative rounded-2xl overflow-hidden bg-[#172154]/10 border-2 border-[#2D3E99]/25 touch-none select-none cursor-grab active:cursor-grabbing"
+              className="relative rounded-2xl overflow-hidden bg-ink/10 border-2 border-ink-soft/25 touch-none select-none cursor-grab active:cursor-grabbing"
             >
               <img
                 src={sourceUrl}
@@ -431,8 +431,8 @@ const FaceCropModal: React.FC<FaceCropModalProps> = ({
               </div>
             </div>
 
-            <div className="text-[11px] font-medium text-[#172154]/70 flex items-center gap-1.5">
-              <Move className="w-3.5 h-3.5 text-[#E61E64]" />
+            <div className="text-[11px] font-medium text-ink/70 flex items-center gap-1.5">
+              <Move className="w-3.5 h-3.5 text-lotus" />
               <span>
                 {biText(
                   lang,
@@ -444,17 +444,17 @@ const FaceCropModal: React.FC<FaceCropModalProps> = ({
           </div>
 
           {/* Zoom Controls */}
-          <div className="bg-[#FDF9EE] border border-[#2D3E99]/12 rounded-xl p-3 space-y-2">
-            <div className="flex items-center justify-between text-xs font-semibold text-[#2D3E99]">
+          <div className="bg-paper border border-ink-soft/12 rounded-xl p-3 space-y-2">
+            <div className="flex items-center justify-between text-xs font-semibold text-ink-soft">
               <span>{biText(lang, 'Face Zoom', 'Thu phóng')}</span>
-              <span className="font-mono-num text-[#E61E64]">{zoom.toFixed(2)}x</span>
+              <span className="font-mono-num text-lotus">{zoom.toFixed(2)}x</span>
             </div>
             <div className="flex items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => updateZoom(zoom - 0.15)}
                 disabled={zoom <= MIN_ZOOM}
-                className="p-1.5 rounded-lg border border-[#2D3E99]/20 bg-white text-[#2D3E99] hover:bg-[#2D3E99] hover:text-white disabled:opacity-40 cursor-pointer"
+                className="p-1.5 rounded-lg border border-ink-soft/20 bg-white text-ink-soft hover:bg-ink-soft hover:text-white disabled:opacity-40 cursor-pointer"
                 aria-label={biText(lang, 'Zoom out', 'Thu nhỏ')}
               >
                 <ZoomOut className="w-4 h-4" />
@@ -466,13 +466,13 @@ const FaceCropModal: React.FC<FaceCropModalProps> = ({
                 step={0.05}
                 value={zoom}
                 onChange={(e) => updateZoom(Number(e.target.value))}
-                className="flex-1 accent-[#E61E64] cursor-pointer"
+                className="flex-1 accent-lotus cursor-pointer"
               />
               <button
                 type="button"
                 onClick={() => updateZoom(zoom + 0.15)}
                 disabled={zoom >= MAX_ZOOM}
-                className="p-1.5 rounded-lg border border-[#2D3E99]/20 bg-white text-[#2D3E99] hover:bg-[#2D3E99] hover:text-white disabled:opacity-40 cursor-pointer"
+                className="p-1.5 rounded-lg border border-ink-soft/20 bg-white text-ink-soft hover:bg-ink-soft hover:text-white disabled:opacity-40 cursor-pointer"
                 aria-label={biText(lang, 'Zoom in', 'Phóng to')}
               >
                 <ZoomIn className="w-4 h-4" />
@@ -484,7 +484,7 @@ const FaceCropModal: React.FC<FaceCropModalProps> = ({
                   setOffset({ x: 0, y: 0 });
                 }}
                 title={biText(lang, 'Reset position & zoom', 'Đặt lại vị trí')}
-                className="p-1.5 rounded-lg border border-[#2D3E99]/20 bg-white text-[#172154]/75 hover:bg-[#56BEB8]/20 cursor-pointer"
+                className="p-1.5 rounded-lg border border-ink-soft/20 bg-white text-ink/75 hover:bg-lagoon-soft/20 cursor-pointer"
                 aria-label={biText(lang, 'Reset', 'Đặt lại')}
               >
                 <RotateCcw className="w-4 h-4" />
@@ -493,7 +493,7 @@ const FaceCropModal: React.FC<FaceCropModalProps> = ({
           </div>
 
           {loadError && (
-            <p className="text-xs font-medium text-[#E61E64] bg-[#E61E64]/10 rounded-lg px-3 py-2">
+            <p className="text-xs font-medium text-lotus bg-lotus/10 rounded-lg px-3 py-2">
               {loadError}
             </p>
           )}
@@ -502,7 +502,7 @@ const FaceCropModal: React.FC<FaceCropModalProps> = ({
             <button
               type="button"
               onClick={onCancel}
-              className="px-4 py-2 rounded-lg border border-[#2D3E99]/20 bg-white text-xs font-semibold text-[#172154] hover:bg-slate-50 cursor-pointer"
+              className="px-4 py-2 rounded-lg border border-ink-soft/20 bg-white text-xs font-semibold text-ink hover:bg-slate-50 cursor-pointer"
             >
               {biText(lang, 'Cancel', 'Hủy')}
             </button>
@@ -510,7 +510,7 @@ const FaceCropModal: React.FC<FaceCropModalProps> = ({
               type="button"
               disabled={!naturalSize || saving}
               onClick={handleConfirm}
-              className="px-4 py-2 rounded-lg bg-[#E61E64] text-white text-xs font-bold hover:bg-[#c51754] flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 rounded-lg bg-lotus text-white text-xs font-bold hover:bg-[#c51754] flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               {saving ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -623,7 +623,7 @@ export const ProfilePhotoUploader: React.FC<ProfilePhotoUploaderProps> = ({
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="px-3 py-1.5 rounded-lg border border-[#2D3E99]/25 bg-[#FDF9EE] hover:bg-[#2D3E99] hover:text-white text-[#2D3E99] text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-1.5 rounded-lg border border-ink-soft/25 bg-paper hover:bg-ink-soft hover:text-white text-ink-soft text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
           >
             <Camera className="w-3.5 h-3.5" />
             {photoUrl
@@ -635,7 +635,7 @@ export const ProfilePhotoUploader: React.FC<ProfilePhotoUploaderProps> = ({
             <button
               type="button"
               onClick={handleOpenAdjust}
-              className="px-2.5 py-1.5 rounded-lg border border-[#56BEB8]/40 bg-[#56BEB8]/15 hover:bg-[#56BEB8] text-[#172154] text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg border border-lagoon-soft/40 bg-lagoon-soft/15 hover:bg-lagoon-soft text-ink text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer"
             >
               <Crop className="w-3.5 h-3.5" />
               {biText(lang, 'Adjust', 'Căn chỉnh')}
@@ -653,7 +653,7 @@ export const ProfilePhotoUploader: React.FC<ProfilePhotoUploaderProps> = ({
                 });
                 onChange('');
               }}
-              className="px-2.5 py-1.5 rounded-lg border border-[#E61E64]/25 bg-white hover:bg-[#E61E64]/10 text-[#E61E64] text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg border border-lotus/25 bg-white hover:bg-lotus/10 text-lotus text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
               {biText(lang, 'Remove', 'Xóa ảnh')}
@@ -661,7 +661,7 @@ export const ProfilePhotoUploader: React.FC<ProfilePhotoUploaderProps> = ({
           )}
         </div>
       </div>
-      {errorMsg && <p className="text-[11px] text-[#E61E64] font-medium">{errorMsg}</p>}
+      {errorMsg && <p className="text-[11px] text-lotus font-medium">{errorMsg}</p>}
 
       {cropTarget && (
         <FaceCropModal

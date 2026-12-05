@@ -1605,13 +1605,13 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
   ).length;
 
   return (
-    <div className="bg-white rounded-2xl border border-[#172154]/10 overflow-hidden">
+    <div className="bg-white rounded-2xl border border-ink/10 overflow-hidden">
       {/* Header Banner */}
-      <div className="bg-white px-6 py-6 border-b border-[#172154]/10">
+      <div className="bg-white px-6 py-6 border-b border-ink/10">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-semibold uppercase tracking-wider text-[#172154]/60">
-              <span className="inline-flex items-center gap-1.5 text-[#FF6B00]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-semibold uppercase tracking-wider text-ink/60">
+              <span className="inline-flex items-center gap-1.5 text-lantern">
                 <BookOpen className="w-3.5 h-3.5" />
                 {lang === 'vi'
                   ? 'Thư viện Học liệu & Bài tập Be Whole'
@@ -1619,22 +1619,22 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
               </span>
               {student && (
                 <>
-                  <span className="text-[#172154]/25">·</span>
-                  <span className="normal-case text-[#172154]/80">
+                  <span className="text-ink/25">·</span>
+                  <span className="normal-case text-ink/80">
                     {lang === 'vi' ? student.fullName : student.fullName} ({student.cefrLevel})
                   </span>
                 </>
               )}
               {canManageResources && (
                 <>
-                  <span className="text-[#172154]/25">·</span>
-                  <span className="normal-case text-[#0F766E]">
+                  <span className="text-ink/25">·</span>
+                  <span className="normal-case text-lagoon">
                     {lang === 'vi' ? 'Quản lý & Chấm bài' : 'Assign & Grade Enabled'}
                   </span>
                 </>
               )}
             </div>
-            <h2 className="text-xl sm:text-2xl font-display font-bold tracking-tight text-[#172154]">
+            <h2 className="text-xl sm:text-2xl font-display font-bold tracking-tight text-ink">
               {canManageResources
                 ? lang === 'vi'
                   ? 'Học liệu Lớp học, Giao Bài tập & Chấm điểm'
@@ -1643,7 +1643,7 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
                   ? 'Bài tập Về nhà, Tài liệu Lớp học & Phản hồi Giáo viên'
                   : 'Class Materials, Interactive Exercises & Teacher Feedback'}
             </h2>
-            <p className="text-xs sm:text-sm text-[#172154]/65 max-w-3xl">
+            <p className="text-xs sm:text-sm text-ink/65 max-w-3xl">
               {canManageResources
                 ? lang === 'vi'
                   ? 'Tải lên, chỉnh sửa học liệu PDF & bài tập; giao theo từng Lớp hoặc từng Học viên; chấm điểm và trả lời phê trực tiếp.'
@@ -1663,8 +1663,8 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
                   onClick={() => setShowGradingInbox((prev) => !prev)}
                   className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 border whitespace-nowrap cursor-pointer ${
                     showGradingInbox
-                      ? 'bg-[#172154] text-white border-[#172154]'
-                      : 'bg-white hover:bg-[#F8F9FB] text-[#172154] border-[#172154]/15'
+                      ? 'bg-ink text-white border-ink'
+                      : 'bg-white hover:bg-paper text-ink border-ink/15'
                   }`}
                 >
                   <ClipboardCheck className="w-3.5 h-3.5" />
@@ -1683,8 +1683,8 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
                   }}
                   className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                     showUploadStudio
-                      ? 'bg-[#172154] text-white'
-                      : 'bg-[#FF6B00] hover:bg-[#E05A00] text-white'
+                      ? 'bg-ink text-white'
+                      : 'bg-lantern hover:bg-lantern-deep text-white'
                   }`}
                 >
                   <CloudUpload className="w-3.5 h-3.5" />
@@ -1699,14 +1699,14 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
               </>
             )}
 
-            <div className="flex items-center gap-1 bg-[#F2F4F8] p-1 rounded-xl border border-[#172154]/8">
+            <div className="flex items-center gap-1 bg-chalk p-1 rounded-xl border border-ink/8">
               <button
                 type="button"
                 onClick={() => setOrganizationMode('week')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                   organizationMode === 'week'
-                    ? 'bg-[#FF6B00] text-white'
-                    : 'text-[#172154]/75 hover:bg-white'
+                    ? 'bg-lantern text-white'
+                    : 'text-ink/75 hover:bg-white'
                 }`}
               >
                 <Calendar className="w-3.5 h-3.5" />
@@ -1717,8 +1717,8 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
                 onClick={() => setOrganizationMode('level')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                   organizationMode === 'level'
-                    ? 'bg-[#FF6B00] text-white'
-                    : 'text-[#172154]/75 hover:bg-white'
+                    ? 'bg-lantern text-white'
+                    : 'text-ink/75 hover:bg-white'
                 }`}
               >
                 <GraduationCap className="w-3.5 h-3.5" />
@@ -1729,34 +1729,34 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
         </div>
 
         {/* Summary Counters */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-[#172154]/8">
-          <div className="bg-[#F8F9FB] rounded-xl px-4 py-3 border border-[#172154]/8">
-            <div className="text-[11px] font-medium text-[#172154]/60">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-ink/8">
+          <div className="bg-paper rounded-xl px-4 py-3 border border-ink/8">
+            <div className="text-[11px] font-medium text-ink/60">
               {lang === 'vi' ? 'Tổng Học liệu' : 'Total Materials'}
             </div>
-            <div className="text-lg font-mono-num font-bold text-[#172154] mt-0.5 flex items-baseline gap-2 tabular-nums">
+            <div className="text-lg font-mono-num font-bold text-ink mt-0.5 flex items-baseline gap-2 tabular-nums">
               <span>{allResources.length}</span>
-              <span className="text-[11px] font-sans font-medium text-[#172154]/55">
+              <span className="text-[11px] font-sans font-medium text-ink/55">
                 {firestoreResources.length > 0
                   ? `${firestoreResources.length} in DB`
                   : `${availableWeeks.length} wks`}
               </span>
             </div>
           </div>
-          <div className="bg-[#F8F9FB] rounded-xl px-4 py-3 border border-[#172154]/8">
-            <div className="text-[11px] font-medium text-[#172154]/60">
+          <div className="bg-paper rounded-xl px-4 py-3 border border-ink/8">
+            <div className="text-[11px] font-medium text-ink/60">
               {lang === 'vi' ? 'Giao Lớp / Cá nhân' : 'Targeted Assigned'}
             </div>
-            <div className="text-lg font-mono-num font-bold text-[#172154] mt-0.5 tabular-nums">
+            <div className="text-lg font-mono-num font-bold text-ink mt-0.5 tabular-nums">
               {allResources.filter((r) => r.assignedScope && r.assignedScope !== 'all').length}{' '}
-              <span className="text-[11px] font-sans font-normal text-[#172154]/55">
+              <span className="text-[11px] font-sans font-normal text-ink/55">
                 ({allResources.filter((r) => !r.assignedScope || r.assignedScope === 'all').length}{' '}
                 {lang === 'vi' ? 'chung' : 'shared'})
               </span>
             </div>
           </div>
-          <div className="bg-[#F8F9FB] rounded-xl px-4 py-3 border border-[#172154]/8">
-            <div className="text-[11px] font-medium text-[#172154]/60">
+          <div className="bg-paper rounded-xl px-4 py-3 border border-ink/8">
+            <div className="text-[11px] font-medium text-ink/60">
               {canManageResources
                 ? lang === 'vi'
                   ? 'Chờ Giáo viên Chấm'
@@ -1765,12 +1765,12 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
                   ? 'Đã nộp cho GV'
                   : 'Submitted'}
             </div>
-            <div className="text-lg font-mono-num font-bold text-[#FF6B00] mt-0.5 tabular-nums">
+            <div className="text-lg font-mono-num font-bold text-lantern mt-0.5 tabular-nums">
               {canManageResources ? pendingTeacherSubmissionsCount : studentSubmissionByResourceId.size}
             </div>
           </div>
-          <div className="bg-[#F8F9FB] rounded-xl px-4 py-3 border border-[#172154]/8">
-            <div className="text-[11px] font-medium text-[#172154]/60">
+          <div className="bg-paper rounded-xl px-4 py-3 border border-ink/8">
+            <div className="text-[11px] font-medium text-ink/60">
               {canManageResources
                 ? lang === 'vi'
                   ? 'Đã Chấm & Trả bài'
@@ -1779,7 +1779,7 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
                   ? 'Đã Chấm điểm'
                   : 'Graded'}
             </div>
-            <div className="text-lg font-mono-num font-bold text-[#0F766E] mt-0.5 flex items-center gap-1.5 tabular-nums">
+            <div className="text-lg font-mono-num font-bold text-lagoon mt-0.5 flex items-center gap-1.5 tabular-nums">
               <CheckCircle2 className="w-4 h-4" />
               {canManageResources
                 ? submissions.filter((s) => s.status === 'graded').length
@@ -1812,7 +1812,7 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-widest bg-[#E61E64] text-white">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-widest bg-lotus text-white">
                   <ClipboardCheck className="w-3.5 h-3.5" />
                   {lang === 'vi'
                     ? 'HỘP THƯ BÀI TẬP HỌC VIÊN & CHẤM ĐIỂM TRẢ BÀI'
@@ -1981,7 +1981,7 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
               <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 p-6 space-y-5">
                 <div className="flex items-start justify-between gap-3 border-b border-stone-200 pb-4">
                   <div>
-                    <span className="px-2.5 py-0.5 rounded bg-[#E61E64] text-white text-[10px] font-bold uppercase">
+                    <span className="px-2.5 py-0.5 rounded bg-lotus text-white text-[10px] font-bold uppercase">
                       {lang === 'vi' ? 'Chấm điểm & Trả bài Học viên' : 'Grade & Return Student Assignment'}
                     </span>
                     <h4 className="text-lg font-serif font-bold text-stone-900 mt-1">
@@ -2350,7 +2350,7 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
             <div className="bg-white rounded-2xl border border-indigo-200 p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="text-xs font-bold uppercase tracking-wider text-indigo-950 flex items-center gap-1.5">
-                  <Users className="w-4 h-4 text-[#E61E64]" />
+                  <Users className="w-4 h-4 text-lotus" />
                   {lang === 'vi'
                     ? '3. Giao Học liệu & Bài tập cho Lớp học hoặc Cá nhân Học viên'
                     : '3. Assign Material to Specific Classes or Individual Students'}
@@ -2370,7 +2370,7 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
                       onClick={() => setFormAssignedScope(scope.id)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                         formAssignedScope === scope.id
-                          ? 'bg-[#2D3E99] text-white'
+                          ? 'bg-ink-soft text-white'
                           : 'text-stone-700 hover:bg-white'
                       }`}
                     >
@@ -2743,7 +2743,7 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
               onClick={() => setAssignmentFilter((prev) => (prev === 'all' ? 'assigned_only' : 'all'))}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border flex items-center gap-1.5 cursor-pointer ${
                 assignmentFilter === 'assigned_only'
-                  ? 'bg-[#E61E64] text-white border-[#E61E64]'
+                  ? 'bg-lotus text-white border-lotus'
                   : 'bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-50'
               }`}
             >
@@ -2907,34 +2907,34 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
                       key={res.id}
                       className={`group rounded-xl border transition-colors flex flex-col justify-between p-5 bg-white ${
                         studentSub?.status === 'graded'
-                          ? 'border-[#0F766E]/35'
+                          ? 'border-lagoon/35'
                           : isStudentLevel
-                            ? 'border-[#FF6B00]/30 hover:border-[#FF6B00]/60'
-                            : 'border-[#172154]/10 hover:border-[#172154]/25'
+                            ? 'border-lantern/30 hover:border-lantern/60'
+                            : 'border-ink/10 hover:border-ink/25'
                       }`}
                     >
                       <div className="space-y-3">
                         {/* Clean Single-Line Metadata Row */}
                         <div className="flex items-center justify-between gap-2 text-[11px]">
-                          <span className="inline-flex items-center gap-1.5 font-semibold text-[#172154]/75">
-                            <IconComp className="w-3.5 h-3.5 text-[#FF6B00] shrink-0" />
+                          <span className="inline-flex items-center gap-1.5 font-semibold text-ink/75">
+                            <IconComp className="w-3.5 h-3.5 text-lantern shrink-0" />
                             <span>{lang === 'vi' ? meta.labelVi : meta.labelEn}</span>
-                            <span className="text-[#172154]/25">·</span>
-                            <span className="font-mono-num text-[#172154]/60">
+                            <span className="text-ink/25">·</span>
+                            <span className="font-mono-num text-ink/60">
                               W{String(res.weekNumber).padStart(2, '0')} · {res.cefrLevel.split(' ')[0]}
                             </span>
                           </span>
 
                           {studentSub?.status === 'graded' ? (
-                            <span className="font-mono-num font-bold text-[#0F766E] tabular-nums shrink-0">
+                            <span className="font-mono-num font-bold text-lagoon tabular-nums shrink-0">
                               {studentSub.gradeScore}/100
                             </span>
                           ) : studentSub?.status === 'submitted' ? (
-                            <span className="font-semibold text-[#FF6B00] shrink-0">
+                            <span className="font-semibold text-lantern shrink-0">
                               {lang === 'vi' ? 'Đã nộp' : 'Submitted'}
                             </span>
                           ) : (
-                            <span className="font-mono-num text-[#172154]/45 shrink-0">
+                            <span className="font-mono-num text-ink/45 shrink-0">
                               {res.estimatedMinutes}m
                             </span>
                           )}
@@ -2942,7 +2942,7 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
 
                         {/* Optional Targeted Assignment Line (Unboxed) */}
                         {res.assignedScope && res.assignedScope !== 'all' && (
-                          <div className="text-[11px] font-medium text-[#2D3E99] flex items-center gap-1.5">
+                          <div className="text-[11px] font-medium text-ink-soft flex items-center gap-1.5">
                             {res.assignedScope === 'class' ? (
                               <>
                                 <Users className="w-3 h-3 shrink-0" />
@@ -2971,21 +2971,21 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
 
                         {/* Title & 2-Line Summary */}
                         <div>
-                          <h4 className="text-base font-display font-bold text-[#172154] group-hover:text-[#FF6B00] transition-colors leading-snug">
+                          <h4 className="text-base font-display font-bold text-ink group-hover:text-lantern transition-colors leading-snug">
                             {lang === 'vi' ? res.titleVi : res.titleEn}
                           </h4>
                           {lang === 'bi' && (
-                            <p className="text-xs text-[#172154]/55 mt-0.5 line-clamp-1">{res.titleVi}</p>
+                            <p className="text-xs text-ink/55 mt-0.5 line-clamp-1">{res.titleVi}</p>
                           )}
-                          <p className="text-xs text-[#172154]/70 mt-1.5 line-clamp-2 leading-relaxed">
+                          <p className="text-xs text-ink/70 mt-1.5 line-clamp-2 leading-relaxed">
                             {lang === 'vi' ? res.summaryVi : res.summaryEn}
                           </p>
                         </div>
 
                         {/* Returned Teacher Feedback Box on Card */}
                         {studentSub?.status === 'graded' && (studentSub.teacherFeedbackVi || studentSub.teacherFeedbackEn) && (
-                          <div className="p-3 rounded-lg bg-[#F0FDF9] border border-[#0F766E]/20 space-y-1">
-                            <div className="flex items-center justify-between text-[11px] font-semibold text-[#0F766E]">
+                          <div className="p-3 rounded-lg bg-[#F0FDF9] border border-lagoon/20 space-y-1">
+                            <div className="flex items-center justify-between text-[11px] font-semibold text-lagoon">
                               <span className="flex items-center gap-1">
                                 <MessageSquare className="w-3 h-3" />
                                 {lang === 'vi'
@@ -2994,7 +2994,7 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
                               </span>
                               <span className="font-mono-num tabular-nums">{studentSub.gradeScore}/100</span>
                             </div>
-                            <p className="text-xs text-[#172154]/80 leading-relaxed line-clamp-2">
+                            <p className="text-xs text-ink/80 leading-relaxed line-clamp-2">
                               {lang === 'vi'
                                 ? studentSub.teacherFeedbackVi || studentSub.teacherFeedbackEn
                                 : studentSub.teacherFeedbackEn || studentSub.teacherFeedbackVi}
@@ -3003,19 +3003,19 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
                         )}
 
                         {/* Concise Skill & Key Vocabulary Strip */}
-                        <div className="pt-2.5 border-t border-[#172154]/8 space-y-1 text-[11px] text-[#172154]/65">
+                        <div className="pt-2.5 border-t border-ink/8 space-y-1 text-[11px] text-ink/65">
                           <div className="flex items-center justify-between">
-                            <span className="font-semibold text-[#172154]/80">{res.skillFocus}</span>
+                            <span className="font-semibold text-ink/80">{res.skillFocus}</span>
                             <span className="font-mono-num tabular-nums">
                               {res.worksheetPrompts.length} Qs
                             </span>
                           </div>
                           {res.vocabularyFocus.length > 0 && (
                             <div className="truncate">
-                              <span className="text-[#172154]/50">
+                              <span className="text-ink/50">
                                 {lang === 'vi' ? 'Từ vựng:' : 'Vocab:'}{' '}
                               </span>
-                              <span className="font-medium text-[#172154]/80">
+                              <span className="font-medium text-ink/80">
                                 {res.vocabularyFocus.slice(0, 4).join(', ')}
                               </span>
                             </div>
@@ -3025,7 +3025,7 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
                               href={res.materialLinkUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1 font-semibold text-[#2D3E99] hover:text-[#FF6B00] underline pt-0.5"
+                              className="inline-flex items-center gap-1 font-semibold text-ink-soft hover:text-lantern underline pt-0.5"
                             >
                               <ExternalLink className="w-3 h-3" />
                               {lang === 'vi' ? 'Mở Liên kết Học liệu' : 'Open Material Link'}
@@ -3035,13 +3035,13 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
                       </div>
 
                       {/* Card Footer Actions — Single Primary CTA + Subtle Secondary */}
-                      <div className="pt-4 mt-4 border-t border-[#172154]/8 space-y-2">
+                      <div className="pt-4 mt-4 border-t border-ink/8 space-y-2">
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <button
                               type="button"
                               onClick={() => openResourceModal(res)}
-                              className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#FF6B00] text-white hover:bg-[#E05A00] transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                              className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-lantern text-white hover:bg-lantern-deep transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               {studentSub?.status === 'graded'
@@ -3056,10 +3056,10 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
                             <button
                               type="button"
                               onClick={() => triggerPrintableHandoutDownload(res, student?.fullName)}
-                              className="px-2.5 py-2 rounded-lg text-xs font-semibold bg-white text-[#172154] hover:bg-[#F8F9FB] transition-colors flex items-center gap-1 border border-[#172154]/12 cursor-pointer"
+                              className="px-2.5 py-2 rounded-lg text-xs font-semibold bg-white text-ink hover:bg-paper transition-colors flex items-center gap-1 border border-ink/12 cursor-pointer"
                               title={lang === 'vi' ? 'Tải xuống PDF khổ A4' : 'Download Printable A4 PDF Handout'}
                             >
-                              <Download className="w-3.5 h-3.5 text-[#172154]/70" />
+                              <Download className="w-3.5 h-3.5 text-ink/70" />
                               <span>PDF</span>
                             </button>
                           </div>
@@ -3417,7 +3417,7 @@ export const LearningResourceLibrary: React.FC<LearningResourceLibraryProps> = (
                   type="button"
                   disabled={isSubmittingExercise}
                   onClick={() => void handleSubmitExerciseToTeacher(activeResource)}
-                  className="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#E61E64] hover:bg-[#c81855] text-white flex items-center gap-2 shadow-sm cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl text-xs font-bold bg-lotus hover:bg-[#c81855] text-white flex items-center gap-2 shadow-sm cursor-pointer disabled:opacity-50"
                 >
                   <Send className="w-4 h-4" />
                   {isSubmittingExercise

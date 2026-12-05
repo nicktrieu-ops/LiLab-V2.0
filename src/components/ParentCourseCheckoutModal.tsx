@@ -271,19 +271,19 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#172154]/65 backdrop-blur-sm no-print"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-ink/65 backdrop-blur-sm no-print"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[92vh] bg-[#FDF9EE] rounded-3xl border-2 border-[#2D3E99]/20 shadow-2xl overflow-hidden flex flex-col"
+        className="w-full max-w-3xl max-h-[92vh] bg-paper rounded-3xl border-2 border-ink-soft/20 shadow-2xl overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="px-6 py-4 bg-gradient-to-r from-[#2D3E99] via-[#263585] to-[#172154] text-white flex items-center justify-between gap-4">
+        <div className="px-6 py-4 bg-gradient-to-r from-ink-soft via-[#263585] to-ink text-white flex items-center justify-between gap-4">
           <div>
-            <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#FFD41D] flex items-center gap-1.5">
+            <div className="text-[11px] font-extrabold uppercase tracking-wider text-sun flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" />
               {biText(lang, 'INSTANT COURSE ENROLLMENT & PAYMENT', 'ĐĂNG KÝ & THANH TOÁN KHÓA HỌC NGAY')}
             </div>
@@ -302,40 +302,40 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
 
         <form onSubmit={handleCompleteCheckout} className="overflow-y-auto flex-1 p-5 sm:p-6 space-y-5">
           {/* Course & Student Summary Bar */}
-          <div className="bg-white border border-[#2D3E99]/15 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="bg-white border border-ink-soft/15 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="font-mono font-extrabold text-[#2D3E99] bg-[#2D3E99]/8 px-2 py-0.5 rounded-md">
+                <span className="font-mono font-extrabold text-ink-soft bg-ink-soft/8 px-2 py-0.5 rounded-md">
                   {program.code}
                 </span>
                 {program.teacherName && (
-                  <span className="inline-flex items-center gap-1 text-[#172154]/80 font-semibold">
-                    <GraduationCap className="w-3.5 h-3.5 text-[#2D3E99]" />
+                  <span className="inline-flex items-center gap-1 text-ink/80 font-semibold">
+                    <GraduationCap className="w-3.5 h-3.5 text-ink-soft" />
                     {program.teacherName}
                   </span>
                 )}
                 {program.enrollmentDate && (
-                  <span className="inline-flex items-center gap-1 text-[#172154]/80">
-                    <Calendar className="w-3.5 h-3.5 text-[#E61E64]" />
+                  <span className="inline-flex items-center gap-1 text-ink/80">
+                    <Calendar className="w-3.5 h-3.5 text-lotus" />
                     {program.enrollmentDate}
                   </span>
                 )}
                 {program.maxClassSize && (
-                  <span className="inline-flex items-center gap-1 text-[#172154]/80">
-                    <Users className="w-3.5 h-3.5 text-[#0D9488]" />
+                  <span className="inline-flex items-center gap-1 text-ink/80">
+                    <Users className="w-3.5 h-3.5 text-lagoon" />
                     Max {program.maxClassSize}
                   </span>
                 )}
               </div>
               {students.length > 1 ? (
                 <div className="flex items-center gap-2 pt-1">
-                  <span className="text-xs font-bold text-[#172154]/70">
+                  <span className="text-xs font-bold text-ink/70">
                     {biText(lang, 'Student:', 'Chọn bé:')}
                   </span>
                   <select
                     value={studentId}
                     onChange={(e) => setStudentId(e.target.value)}
-                    className="px-2.5 py-1 rounded-lg border border-[#2D3E99]/20 text-xs font-bold bg-[#FDF9EE]"
+                    className="px-2.5 py-1 rounded-lg border border-ink-soft/20 text-xs font-bold bg-paper"
                   >
                     {students.map((st) => (
                       <option key={st.id} value={st.id}>
@@ -345,32 +345,32 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
                   </select>
                 </div>
               ) : (
-                <div className="text-xs text-[#172154]/75">
+                <div className="text-xs text-ink/75">
                   {biText(lang, 'Enrolling Student:', 'Học viên:')}{' '}
-                  <strong className="text-[#2D3E99]">{selectedStudent?.fullName || '—'}</strong>
+                  <strong className="text-ink-soft">{selectedStudent?.fullName || '—'}</strong>
                 </div>
               )}
             </div>
 
             <div className="text-right">
-              <div className="text-[11px] font-bold uppercase text-[#172154]/55">
+              <div className="text-[11px] font-bold uppercase text-ink/55">
                 {biText(lang, 'Total Tuition Due', 'Tổng học phí')}
               </div>
-              <div className="font-display text-2xl font-extrabold text-[#E61E64] tabular-nums">
+              <div className="font-display text-2xl font-extrabold text-lotus tabular-nums">
                 {formatVnd(program.tuitionVnd)}
               </div>
             </div>
           </div>
 
           {errorMsg && (
-            <div className="p-3.5 rounded-xl bg-[#E61E64]/10 border border-[#E61E64]/30 text-xs font-bold text-[#b0134a]">
+            <div className="p-3.5 rounded-xl bg-lotus/10 border border-lotus/30 text-xs font-bold text-[#b0134a]">
               {errorMsg}
             </div>
           )}
 
           {/* Step 1: Payment Method Tabs */}
           <div className="space-y-2">
-            <div className="text-xs font-extrabold uppercase tracking-wider text-[#2D3E99]">
+            <div className="text-xs font-extrabold uppercase tracking-wider text-ink-soft">
               {biText(lang, 'Choose How You Want to Pay Now', 'Chọn Phương Thức Thanh Toán Ngay')}
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -402,8 +402,8 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
                   onClick={() => setPayMethod(opt.id)}
                   className={`p-3 rounded-xl border-2 text-xs font-bold flex flex-col items-center gap-1.5 text-center transition-all cursor-pointer ${
                     payMethod === opt.id
-                      ? 'bg-[#2D3E99] text-white border-[#2D3E99] shadow-sm'
-                      : 'bg-white text-[#172154] border-[#2D3E99]/15 hover:border-[#2D3E99]/40'
+                      ? 'bg-ink-soft text-white border-ink-soft shadow-sm'
+                      : 'bg-white text-ink border-ink-soft/15 hover:border-ink-soft/40'
                   }`}
                 >
                   {opt.icon}
@@ -415,63 +415,63 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
 
           {/* Option A: Live LiLab QR Payment Panel */}
           {payMethod === 'qr_transfer' && (
-            <div className="bg-white border-2 border-[#0D9488]/30 rounded-2xl p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <div className="bg-white border-2 border-lagoon/30 rounded-2xl p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
               <div className="md:col-span-5 flex flex-col items-center text-center space-y-2">
                 {showCustomQr && activeBank.qrImageDataUrl ? (
                   <img
                     src={activeBank.qrImageDataUrl}
                     alt="LiLab Official Payment QR"
-                    className="w-52 h-52 object-contain rounded-xl border border-[#2D3E99]/15 p-2 bg-white shadow-sm"
+                    className="w-52 h-52 object-contain rounded-xl border border-ink-soft/15 p-2 bg-white shadow-sm"
                   />
                 ) : vietQrUrl ? (
                   <img
                     src={vietQrUrl}
                     alt="LiLab VietQR Payment Code"
-                    className="w-52 h-auto object-contain rounded-xl border border-[#2D3E99]/15 p-2 bg-white shadow-sm"
+                    className="w-52 h-auto object-contain rounded-xl border border-ink-soft/15 p-2 bg-white shadow-sm"
                   />
                 ) : null}
-                <span className="text-[11px] font-bold text-[#0D9488]">
+                <span className="text-[11px] font-bold text-lagoon">
                   {biText(lang, 'Scan with any Vietnam Banking App', 'Quét bằng mọi ứng dụng Ngân hàng Việt Nam')}
                 </span>
               </div>
 
               <div className="md:col-span-7 space-y-3">
-                <div className="p-3.5 rounded-xl bg-[#FDF9EE] border border-[#2D3E99]/12 space-y-1.5 text-xs">
+                <div className="p-3.5 rounded-xl bg-paper border border-ink-soft/12 space-y-1.5 text-xs">
                   <div className="flex justify-between gap-2">
-                    <span className="text-[#172154]/60">{biText(lang, 'Bank:', 'Ngân hàng:')}</span>
-                    <strong className="text-[#2D3E99]">{activeBank.bankName}</strong>
+                    <span className="text-ink/60">{biText(lang, 'Bank:', 'Ngân hàng:')}</span>
+                    <strong className="text-ink-soft">{activeBank.bankName}</strong>
                   </div>
                   <div className="flex justify-between items-center gap-2">
-                    <span className="text-[#172154]/60">{biText(lang, 'Account #:', 'Số TK:')}</span>
+                    <span className="text-ink/60">{biText(lang, 'Account #:', 'Số TK:')}</span>
                     <button
                       type="button"
                       onClick={() => void copyValue(activeBank.accountNumber, 'acc')}
-                      className="inline-flex items-center gap-1 font-mono font-extrabold text-[#172154] hover:text-[#E61E64] cursor-pointer"
+                      className="inline-flex items-center gap-1 font-mono font-extrabold text-ink hover:text-lotus cursor-pointer"
                     >
                       <span>{activeBank.accountNumber}</span>
-                      {copiedKey === 'acc' ? <Check className="w-3.5 h-3.5 text-[#0D9488]" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedKey === 'acc' ? <Check className="w-3.5 h-3.5 text-lagoon" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <span className="text-[#172154]/60">{biText(lang, 'Holder:', 'Chủ TK:')}</span>
-                    <strong className="text-[#172154] text-right">{activeBank.accountHolder}</strong>
+                    <span className="text-ink/60">{biText(lang, 'Holder:', 'Chủ TK:')}</span>
+                    <strong className="text-ink text-right">{activeBank.accountHolder}</strong>
                   </div>
-                  <div className="flex justify-between items-center gap-2 pt-1 border-t border-[#2D3E99]/10">
-                    <span className="text-[#172154]/60">{biText(lang, 'Transfer Memo:', 'Nội dung CK:')}</span>
+                  <div className="flex justify-between items-center gap-2 pt-1 border-t border-ink-soft/10">
+                    <span className="text-ink/60">{biText(lang, 'Transfer Memo:', 'Nội dung CK:')}</span>
                     <button
                       type="button"
                       onClick={() => void copyValue(transferMemo, 'memo')}
-                      className="inline-flex items-center gap-1 font-mono font-bold text-[#E61E64] cursor-pointer text-right"
+                      className="inline-flex items-center gap-1 font-mono font-bold text-lotus cursor-pointer text-right"
                     >
                       <span className="truncate max-w-[180px]">{transferMemo}</span>
-                      {copiedKey === 'memo' ? <Check className="w-3.5 h-3.5 text-[#0D9488]" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedKey === 'memo' ? <Check className="w-3.5 h-3.5 text-lagoon" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
-                    <label className="block text-[11px] font-bold text-[#172154] mb-1">
+                    <label className="block text-[11px] font-bold text-ink mb-1">
                       {biText(lang, 'Your Bank Name', 'Ngân hàng chuyển khoản')}
                     </label>
                     <input
@@ -479,11 +479,11 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
                       value={payerBankName}
                       onChange={(e) => setPayerBankName(e.target.value)}
                       placeholder="e.g. Vietcombank, Techcombank"
-                      className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-xs"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-[#172154] mb-1">
+                    <label className="block text-[11px] font-bold text-ink mb-1">
                       {biText(lang, 'Transfer Ref / Transaction Code', 'Mã giao dịch / Tham chiếu')}
                     </label>
                     <input
@@ -491,14 +491,14 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
                       value={transferRef}
                       onChange={(e) => setTransferRef(e.target.value)}
                       placeholder={`QR-${invoiceNumber}`}
-                      className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-xs font-mono"
+                      className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-xs font-mono"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
-                    <label className="block text-[11px] font-bold text-[#172154] mb-1">
+                    <label className="block text-[11px] font-bold text-ink mb-1">
                       {biText(lang, 'Sender Name', 'Tên người chuyển')}
                     </label>
                     <input
@@ -506,11 +506,11 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
                       value={payerAccountHolder}
                       onChange={(e) => setPayerAccountHolder(e.target.value)}
                       placeholder="Account Holder"
-                      className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-xs"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-[#172154] mb-1">
+                    <label className="block text-[11px] font-bold text-ink mb-1">
                       {biText(lang, 'Zalo Phone (Receipt & Updates)', 'SĐT Zalo nhận xác nhận')}
                     </label>
                     <input
@@ -518,7 +518,7 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
                       value={parentPhone}
                       onChange={(e) => setParentPhone(e.target.value)}
                       placeholder="0901234567"
-                      className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-xs font-mono"
+                      className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-xs font-mono"
                     />
                   </div>
                 </div>
@@ -528,16 +528,16 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
 
           {/* Option B / C: Bank Direct Debit or Credit Card */}
           {(payMethod === 'direct_debit' || payMethod === 'credit_card') && (
-            <div className="bg-white border border-[#2D3E99]/18 rounded-2xl p-5 space-y-3.5">
+            <div className="bg-white border border-ink-soft/18 rounded-2xl p-5 space-y-3.5">
               {savedMethods.length > 0 && (
                 <div>
-                  <label className="block text-xs font-bold text-[#2D3E99] mb-1">
+                  <label className="block text-xs font-bold text-ink-soft mb-1">
                     {biText(lang, 'Use Saved Parent Banking Profile', 'Chọn Tài khoản đã lưu')}
                   </label>
                   <select
                     value={selectedSavedMethodId}
                     onChange={(e) => applySavedMethod(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-xs bg-[#FDF9EE]"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-xs bg-paper"
                   >
                     <option value="">{biText(lang, '-- Enter new banking details --', '-- Nhập tài khoản mới --')}</option>
                     {savedMethods.map((pm) => (
@@ -551,7 +551,7 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#172154] mb-1">
+                  <label className="block text-xs font-bold text-ink mb-1">
                     {payMethod === 'credit_card'
                       ? biText(lang, 'Card Network / Bank *', 'Loại Thẻ / Ngân hàng phát hành *')
                       : biText(lang, 'Bank Name *', 'Tên Ngân hàng *')}
@@ -562,11 +562,11 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
                     value={payerBankName}
                     onChange={(e) => setPayerBankName(e.target.value)}
                     placeholder={payMethod === 'credit_card' ? 'Visa / Mastercard (Vietcombank)' : 'Vietcombank / Techcombank / MB'}
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#172154] mb-1">
+                  <label className="block text-xs font-bold text-ink mb-1">
                     {biText(lang, 'Account / Card Holder Name *', 'Tên Chủ Tài khoản / Chủ Thẻ *')}
                   </label>
                   <input
@@ -575,14 +575,14 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
                     value={payerAccountHolder}
                     onChange={(e) => setPayerAccountHolder(e.target.value)}
                     placeholder="NGUYEN VAN A"
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#172154] mb-1">
+                  <label className="block text-xs font-bold text-ink mb-1">
                     {payMethod === 'credit_card'
                       ? biText(lang, 'Last 4 Card Digits *', '4 số cuối Thẻ *')
                       : biText(lang, 'Bank Account Number (Stored Masked) *', 'Số Tài khoản (lưu ẩn 4 số cuối) *')}
@@ -593,11 +593,11 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
                     value={accountNumberInput}
                     onChange={(e) => setAccountNumberInput(e.target.value)}
                     placeholder={payMethod === 'credit_card' ? '4242' : '1028869900'}
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#172154] mb-1">
+                  <label className="block text-xs font-bold text-ink mb-1">
                     {biText(lang, 'Parent Zalo Phone Number', 'Số Zalo Phụ huynh')}
                   </label>
                   <input
@@ -605,13 +605,13 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
                     value={parentPhone}
                     onChange={(e) => setParentPhone(e.target.value)}
                     placeholder="0901234567"
-                    className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-sm font-mono"
+                    className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono"
                   />
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-4 pt-1 text-xs">
-                <label className="flex items-center gap-2 cursor-pointer font-semibold text-[#172154]">
+                <label className="flex items-center gap-2 cursor-pointer font-semibold text-ink">
                   <input
                     type="checkbox"
                     checked={saveBankingToProfile}
@@ -627,7 +627,7 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
                   </span>
                 </label>
                 {payMethod === 'direct_debit' && (
-                  <label className="flex items-center gap-2 cursor-pointer font-semibold text-[#0D9488]">
+                  <label className="flex items-center gap-2 cursor-pointer font-semibold text-lagoon">
                     <input
                       type="checkbox"
                       checked={enableAutoPay}
@@ -643,8 +643,8 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
 
           {/* Option D: Reserve & Pay Later */}
           {payMethod === 'pay_later' && (
-            <div className="bg-white border border-[#2D3E99]/15 rounded-2xl p-4 space-y-2.5 text-xs text-[#172154]/80">
-              <p className="font-semibold text-[#2D3E99]">
+            <div className="bg-white border border-ink-soft/15 rounded-2xl p-4 space-y-2.5 text-xs text-ink/80">
+              <p className="font-semibold text-ink-soft">
                 {biText(
                   lang,
                   `A pending invoice (${invoiceNumber}) for ${formatVnd(program.tuitionVnd)} will be generated immediately with a 7-day due date.`,
@@ -652,7 +652,7 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
                 )}
               </p>
               <div>
-                <label className="block text-[11px] font-bold text-[#172154] mb-1">
+                <label className="block text-[11px] font-bold text-ink mb-1">
                   {biText(lang, 'Parent Zalo Phone (for payment reminders)', 'SĐT Zalo nhận thông báo học phí')}
                 </label>
                 <input
@@ -660,7 +660,7 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
                   value={parentPhone}
                   onChange={(e) => setParentPhone(e.target.value)}
                   placeholder="0901234567"
-                  className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 text-xs font-mono"
+                  className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-xs font-mono"
                 />
               </div>
             </div>
@@ -668,7 +668,7 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
 
           {/* Optional Note */}
           <div>
-            <label className="block text-xs font-bold text-[#172154] mb-1">
+            <label className="block text-xs font-bold text-ink mb-1">
               {biText(lang, 'Optional Enrollment Note', 'Ghi chú đăng ký (tùy chọn)')}
             </label>
             <input
@@ -676,23 +676,23 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder={biText(lang, 'Preferred class days, sibling note, or questions...', 'Lịch học mong muốn, lưu ý về bé...')}
-              className="w-full px-3 py-2 rounded-lg border border-[#2D3E99]/20 bg-white text-xs"
+              className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 bg-white text-xs"
             />
           </div>
 
           {/* Submit Action Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#2D3E99]/12">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-ink-soft/12">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl bg-white border border-[#2D3E99]/20 text-[#172154] text-xs font-bold cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-white border border-ink-soft/20 text-ink text-xs font-bold cursor-pointer"
             >
               {biText(lang, 'Cancel', 'Hủy')}
             </button>
             <button
               type="submit"
               disabled={busy}
-              className="px-6 py-3 rounded-xl bg-[#E61E64] hover:bg-[#c81655] text-white text-sm font-extrabold flex items-center gap-2 shadow-md cursor-pointer transition-colors"
+              className="px-6 py-3 rounded-xl bg-lotus hover:bg-lotus text-white text-sm font-extrabold flex items-center gap-2 shadow-md cursor-pointer transition-colors"
             >
               <CheckCircle2 className="w-4 h-4" />
               {busy

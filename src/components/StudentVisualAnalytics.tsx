@@ -165,7 +165,7 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
 
   const formatDelta = (d: number) => (d > 0 ? `+${d}` : `${d}`);
   const deltaTextClass = (d: number) =>
-    d > 0 ? 'text-[#0F766E]' : d < 0 ? 'text-[#E61E64]' : 'text-[#172154]/60';
+    d > 0 ? 'text-lagoon' : d < 0 ? 'text-lotus' : 'text-ink/60';
 
   const [mapViewMode, setMapViewMode] = useState<'radial' | 'radar'>('radial');
   const [inspectedAxisKey, setInspectedAxisKey] = useState<string | null>(null);
@@ -449,33 +449,33 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
   return (
     <div className="space-y-6">
       {/* Summary Banner */}
-      <div className="bg-[#FDF9EE] border border-[#2D3E99]/15 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-paper border border-ink-soft/15 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="font-display text-2xl sm:text-3xl font-extrabold text-[#2D3E99] tracking-tight report-banner-student-name">
+            <span className="font-display text-2xl sm:text-3xl font-extrabold text-ink-soft tracking-tight report-banner-student-name">
               {studentName}
             </span>
-            <span className="text-xs sm:text-sm font-bold text-[#E61E64] bg-[#E61E64]/10 border border-[#E61E64]/20 px-3 py-1 rounded-lg">
+            <span className="text-xs sm:text-sm font-bold text-lotus bg-lotus/10 border border-lotus/20 px-3 py-1 rounded-lg">
               {termLabel || biText(lang, '8-Dimension Visual Analysis', 'Phân tích Trực quan 8 Chiều')}
             </span>
           </div>
-          <div className="font-display text-base sm:text-lg font-bold text-[#0F766E]">
+          <div className="font-display text-base sm:text-lg font-bold text-lagoon">
             {quadrantSummary}
           </div>
           {comparisonOverlay && (
-            <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#172154]/85">
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink/85">
               <span className="flex items-center gap-1.5">
                 <span className="inline-block w-3 h-0.5 border-t-2 border-dashed border-[#D97706]" />
                 <strong>{biText(lang, 'From:', 'Từ:')}</strong> {comparisonOverlay.baselineLabel}
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="inline-block w-3 h-0.5 bg-[#2D3E99]" />
+                <span className="inline-block w-3 h-0.5 bg-ink-soft" />
                 <strong>{biText(lang, 'To:', 'Đến:')}</strong> {comparisonOverlay.currentLabel}
               </span>
             </div>
           )}
           {isBaseline && !comparisonOverlay && (
-            <p className="text-xs text-[#172154]/70 mt-1">
+            <p className="text-xs text-ink/70 mt-1">
               {biText(
                 lang,
                 'No published assessment reports yet. Exact teacher ratings will populate automatically once published.',
@@ -486,36 +486,36 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-          <div className="bg-white border border-[#2D3E99]/15 rounded-xl px-3.5 py-2.5">
-            <div className="text-xs font-semibold text-[#172154]/65">CEFR</div>
-            <div className="font-mono-num text-base sm:text-lg font-extrabold text-[#E61E64]">{cefrDisplay}</div>
+          <div className="bg-white border border-ink-soft/15 rounded-xl px-3.5 py-2.5">
+            <div className="text-xs font-semibold text-ink/65">CEFR</div>
+            <div className="font-mono-num text-base sm:text-lg font-extrabold text-lotus">{cefrDisplay}</div>
             {comparisonOverlay?.baselineCefr && (
               <div className="text-[10px] font-mono-num text-[#D97706] mt-0.5">
                 {biText(lang, 'From', 'Từ')}: {comparisonOverlay.baselineCefr}
               </div>
             )}
           </div>
-          <div className="bg-white border border-[#2D3E99]/15 rounded-xl px-3.5 py-2.5">
-            <div className="text-xs font-semibold text-[#172154]/65">{biText(lang, 'English', 'Anh ngữ')}</div>
-            <div className="font-mono-num text-base sm:text-lg font-extrabold text-[#2D3E99]">{langAvg}%</div>
+          <div className="bg-white border border-ink-soft/15 rounded-xl px-3.5 py-2.5">
+            <div className="text-xs font-semibold text-ink/65">{biText(lang, 'English', 'Anh ngữ')}</div>
+            <div className="font-mono-num text-base sm:text-lg font-extrabold text-ink-soft">{langAvg}%</div>
             {langDelta !== null && (
               <div className={`text-[10px] font-mono-num font-bold mt-0.5 ${deltaTextClass(langDelta)}`}>
                 {formatDelta(langDelta)}% ({baseLangAvg}%)
               </div>
             )}
           </div>
-          <div className="bg-white border border-[#2D3E99]/15 rounded-xl px-3.5 py-2.5">
-            <div className="text-xs font-semibold text-[#172154]/65">Be Whole</div>
-            <div className="font-mono-num text-base sm:text-lg font-extrabold text-[#0D9488]">{wholeAvg}%</div>
+          <div className="bg-white border border-ink-soft/15 rounded-xl px-3.5 py-2.5">
+            <div className="text-xs font-semibold text-ink/65">Be Whole</div>
+            <div className="font-mono-num text-base sm:text-lg font-extrabold text-lagoon">{wholeAvg}%</div>
             {wholeDelta !== null && (
               <div className={`text-[10px] font-mono-num font-bold mt-0.5 ${deltaTextClass(wholeDelta)}`}>
                 {formatDelta(wholeDelta)}% ({baseWholeAvg}%)
               </div>
             )}
           </div>
-          <div className="bg-white border border-[#2D3E99]/15 rounded-xl px-3.5 py-2.5">
-            <div className="text-xs font-semibold text-[#172154]/65">{biText(lang, 'Overall', 'Tổng')}</div>
-            <div className="font-mono-num text-base sm:text-lg font-extrabold text-[#172154]">{overallAvg}%</div>
+          <div className="bg-white border border-ink-soft/15 rounded-xl px-3.5 py-2.5">
+            <div className="text-xs font-semibold text-ink/65">{biText(lang, 'Overall', 'Tổng')}</div>
+            <div className="font-mono-num text-base sm:text-lg font-extrabold text-ink">{overallAvg}%</div>
             {overallDelta !== null && (
               <div className={`text-[10px] font-mono-num font-bold mt-0.5 ${deltaTextClass(overallDelta)}`}>
                 {formatDelta(overallDelta)}% ({baseOverallAvg}%)
@@ -534,7 +534,7 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
               <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#EA580C]">
                 {biText(lang, '8-PILLAR RADIAL SKILL MAP', 'BẢN ĐỒ NĂNG LỰC 8 TRỤC')}
               </div>
-              <h4 className="font-display text-lg sm:text-xl font-extrabold text-[#172154] mt-0.5">
+              <h4 className="font-display text-lg sm:text-xl font-extrabold text-ink mt-0.5">
                 {mapViewMode === 'radial'
                   ? biText(lang, 'Concentric Radial Polar Map', 'Bản đồ Đồng tâm 8 Năng lực')
                   : biText(lang, '8-Axis Radar Polygon Map', 'Bản đồ Mạng nhện 8 Trục')}
@@ -555,7 +555,7 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
                   mapViewMode === 'radial'
                     ? 'bg-[#EA580C] text-white'
-                    : 'text-[#172154] hover:bg-[#FFF7ED]'
+                    : 'text-ink hover:bg-[#FFF7ED]'
                 }`}
               >
                 {biText(lang, 'Radial', 'Đồng tâm')}
@@ -568,7 +568,7 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
                   mapViewMode === 'radar'
                     ? 'bg-[#EA580C] text-white'
-                    : 'text-[#172154] hover:bg-[#FFF7ED]'
+                    : 'text-ink hover:bg-[#FFF7ED]'
                 }`}
               >
                 {biText(lang, 'Radar', 'Mạng nhện')}
@@ -661,7 +661,7 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
                       d={valuePath}
                       fill={axis.color}
                       fillOpacity={inspectedAxisKey && !isSelected ? 0.65 : 0.95}
-                      stroke={isSelected ? '#172154' : '#FFFFFF'}
+                      stroke={isSelected ? '#1A2462' : '#FFFFFF'}
                       strokeWidth={isSelected ? 2 : 1.5}
                       className="transition-opacity duration-150"
                     >
@@ -686,7 +686,7 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
                       textAnchor="middle"
                       dominantBaseline="middle"
                       className={`font-mono-num text-[11px] font-extrabold pointer-events-none ${
-                        axis.val >= 28 ? 'fill-white' : 'fill-[#172154]'
+                        axis.val >= 28 ? 'fill-white' : 'fill-ink'
                       }`}
                     >
                       {axis.val}
@@ -774,10 +774,10 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
               <text x={rCx + 5} y={rCy - rMax * 0.5 + 3} className="fill-[#0284C7] text-[9px] font-bold font-mono-num">
                 50
               </text>
-              <text x={rCx + 5} y={rCy - rMax * 0.75 + 3} className="fill-[#0D9488] text-[9px] font-bold font-mono-num">
+              <text x={rCx + 5} y={rCy - rMax * 0.75 + 3} className="fill-lagoon text-[9px] font-bold font-mono-num">
                 75
               </text>
-              <text x={rCx + 5} y={rCy - rMax + 9} className="fill-[#2D3E99]/65 text-[8.5px] font-bold font-mono-num">
+              <text x={rCx + 5} y={rCy - rMax + 9} className="fill-ink-soft/65 text-[8.5px] font-bold font-mono-num">
                 100
               </text>
 
@@ -871,7 +871,7 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
                       y={ly - 5}
                       textAnchor={textAnchor}
                       dominantBaseline="middle"
-                      className="fill-[#172154] text-[10.5px] font-bold"
+                      className="fill-ink text-[10.5px] font-bold"
                     >
                       {axis.label}
                     </text>
@@ -889,10 +889,10 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
                           dx={4}
                           className={`text-[9.5px] font-bold ${
                             axisDelta > 0
-                              ? 'fill-[#0F766E]'
+                              ? 'fill-lagoon'
                               : axisDelta < 0
-                                ? 'fill-[#E61E64]'
-                                : 'fill-[#172154]/55'
+                                ? 'fill-lotus'
+                                : 'fill-ink/55'
                           }`}
                         >
                           {formatDelta(axisDelta)}
@@ -915,17 +915,17 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
                       className="w-2.5 h-2.5 rounded-full shrink-0"
                       style={{ backgroundColor: inspectedAxis.color }}
                     />
-                    <span className="font-bold text-[#172154]">{inspectedAxis.label}</span>
+                    <span className="font-bold text-ink">{inspectedAxis.label}</span>
                     <span className="text-[11px] text-[#64748B]">
                       · {inspectedAxis.group === 'lang' ? biText(lang, 'English Skill', 'Kỹ năng Anh ngữ') : 'Be Whole'}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#525E80]">
+                  <p className="text-[11px] text-muted">
                     {biText(lang, inspectedAxis.tipEn, inspectedAxis.tipVi)}
                   </p>
                 </div>
                 <div className="font-mono-num text-right shrink-0">
-                  <div className="text-sm font-extrabold text-[#172154]">
+                  <div className="text-sm font-extrabold text-ink">
                     {inspectedAxis.val}/100{' '}
                     <span className="text-[11px] font-semibold text-[#EA580C]">
                       ({getScoreBand(inspectedAxis.val)})
@@ -969,19 +969,19 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
         </div>
 
         {/* CHART 2: 2x2 WHOLE-CHILD QUADRANT MAP */}
-        <div className="bg-gradient-to-b from-white to-[#FDF9EE]/60 border border-[#2D3E99]/15 rounded-2xl p-6 flex flex-col justify-between space-y-4 shadow-xs">
+        <div className="bg-gradient-to-b from-white to-paper/60 border border-ink-soft/15 rounded-2xl p-6 flex flex-col justify-between space-y-4 shadow-xs">
           <div>
             <div className="flex items-center justify-between gap-2">
-              <h4 className="font-display text-lg font-bold text-[#2D3E99]">
+              <h4 className="font-display text-lg font-bold text-ink-soft">
                 {biText(lang, '2. Whole-Child Quadrant Map', '2. Ma trận 4 Góc (Quadrant)')}
               </h4>
-              <span className="font-mono-num text-xs sm:text-sm font-bold text-[#2D3E99] bg-[#2D3E99]/10 px-2.5 py-0.5 rounded-md">
+              <span className="font-mono-num text-xs sm:text-sm font-bold text-ink-soft bg-ink-soft/10 px-2.5 py-0.5 rounded-md">
                 {baseLangAvg !== null && baseWholeAvg !== null
                   ? `(${baseLangAvg},${baseWholeAvg}) → (${langAvg},${wholeAvg})`
                   : `(${langAvg}, ${wholeAvg})`}
               </span>
             </div>
-            <p className="text-xs text-[#172154]/70 mt-1">
+            <p className="text-xs text-ink/70 mt-1">
               {comparisonOverlay
                 ? biText(
                     lang,
@@ -1094,13 +1094,13 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
             <text x={qLeft + 8} y={qTop + 16} className="fill-[#92400E] text-[9.5px] font-bold">
               {lang === 'en' ? 'Growing English' : 'Nhân cách tốt'}
             </text>
-            <text x={qLeft + qWidth - 8} y={qTop + 16} textAnchor="end" className="fill-[#0F766E] text-[10px] font-bold">
+            <text x={qLeft + qWidth - 8} y={qTop + 16} textAnchor="end" className="fill-lagoon text-[10px] font-bold">
               {lang === 'en' ? 'Flourishing ★' : 'Xuất sắc ★'}
             </text>
             <text x={qLeft + 8} y={qTop + qHeight - 8} className="fill-[#BE123C] text-[9.5px] font-bold">
               {lang === 'en' ? 'Guided Support' : 'Cần đồng hành'}
             </text>
-            <text x={qLeft + qWidth - 8} y={qTop + qHeight - 8} textAnchor="end" className="fill-[#1D4ED8] text-[9.5px] font-bold">
+            <text x={qLeft + qWidth - 8} y={qTop + qHeight - 8} textAnchor="end" className="fill-ink-soft text-[9.5px] font-bold">
               {lang === 'en' ? 'Strong English' : 'Giỏi Anh ngữ'}
             </text>
 
@@ -1160,58 +1160,58 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
               x={activeQx > qLeft + qWidth - 65 ? activeQx - 11 : activeQx + 11}
               y={activeQy < qTop + 28 ? activeQy + 14 : activeQy - 9}
               textAnchor={activeQx > qLeft + qWidth - 65 ? 'end' : 'start'}
-              className="fill-[#172154] text-[10.5px] font-bold"
+              className="fill-ink text-[10.5px] font-bold"
             >
               {comparisonOverlay ? biText(lang, 'To', 'Đến') : studentName.split(' ').slice(-1)[0]}
             </text>
 
             {/* Axis Ticks & Titles */}
-            <text x={qLeft} y={qTop + qHeight + 15} className="fill-[#172154]/65 text-[9px] font-mono-num font-semibold">0</text>
-            <text x={xMid} y={qTop + qHeight + 15} textAnchor="middle" className="fill-[#0F766E] text-[9.5px] font-bold font-mono-num">55</text>
-            <text x={toQx(75)} y={qTop + qHeight + 15} textAnchor="middle" className="fill-[#172154]/55 text-[9px] font-mono-num">75</text>
-            <text x={qLeft + qWidth} y={qTop + qHeight + 15} textAnchor="end" className="fill-[#172154]/65 text-[9px] font-mono-num font-semibold">100</text>
-            <text x={qLeft + qWidth / 2} y={qTop + qHeight + 32} textAnchor="middle" className="fill-[#2D3E99] text-[10.5px] font-bold">
+            <text x={qLeft} y={qTop + qHeight + 15} className="fill-ink/65 text-[9px] font-mono-num font-semibold">0</text>
+            <text x={xMid} y={qTop + qHeight + 15} textAnchor="middle" className="fill-lagoon text-[9.5px] font-bold font-mono-num">55</text>
+            <text x={toQx(75)} y={qTop + qHeight + 15} textAnchor="middle" className="fill-ink/55 text-[9px] font-mono-num">75</text>
+            <text x={qLeft + qWidth} y={qTop + qHeight + 15} textAnchor="end" className="fill-ink/65 text-[9px] font-mono-num font-semibold">100</text>
+            <text x={qLeft + qWidth / 2} y={qTop + qHeight + 32} textAnchor="middle" className="fill-ink-soft text-[10.5px] font-bold">
               {lang === 'en' ? 'English Language Average →' : 'Điểm Anh ngữ Trung bình →'}
             </text>
 
-            <text x={qLeft - 7} y={yMid + 3} textAnchor="end" className="fill-[#0F766E] text-[9.5px] font-bold font-mono-num">55</text>
-            <text x={qLeft - 7} y={toQy(75) + 3} textAnchor="end" className="fill-[#172154]/55 text-[9px] font-mono-num">75</text>
+            <text x={qLeft - 7} y={yMid + 3} textAnchor="end" className="fill-lagoon text-[9.5px] font-bold font-mono-num">55</text>
+            <text x={qLeft - 7} y={toQy(75) + 3} textAnchor="end" className="fill-ink/55 text-[9px] font-mono-num">75</text>
             <text
               x={16}
               y={qTop + qHeight / 2}
               textAnchor="middle"
               transform={`rotate(-90 16 ${qTop + qHeight / 2})`}
-              className="fill-[#E61E64] text-[10.5px] font-bold"
+              className="fill-lotus text-[10.5px] font-bold"
             >
               {lang === 'en' ? 'Be Whole Wellbeing →' : 'Chỉ số Be Whole →'}
             </text>
           </svg>
 
           {comparisonOverlay && langDelta !== null && wholeDelta !== null ? (
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#172154]/85 pt-2 border-t border-[#2D3E99]/10">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink/85 pt-2 border-t border-ink-soft/10">
               <div className="flex items-center gap-4">
                 <span className="flex items-center gap-1.5 font-medium">
                   <span className="w-3 h-3 rounded-full bg-[#D97706] inline-block" />
                   {biText(lang, 'From', 'Từ')}
                 </span>
                 <span className="flex items-center gap-1.5 font-medium">
-                  <span className="w-3 h-3 rounded-full bg-[#E61E64] inline-block" />
+                  <span className="w-3 h-3 rounded-full bg-lotus inline-block" />
                   {biText(lang, 'To', 'Đến')}
                 </span>
               </div>
-              <span className="font-mono-num font-bold text-[#172154]">
+              <span className="font-mono-num font-bold text-ink">
                 EN{' '}
                 <span className={deltaTextClass(langDelta)}>{formatDelta(langDelta)}%</span> · BW{' '}
                 <span className={deltaTextClass(wholeDelta)}>{formatDelta(wholeDelta)}%</span>
               </span>
             </div>
           ) : (
-            <div className="flex items-center justify-between text-xs text-[#172154]/80 pt-2 border-t border-[#2D3E99]/10">
+            <div className="flex items-center justify-between text-xs text-ink/80 pt-2 border-t border-ink-soft/10">
               <span className="flex items-center gap-1.5 font-medium">
-                <span className="w-3 h-3 rounded-full bg-[#E61E64] inline-block" />
+                <span className="w-3 h-3 rounded-full bg-lotus inline-block" />
                 {studentName}
               </span>
-              <span className="font-mono-num font-semibold text-[#0F766E]">
+              <span className="font-mono-num font-semibold text-lagoon">
                 {biText(lang, 'Target Zone: ≥ 55%', 'Mốc chuẩn: ≥ 55%')}
               </span>
             </div>
@@ -1220,13 +1220,13 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
       </div>
 
       {/* Bottom Row: CHART 3: 8-DIMENSION BAR GRAPH (2-column wide grid) */}
-      <div className="bg-white border border-[#2D3E99]/15 rounded-2xl p-6 flex flex-col justify-between space-y-4">
+      <div className="bg-white border border-ink-soft/15 rounded-2xl p-6 flex flex-col justify-between space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h4 className="font-display text-lg font-bold text-[#2D3E99]">
+            <h4 className="font-display text-lg font-bold text-ink-soft">
               {biText(lang, '3. 8-Dimension Bar Graph', '3. Biểu đồ Cột 8 Năng lực')}
             </h4>
-            <p className="text-xs text-[#172154]/65 mt-0.5">
+            <p className="text-xs text-ink/65 mt-0.5">
               {comparisonOverlay
                 ? biText(
                     lang,
@@ -1240,7 +1240,7 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
                   )}
             </p>
           </div>
-          <span className="text-xs font-semibold text-[#0D9488] bg-[#56BEB8]/15 px-3 py-1 rounded-md">
+          <span className="text-xs font-semibold text-lagoon bg-lagoon-soft/15 px-3 py-1 rounded-md">
             {biText(lang, 'Benchmark: 75+', 'Mục tiêu: 75+')}
           </span>
         </div>
@@ -1252,8 +1252,8 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
               <div key={item.label} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-[#172154]">{item.label}</span>
-                    <span className="text-[10px] text-[#172154]/55">{item.domain}</span>
+                    <span className="font-semibold text-ink">{item.label}</span>
+                    <span className="text-[10px] text-ink/55">{item.domain}</span>
                   </div>
                   <div className="flex items-center gap-2 font-mono-num">
                     {delta !== null ? (
@@ -1262,13 +1262,13 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
                       </span>
                     ) : (
                       <>
-                        <span className="text-[10px] font-semibold text-[#172154]/65">{getScoreBand(item.val)}</span>
-                        <span className="font-bold text-[#2D3E99] w-8 text-right">{item.val}</span>
+                        <span className="text-[10px] font-semibold text-ink/65">{getScoreBand(item.val)}</span>
+                        <span className="font-bold text-ink-soft w-8 text-right">{item.val}</span>
                       </>
                     )}
                   </div>
                 </div>
-                <div className="relative h-3.5 rounded-md bg-[#FDF9EE] border border-[#2D3E99]/12 overflow-hidden">
+                <div className="relative h-3.5 rounded-md bg-paper border border-ink-soft/12 overflow-hidden">
                   <div
                     className="h-full rounded-r-md transition-all duration-300"
                     style={{ width: `${item.val}%`, backgroundColor: item.color }}
@@ -1283,7 +1283,7 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
                   )}
                   {/* 75% Benchmark Marker */}
                   <div
-                    className="absolute top-0 bottom-0 w-0.5 bg-[#172154]/35"
+                    className="absolute top-0 bottom-0 w-0.5 bg-ink/35"
                     style={{ left: '75%' }}
                     title="75% Target Benchmark"
                   />
@@ -1293,13 +1293,13 @@ export const StudentVisualAnalytics: React.FC<StudentVisualAnalyticsProps> = ({
           })}
         </div>
 
-        <div className="flex items-center justify-between text-xs text-[#172154]/75 pt-2 border-t border-[#2D3E99]/10">
+        <div className="flex items-center justify-between text-xs text-ink/75 pt-2 border-t border-ink-soft/10">
           <span>
             {comparisonOverlay
               ? biText(lang, 'Amber tick = Earlier · Navy line = 75%', 'Vạch cam = Trước · Xanh đậm = 75%')
               : biText(lang, 'Vertical line = 75% Target', 'Vạch dọc = Mốc 75%')}
           </span>
-          <span className="font-mono-num font-semibold text-[#2D3E99]">0 – 100 pts</span>
+          <span className="font-mono-num font-semibold text-ink-soft">0 – 100 pts</span>
         </div>
       </div>
     </div>

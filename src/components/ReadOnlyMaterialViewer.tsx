@@ -193,7 +193,7 @@ export const ReadOnlyMaterialViewer: React.FC<ReadOnlyMaterialViewerProps> = ({
 
   const modalContent = (
     <div
-      className="fixed inset-0 z-[100] bg-[#172154]/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 select-none no-print"
+      className="fixed inset-0 z-[100] bg-ink/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 select-none no-print"
       onContextMenu={(e) => e.preventDefault()}
       onCopy={(e) => e.preventDefault()}
       onCut={(e) => e.preventDefault()}
@@ -202,21 +202,21 @@ export const ReadOnlyMaterialViewer: React.FC<ReadOnlyMaterialViewerProps> = ({
       aria-modal="true"
       aria-label={title}
     >
-      <div className="bg-[#FDF9EE] border border-[#2D3E99]/25 rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div className="bg-paper border border-ink-soft/25 rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
         {/* Top Bar */}
-        <div className="bg-[#2D3E99] text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-ink-soft text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-              <Lock className="w-4 h-4 text-[#FFD41D]" />
+              <Lock className="w-4 h-4 text-sun" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#E61E64] text-white flex items-center gap-1">
+                <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-lotus text-white flex items-center gap-1">
                   <ShieldCheck className="w-3 h-3" />
                   {biText(lang, 'Read-Only · Copyright Protected', 'Chỉ đọc · Bảo vệ Bản quyền')}
                 </span>
                 {note?.weekNumber && (
-                  <span className="text-xs text-[#FFD41D] font-semibold">
+                  <span className="text-xs text-sun font-semibold">
                     Week {note.weekNumber} · {note.programTitle}
                   </span>
                 )}
@@ -236,9 +236,9 @@ export const ReadOnlyMaterialViewer: React.FC<ReadOnlyMaterialViewerProps> = ({
         </div>
 
         {/* Copyright Banner */}
-        <div className="bg-[#FFD41D]/25 border-b border-[#2D3E99]/15 px-5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#172154]">
+        <div className="bg-sun/25 border-b border-ink-soft/15 px-5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-ink">
           <span className="font-semibold flex items-center gap-1.5">
-            <BookOpen className="w-3.5 h-3.5 text-[#E61E64]" />
+            <BookOpen className="w-3.5 h-3.5 text-lotus" />
             {biText(
               lang,
               'Copyright Notice: Gemini Notebook materials are read-only inside this portal and cannot be downloaded, copied, or printed by anyone.',
@@ -251,7 +251,7 @@ export const ReadOnlyMaterialViewer: React.FC<ReadOnlyMaterialViewerProps> = ({
               <button
                 type="button"
                 onClick={() => setZoom((z) => Math.max(0.7, Number((z - 0.15).toFixed(2))))}
-                className="p-1.5 rounded-md bg-white border border-[#2D3E99]/20 text-[#2D3E99] hover:bg-[#FDF9EE] cursor-pointer"
+                className="p-1.5 rounded-md bg-white border border-ink-soft/20 text-ink-soft hover:bg-paper cursor-pointer"
                 aria-label="Zoom out"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
@@ -262,17 +262,17 @@ export const ReadOnlyMaterialViewer: React.FC<ReadOnlyMaterialViewerProps> = ({
               <button
                 type="button"
                 onClick={() => setZoom((z) => Math.min(2.0, Number((z + 0.15).toFixed(2))))}
-                className="p-1.5 rounded-md bg-white border border-[#2D3E99]/20 text-[#2D3E99] hover:bg-[#FDF9EE] cursor-pointer"
+                className="p-1.5 rounded-md bg-white border border-ink-soft/20 text-ink-soft hover:bg-paper cursor-pointer"
                 aria-label="Zoom in"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
               </button>
-              <div className="h-4 w-px bg-[#2D3E99]/20 mx-1" />
+              <div className="h-4 w-px bg-ink-soft/20 mx-1" />
               <button
                 type="button"
                 disabled={currentPage <= 1}
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                className="p-1.5 rounded-md bg-white border border-[#2D3E99]/20 text-[#2D3E99] disabled:opacity-40 cursor-pointer"
+                className="p-1.5 rounded-md bg-white border border-ink-soft/20 text-ink-soft disabled:opacity-40 cursor-pointer"
                 aria-label="Previous page"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
@@ -284,7 +284,7 @@ export const ReadOnlyMaterialViewer: React.FC<ReadOnlyMaterialViewerProps> = ({
                 type="button"
                 disabled={currentPage >= numPages}
                 onClick={() => setCurrentPage((p) => Math.min(numPages, p + 1))}
-                className="p-1.5 rounded-md bg-white border border-[#2D3E99]/20 text-[#2D3E99] disabled:opacity-40 cursor-pointer"
+                className="p-1.5 rounded-md bg-white border border-ink-soft/20 text-ink-soft disabled:opacity-40 cursor-pointer"
                 aria-label="Next page"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -296,36 +296,36 @@ export const ReadOnlyMaterialViewer: React.FC<ReadOnlyMaterialViewerProps> = ({
         {/* Protected Content Body */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
           {note && (
-            <div className="bg-white border border-[#2D3E99]/15 rounded-xl p-5 space-y-3 relative overflow-hidden">
-              <div className="text-xs font-bold text-[#2D3E99] uppercase tracking-wide">
+            <div className="bg-white border border-ink-soft/15 rounded-xl p-5 space-y-3 relative overflow-hidden">
+              <div className="text-xs font-bold text-ink-soft uppercase tracking-wide">
                 {biText(lang, 'Gemini Notebook · Bilingual Study Guide (Read-Only)', 'Sổ tay Gemini · Tóm tắt Song ngữ (Chỉ đọc)')}
               </div>
-              <p className="text-sm text-[#172154]/90 leading-relaxed">
+              <p className="text-sm text-ink/90 leading-relaxed">
                 {lang === 'vi'
                   ? note.summaryVi
                   : lang === 'en'
                     ? note.summaryEn
                     : `${note.summaryVi}\n\n${note.summaryEn}`}
               </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-[#172154]/80 pt-3 border-t border-[#2D3E99]/10">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-ink/80 pt-3 border-t border-ink-soft/10">
                 {note.keyVocabulary && note.keyVocabulary.length > 0 && (
                   <div>
-                    <strong className="text-[#2D3E99]">Key English:</strong> {note.keyVocabulary.join(', ')}
+                    <strong className="text-ink-soft">Key English:</strong> {note.keyVocabulary.join(', ')}
                   </div>
                 )}
                 {note.phonicsFocus && (
                   <div>
-                    <strong className="text-[#E61E64]">Phonics:</strong> {note.phonicsFocus}
+                    <strong className="text-lotus">Phonics:</strong> {note.phonicsFocus}
                   </div>
                 )}
                 {note.grammarFocus && (
                   <div>
-                    <strong className="text-[#0D9488]">Grammar:</strong> {note.grammarFocus}
+                    <strong className="text-lagoon">Grammar:</strong> {note.grammarFocus}
                   </div>
                 )}
                 {(note.activitiesVi || note.activitiesEn) && (
                   <div className="md:col-span-2">
-                    <strong className="text-[#2D3E99]">{biText(lang, 'Activities:', 'Hoạt động:')}</strong>{' '}
+                    <strong className="text-ink-soft">{biText(lang, 'Activities:', 'Hoạt động:')}</strong>{' '}
                     {lang === 'vi' ? note.activitiesVi : note.activitiesEn}
                   </div>
                 )}
@@ -334,15 +334,15 @@ export const ReadOnlyMaterialViewer: React.FC<ReadOnlyMaterialViewerProps> = ({
           )}
 
           {loading ? (
-            <div className="bg-white border border-[#2D3E99]/12 rounded-xl p-12 text-center text-sm font-medium text-[#2D3E99]">
+            <div className="bg-white border border-ink-soft/12 rounded-xl p-12 text-center text-sm font-medium text-ink-soft">
               {biText(lang, 'Loading protected read-only material...', 'Đang tải tài liệu chỉ đọc...')}
             </div>
           ) : error ? (
-            <div className="bg-white border border-[#E61E64]/25 rounded-xl p-6 text-center text-sm text-[#E61E64]">
+            <div className="bg-white border border-lotus/25 rounded-xl p-6 text-center text-sm text-lotus">
               {error}
             </div>
           ) : numPages > 0 ? (
-            <div className="relative bg-[#172154]/5 border border-[#2D3E99]/15 rounded-xl p-4 flex flex-col items-center overflow-x-auto">
+            <div className="relative bg-ink/5 border border-ink-soft/15 rounded-xl p-4 flex flex-col items-center overflow-x-auto">
               <div className="relative inline-block shadow-lg bg-white rounded-lg overflow-hidden">
                 <canvas
                   ref={canvasRef}
@@ -357,32 +357,32 @@ export const ReadOnlyMaterialViewer: React.FC<ReadOnlyMaterialViewerProps> = ({
                   {[0, 1, 2, 3].map((row) => (
                     <div
                       key={row}
-                      className="text-[11px] sm:text-xs font-bold tracking-wider text-[#2D3E99]/18 -rotate-18 whitespace-nowrap px-4"
+                      className="text-[11px] sm:text-xs font-bold tracking-wider text-ink-soft/18 -rotate-18 whitespace-nowrap px-4"
                     >
                       {watermarkText}
                     </div>
                   ))}
                 </div>
                 {renderingPage && (
-                  <div className="absolute top-3 right-3 px-2.5 py-1 rounded bg-[#2D3E99]/80 text-white text-[11px] font-semibold">
+                  <div className="absolute top-3 right-3 px-2.5 py-1 rounded bg-ink-soft/80 text-white text-[11px] font-semibold">
                     {biText(lang, 'Rendering...', 'Đang hiển thị...')}
                   </div>
                 )}
               </div>
             </div>
           ) : payload?.rawText ? (
-            <div className="relative bg-white border border-[#2D3E99]/15 rounded-xl p-6 overflow-hidden">
-              <div className="text-xs font-bold text-[#E61E64] mb-3">
+            <div className="relative bg-white border border-ink-soft/15 rounded-xl p-6 overflow-hidden">
+              <div className="text-xs font-bold text-lotus mb-3">
                 {biText(lang, 'Original Source Material (Read-Only)', 'Nội dung Tài liệu Gốc (Chỉ đọc)')}
               </div>
-              <pre className="whitespace-pre-wrap font-sans text-sm text-[#172154]/90 leading-relaxed">
+              <pre className="whitespace-pre-wrap font-sans text-sm text-ink/90 leading-relaxed">
                 {payload.rawText}
               </pre>
               <div className="pointer-events-none absolute inset-0 flex flex-col justify-around items-center overflow-hidden">
                 {[0, 1, 2].map((row) => (
                   <div
                     key={row}
-                    className="text-xs font-bold tracking-wider text-[#2D3E99]/10 -rotate-12 whitespace-nowrap"
+                    className="text-xs font-bold tracking-wider text-ink-soft/10 -rotate-12 whitespace-nowrap"
                   >
                     {watermarkText}
                   </div>
@@ -390,7 +390,7 @@ export const ReadOnlyMaterialViewer: React.FC<ReadOnlyMaterialViewerProps> = ({
               </div>
             </div>
           ) : (
-            <div className="bg-white border border-[#2D3E99]/12 rounded-xl p-6 text-center text-xs text-[#172154]/70">
+            <div className="bg-white border border-ink-soft/12 rounded-xl p-6 text-center text-xs text-ink/70">
               {biText(
                 lang,
                 'This Gemini Notebook entry displays its structured bilingual study guide above in read-only mode.',
