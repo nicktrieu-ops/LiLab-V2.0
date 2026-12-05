@@ -795,7 +795,7 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
                     )}
               </h2>
               <span className="inline-flex items-center gap-1.5 bg-ink/5 px-3 py-1 rounded-full w-fit">
-                <span className="w-2 h-2 rounded-full bg-lotus animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-lotus" />
                 <span className="text-[11px] font-extrabold text-ink tracking-wide">
                   {biText(
                     lang,
@@ -943,23 +943,23 @@ export const FiveYearTimeline: React.FC<FiveYearTimelineProps> = ({
           </span>
         </div>
 
-        <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-black text-ink tracking-tight leading-tight mb-4">
+        <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-black text-ink tracking-tight leading-tight mb-4">
           {lang === 'en' ? (
             <>
               Learning &amp; Development{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-lotus via-[#FFC107] to-ink">
+              <span className="text-lotus">
                 5-Year Roadmap
               </span>
             </>
           ) : (
             <>
               Lộ trình Học tập &amp; Phát triển{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-lotus via-[#FFC107] to-ink">
+              <span className="text-lotus">
                 5 Năm
               </span>
             </>
           )}
-        </h1>
+        </h2>
 
         <p className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto font-medium leading-relaxed mb-7">
           {biText(

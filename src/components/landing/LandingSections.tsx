@@ -212,7 +212,7 @@ export const SiteNav: React.FC<{
           <span className="text-xl font-extrabold text-ink shrink-0">LiLab</span>
         )}
 
-        <nav aria-label={biText(lang, 'Main', 'Điều hướng chính')} className="hidden lg:flex items-center gap-1 flex-1">
+        <nav aria-label={biText(lang, 'Main', 'Điều hướng chính')} className="hidden xl:flex items-center gap-1 flex-1">
           {links.map((l) => (
             <button
               key={l.label}
@@ -229,7 +229,7 @@ export const SiteNav: React.FC<{
           <button
             type="button"
             onClick={() => scrollToId('dang-nhap')}
-            className="hidden sm:inline-flex px-4 py-2.5 rounded-full border border-ink/20 text-sm font-bold text-ink hover:bg-chalk transition-colors cursor-pointer"
+            className="hidden sm:inline-flex whitespace-nowrap px-4 py-2.5 rounded-full border border-ink/20 text-sm font-bold text-ink hover:bg-chalk transition-colors cursor-pointer"
           >
             {biText(lang, 'Sign in', 'Đăng nhập')}
           </button>
@@ -241,7 +241,7 @@ export const SiteNav: React.FC<{
             aria-expanded={open}
             aria-label={open ? biText(lang, 'Close menu', 'Đóng menu') : biText(lang, 'Open menu', 'Mở menu')}
             onClick={() => setOpen((v) => !v)}
-            className="lg:hidden p-2.5 rounded-lg hover:bg-chalk cursor-pointer"
+            className="xl:hidden p-2.5 rounded-lg hover:bg-chalk cursor-pointer"
           >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -249,7 +249,7 @@ export const SiteNav: React.FC<{
       </div>
 
       {open && (
-        <div className="lg:hidden border-t border-ink/10 bg-white">
+        <div className="xl:hidden border-t border-ink/10 bg-white">
           <div className="max-w-[1280px] mx-auto px-4 py-3 grid gap-1">
             {[...links, ...tools].map((l) => (
               <button
@@ -373,7 +373,7 @@ export const ProgramCards: React.FC<{
                 className="absolute inset-0 w-full h-full object-contain p-4 mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none"
               />
               {p.highlight && (
-                <span className="absolute top-3 left-3 bg-lotus text-white text-[11px] font-bold px-2.5 py-1 rounded-full">
+                <span className="absolute top-3 left-3 bg-lotus text-white text-xs font-bold px-2.5 py-1 rounded-full">
                   {biText(lang, p.highlight.en, p.highlight.vi)}
                 </span>
               )}
@@ -398,12 +398,12 @@ export const ProgramCards: React.FC<{
           </article>
         ))}
         {/* Trial card fills the grid with the one action every visitor can take */}
-        <article className="rounded-[22px] bg-lantern text-white p-6 flex flex-col justify-between gap-6 min-h-[260px]">
+        <article className="rounded-[22px] bg-lantern text-ink p-6 flex flex-col justify-between gap-6 min-h-[260px]">
           <div className="space-y-2">
             <h3 className="text-2xl font-extrabold leading-tight">
               {biText(lang, 'Not sure where to start?', 'Chưa biết bắt đầu từ đâu?')}
             </h3>
-            <p className="text-sm text-white/85 leading-relaxed">
+            <p className="text-[15px] text-ink leading-relaxed">
               {biText(
                 lang,
                 'Message us on Zalo. We’ll suggest a level after a free trial class with a LiLab teacher.',
@@ -445,7 +445,7 @@ const PILLARS = [
 
 export const WhyLiLab: React.FC<{ lang: LangCode }> = ({ lang }) => (
   <section className="bg-ink rounded-[28px] text-white scroll-mt-28 px-6 sm:px-10 py-14 sm:py-16 relative overflow-hidden" aria-labelledby="vi-sao">
-    <span aria-hidden="true" className="absolute -right-24 -top-28 w-72 h-72 rounded-full bg-sun" />
+    <span aria-hidden="true" className="absolute -right-28 -top-40 w-72 h-72 rounded-full bg-sun" />
     <span aria-hidden="true" className="absolute right-36 -top-8 w-20 h-20 rounded-full bg-lotus hidden md:block" />
     <div className="relative">
       <SectionHeading
@@ -453,14 +453,14 @@ export const WhyLiLab: React.FC<{ lang: LangCode }> = ({ lang }) => (
         tone="dark"
         title={biText(lang, 'Why families choose LiLab', 'Vì sao phụ huynh chọn LiLab')}
       />
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
         {PILLARS.map((p) => (
-          <div key={p.en[0]} className="bg-ink-soft border border-white/10 rounded-[20px] p-5 space-y-3">
-            <span className="w-11 h-11 rounded-2xl bg-sun text-ink flex items-center justify-center">
-              <p.icon className="w-5 h-5" />
-            </span>
-            <h3 className="text-[17px] font-extrabold leading-snug">{biText(lang, p.en[0], p.vi[0])}</h3>
-            <p className="text-sm text-white/75 leading-relaxed">{biText(lang, p.en[1], p.vi[1])}</p>
+          <div key={p.en[0]} className="border-t-2 border-sun pt-5 space-y-2.5">
+            <h3 className="flex items-start gap-2.5 text-[17px] font-extrabold leading-snug">
+              <p.icon className="w-5 h-5 mt-0.5 shrink-0 text-sun" aria-hidden="true" />
+              {biText(lang, p.en[0], p.vi[0])}
+            </h3>
+            <p className="text-[15px] text-white/80 leading-[1.7] tracking-[0.005em]">{biText(lang, p.en[1], p.vi[1])}</p>
           </div>
         ))}
       </div>

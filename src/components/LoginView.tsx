@@ -13,9 +13,11 @@ import type { LangCode } from '../types';
 import { AcademyContactSection } from './AcademyContactSection';
 import { ErrorBoundary } from './ErrorBoundary';
 import { PortalLoader } from './ui/Primitives';
+import { ClassroomFilms, HeroReel } from './landing/LandingVideo';
 import {
   CourseFinder,
   CtaPill,
+  SectionHeading,
   ProgramCards,
   scrollToId,
   SiteFooter,
@@ -60,7 +62,6 @@ export const LoginView: React.FC<LoginViewProps> = ({
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [infoMsg, setInfoMsg] = useState<string | null>(null);
-  const [mascotHatsImgOk, setMascotHatsImgOk] = useState(true);
   const [logoImgOk, setLogoImgOk] = useState(true);
   const [week01ViewerOpen, setWeek01ViewerOpen] = useState(false);
   const [interest, setInterest] = useState<ProgramInterest>('all');
@@ -138,7 +139,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
   };
 
   const inputCls =
-    'w-full px-3.5 py-2.5 rounded-xl border border-ink/15 bg-paper text-sm text-ink placeholder:text-muted/60 focus:bg-white focus:border-ink/40 transition-colors';
+    'w-full px-3.5 py-2.5 rounded-xl border border-ink/15 bg-paper text-sm text-ink placeholder:text-[#6b7493] focus:bg-white focus:border-ink/40 transition-colors';
 
   return (
     <div className="min-h-screen flex flex-col bg-paper text-ink">
@@ -157,10 +158,6 @@ export const LoginView: React.FC<LoginViewProps> = ({
         <section className="lilab-cover rounded-[28px] text-white overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-8 px-6 pt-6 pb-16 sm:px-10 sm:pt-10 sm:pb-20 lg:px-12 lg:pt-12">
           <div className="lg:col-span-7 flex flex-col gap-8">
             <div className="space-y-5 max-w-[34rem]">
-              <p className="inline-flex items-center gap-2 text-sm font-semibold text-sun">
-                <span aria-hidden="true" className="w-2 h-2 rounded-full bg-sun" />
-                {t.beWholeTagline}
-              </p>
               <h1 className="text-[2.35rem] leading-[1.08] sm:text-[3.4rem] sm:leading-[1.04] font-extrabold tracking-[-0.03em]">
                 {biText(
                   lang,
@@ -199,31 +196,9 @@ export const LoginView: React.FC<LoginViewProps> = ({
               </div>
             </div>
 
-            <figure className="hidden sm:flex items-end gap-5 mt-auto">
-              <div className="w-40 sm:w-56 shrink-0 rounded-2xl overflow-hidden bg-white -rotate-2 shadow-[0_18px_40px_-18px_rgba(10,14,40,0.6)]">
-                {mascotHatsImgOk ? (
-                  <img
-                    src="/assets/media/login_mascot_hats.webp"
-                    alt={biText(lang, 'Lila and Li, the LiLab mascots', 'Lila và Li, hai linh vật của LiLab')}
-                    loading="eager"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    onError={() => setMascotHatsImgOk(false)}
-                    className="w-full aspect-[4/3] object-cover"
-                  />
-                ) : (
-                  <div className="w-full aspect-[4/3] flex items-center justify-center text-xs font-semibold text-muted">LiLab</div>
-                )}
-              </div>
-              <figcaption className="pb-1 space-y-1.5 max-w-xs lg:pl-8">
-                <blockquote className="text-lg sm:text-xl font-bold leading-snug">
-                  {biText(lang, '“Kind hands help. Kind words heal.”', '“Đôi tay tử tế giúp đỡ. Lời nói tử tế chữa lành.”')}
-                </blockquote>
-                <p className="text-xs text-white/60">
-                  {biText(lang, 'Be Whole, week 1: Kindness', 'Be Whole, tuần 1: Lòng tốt')}
-                </p>
-              </figcaption>
-            </figure>
+            <div className="mt-auto">
+              <HeroReel lang={lang} />
+            </div>
           </div>
 
           {/* Sign-in card */}
@@ -458,6 +433,19 @@ export const LoginView: React.FC<LoginViewProps> = ({
 
         <CourseFinder lang={lang} interest={interest} onInterest={setInterest} />
         <ProgramCards lang={lang} interest={interest} onInterest={setInterest} onOpenPromo={onOpenPromo} />
+        <ClassroomFilms
+          lang={lang}
+          heading={
+            <SectionHeading
+              title={biText(lang, 'Inside a LiLab class', 'Một buổi học ở LiLab')}
+              lead={biText(
+                lang,
+                'Children read, act, make and present. Watch what a week of learning looks like.',
+                'Các con đọc, diễn, sáng tạo và tự tin trình bày. Xem một tuần học ở LiLab trông như thế nào.'
+              )}
+            />
+          }
+        />
         <WhyLiLab lang={lang} />
 
         <section id="lo-trinh" className="py-14 sm:py-20 scroll-mt-24" aria-label={biText(lang, '5-year roadmap', 'Lộ trình 5 năm')}>
