@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   collection,
-  deleteDoc,
   doc,
   limit,
   onSnapshot,
@@ -29,6 +28,33 @@ import {
 import { db, handleFirestoreError, OperationType } from '../../firebase';
 import { biText } from '../../i18n';
 import { PanelCard, SegmentedControl } from '../ui/Primitives';
+import {
+  ACTIVITY_TYPES,
+  CONTACT_TYPES,
+  DEAL_STAGES,
+  LIFECYCLE,
+  SOURCES,
+  btnPrimary,
+  btnQuiet,
+  emailKey,
+  formatDate,
+  formatVnd,
+  inputCls,
+  label,
+  newId,
+  softDelete,
+  todayIso,
+  writeAudit,
+  zaloLink,
+} from './crm/crmShared';
+import { CrmNav, type CrmView } from './crm/CrmNav';
+import { CrmDashboard } from './crm/CrmDashboard';
+import { OrganizationsView } from './crm/CrmOrganizations';
+import { CampaignsView } from './crm/CrmCampaigns';
+import { OutreachView } from './crm/CrmOutreach';
+import { ContentView } from './crm/CrmContent';
+import { AudiencesReport, RevenueReport } from './crm/CrmReports';
+import { DataView } from './crm/CrmData';
 import type {
   CrmActivity,
   CrmActivityType,
@@ -39,6 +65,9 @@ import type {
   CrmLeadSource,
   CrmLifecycleStage,
   CrmTask,
+  CrmCampaign,
+  CrmContentPost,
+  CrmOrganization,
   EnrollmentRequest,
   LangCode,
   ProgramCourse,
@@ -49,11 +78,11 @@ import type {
 } from '../../types';
 
 /*
- * LiLab CRM: contacts, deal pipeline, activity timeline, tasks and sign-up approvals.
- * Admin-only; data lives in crm_contacts, crm_deals, crm_activities and crm_tasks.
+ * LiLab CRM, modelled on KTDC-CRM: dashboard, contacts, schools and partners, deal pipeline,
+ * tasks, follow-up queue, campaigns, social content calendar, revenue and audience reports,
+ * import/export, recycle bin and activity log, plus sign-up approvals.
+ * Admin-only; data lives in the crm_* collections (see firestore.rules).
  */
-
-type CrmView = 'signups' | 'pipeline' | 'contacts' | 'tasks';
 
 interface AdminCrmPanelProps {
   lang: LangCode;
@@ -66,92 +95,11 @@ interface AdminCrmPanelProps {
   onFlash: (msg: string) => void;
 }
 
-const DEAL_STAGES: Array<{ id: CrmDealStage; en: string; vi: string; tone: string }> = [
-  { id: 'new', en: 'New lead', vi: 'Lead mới', tone: 'bg-chalk' },
-  { id: 'contacted', en: 'Contacted', vi: 'Đã liên hệ', tone: 'bg-chalk' },
-  { id: 'trial_booked', en: 'Trial booked', vi: 'Đã hẹn học thử', tone: 'bg-chalk' },
-  { id: 'trial_done', en: 'Trial done', vi: 'Đã học thử', tone: 'bg-chalk' },
-  { id: 'offer', en: 'Offer sent', vi: 'Đã gửi ưu đãi', tone: 'bg-chalk' },
-  { id: 'won', en: 'Enrolled', vi: 'Đã ghi danh', tone: 'bg-[#E6F6F4]' },
-  { id: 'lost', en: 'Lost', vi: 'Không thành', tone: 'bg-[#FDECEF]' },
-];
-
-const LIFECYCLE: Array<{ id: CrmLifecycleStage; en: string; vi: string }> = [
-  { id: 'subscriber', en: 'Subscriber', vi: 'Quan tâm' },
-  { id: 'lead', en: 'Lead', vi: 'Lead' },
-  { id: 'qualified', en: 'Qualified', vi: 'Tiềm năng' },
-  { id: 'opportunity', en: 'Opportunity', vi: 'Cơ hội' },
-  { id: 'customer', en: 'Customer', vi: 'Khách hàng' },
-  { id: 'alumni', en: 'Alumni', vi: 'Cựu học viên' },
-];
-
-const CONTACT_TYPES: Array<{ id: CrmContactType; en: string; vi: string }> = [
-  { id: 'lead', en: 'Lead', vi: 'Lead' },
-  { id: 'parent', en: 'Parent', vi: 'Phụ huynh' },
-  { id: 'student', en: 'Student', vi: 'Học viên' },
-  { id: 'teacher', en: 'Teacher', vi: 'Giáo viên' },
-  { id: 'partner', en: 'Partner', vi: 'Đối tác' },
-];
-
-const SOURCES: Array<{ id: CrmLeadSource; en: string; vi: string }> = [
-  { id: 'website', en: 'Website', vi: 'Website' },
-  { id: 'signup', en: 'App sign-up', vi: 'Đăng ký trên app' },
-  { id: 'zalo', en: 'Zalo', vi: 'Zalo' },
-  { id: 'facebook', en: 'Facebook', vi: 'Facebook' },
-  { id: 'referral', en: 'Referral', vi: 'Giới thiệu' },
-  { id: 'walk_in', en: 'Walk-in', vi: 'Đến trực tiếp' },
-  { id: 'event', en: 'Event', vi: 'Sự kiện' },
-  { id: 'roster', en: 'Existing roster', vi: 'Danh sách hiện có' },
-  { id: 'other', en: 'Other', vi: 'Khác' },
-];
-
-const ACTIVITY_TYPES: Array<{ id: CrmActivityType; en: string; vi: string }> = [
-  { id: 'note', en: 'Note', vi: 'Ghi chú' },
-  { id: 'call', en: 'Call', vi: 'Cuộc gọi' },
-  { id: 'zalo', en: 'Zalo', vi: 'Zalo' },
-  { id: 'email', en: 'Email', vi: 'Email' },
-  { id: 'meeting', en: 'Meeting', vi: 'Gặp mặt' },
-];
-
 const APPROVABLE_ROLES: Array<{ id: Extract<UserRole, 'parent' | 'student' | 'teacher'>; en: string; vi: string }> = [
   { id: 'parent', en: 'Parent', vi: 'Phụ huynh' },
   { id: 'student', en: 'Student', vi: 'Học viên' },
   { id: 'teacher', en: 'Teacher', vi: 'Giáo viên' },
 ];
-
-const label = <T extends { id: string; en: string; vi: string }>(list: T[], id: string | undefined, lang: LangCode) => {
-  const item = list.find((x) => x.id === id);
-  return item ? biText(lang, item.en, item.vi) : id || '—';
-};
-
-const newId = (prefix: string) =>
-  `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
-
-const emailKey = (email: string) => email.trim().toLowerCase().replace(/[^a-z0-9]/g, '_').slice(0, 100);
-
-const todayIso = () => new Date().toISOString().slice(0, 10);
-
-const formatVnd = (n: number) =>
-  new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 }).format(n || 0) + ' ₫';
-
-const formatDate = (iso: string | undefined, lang: LangCode) => {
-  if (!iso) return '—';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString(lang === 'en' ? 'en-GB' : 'vi-VN', { day: 'numeric', month: 'short', year: 'numeric' });
-};
-
-const zaloLink = (phone?: string) => {
-  const digits = (phone || '').replace(/\D/g, '');
-  return digits ? `https://zalo.me/${digits}` : '';
-};
-
-const inputCls =
-  'w-full px-3 py-2 rounded-lg border border-ink/15 bg-white text-sm text-ink focus:border-ink/40 transition-colors';
-const btnPrimary =
-  'px-3.5 py-2 rounded-lg bg-lantern hover:bg-lantern-deep text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50';
-const btnQuiet =
-  'px-3 py-2 rounded-lg border border-ink/15 bg-white hover:bg-chalk text-ink text-xs font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50';
 
 export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
   lang,
@@ -164,7 +112,10 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
   onFlash,
 }) => {
   const me = (currentUser.email || '').toLowerCase();
-  const [view, setView] = useState<CrmView>('pipeline');
+  const [view, setView] = useState<CrmView>('dashboard');
+  const [organizations, setOrganizations] = useState<CrmOrganization[]>([]);
+  const [campaigns, setCampaigns] = useState<CrmCampaign[]>([]);
+  const [posts, setPosts] = useState<CrmContentPost[]>([]);
   const [contacts, setContacts] = useState<CrmContact[]>([]);
   const [deals, setDeals] = useState<CrmDeal[]>([]);
   const [activities, setActivities] = useState<CrmActivity[]>([]);
@@ -194,6 +145,21 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
         collection(db, 'crm_tasks'),
         (s) => setTasks(s.docs.map((d) => ({ id: d.id, ...d.data() }) as CrmTask)),
         (e) => handleFirestoreError(e, OperationType.LIST, 'crm_tasks')
+      ),
+      onSnapshot(
+        collection(db, 'crm_organizations'),
+        (s) => setOrganizations(s.docs.map((d) => ({ id: d.id, tags: [], ...d.data() }) as unknown as CrmOrganization)),
+        (e) => handleFirestoreError(e, OperationType.LIST, 'crm_organizations')
+      ),
+      onSnapshot(
+        collection(db, 'crm_campaigns'),
+        (s) => setCampaigns(s.docs.map((d) => ({ id: d.id, channels: [], ...d.data() }) as unknown as CrmCampaign)),
+        (e) => handleFirestoreError(e, OperationType.LIST, 'crm_campaigns')
+      ),
+      onSnapshot(
+        collection(db, 'crm_content'),
+        (s) => setPosts(s.docs.map((d) => ({ id: d.id, ...d.data() }) as CrmContentPost)),
+        (e) => handleFirestoreError(e, OperationType.LIST, 'crm_content')
       ),
     ];
     return () => unsubs.forEach((u) => u());
@@ -327,6 +293,7 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
         },
         { merge: true }
       );
+      void writeAudit(me, { action: id ? 'update' : 'create', collection: 'crm_contacts', docId, label: data.fullName });
       return docId;
     } catch (err) {
       handleFirestoreError(err, OperationType.WRITE, `crm_contacts/${docId}`);
@@ -335,7 +302,7 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
 
   const deleteContact = async (c: CrmContact) => {
     try {
-      await deleteDoc(doc(db, 'crm_contacts', c.id));
+      await softDelete(me, 'crm_contacts', c.id, c.fullName, c as unknown as Record<string, unknown>);
       setOpenContactId(null);
       onFlash(biText(lang, `Deleted ${c.fullName}.`, `Đã xoá ${c.fullName}.`));
     } catch (err) {
@@ -353,6 +320,7 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
         updatedAt: serverTimestamp(),
       });
       await logActivity({ contactId: data.contactId, dealId: id, activityType: 'stage_change', body: `Deal created: ${data.title}` });
+      void writeAudit(me, { action: 'create', collection: 'crm_deals', docId: id, label: data.title });
     } catch (err) {
       handleFirestoreError(err, OperationType.CREATE, `crm_deals/${id}`);
     }
@@ -384,7 +352,7 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
 
   const deleteDeal = async (deal: CrmDeal) => {
     try {
-      await deleteDoc(doc(db, 'crm_deals', deal.id));
+      await softDelete(me, 'crm_deals', deal.id, deal.title, deal as unknown as Record<string, unknown>);
     } catch (err) {
       handleFirestoreError(err, OperationType.DELETE, `crm_deals/${deal.id}`);
     }
@@ -418,7 +386,7 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
 
   const deleteTask = async (t: CrmTask) => {
     try {
-      await deleteDoc(doc(db, 'crm_tasks', t.id));
+      await softDelete(me, 'crm_tasks', t.id, t.title, t as unknown as Record<string, unknown>);
     } catch (err) {
       handleFirestoreError(err, OperationType.DELETE, `crm_tasks/${t.id}`);
     }
@@ -483,106 +451,164 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
 
   const openContact = contacts.find((c) => c.id === openContactId) || null;
 
+  const updateContact = async (id: string, data: Partial<CrmContact>) => {
+    try {
+      await updateDoc(doc(db, 'crm_contacts', id), { ...data, updatedAt: serverTimestamp() });
+    } catch (err) {
+      handleFirestoreError(err, OperationType.UPDATE, `crm_contacts/${id}`);
+    }
+  };
+
+  const counts: Partial<Record<CrmView, number>> = {
+    signups: pendingUsers.length,
+    contacts: contacts.length,
+    organizations: organizations.length,
+    pipeline: openDeals.length,
+    tasks: openTasks.length,
+    outreach: contacts.filter((c) => c.nextStepDate && c.nextStepDate <= today).length,
+    campaigns: campaigns.filter((c) => c.status === 'running').length,
+    content: posts.filter((p) => p.status !== 'posted' && p.date >= today).length,
+  };
+  const alerts: Partial<Record<CrmView, boolean>> = {
+    signups: pendingUsers.length > 0,
+    outreach: (counts.outreach || 0) > 0,
+    tasks: overdueTasks.length > 0,
+  };
+
+  const shared = { lang, me, owners, ownerName, onFlash };
+
   return (
-    <div className="space-y-5">
-      {/* Headline numbers */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-        <Kpi
-          label={biText(lang, 'Waiting for approval', 'Chờ duyệt')}
-          value={String(pendingUsers.length)}
-          tone={pendingUsers.length ? 'alert' : 'plain'}
-          onClick={() => setView('signups')}
-        />
-        <Kpi label={biText(lang, 'Open deals', 'Cơ hội đang mở')} value={String(openDeals.length)} sub={formatVnd(openDeals.reduce((a, d) => a + (d.amountVnd || 0), 0))} />
-        <Kpi
-          label={biText(lang, 'Enrolled this month', 'Ghi danh tháng này')}
-          value={String(wonThisMonth.length)}
-          sub={formatVnd(wonThisMonth.reduce((a, d) => a + (d.amountVnd || 0), 0))}
-        />
-        <Kpi label={biText(lang, 'Win rate', 'Tỉ lệ chốt')} value={winRate === null ? '—' : `${winRate}%`} sub={biText(lang, `${closedDeals.length} closed`, `${closedDeals.length} đã đóng`)} />
-        <Kpi
-          label={biText(lang, 'Overdue tasks', 'Việc quá hạn')}
-          value={String(overdueTasks.length)}
-          tone={overdueTasks.length ? 'alert' : 'plain'}
-          onClick={() => setView('tasks')}
-        />
+    <div className="grid grid-cols-1 lg:grid-cols-[13.5rem_minmax(0,1fr)] gap-5 lg:gap-6 items-start">
+      <CrmNav lang={lang} value={view} onChange={setView} counts={counts} alerts={alerts} />
+
+      <div className="space-y-5 min-w-0">
+        {view === 'dashboard' && (
+          <CrmDashboard
+            lang={lang}
+            me={me}
+            contacts={contacts}
+            deals={deals}
+            tasks={tasks}
+            activities={activities}
+            campaigns={campaigns}
+            pendingCount={pendingUsers.length}
+            ownerName={ownerName}
+            onGo={setView}
+            onOpenContact={setOpenContactId}
+            onNewContact={() => setDialog({ kind: 'contact' })}
+            onNewDeal={() => setDialog({ kind: 'deal' })}
+          />
+        )}
+
+        {view === 'signups' && (
+          <SignupsView
+            lang={lang}
+            pending={pendingUsers}
+            reviewed={reviewedUsers}
+            busy={busy}
+            onApprove={approveUser}
+            onDecline={declineUser}
+          />
+        )}
+
+        {view === 'pipeline' && (
+          <>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div className="space-y-1">
+                <h3 className="text-lg font-extrabold text-ink tracking-tight">{biText(lang, 'Deals', 'Cơ hội')}</h3>
+                <p className="text-sm text-muted">
+                  {biText(lang, 'Drag a card to move it to the next step.', 'Kéo thẻ sang cột kế tiếp để cập nhật giai đoạn.')}
+                  {winRate !== null && ` ${biText(lang, `Win rate ${winRate}%.`, `Tỉ lệ chốt ${winRate}%.`)}`}
+                </p>
+              </div>
+              <button type="button" className={btnPrimary} onClick={() => setDialog({ kind: 'deal' })} disabled={!contacts.length}>
+                <Plus className="w-3.5 h-3.5" />
+                {biText(lang, 'New deal', 'Cơ hội mới')}
+              </button>
+            </div>
+            <PipelineView
+              lang={lang}
+              deals={deals}
+              ownerName={ownerName}
+              onMove={moveDeal}
+              onOpenContact={setOpenContactId}
+              onDelete={deleteDeal}
+              onNewDeal={() => setDialog({ kind: 'deal' })}
+              hasContacts={contacts.length > 0}
+            />
+          </>
+        )}
+
+        {view === 'contacts' && (
+          <>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <h3 className="text-lg font-extrabold text-ink tracking-tight">{biText(lang, 'Contacts', 'Liên hệ')}</h3>
+              <button type="button" className={btnPrimary} onClick={() => setDialog({ kind: 'contact' })}>
+                <Plus className="w-3.5 h-3.5" />
+                {biText(lang, 'New contact', 'Liên hệ mới')}
+              </button>
+            </div>
+            <ContactsView
+              lang={lang}
+              contacts={contacts}
+              deals={deals}
+              tasks={tasks}
+              owners={owners}
+              ownerName={ownerName}
+              onOpen={setOpenContactId}
+              onImport={importRoster}
+              onExport={exportCsv}
+              importing={busy === 'import'}
+            />
+          </>
+        )}
+
+        {view === 'organizations' && (
+          <OrganizationsView {...shared} organizations={organizations} contacts={contacts} deals={deals} activities={activities} onOpenContact={setOpenContactId} />
+        )}
+
+        {view === 'tasks' && (
+          <>
+            <h3 className="text-lg font-extrabold text-ink tracking-tight">{biText(lang, 'Tasks', 'Công việc')}</h3>
+            <TasksView
+              lang={lang}
+              tasks={tasks}
+              me={me}
+              ownerName={ownerName}
+              onToggle={toggleTask}
+              onDelete={deleteTask}
+              onOpenContact={setOpenContactId}
+              onAdd={saveTask}
+              owners={owners}
+            />
+          </>
+        )}
+
+        {view === 'outreach' && (
+          <OutreachView
+            {...shared}
+            contacts={contacts}
+            onOpenContact={setOpenContactId}
+            onUpdate={updateContact}
+            onLog={(contactId, type, body) => logActivity({ contactId, activityType: type, body })}
+          />
+        )}
+
+        {view === 'campaigns' && <CampaignsView {...shared} campaigns={campaigns} contacts={contacts} deals={deals} />}
+
+        {view === 'content' && <ContentView {...shared} posts={posts} campaigns={campaigns} />}
+
+        {view === 'revenue' && <RevenueReport lang={lang} deals={deals} invoices={invoices} programs={programs} ownerName={ownerName} />}
+
+        {view === 'audiences' && <AudiencesReport lang={lang} contacts={contacts} deals={deals} organizations={organizations} campaigns={campaigns} />}
+
+        {view === 'data' && (
+          <DataView
+            {...shared}
+            lists={{ contacts, organizations, deals, tasks, campaigns, posts, activities }}
+          />
+        )}
       </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <SegmentedControl<CrmView>
-          value={view}
-          onChange={setView}
-          options={[
-            { id: 'signups', label: biText(lang, `Sign-ups${pendingUsers.length ? ` (${pendingUsers.length})` : ''}`, `Duyệt tài khoản${pendingUsers.length ? ` (${pendingUsers.length})` : ''}`) },
-            { id: 'pipeline', label: biText(lang, 'Pipeline', 'Quy trình bán') },
-            { id: 'contacts', label: biText(lang, `Contacts (${contacts.length})`, `Liên hệ (${contacts.length})`) },
-            { id: 'tasks', label: biText(lang, `Tasks (${openTasks.length})`, `Công việc (${openTasks.length})`) },
-          ]}
-        />
-        <div className="flex flex-wrap gap-2">
-          <button type="button" className={btnQuiet} onClick={() => setDialog({ kind: 'deal' })} disabled={!contacts.length}>
-            <Plus className="w-3.5 h-3.5" />
-            {biText(lang, 'New deal', 'Cơ hội mới')}
-          </button>
-          <button type="button" className={btnPrimary} onClick={() => setDialog({ kind: 'contact' })}>
-            <Plus className="w-3.5 h-3.5" />
-            {biText(lang, 'New contact', 'Liên hệ mới')}
-          </button>
-        </div>
-      </div>
-
-      {view === 'signups' && (
-        <SignupsView
-          lang={lang}
-          pending={pendingUsers}
-          reviewed={reviewedUsers}
-          busy={busy}
-          onApprove={approveUser}
-          onDecline={declineUser}
-        />
-      )}
-
-      {view === 'pipeline' && (
-        <PipelineView
-          lang={lang}
-          deals={deals}
-          ownerName={ownerName}
-          onMove={moveDeal}
-          onOpenContact={setOpenContactId}
-          onDelete={deleteDeal}
-          onNewDeal={() => setDialog({ kind: 'deal' })}
-          hasContacts={contacts.length > 0}
-        />
-      )}
-
-      {view === 'contacts' && (
-        <ContactsView
-          lang={lang}
-          contacts={contacts}
-          deals={deals}
-          tasks={tasks}
-          owners={owners}
-          ownerName={ownerName}
-          onOpen={setOpenContactId}
-          onImport={importRoster}
-          onExport={exportCsv}
-          importing={busy === 'import'}
-        />
-      )}
-
-      {view === 'tasks' && (
-        <TasksView
-          lang={lang}
-          tasks={tasks}
-          me={me}
-          ownerName={ownerName}
-          onToggle={toggleTask}
-          onDelete={deleteTask}
-          onOpenContact={setOpenContactId}
-          onAdd={saveTask}
-          owners={owners}
-        />
-      )}
 
       {openContact && (
         <ContactDrawer
@@ -590,6 +616,8 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
           contact={openContact}
           owners={owners}
           ownerName={ownerName}
+          organizations={organizations}
+          campaigns={campaigns}
           deals={deals.filter((d) => d.contactId === openContact.id)}
           activities={activities.filter((a) => a.contactId === openContact.id)}
           tasks={tasks.filter((t) => t.contactId === openContact.id)}
@@ -614,6 +642,8 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
           lang={lang}
           owners={owners}
           me={me}
+          organizations={organizations}
+          campaigns={campaigns}
           onClose={() => setDialog(null)}
           onSave={async (data) => {
             const id = await saveContact(null, data);
@@ -629,6 +659,7 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
           contacts={contacts}
           programs={programs}
           owners={owners}
+          campaigns={campaigns}
           me={me}
           initialContactId={dialog.contactId}
           onClose={() => setDialog(null)}
@@ -644,30 +675,6 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
 };
 
 // ---------------------------------------------------------------------------
-
-const Kpi: React.FC<{ label: string; value: string; sub?: string; tone?: 'plain' | 'alert'; onClick?: () => void }> = ({
-  label: text,
-  value,
-  sub,
-  tone = 'plain',
-  onClick,
-}) => {
-  const body = (
-    <>
-      <p className="text-xs font-semibold text-muted">{text}</p>
-      <p className={`text-2xl font-extrabold tracking-tight mt-1 ${tone === 'alert' ? 'text-lotus' : 'text-ink'}`}>{value}</p>
-      {sub && <p className="text-xs text-muted mt-0.5 font-mono-num">{sub}</p>}
-    </>
-  );
-  const cls = 'bg-white border border-ink/10 rounded-2xl px-4 py-3 text-left';
-  return onClick ? (
-    <button type="button" onClick={onClick} className={`${cls} hover:border-ink/25 transition-colors cursor-pointer`}>
-      {body}
-    </button>
-  ) : (
-    <div className={cls}>{body}</div>
-  );
-};
 
 // ---- Sign-ups --------------------------------------------------------------
 
@@ -1180,6 +1187,8 @@ const ContactDrawer: React.FC<{
   contact: CrmContact;
   owners: Array<{ email: string; name: string }>;
   ownerName: (email?: string) => string;
+  organizations: CrmOrganization[];
+  campaigns: CrmCampaign[];
   deals: CrmDeal[];
   activities: CrmActivity[];
   tasks: CrmTask[];
@@ -1235,6 +1244,14 @@ const ContactDrawer: React.FC<{
       leadSource: form.leadSource,
       ownerEmail: form.ownerEmail || '',
       childNames: (form.childNames || '').trim(),
+      childAge: (form.childAge || '').trim(),
+      district: (form.district || '').trim(),
+      interest: (form.interest || '').trim(),
+      organizationId: form.organizationId || '',
+      campaignId: form.campaignId || '',
+      nextStep: (form.nextStep || '').trim().slice(0, 300),
+      nextStepDate: form.nextStepDate || '',
+      marketingOk: !!form.marketingOk,
       notes: (form.notes || '').trim().slice(0, 4000),
       tags: tagText
         .split(',')
@@ -1263,7 +1280,15 @@ const ContactDrawer: React.FC<{
             <p className="text-xs text-muted">
               {label(CONTACT_TYPES, contact.contactType, lang)} · {label(LIFECYCLE, contact.lifecycleStage, lang)} ·{' '}
               {biText(lang, 'Owner', 'Phụ trách')}: {p.ownerName(contact.ownerEmail)}
+              {contact.organizationId && p.organizations.find((o) => o.id === contact.organizationId)
+                ? ` · ${p.organizations.find((o) => o.id === contact.organizationId)?.name}`
+                : ''}
             </p>
+            {contact.nextStepDate && (
+              <p className={`text-xs mt-1 font-semibold ${contact.nextStepDate < todayIso() ? 'text-lotus' : 'text-ink'}`}>
+                {biText(lang, 'Next', 'Bước tiếp')}: {contact.nextStep || biText(lang, 'Follow up', 'Liên hệ lại')} · {formatDate(contact.nextStepDate, lang)}
+              </p>
+            )}
             <div className="flex flex-wrap gap-2 mt-2.5">
               {contact.email && (
                 <a className={btnQuiet} href={`mailto:${contact.email}`}>
@@ -1505,7 +1530,50 @@ const ContactDrawer: React.FC<{
                   ))}
                 </select>
               )}
+              {field(
+                biText(lang, 'School / organisation', 'Trường / tổ chức'),
+                <select className={inputCls} value={form.organizationId || ''} onChange={(e) => setForm({ ...form, organizationId: e.target.value })}>
+                  <option value="">{biText(lang, 'None', 'Không có')}</option>
+                  {p.organizations
+                    .slice()
+                    .sort((a, b) => a.name.localeCompare(b.name))
+                    .map((o) => (
+                      <option key={o.id} value={o.id}>
+                        {o.name}
+                      </option>
+                    ))}
+                </select>
+              )}
+              {field(
+                biText(lang, 'Campaign', 'Chiến dịch'),
+                <select className={inputCls} value={form.campaignId || ''} onChange={(e) => setForm({ ...form, campaignId: e.target.value })}>
+                  <option value="">{biText(lang, 'None', 'Không có')}</option>
+                  {p.campaigns.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              )}
+              {field(biText(lang, 'Child’s age', 'Tuổi của bé'), <input className={inputCls} value={form.childAge || ''} onChange={(e) => setForm({ ...form, childAge: e.target.value })} placeholder="7, 9" />)}
+              {field(biText(lang, 'District', 'Quận / huyện'), <input className={inputCls} value={form.district || ''} onChange={(e) => setForm({ ...form, district: e.target.value })} placeholder="Thủ Đức" />)}
+              {field(
+                biText(lang, 'Interested in', 'Quan tâm'),
+                <input className={inputCls} value={form.interest || ''} onChange={(e) => setForm({ ...form, interest: e.target.value })} placeholder={biText(lang, 'Foundation English, MC', 'Tiếng Anh nền tảng, MC')} />
+              )}
+              {field(
+                biText(lang, 'Next step date', 'Ngày liên hệ lại'),
+                <input type="date" className={inputCls} value={form.nextStepDate || ''} onChange={(e) => setForm({ ...form, nextStepDate: e.target.value })} />
+              )}
             </div>
+            {field(
+              biText(lang, 'Next step', 'Bước tiếp theo'),
+              <input className={inputCls} value={form.nextStep || ''} onChange={(e) => setForm({ ...form, nextStep: e.target.value })} placeholder={biText(lang, 'Call to confirm the Saturday trial', 'Gọi xác nhận buổi học thử thứ Bảy')} />
+            )}
+            <label className="flex items-center gap-2 text-sm text-ink cursor-pointer">
+              <input type="checkbox" className="w-4 h-4 accent-lagoon" checked={!!form.marketingOk} onChange={(e) => setForm({ ...form, marketingOk: e.target.checked })} />
+              {biText(lang, 'Happy to receive news and offers', 'Đồng ý nhận tin tức và ưu đãi')}
+            </label>
             {field(
               biText(lang, 'Tags (comma-separated)', 'Nhãn (cách nhau bởi dấu phẩy)'),
               <input className={inputCls} value={tagText} onChange={(e) => setTagText(e.target.value)} placeholder="VIP, siblings, Thu Duc" />
@@ -1517,7 +1585,7 @@ const ContactDrawer: React.FC<{
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
               {confirmDelete ? (
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-lotus font-semibold">{biText(lang, 'Delete this contact? Deals and history stay.', 'Xoá liên hệ? Cơ hội và lịch sử vẫn được giữ.')}</span>
+                  <span className="text-xs text-lotus font-semibold">{biText(lang, 'Move this contact to the recycle bin? Deals and history stay.', 'Chuyển liên hệ vào thùng rác? Cơ hội và lịch sử vẫn được giữ.')}</span>
                   <button type="button" className="px-3 py-2 rounded-lg bg-lotus text-white text-xs font-bold cursor-pointer" onClick={p.onDelete}>
                     {biText(lang, 'Delete contact', 'Xoá liên hệ')}
                   </button>
@@ -1571,9 +1639,14 @@ const ContactDialog: React.FC<{
   lang: LangCode;
   owners: Array<{ email: string; name: string }>;
   me: string;
+  organizations: CrmOrganization[];
+  campaigns: CrmCampaign[];
   onClose: () => void;
   onSave: (data: Partial<CrmContact>) => Promise<void>;
-}> = ({ lang, owners, me, onClose, onSave }) => {
+}> = ({ lang, owners, me, organizations, campaigns, onClose, onSave }) => {
+  const [organizationId, setOrganizationId] = useState('');
+  const [campaignId, setCampaignId] = useState('');
+  const [nextStepDate, setNextStepDate] = useState('');
   const [f, setF] = useState({
     fullName: '',
     email: '',
@@ -1600,6 +1673,10 @@ const ContactDialog: React.FC<{
             leadSource: f.leadSource,
             ownerEmail: f.ownerEmail,
             notes: f.notes.trim(),
+            ...(organizationId ? { organizationId } : {}),
+            ...(campaignId ? { campaignId } : {}),
+            ...(nextStepDate ? { nextStepDate, nextStep: 'Follow up' } : {}),
+            touches: 0,
             tags: [],
           });
         }}
@@ -1633,6 +1710,28 @@ const ContactDialog: React.FC<{
             ))}
           </select>
         </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <select className={inputCls} value={organizationId} onChange={(e) => setOrganizationId(e.target.value)} aria-label={biText(lang, 'School / organisation', 'Trường / tổ chức')}>
+            <option value="">{biText(lang, 'No school / organisation', 'Không thuộc trường / tổ chức')}</option>
+            {organizations.map((o) => (
+              <option key={o.id} value={o.id}>
+                {o.name}
+              </option>
+            ))}
+          </select>
+          <select className={inputCls} value={campaignId} onChange={(e) => setCampaignId(e.target.value)} aria-label={biText(lang, 'Campaign', 'Chiến dịch')}>
+            <option value="">{biText(lang, 'No campaign', 'Không có chiến dịch')}</option>
+            {campaigns.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+          <label className="block">
+            <span className="sr-only">{biText(lang, 'Follow up on', 'Liên hệ lại ngày')}</span>
+            <input type="date" className={inputCls} value={nextStepDate} onChange={(e) => setNextStepDate(e.target.value)} title={biText(lang, 'Follow up on', 'Liên hệ lại ngày')} />
+          </label>
+        </div>
         <textarea className={`${inputCls} min-h-[70px]`} placeholder={biText(lang, 'Notes', 'Ghi chú')} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} aria-label={biText(lang, 'Notes', 'Ghi chú')} />
         <div className="flex justify-end gap-2">
           <button type="button" className={btnQuiet} onClick={onClose}>
@@ -1652,11 +1751,15 @@ const DealDialog: React.FC<{
   contacts: CrmContact[];
   programs: ProgramCourse[];
   owners: Array<{ email: string; name: string }>;
+  campaigns: CrmCampaign[];
   me: string;
   initialContactId?: string;
   onClose: () => void;
   onSave: (data: Omit<CrmDeal, 'id' | 'createdByEmail'>) => Promise<void>;
-}> = ({ lang, contacts, programs, owners, me, initialContactId, onClose, onSave }) => {
+}> = ({ lang, contacts, programs, owners, campaigns, me, initialContactId, onClose, onSave }) => {
+  const [participants, setParticipants] = useState(1);
+  const [nextStep, setNextStep] = useState('');
+  const [campaignId, setCampaignId] = useState('');
   const sorted = useMemo(() => contacts.slice().sort((a, b) => a.fullName.localeCompare(b.fullName)), [contacts]);
   const [contactId, setContactId] = useState(initialContactId || sorted[0]?.id || '');
   const [programId, setProgramId] = useState('');
@@ -1684,6 +1787,10 @@ const DealDialog: React.FC<{
             stage,
             ...(close ? { expectedCloseDate: close } : {}),
             ownerEmail: owner,
+            participants: Math.max(1, Math.round(participants || 1)),
+            ...(nextStep.trim() ? { nextStep: nextStep.trim().slice(0, 300) } : {}),
+            ...((campaignId || contact.campaignId) ? { campaignId: campaignId || contact.campaignId } : {}),
+            ...(contact.organizationId ? { organizationId: contact.organizationId } : {}),
           });
         }}
       >
@@ -1751,6 +1858,27 @@ const DealDialog: React.FC<{
             </select>
           </label>
         </div>
+        <div className="grid grid-cols-2 gap-2">
+          <label className="block space-y-1">
+            <span className="text-xs font-bold text-ink">{biText(lang, 'Children enrolling', 'Số bé ghi danh')}</span>
+            <input type="number" min={1} max={20} className={`${inputCls} font-mono-num`} value={participants} onChange={(e) => setParticipants(Number(e.target.value))} />
+          </label>
+          <label className="block space-y-1">
+            <span className="text-xs font-bold text-ink">{biText(lang, 'Campaign', 'Chiến dịch')}</span>
+            <select className={inputCls} value={campaignId} onChange={(e) => setCampaignId(e.target.value)}>
+              <option value="">{contact?.campaignId ? biText(lang, 'Same as contact', 'Theo liên hệ') : biText(lang, 'None', 'Không có')}</option>
+              {campaigns.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <label className="block space-y-1">
+          <span className="text-xs font-bold text-ink">{biText(lang, 'Next step', 'Bước tiếp theo')}</span>
+          <input className={inputCls} value={nextStep} onChange={(e) => setNextStep(e.target.value)} placeholder={biText(lang, 'Send the timetable on Zalo', 'Gửi thời khoá biểu qua Zalo')} />
+        </label>
         <div className="flex justify-end gap-2">
           <button type="button" className={btnQuiet} onClick={onClose}>
             {biText(lang, 'Cancel', 'Huỷ')}

@@ -668,9 +668,116 @@ export interface CrmContact {
   notes?: string;
   linkedUid?: string;
   lastActivityAt?: string;
+  /** School, kindergarten, company or partner this person belongs to. */
+  organizationId?: string;
+  /** Campaign that brought this contact in. */
+  campaignId?: string;
+  district?: string;
+  /** Programme the family asked about (free text or a ProgramCourse id). */
+  interest?: string;
+  childAge?: string;
+  /** Follow-up queue: what happens next and when. */
+  nextStep?: string;
+  nextStepDate?: string;
+  /** Messages or calls sent to this contact. */
+  touches?: number;
+  marketingOk?: boolean;
   createdByEmail: string;
   createdAt?: unknown;
   updatedAt?: unknown;
+}
+
+export type CrmOrgType = 'school' | 'kindergarten' | 'company' | 'community' | 'partner' | 'other';
+export type CrmOrgStatus = 'prospect' | 'contacted' | 'meeting' | 'proposal' | 'partner' | 'paused';
+
+/** A school, kindergarten, company or community group LiLab works with or wants to. */
+export interface CrmOrganization {
+  id: string;
+  name: string;
+  orgType: CrmOrgType;
+  status: CrmOrgStatus;
+  district?: string;
+  city?: string;
+  website?: string;
+  phone?: string;
+  email?: string;
+  /** Number of children or staff, estimated. */
+  size?: string;
+  /** 1 to 10, how well LiLab fits them. */
+  fitScore?: number;
+  whyFit?: string;
+  ownerEmail?: string;
+  tags: string[];
+  notes?: string;
+  createdByEmail: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export type CrmCampaignStatus = 'draft' | 'scheduled' | 'running' | 'done' | 'paused';
+export type CrmChannel = 'zalo' | 'facebook' | 'tiktok' | 'instagram' | 'email' | 'event' | 'flyer' | 'website' | 'other';
+
+export interface CrmCampaign {
+  id: string;
+  name: string;
+  audience?: string;
+  channels: CrmChannel[];
+  status: CrmCampaignStatus;
+  launchDate?: string;
+  endDate?: string;
+  budgetVnd?: number;
+  /** People reached. */
+  recipients?: number;
+  replies?: number;
+  trialsBooked?: number;
+  ownerEmail?: string;
+  notes?: string;
+  createdByEmail: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export type CrmPostStatus = 'idea' | 'draft' | 'scheduled' | 'posted';
+
+export interface CrmContentPost {
+  id: string;
+  /** ISO date the post goes out. */
+  date: string;
+  channel: CrmChannel;
+  language: 'vi' | 'en' | 'both';
+  topic: string;
+  copy?: string;
+  imageUrl?: string;
+  status: CrmPostStatus;
+  campaignId?: string;
+  postedByEmail?: string;
+  postUrl?: string;
+  results?: string;
+  createdByEmail: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+/** Everything an admin deletes in the CRM lands here first and can be put back. */
+export interface CrmTrashItem {
+  id: string;
+  collection: string;
+  docId: string;
+  label: string;
+  data: Record<string, unknown>;
+  deletedByEmail: string;
+  deletedAt: string;
+}
+
+export interface CrmAuditEntry {
+  id: string;
+  action: 'create' | 'update' | 'delete' | 'restore' | 'import' | 'export';
+  collection: string;
+  docId?: string;
+  label?: string;
+  detail?: string;
+  byEmail: string;
+  at: string;
 }
 
 export type CrmDealStage = 'new' | 'contacted' | 'trial_booked' | 'trial_done' | 'offer' | 'won' | 'lost';
@@ -687,6 +794,13 @@ export interface CrmDeal {
   expectedCloseDate?: string;
   ownerEmail?: string;
   lostReason?: string;
+  organizationId?: string;
+  campaignId?: string;
+  /** Number of children enrolling with this deal. */
+  participants?: number;
+  /** 0 to 100. Falls back to the stage default when empty. */
+  probability?: number;
+  nextStep?: string;
   createdByEmail: string;
   createdAt?: unknown;
   updatedAt?: unknown;

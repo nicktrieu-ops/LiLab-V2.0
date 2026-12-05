@@ -255,6 +255,47 @@ export async function seedPreviewAcademy(): Promise<void> {
   put('crm_tasks', 'task_1', { title: 'Confirm trial time with Hương', contactId: 'ct_huong', contactName: 'Phạm Thu Hương', dueDate: iso(1), ownerEmail: A.admin.email, done: false, createdByEmail: A.admin.email });
   put('crm_tasks', 'task_2', { title: 'Send placement test link', contactId: 'ct_david', contactName: 'David Tran', dueDate: iso(-1), ownerEmail: A.admin.email, done: false, createdByEmail: A.admin.email });
 
+  // KTDC-style CRM extras: schools, campaigns, social posts, follow-ups, revenue history
+  const adm = A.admin.email;
+  put('crm_organizations', 'org_btd', { name: 'Trường Tiểu học Bình Trưng Đông', orgType: 'school', status: 'meeting', district: 'Thủ Đức', city: 'TP.HCM', size: '≈ 900', fitScore: 9, whyFit: 'Wants an after-school English and MC club for grades 3 to 5.', tags: ['after-school'], ownerEmail: adm, createdByEmail: adm });
+  put('crm_organizations', 'org_parc', { name: 'ParcSpring residents’ board', orgType: 'community', status: 'partner', district: 'Thủ Đức', city: 'TP.HCM', size: '≈ 400 families', fitScore: 8, tags: ['residence'], ownerEmail: adm, createdByEmail: adm });
+  put('crm_organizations', 'org_sun', { name: 'Sunflower Kindergarten', orgType: 'kindergarten', status: 'prospect', district: 'Quận 2', city: 'TP.HCM', fitScore: 6, tags: [], ownerEmail: adm, createdByEmail: adm });
+  put('crm_campaigns', 'cmp_open', { name: 'December open day', audience: 'Families in ParcSpring and nearby', channels: ['zalo', 'event', 'flyer'], status: 'running', launchDate: iso(-10), endDate: iso(10), budgetVnd: 3000000, recipients: 420, replies: 37, trialsBooked: 9, ownerEmail: adm, createdByEmail: adm });
+  put('crm_campaigns', 'cmp_fb', { name: 'Summer MC camp ads', audience: 'Parents of 7 to 12 year olds', channels: ['facebook', 'tiktok'], status: 'done', launchDate: iso(-120), endDate: iso(-90), budgetVnd: 5000000, recipients: 6800, replies: 54, trialsBooked: 12, ownerEmail: adm, createdByEmail: adm });
+  const extra = [
+    { id: 'ct_quynh', fullName: 'Võ Như Quỳnh', email: 'quynh.preview@lilab.example', phone: '0903 111 222', contactType: 'lead', lifecycleStage: 'lead', leadSource: 'event', childNames: 'Su (8)', childAge: '8', district: 'Thủ Đức', interest: 'Thuyết trình & MC', organizationId: 'org_parc', campaignId: 'cmp_open', nextStep: 'Send the open-day photos and trial times', nextStepDate: iso(0), touches: 1, marketingOk: true },
+    { id: 'ct_hieu', fullName: 'Ngô Minh Hiếu', email: 'hieu.preview@lilab.example', phone: '0907 888 123', contactType: 'parent', lifecycleStage: 'qualified', leadSource: 'facebook', childNames: 'Khang (10)', childAge: '10', district: 'Quận 2', interest: 'Tiếng Anh nền tảng', campaignId: 'cmp_fb', nextStep: 'Call back about the Movers placement', nextStepDate: iso(-2), touches: 3 },
+    { id: 'ct_thao', fullName: 'Cô Thảo (Bình Trưng Đông)', email: 'thao.preview@lilab.example', phone: '0283 742 000', contactType: 'partner', lifecycleStage: 'opportunity', leadSource: 'referral', organizationId: 'org_btd', nextStep: 'Bring the club proposal to the principal', nextStepDate: iso(3), touches: 2 },
+  ];
+  extra.forEach((c) => put('crm_contacts', c.id, { ...c, tags: [], ownerEmail: adm, createdByEmail: adm, lastActivityAt: new Date(Date.now() - 3 * 86400000).toISOString() }));
+  put('crm_contacts', 'ct_huong', { ...crmContacts[1], ownerEmail: adm, createdByEmail: adm, district: 'Thủ Đức', interest: 'Âm nhạc & Thơ ca', campaignId: 'cmp_open', nextStep: 'Confirm Saturday trial', nextStepDate: iso(1), touches: 2, marketingOk: true, lastActivityAt: new Date(Date.now() - 86400000).toISOString() });
+  const past = [
+    { id: 'deal_h1', title: 'Gia Bảo · Starters term', contactId: 'e_parent_preview', contactName: 'Nguyễn Thị Lan', amountVnd: 5400000, months: 1, campaignId: '' },
+    { id: 'deal_h2', title: 'Khang · Summer MC camp', contactId: 'ct_hieu', contactName: 'Ngô Minh Hiếu', amountVnd: 3200000, months: 3, campaignId: 'cmp_fb' },
+    { id: 'deal_h3', title: 'Su · Intro class', contactId: 'ct_quynh', contactName: 'Võ Như Quỳnh', amountVnd: 900000, months: 0, campaignId: 'cmp_open' },
+    { id: 'deal_h4', title: 'BTĐ after-school club pilot', contactId: 'ct_thao', contactName: 'Cô Thảo (Bình Trưng Đông)', amountVnd: 18000000, months: -1, campaignId: '', organizationId: 'org_btd' },
+  ];
+  past.forEach((d) => {
+    const dt = new Date();
+    dt.setMonth(dt.getMonth() - Math.max(0, d.months));
+    const { months, ...rest } = d;
+    put('crm_deals', d.id, {
+      ...rest,
+      stage: months < 0 ? 'offer' : 'won',
+      expectedCloseDate: months < 0 ? iso(20) : dt.toISOString().slice(0, 10),
+      ownerEmail: adm,
+      createdByEmail: adm,
+    });
+  });
+  put('crm_deals', 'deal_lost', { title: 'Ethan · weekday class', contactId: 'ct_david', contactName: 'David Tran', amountVnd: 2000000, stage: 'lost', lostReason: 'Schedule', ownerEmail: adm, createdByEmail: adm });
+  put('crm_content', 'post_1', { date: iso(1), channel: 'facebook', language: 'both', topic: 'Week 3 speaking showcase', status: 'scheduled', campaignId: 'cmp_open', createdByEmail: adm });
+  put('crm_content', 'post_2', { date: iso(-4), channel: 'zalo', language: 'vi', topic: 'Open day invitation', status: 'posted', results: '37 replies', campaignId: 'cmp_open', createdByEmail: adm });
+  put('crm_content', 'post_3', { date: iso(6), channel: 'tiktok', language: 'vi', topic: 'Behind the scenes: Dế Mèn reading class', status: 'draft', createdByEmail: adm });
+  put('crm_content', 'post_4', { date: iso(9), channel: 'instagram', language: 'en', topic: 'Kindness week craft gallery', status: 'idea', createdByEmail: adm });
+  put('crm_audit', 'aud_1', { action: 'create', collection: 'crm_campaigns', docId: 'cmp_open', label: 'December open day', byEmail: adm, at: new Date(Date.now() - 10 * 86400000).toISOString() });
+  put('crm_audit', 'aud_2', { action: 'import', collection: 'crm_contacts', detail: 'open-day-signups.xlsx: 12 new, 3 updated, 0 skipped', byEmail: adm, at: new Date(Date.now() - 2 * 86400000).toISOString() });
+  put('crm_trash', 'bin_1', { collection: 'crm_contacts', docId: 'ct_test', label: 'Test contact', data: { fullName: 'Test contact', contactType: 'lead', lifecycleStage: 'lead', leadSource: 'other', tags: [] }, deletedByEmail: adm, deletedAt: new Date(Date.now() - 86400000).toISOString() });
+
   // The app's own baseline: programs, Week 01 curriculum note, master group schedule
   await seedAcademyBaseline(A.admin.uid, A.admin.email);
   await seedLilabMasterSchedule(A.admin.uid, A.admin.email, false);

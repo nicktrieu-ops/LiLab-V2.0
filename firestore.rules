@@ -1087,7 +1087,12 @@ service cloud.firestore {
         && (!('body' in data) || (data.body is string && data.body.size() <= 4000))
         && (!('notes' in data) || (data.notes is string && data.notes.size() <= 4000))
         && (!('tags' in data) || (data.tags is list && data.tags.size() <= 20))
-        && (!('amountVnd' in data) || (data.amountVnd is number && data.amountVnd >= 0));
+        && (!('amountVnd' in data) || (data.amountVnd is number && data.amountVnd >= 0))
+        && (!('name' in data) || (data.name is string && data.name.size() >= 1 && data.name.size() <= 200))
+        && (!('copy' in data) || (data.copy is string && data.copy.size() <= 6000))
+        && (!('budgetVnd' in data) || (data.budgetVnd is number && data.budgetVnd >= 0))
+        && (!('fitScore' in data) || (data.fitScore is number && data.fitScore >= 0 && data.fitScore <= 10))
+        && (!('channels' in data) || (data.channels is list && data.channels.size() <= 12));
     }
 
     match /crm_contacts/{id} {
@@ -1109,6 +1114,37 @@ service cloud.firestore {
       allow read: if isValidId(id) && isAdmin();
       allow create, update: if isValidId(id) && isAdmin() && isValidCrmDoc(incoming());
       allow delete: if isValidId(id) && isAdmin();
+    }
+    match /crm_organizations/{id} {
+      allow read: if isValidId(id) && isAdmin();
+      allow create, update: if isValidId(id) && isAdmin() && isValidCrmDoc(incoming());
+      allow delete: if isValidId(id) && isAdmin();
+    }
+    match /crm_campaigns/{id} {
+      allow read: if isValidId(id) && isAdmin();
+      allow create, update: if isValidId(id) && isAdmin() && isValidCrmDoc(incoming());
+      allow delete: if isValidId(id) && isAdmin();
+    }
+    match /crm_content/{id} {
+      allow read: if isValidId(id) && isAdmin();
+      allow create, update: if isValidId(id) && isAdmin() && isValidCrmDoc(incoming());
+      allow delete: if isValidId(id) && isAdmin();
+    }
+    // Recycle bin: a deleted CRM record waits here until an admin restores or empties it.
+    match /crm_trash/{id} {
+      allow read: if isValidId(id) && isAdmin();
+      allow create: if isValidId(id) && isAdmin()
+        && incoming().deletedByEmail == request.auth.token.email
+        && incoming().data is map;
+      allow delete: if isValidId(id) && isAdmin();
+    }
+    // CRM activity log: append-only for admins; only a super admin can clear entries.
+    match /crm_audit/{id} {
+      allow read: if isValidId(id) && isAdmin();
+      allow create: if isValidId(id) && isAdmin()
+        && incoming().byEmail == request.auth.token.email
+        && incoming().size() <= 10;
+      allow delete: if isValidId(id) && isSuperAdmin();
     }
   }
 }
