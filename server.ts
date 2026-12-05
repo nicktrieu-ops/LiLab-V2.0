@@ -67,10 +67,31 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
+const IS_PRODUCTION = process.env.NODE_ENV === 'production' || !!process.env.VERCEL;
+
+/**
+ * What a user sees when a route fails. In production the raw error (stack details, upstream
+ * provider messages, file paths) stays in the server log and the user gets the route's plain
+ * fallback, except for the few cases they can act on: rate limits and missing configuration.
+ */
+function publicErrorMessage(error: unknown, fallback: string): string {
+  const raw = error instanceof Error ? error.message : String(error || '');
+  if (/\b429\b|RESOURCE_EXHAUSTED|rate.?limit/i.test(raw)) return 'The AI service is busy. Wait a few seconds and try again.';
+  if (/not configured|missing .*api[_ ]?key|OPENROUTER_API_KEY|GEMINI_API_KEY/i.test(raw)) {
+    return IS_PRODUCTION ? 'The AI service is not set up yet. Please tell the LiLab office.' : raw.slice(0, 260);
+  }
+  return IS_PRODUCTION ? fallback : raw.slice(0, 260) || fallback;
+}
+
 app.disable('x-powered-by');
+app.set('trust proxy', 1); // Vercel / Cloud Run sit in front: use the client IP from X-Forwarded-For
 app.use((_req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Permissions-Policy', 'camera=(), geolocation=(), microphone=(self), payment=()');
+  if (IS_PRODUCTION) res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  res.setHeader('Cache-Control', 'no-store'); // API answers carry personal data: never cache them
   next();
 });
 app.use(express.json({ limit: '15mb' }));
@@ -83,11 +104,12 @@ function checkPublicAiRateLimit(
   windowMs = 5 * 60 * 1000,
   bucketKey?: string
 ): boolean {
+  // x-real-ip is set by Vercel itself; req.ip honours 'trust proxy' (one hop). The first
+  // X-Forwarded-For entry is client-controlled, so it is never used for limits.
   const ip =
     bucketKey ||
-    (typeof req.headers['x-forwarded-for'] === 'string'
-      ? req.headers['x-forwarded-for'].split(',')[0].trim()
-      : req.ip) ||
+    (typeof req.headers['x-real-ip'] === 'string' ? req.headers['x-real-ip'] : '') ||
+    req.ip ||
     'unknown';
   const now = Date.now();
   const bucket = aiRateBuckets.get(ip);
@@ -336,7 +358,18 @@ function extractReadableTextFromBase64(fileBase64: string, mimeType: string): st
 
 // Health check
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true });
+  // Readiness, not secrets: which services are configured, never their values.
+  res.json({
+    ok: true,
+    version: (process.env.VERCEL_GIT_COMMIT_SHA || process.env.K_REVISION || 'local').slice(0, 12),
+    services: {
+      firebaseAdmin: !!adminDb,
+      gemini: !!process.env.GEMINI_API_KEY,
+      openRouter: !!process.env.OPENROUTER_API_KEY,
+      appCheckEnforced: process.env.LILAB_REQUIRE_APP_CHECK === 'true',
+    },
+    time: new Date().toISOString(),
+  });
 });
 
 // Database-backed static media endpoint (images & curriculum PDFs served from Cloud SQL with in-memory cache)
@@ -459,7 +492,7 @@ app.post('/api/materials/store', requireAuth, async (req: AuthRequest, res) => {
     res.json({ ok: true, noteId });
   } catch (error) {
     console.error('Store protected material error:', error);
-    const msg = error instanceof Error ? error.message : 'Failed to store protected material.';
+    const msg = publicErrorMessage(error, 'Failed to store protected material.');
     res.status(500).json({ error: msg });
   }
 });
@@ -586,7 +619,7 @@ Be concise, accurate, and grounded in the live academy records provided above wh
     res.json({ reply });
   } catch (error) {
     console.error('AI chat error:', error);
-    const msg = error instanceof Error ? error.message : 'Failed to generate AI response.';
+    const msg = publicErrorMessage(error, 'Failed to generate AI response.');
     res.status(500).json({ error: msg });
   }
 });
@@ -627,7 +660,7 @@ app.post('/api/ai/translate', async (req, res) => {
     res.json({ translatedText });
   } catch (error) {
     console.error('AI translate error:', error);
-    const msg = error instanceof Error ? error.message : 'Translation failed.';
+    const msg = publicErrorMessage(error, 'Translation failed.');
     res.status(500).json({ error: msg });
   }
 });
@@ -705,7 +738,7 @@ app.post('/api/ai/assist-update', requireAuth, async (req: AuthRequest, res) => 
     return res.json(parsed);
   } catch (error) {
     console.error('AI assist-update error:', error);
-    const msg = error instanceof Error ? error.message : 'AI assistance failed.';
+    const msg = publicErrorMessage(error, 'AI assistance failed.');
     res.status(500).json({ error: msg });
   }
 });
@@ -772,7 +805,7 @@ ${combinedMaterial || `Uploaded curriculum file (${mimeType}) for ${programTitle
     res.json(parsed);
   } catch (error) {
     console.error('Curriculum study notes error:', error);
-    const msg = error instanceof Error ? error.message : 'Failed to synthesize study notes.';
+    const msg = publicErrorMessage(error, 'Failed to synthesize study notes.');
     res.status(500).json({ error: msg });
   }
 });
@@ -921,7 +954,9 @@ function isGeminiAuthError(error: unknown): boolean {
 function formatUpstreamAiError(error: unknown, fallback: string): string {
   const raw = error instanceof Error ? error.message : String(error || '');
   if (isGeminiAuthError(error)) {
-    return 'Gemini API key is invalid or unauthorized. Please open Settings > Secrets and select a valid GEMINI_API_KEY, then retry.';
+    return IS_PRODUCTION
+      ? 'The AI service is not set up yet. Please tell the LiLab office.'
+      : 'Gemini API key is invalid or unauthorized. Set a valid GEMINI_API_KEY in the environment, then retry.';
   }
   if (raw.includes('429') || raw.includes('RESOURCE_EXHAUSTED')) {
     return 'AI Coach is momentarily busy (rate limit reached). Please wait a few seconds and try again.';
@@ -932,7 +967,7 @@ function formatUpstreamAiError(error: unknown, fallback: string): string {
   } catch {
     // plain text error
   }
-  return raw ? raw.slice(0, 260) : fallback;
+  return IS_PRODUCTION ? fallback : raw ? raw.slice(0, 260) : fallback;
 }
 
 function getGeminiClient(): GoogleGenAI | null {
@@ -1322,7 +1357,7 @@ STRICT SAFETY & QUALITY RULES:
     res.json(parsed);
   } catch (error) {
     console.error('Kids vibe coding AI error:', error);
-    const msg = error instanceof Error ? error.message : 'Failed to build your app.';
+    const msg = publicErrorMessage(error, 'Failed to build your app.');
     res.status(500).json({ error: msg });
   }
 });

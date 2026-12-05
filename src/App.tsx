@@ -12,7 +12,8 @@ import {
   updateDoc,
   where,
 } from 'firebase/firestore';
-import { ChevronDown, LogOut, Mic } from 'lucide-react';
+import { ChevronDown, LogOut, Mic, Settings } from 'lucide-react';
+import { AccountSettings } from './components/AccountSettings';
 import { auth, db, handleFirestoreError, OperationType } from './firebase';
 import { biText, TRANSLATIONS } from './i18n';
 import {
@@ -102,6 +103,7 @@ export default function App() {
   // V2 cost control: remember the resolved profile for this browser tab session so reloads
   // don't repeat the profile, admin and student-match lookups (up to 4 reads per visit).
   const PROFILE_CACHE_PREFIX = 'lilab_profile_v2_';
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const rememberProfile = (profile: UserProfile) => {
     setUserProfile(profile);
     // Only approved profiles are cached, so an approval takes effect on the next load.
@@ -543,6 +545,17 @@ export default function App() {
 
           <div className="flex items-center gap-2 shrink-0">
             <LangSwitch value={lang} onChange={handleToggleLang} tone="dark" className="hidden sm:inline-flex" />
+            {userProfile && (
+              <button
+                type="button"
+                onClick={() => setSettingsOpen(true)}
+                aria-label={biText(lang, 'Settings', 'Cài đặt')}
+                className="px-3 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 text-xs font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              >
+                <Settings className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">{biText(lang, 'Settings', 'Cài đặt')}</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {
@@ -564,6 +577,17 @@ export default function App() {
           </div>
         </div>
       </header>
+
+      {settingsOpen && userProfile && (
+        <AccountSettings
+          lang={lang}
+          user={firebaseUser}
+          profile={userProfile}
+          onClose={() => setSettingsOpen(false)}
+          onProfileSaved={rememberProfile}
+          onLangChange={handleToggleLang}
+        />
+      )}
 
       {activePortalKey === 'parent' && (
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 pt-4 no-print">

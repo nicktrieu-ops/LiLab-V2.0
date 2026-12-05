@@ -13,6 +13,8 @@ export interface User {
   emailVerified: boolean;
   getIdToken: () => Promise<string>;
   reload: () => Promise<void>;
+  providerData: Array<{ providerId: string }>;
+  metadata: { creationTime?: string; lastSignInTime?: string };
 }
 
 type AuthLike = { currentUser: User | null };
@@ -29,6 +31,8 @@ function userFor(role: PreviewRole): User {
     emailVerified: true,
     getIdToken: async () => 'preview-token',
     reload: async () => {},
+    providerData: [{ providerId: 'google.com' }],
+    metadata: { creationTime: new Date(Date.now() - 90 * 86400000).toUTCString(), lastSignInTime: new Date().toUTCString() },
   };
 }
 
@@ -68,6 +72,9 @@ export async function signOut(..._args: any[]) {
 export async function sendEmailVerification(..._args: any[]) {}
 export async function updateProfile(..._args: any[]) {}
 export async function sendPasswordResetEmail(..._args: any[]) {}
+export async function signInWithRedirect(..._args: any[]) {
+  return signInWithPopup();
+}
 
 export class GoogleAuthProvider {
   setCustomParameters(_p: Record<string, string>) {}

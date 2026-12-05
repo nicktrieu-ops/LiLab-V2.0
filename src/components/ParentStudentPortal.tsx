@@ -1,3 +1,4 @@
+import { EnglishFuture } from './EnglishFuture';
 import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import {
   Area,
@@ -1487,6 +1488,23 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
             studentPhotoUrl={activeStudent?.photoUrl}
             studentGender={activeStudent?.gender}
           />
+          )}
+          {overviewSection === 'timeline' && (
+            <section className="bg-white border border-ink/10 rounded-2xl p-5 sm:p-6 space-y-4 no-print" aria-labelledby="english-future-title">
+              <h3 id="english-future-title" className="text-lg font-extrabold text-ink tracking-tight">
+                {biText(
+                  lang,
+                  `What English opens up for ${activeStudent ? activeStudent.fullName.split(' ').slice(-1)[0] : 'your child'}`,
+                  `Tiếng Anh mở ra gì cho ${activeStudent ? activeStudent.fullName.split(' ').slice(-1)[0] : 'con'}`
+                )}
+              </h3>
+              <EnglishFuture
+                lang={lang}
+                variant="card"
+                initialAge={activeStudent?.age}
+                childName={activeStudent ? activeStudent.fullName.split(' ').slice(-1)[0] : undefined}
+              />
+            </section>
           )}
         </div>
       )}

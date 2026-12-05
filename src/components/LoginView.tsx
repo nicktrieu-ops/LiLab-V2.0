@@ -2,8 +2,10 @@ import React, { lazy, Suspense, useState } from 'react';
 import {
   createUserWithEmailAndPassword,
   sendEmailVerification,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   updateProfile,
 } from 'firebase/auth';
 import { LogIn, ShieldCheck, UserPlus } from 'lucide-react';
@@ -14,6 +16,7 @@ import { AcademyContactSection } from './AcademyContactSection';
 import { ErrorBoundary } from './ErrorBoundary';
 import { PortalLoader } from './ui/Primitives';
 import { ClassroomFilms, HeroReel } from './landing/LandingVideo';
+import { EnglishFuture } from './EnglishFuture';
 import {
   CourseFinder,
   CtaPill,
@@ -42,6 +45,24 @@ interface LoginViewProps {
   pendingVerificationEmail?: string | null;
   onRefreshVerification?: () => Promise<void>;
   onSignOutPending?: () => Promise<void>;
+}
+
+/** Plain-language messages for the Firebase Auth errors people actually hit. */
+function friendlyAuthError(raw: string, lang: LangCode): string {
+  const has = (code: string) => raw.includes(code);
+  if (has('auth/too-many-requests'))
+    return biText(lang, 'Too many attempts. Wait a few minutes, or reset your password.', 'Bạn đã thử quá nhiều lần. Vui lòng đợi vài phút hoặc đặt lại mật khẩu.');
+  if (has('auth/network-request-failed'))
+    return biText(lang, 'No connection. Check your internet and try again.', 'Không có kết nối. Vui lòng kiểm tra mạng và thử lại.');
+  if (has('auth/weak-password'))
+    return biText(lang, 'Choose a password of at least 8 characters.', 'Vui lòng chọn mật khẩu từ 8 ký tự trở lên.');
+  if (has('auth/invalid-email'))
+    return biText(lang, 'That email address doesn’t look right.', 'Địa chỉ email chưa đúng định dạng.');
+  if (has('auth/user-disabled'))
+    return biText(lang, 'This account has been turned off. Contact LiLab to restore it.', 'Tài khoản này đã bị tạm khoá. Vui lòng liên hệ LiLab.');
+  if (has('auth/unauthorized-domain'))
+    return biText(lang, 'Sign-in isn’t enabled for this web address yet. Contact LiLab.', 'Địa chỉ web này chưa được phép đăng nhập. Vui lòng liên hệ LiLab.');
+  return biText(lang, 'Sign-in didn’t work. Try again, or contact LiLab if it keeps happening.', 'Đăng nhập chưa thành công. Vui lòng thử lại hoặc liên hệ LiLab nếu vẫn gặp lỗi.');
 }
 
 export const LoginView: React.FC<LoginViewProps> = ({
@@ -73,8 +94,14 @@ export const LoginView: React.FC<LoginViewProps> = ({
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Google sign-in failed.';
-      setErrorMsg(msg);
+      const raw = err instanceof Error ? err.message : String(err);
+      if (raw.includes('auth/popup-blocked') || raw.includes('auth/operation-not-supported-in-this-environment')) {
+        // Some phones and in-app browsers (Zalo, Facebook) block pop-ups: fall back to a full-page redirect.
+        await signInWithRedirect(auth, googleProvider);
+        return;
+      }
+      if (raw.includes('auth/popup-closed-by-user') || raw.includes('auth/cancelled-popup-request')) return;
+      setErrorMsg(friendlyAuthError(raw, lang));
     } finally {
       setLoading(false);
     }
@@ -131,11 +158,41 @@ export const LoginView: React.FC<LoginViewProps> = ({
           )
         );
       } else {
-        setErrorMsg(raw);
+        setErrorMsg(friendlyAuthError(raw, lang));
       }
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleResetPassword = async () => {
+    setErrorMsg(null);
+    setInfoMsg(null);
+    const target = email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(target)) {
+      setErrorMsg(biText(lang, 'Type your email address above first, then choose “Forgot password?”.', 'Nhập email ở ô phía trên trước, rồi chọn “Quên mật khẩu?”.'));
+      return;
+    }
+    setLoading(true);
+    try {
+      await sendPasswordResetEmail(auth, target);
+    } catch (err: unknown) {
+      const raw = err instanceof Error ? err.message : String(err);
+      // Same answer whether or not the address has an account, so the form can't be used to check emails.
+      if (!raw.includes('auth/user-not-found') && !raw.includes('auth/invalid-email')) {
+        setErrorMsg(friendlyAuthError(raw, lang));
+        setLoading(false);
+        return;
+      }
+    }
+    setInfoMsg(
+      biText(
+        lang,
+        `If ${target} has a LiLab account, a link to choose a new password is on its way. Check spam if it doesn’t arrive in a few minutes.`,
+        `Nếu ${target} có tài khoản LiLab, đường dẫn đặt lại mật khẩu đang được gửi tới. Hãy kiểm tra thư rác nếu sau vài phút chưa thấy.`
+      )
+    );
+    setLoading(false);
   };
 
   const inputCls =
@@ -383,13 +440,27 @@ export const LoginView: React.FC<LoginViewProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-ink mb-1.5">
-                      {t.passwordLabel}
-                    </label>
+                    <div className="flex items-baseline justify-between gap-2 mb-1.5">
+                      <label htmlFor="lilab-password" className="block text-xs font-bold text-ink">
+                        {t.passwordLabel}
+                      </label>
+                      {mode === 'signin' && (
+                        <button
+                          type="button"
+                          onClick={handleResetPassword}
+                          disabled={loading}
+                          className="text-xs font-semibold text-ink-soft hover:text-ink underline underline-offset-2 cursor-pointer"
+                        >
+                          {biText(lang, 'Forgot password?', 'Quên mật khẩu?')}
+                        </button>
+                      )}
+                    </div>
                     <input
+                      id="lilab-password"
                       type="password"
                       required
-                      minLength={6}
+                      autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
+                      minLength={mode === 'register' ? 8 : 6}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
@@ -447,6 +518,14 @@ export const LoginView: React.FC<LoginViewProps> = ({
           }
         />
         <WhyLiLab lang={lang} />
+        <section id="tuong-lai" className="py-14 sm:py-20 scroll-mt-24">
+          <SectionHeading
+            title={biText(lang, 'What English opens up for your child', 'Tiếng Anh mở ra gì cho tương lai của con')}
+          />
+          <ErrorBoundary variant="section" sectionLabel="English and the future">
+            <EnglishFuture lang={lang} />
+          </ErrorBoundary>
+        </section>
 
         <section id="lo-trinh" className="py-14 sm:py-20 scroll-mt-24" aria-label={biText(lang, '5-year roadmap', 'Lộ trình 5 năm')}>
           <ErrorBoundary variant="section" sectionLabel="5-Year Learning Roadmap">
