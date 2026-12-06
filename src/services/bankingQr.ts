@@ -1,18 +1,21 @@
 import { formatVnd } from '../i18n';
 import type { AcademyBankConfig, LangCode, TuitionInvoice } from '../types';
 
+/** Official LiLab receiving account (MB Bank). Only a super admin can override it in Banking → LiLab QR. */
+export const LILAB_OFFICIAL_QR_IMAGE = '/assets/banking/lilab-mb-vietqr.webp';
+
 export const DEFAULT_LILAB_BANK: AcademyBankConfig = {
   id: 'lilab_primary',
-  bankName: 'Vietcombank (VCB)',
-  bankCode: 'VCB',
-  accountNumber: '1028869900123',
-  accountHolder: 'CONG TY TNHH HOC VIEN LILAB',
-  branchName: 'Ho Chi Minh City Branch',
+  bankName: 'MB Bank (MB)',
+  bankCode: 'MB',
+  accountNumber: '80086866868',
+  accountHolder: 'LILAB CREATIVE EDU.JSC',
   zaloHotline: '0707547187',
   paymentInstructionsEn:
     'Scan the LiLab QR code or transfer to the official account above. Include the invoice code & student name in your transfer memo.',
   paymentInstructionsVi:
     'Quét mã QR LiLab hoặc chuyển khoản theo thông tin tài khoản chính thức. Vui lòng ghi rõ mã hóa đơn và họ tên học viên trong nội dung chuyển khoản.',
+  qrImageDataUrl: LILAB_OFFICIAL_QR_IMAGE,
   useDynamicVietQr: true,
   isActive: true,
 };
@@ -36,7 +39,7 @@ export const VIETNAM_BANK_PRESETS: Array<{ code: string; name: string }> = [
 
 export function resolveVietBankCode(bankNameOrCode?: string | null): string {
   const raw = (bankNameOrCode || '').trim();
-  if (!raw) return 'VCB';
+  if (!raw) return 'MB';
   const upper = raw.toUpperCase();
   const exact = VIETNAM_BANK_PRESETS.find((b) => b.code === upper);
   if (exact) return exact.code;
@@ -76,15 +79,49 @@ export function resolveVietBankCode(bankNameOrCode?: string | null): string {
     if (lower.includes(kw)) return code;
   }
   const cleanCode = upper.replace(/[^A-Z0-9]/g, '').slice(0, 10);
-  return cleanCode || 'VCB';
+  return cleanCode || 'MB';
 }
+
+/** Placeholder account numbers from early builds; a saved config still holding one is ignored. */
+const RETIRED_PLACEHOLDER_ACCOUNTS = new Set(['1028869900123']);
 
 export function resolveActiveBankConfig(configs: AcademyBankConfig[]): AcademyBankConfig {
   const active = configs.find((c) => c.isActive !== false) || configs[0];
   if (!active) return DEFAULT_LILAB_BANK;
+  if (RETIRED_PLACEHOLDER_ACCOUNTS.has((active.accountNumber || '').replace(/\s+/g, ''))) {
+    return { ...DEFAULT_LILAB_BANK, id: active.id || DEFAULT_LILAB_BANK.id };
+  }
   return {
     ...DEFAULT_LILAB_BANK,
     ...active,
+  };
+}
+
+/**
+ * A static QR to show if the live VietQR image fails to load. The bundled official image is
+ * only used while the account is still the official one, so it can never point at an old account.
+ */
+export function qrFallbackImage(bank: AcademyBankConfig): string {
+  const img = (bank.qrImageDataUrl || '').trim();
+  if (!img) return '';
+  if (img === LILAB_OFFICIAL_QR_IMAGE) {
+    const acc = (bank.accountNumber || '').replace(/\s+/g, '');
+    return acc === DEFAULT_LILAB_BANK.accountNumber ? img : '';
+  }
+  return img;
+}
+
+/** onError handler for a live VietQR <img>: swap to the static QR once, else hide the image. */
+export function handleVietQrError(bank: AcademyBankConfig) {
+  return (e: { currentTarget: HTMLImageElement }) => {
+    const el = e.currentTarget;
+    const fallback = qrFallbackImage(bank);
+    if (fallback && el.dataset.fellBack !== '1') {
+      el.dataset.fellBack = '1';
+      el.src = fallback;
+    } else {
+      el.style.display = 'none';
+    }
   };
 }
 
@@ -99,7 +136,7 @@ export function buildVietQrImageUrl(params: {
   amountVnd?: number;
   memo?: string;
 }): string {
-  const bank = encodeURIComponent((params.bankCode || 'VCB').trim().toUpperCase());
+  const bank = encodeURIComponent((params.bankCode || 'MB').trim().toUpperCase());
   const acc = encodeURIComponent((params.accountNumber || '').replace(/\s+/g, ''));
   if (!acc) return '';
   const query = new URLSearchParams();

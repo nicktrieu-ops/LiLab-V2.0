@@ -35,6 +35,15 @@ service cloud.firestore {
       ];
     }
 
+    // Super admins: the owner email list, or a user whose role a super admin set to super_admin.
+    function isBankingSuperAdmin() {
+      return isSuperAdmin() || (
+        isVerified() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'super_admin'
+      );
+    }
+
     function isAdmin() {
       return isSuperAdmin() || (
         isVerified() &&
@@ -856,13 +865,13 @@ service cloud.firestore {
       allow delete: if isValidId(payableId) && isAdmin();
     }
 
-    // /academy_banking/{configId} — LiLab Official Bank & QR Code (Signed-in read, Admin write)
+    // /academy_banking/{configId} — LiLab Official Bank & QR Code (signed-in read, super admin write only)
     match /academy_banking/{configId} {
       allow get: if isValidId(configId) && isSignedIn();
       allow list: if isSignedIn();
-      allow create: if isValidId(configId) && isAdmin() && isValidAcademyBankConfig(incoming()) && hasValidTimestampsOnCreate(incoming());
-      allow update: if isValidId(configId) && isAdmin() && isValidAcademyBankConfig(incoming()) && hasValidTimestampsOnUpdate(incoming());
-      allow delete: if isValidId(configId) && isAdmin();
+      allow create: if isValidId(configId) && isBankingSuperAdmin() && isValidAcademyBankConfig(incoming()) && hasValidTimestampsOnCreate(incoming());
+      allow update: if isValidId(configId) && isBankingSuperAdmin() && isValidAcademyBankConfig(incoming()) && hasValidTimestampsOnUpdate(incoming());
+      allow delete: if isValidId(configId) && isBankingSuperAdmin();
     }
 
     // /reminder_logs/{logId} — Historical Automated Email & Zalo Payment Reminder Logs (Admin only)

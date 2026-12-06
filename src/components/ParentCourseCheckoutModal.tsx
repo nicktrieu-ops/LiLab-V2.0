@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { db, handleFirestoreError, OperationType } from '../firebase';
 import { biText, formatVnd } from '../i18n';
-import { buildVietQrImageUrl } from '../services/bankingQr';
+import { buildVietQrImageUrl, handleVietQrError, qrFallbackImage } from '../services/bankingQr';
 import type {
   AcademyBankConfig,
   LangCode,
@@ -91,7 +91,8 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
     [activeBank, program.tuitionVnd, transferMemo]
   );
 
-  const showCustomQr = Boolean(activeBank.qrImageDataUrl && activeBank.useDynamicVietQr === false);
+  const customQr = qrFallbackImage(activeBank);
+  const showCustomQr = Boolean(customQr && activeBank.useDynamicVietQr === false);
 
   const copyValue = async (val: string, key: string) => {
     try {
@@ -417,15 +418,16 @@ export const ParentCourseCheckoutModal: React.FC<ParentCourseCheckoutModalProps>
           {payMethod === 'qr_transfer' && (
             <div className="bg-white border-2 border-lagoon/30 rounded-2xl p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
               <div className="md:col-span-5 flex flex-col items-center text-center space-y-2">
-                {showCustomQr && activeBank.qrImageDataUrl ? (
+                {showCustomQr ? (
                   <img
-                    src={activeBank.qrImageDataUrl}
+                    src={customQr}
                     alt="LiLab Official Payment QR"
                     className="w-52 h-52 object-contain rounded-xl border border-ink-soft/15 p-2 bg-white shadow-sm"
                   />
                 ) : vietQrUrl ? (
                   <img
                     src={vietQrUrl}
+                    onError={handleVietQrError(activeBank)}
                     alt="LiLab VietQR Payment Code"
                     className="w-52 h-auto object-contain rounded-xl border border-ink-soft/15 p-2 bg-white shadow-sm"
                   />

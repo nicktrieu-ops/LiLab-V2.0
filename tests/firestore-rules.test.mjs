@@ -230,3 +230,38 @@ describe('CRM', () => {
     await assertFails(addDoc(collection(as(people.parentA), 'crm_audit'), { action: 'create', collection: 'x', byEmail: people.parentA.email, at: 'x' }));
   });
 });
+
+describe('LiLab official bank account & QR', () => {
+  const bank = () => ({
+    bankName: 'MB Bank (MB)',
+    bankCode: 'MB',
+    accountNumber: '80086866868',
+    accountHolder: 'LILAB CREATIVE EDU.JSC',
+    useDynamicVietQr: true,
+    isActive: true,
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+  const delegate = { uid: 'super2', email: 'owner2@lilab.example' };
+
+  test('any signed-in user can read it', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'academy_banking', 'lilab_primary'), { ...bank(), createdAt: T, updatedAt: T });
+    });
+    await assertSucceeds(getDoc(doc(as(people.parentA), 'academy_banking', 'lilab_primary')));
+    await assertFails(getDoc(doc(anon(), 'academy_banking', 'lilab_primary')));
+  });
+  test('admins, teachers and parents cannot change it', async () => {
+    await assertFails(setDoc(doc(as(people.admin), 'academy_banking', 'lilab_primary'), bank()));
+    await assertFails(setDoc(doc(as(people.teacher), 'academy_banking', 'lilab_primary'), bank()));
+    await assertFails(setDoc(doc(as(people.parentA), 'academy_banking', 'lilab_primary'), bank()));
+  });
+  test('a super admin can change it', async () => {
+    await assertSucceeds(setDoc(doc(as(people.superAdmin), 'academy_banking', 'lilab_primary'), bank()));
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'users', delegate.uid), userDoc(delegate, 'super_admin'));
+    });
+    await assertSucceeds(setDoc(doc(as(delegate), 'academy_banking', 'lilab_primary'), bank()));
+    await assertFails(setDoc(doc(as(delegate, { verified: false }), 'academy_banking', 'lilab_primary'), bank()));
+  });
+});

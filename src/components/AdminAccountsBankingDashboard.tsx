@@ -27,11 +27,15 @@ import {
   Users,
   Wallet,
   X,
+  Lock,
 } from 'lucide-react';
 import { db, auth, handleFirestoreError, OperationType } from '../firebase';
 import { biText, formatVnd } from '../i18n';
 import { sendPaymentReminderEmail } from '../services/aiClient';
+import { isSuperAdminEmail } from '../services/seedData';
 import {
+  DEFAULT_LILAB_BANK,
+  handleVietQrError,
   buildPaymentReminderCopy,
   buildVietQrImageUrl,
   buildZaloDeepLink,
@@ -123,6 +127,9 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
       preferredLang: lang,
     };
   }, [currentUser, lang]);
+
+  // Only a super admin may change LiLab's official receiving account and QR (Firestore rules enforce the same).
+  const canEditBank = isSuperAdminEmail(currentUser?.email || auth.currentUser?.email) || currentUser?.role === 'super_admin';
 
   const [section, setSection] = useState<BankingSection>('receivables');
   const [busyAction, setBusyAction] = useState<string | null>(null);
@@ -568,6 +575,10 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
 
   const handleSaveAcademyBankConfig = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!canEditBank) {
+      onFlash(biText(lang, 'Only a Super Admin can change LiLab\'s bank account and QR.', 'Chỉ Super Admin mới được thay đổi tài khoản ngân hàng và mã QR của LiLab.'));
+      return;
+    }
     if (!bankName.trim() || !accountNumber.trim() || !accountHolder.trim()) return;
     setBusyAction('save_bank_qr');
     try {
@@ -605,6 +616,17 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
     } finally {
       setBusyAction(null);
     }
+  };
+
+  const restoreOfficialBank = () => {
+    setBankName(DEFAULT_LILAB_BANK.bankName);
+    setBankCode(DEFAULT_LILAB_BANK.bankCode);
+    setAccountNumber(DEFAULT_LILAB_BANK.accountNumber);
+    setAccountHolder(DEFAULT_LILAB_BANK.accountHolder);
+    setBranchName('');
+    setQrImageDataUrl(DEFAULT_LILAB_BANK.qrImageDataUrl || '');
+    setUseDynamicVietQr(true);
+    onFlash(biText(lang, 'Official LiLab MB account filled in. Click Save to publish it.', 'Đã điền tài khoản MB chính thức của LiLab. Bấm Lưu để công bố.'));
   };
 
   // Add Payable / Payroll
@@ -1515,6 +1537,25 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
               </p>
             </div>
 
+            {canEditBank ? (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-lagoon/25 bg-lagoon/8 px-3 py-2 text-xs text-ink">
+                <span>
+                  {biText(lang, 'Official account: MB Bank · 80086866868 · LILAB CREATIVE EDU.JSC', 'Tài khoản chính thức: MB Bank · 80086866868 · LILAB CREATIVE EDU.JSC')}
+                </span>
+                <button type="button" onClick={restoreOfficialBank} className="font-bold text-lagoon hover:underline cursor-pointer">
+                  {biText(lang, 'Restore official account', 'Khôi phục tài khoản chính thức')}
+                </button>
+              </div>
+            ) : (
+              <div className="flex items-start gap-2 rounded-xl border border-sun/40 bg-sun/10 px-3 py-2 text-xs text-ink">
+                <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                <span>
+                  {biText(lang, 'View only. Only a Super Admin can change LiLab\'s receiving account and QR code.', 'Chỉ xem. Chỉ Super Admin mới được thay đổi tài khoản nhận tiền và mã QR của LiLab.')}
+                </span>
+              </div>
+            )}
+
+            <fieldset disabled={!canEditBank} className="space-y-4 disabled:opacity-70">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-bold text-ink mb-1">
@@ -1546,7 +1587,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                   required
                   value={bankName}
                   onChange={(e) => setBankName(e.target.value)}
-                  placeholder="Vietcombank (VCB)"
+                  placeholder="MB Bank (MB)"
                   className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
                 />
               </div>
@@ -1562,7 +1603,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                   required
                   value={accountNumber}
                   onChange={(e) => setAccountNumber(e.target.value)}
-                  placeholder="1028869900123"
+                  placeholder="80086866868"
                   className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono font-bold"
                 />
               </div>
@@ -1575,7 +1616,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                   required
                   value={accountHolder}
                   onChange={(e) => setAccountHolder(e.target.value)}
-                  placeholder="CONG TY TNHH HOC VIEN LILAB"
+                  placeholder="LILAB CREATIVE EDU.JSC"
                   className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm uppercase"
                 />
               </div>
@@ -1615,7 +1656,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                   <Upload className="w-4 h-4 text-lotus" />
                   {biText(lang, 'LiLab Payment QR Image (Upload Custom QR or Use Live VietQR)', 'Ảnh Mã QR LiLab (Tải ảnh QR hoặc dùng VietQR tự động)')}
                 </div>
-                {qrImageDataUrl && (
+                {qrImageDataUrl && canEditBank && (
                   <button
                     type="button"
                     onClick={() => {
@@ -1688,6 +1729,9 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
               </div>
             </div>
 
+            </fieldset>
+
+            {canEditBank && (
             <button
               type="submit"
               disabled={busyAction === 'save_bank_qr'}
@@ -1698,6 +1742,7 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                 ? biText(lang, 'Saving to Database...', 'Đang lưu vào cơ sở dữ liệu...')
                 : biText(lang, 'Save & Publish LiLab Bank & QR Code', 'Lưu & Công bố Tài khoản & Mã QR LiLab')}
             </button>
+            )}
           </form>
 
           {/* Right: Live Parent Portal QR Preview */}
@@ -1725,7 +1770,9 @@ export const AdminAccountsBankingDashboard: React.FC<AdminAccountsBankingDashboa
                 />
               ) : livePreviewVietQrUrl ? (
                 <img
+                  key={livePreviewVietQrUrl}
                   src={livePreviewVietQrUrl}
+                  onError={handleVietQrError({ ...activeBank, accountNumber, qrImageDataUrl })}
                   alt="LiLab VietQR Code"
                   className="w-56 h-auto object-contain bg-white p-2 rounded-xl border border-ink-soft/15 shadow-sm"
                 />

@@ -54,7 +54,7 @@ import { db, handleFirestoreError, OperationType } from '../firebase';
 import { readCatalogue } from '../services/catalogueReads';
 import { biText, formatVnd, TRANSLATIONS } from '../i18n';
 import { sendReportEmail } from '../services/aiClient';
-import { buildVietQrImageUrl, resolveActiveBankConfig } from '../services/bankingQr';
+import { buildVietQrImageUrl, handleVietQrError, qrFallbackImage, resolveActiveBankConfig } from '../services/bankingQr';
 import {
   isSuperAdminEmail,
   PROGRAM_DETAIL_HIGHLIGHTS,
@@ -2217,14 +2217,15 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
           <div className="bg-gradient-to-br from-ink via-ink-soft to-[#1f2e78] text-white rounded-2xl p-6 shadow-md">
             <div className="flex flex-col md:flex-row items-center gap-6">
               <div className="bg-white rounded-2xl p-3 shadow-lg shrink-0 border-2 border-sun/80">
-                {activeBank.qrImageDataUrl ? (
+                {qrFallbackImage(activeBank) ? (
                   <img
-                    src={activeBank.qrImageDataUrl}
+                    src={qrFallbackImage(activeBank)}
                     alt="LiLab Official Payment QR"
                     className="w-40 h-40 object-contain rounded-lg"
                   />
                 ) : (
                   <img
+                    onError={handleVietQrError(activeBank)}
                     src={buildVietQrImageUrl({
                       bankCode: activeBank.bankCode,
                       accountNumber: activeBank.accountNumber,
@@ -2570,14 +2571,15 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
               {qrInvoice && (
                 <div className="bg-white border-2 border-ink-soft/25 rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-6 shadow-md">
                   <div className="p-2.5 bg-white border border-ink-soft/20 rounded-xl shrink-0">
-                    {activeBank.qrImageDataUrl ? (
+                    {activeBank.useDynamicVietQr === false && qrFallbackImage(activeBank) ? (
                       <img
-                        src={activeBank.qrImageDataUrl}
+                        src={qrFallbackImage(activeBank)}
                         alt="LiLab Official QR Code"
                         className="w-44 h-44 object-contain rounded-lg"
                       />
                     ) : (
                       <img
+                        onError={handleVietQrError(activeBank)}
                         src={buildVietQrImageUrl({
                           bankCode: activeBank.bankCode,
                           accountNumber: activeBank.accountNumber,

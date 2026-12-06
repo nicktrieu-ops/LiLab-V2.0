@@ -161,17 +161,6 @@ export async function seedPreviewAcademy(): Promise<void> {
     adminUids,
   });
 
-  put('academy_banking', 'pv_bank', {
-    bankName: 'Sample Bank (preview)',
-    bankCode: 'VCB',
-    accountNumber: '0000000000',
-    accountHolder: 'LILAB ACADEMY (SAMPLE)',
-    paymentInstructionsEn: 'Preview only. No real account.',
-    paymentInstructionsVi: 'Chỉ dùng cho bản xem trước. Không phải tài khoản thật.',
-    useDynamicVietQr: false,
-    isActive: true,
-  });
-
   put('academy_events', 'pv_ev_1', {
     titleEn: 'Parents’ open class',
     titleVi: 'Buổi học mở cho phụ huynh',
