@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { NotificationPrefsCard } from './NotificationPrefsCard';
 import { sendEmailVerification, sendPasswordResetEmail, signOut, updateProfile, type User } from 'firebase/auth';
 import { doc, serverTimestamp, updateDoc } from 'firebase/firestore';
 import { Download, KeyRound, LogOut, MailCheck, X } from 'lucide-react';
@@ -192,6 +193,8 @@ export const AccountSettings: React.FC<{
             </div>
             <p className="text-xs text-muted">{biText(lang, 'Saved to your account, so it follows you to any device.', 'Được lưu vào tài khoản, áp dụng trên mọi thiết bị.')}</p>
           </section>
+
+          <NotificationPrefsCard lang={lang} uid={user.uid} />
 
           <section className="bg-white border border-ink/10 rounded-2xl p-5 space-y-3">
             <h3 className="text-sm font-bold text-ink">{biText(lang, 'Sign-in & security', 'Đăng nhập & bảo mật')}</h3>

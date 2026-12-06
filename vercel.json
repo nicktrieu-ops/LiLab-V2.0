@@ -77,5 +77,15 @@
         }
       ]
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/daily?task=reminders",
+      "schedule": "0 11 * * *"
+    },
+    {
+      "path": "/api/cron/daily?task=backup",
+      "schedule": "0 19 * * *"
+    }
   ]
 }

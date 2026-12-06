@@ -223,6 +223,8 @@ interface BigSkillsPromoModalProps {
   highlightedProgramId?: string | null;
   canEnrollInPortal?: boolean;
   onEnrollFromPopup?: (programId: string) => void;
+  /** Opens the free demo class booking form. */
+  onBookDemo?: () => void;
 }
 
 function getProgramTimestampMs(createdAt: unknown): number {
@@ -240,6 +242,7 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
   highlightedProgramId,
   canEnrollInPortal = false,
   onEnrollFromPopup,
+  onBookDemo,
 }) => {
   const [livePrograms, setLivePrograms] = useState<ProgramCourse[]>([]);
   const [selectedStaticCourse, setSelectedStaticCourse] = useState<StaticCourseOptionId>('foundation_combo');
@@ -1024,6 +1027,16 @@ export const BigSkillsPromoModal: React.FC<BigSkillsPromoModalProps> = ({
                     )}
                   </button>
 
+                  {onBookDemo && (
+                    <button
+                      type="button"
+                      onClick={onBookDemo}
+                      className="px-5 py-2.5 rounded-xl bg-sun hover:brightness-95 text-ink text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <Calendar className="w-4 h-4" />
+                      <span>{biText(lang, 'Book a free demo class', 'Đăng ký học thử miễn phí')}</span>
+                    </button>
+                  )}
                   <a
                     href={ZALO_URL}
                     target="_blank"

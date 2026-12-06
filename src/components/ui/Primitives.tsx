@@ -5,6 +5,7 @@ export interface PanelCardProps {
   children: React.ReactNode;
   className?: string;
   padding?: 'none' | 'sm' | 'md' | 'lg';
+  id?: string;
 }
 
 const PADDING_MAP: Record<NonNullable<PanelCardProps['padding']>, string> = {
@@ -19,8 +20,10 @@ export const PanelCard: React.FC<PanelCardProps> = ({
   children,
   className = '',
   padding = 'md',
+  id,
 }) => (
   <div
+    id={id}
     className={`bg-white border border-ink/10 rounded-[20px] ${PADDING_MAP[padding]} ${className}`}
   >
     {children}

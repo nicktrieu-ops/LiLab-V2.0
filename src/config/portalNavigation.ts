@@ -11,6 +11,11 @@ export type AdminTab =
   | 'finance'
   | 'gemini_notes'
   | 'certificates'
+  | 'demo'
+  | 'teacher_reviews'
+  | 'messages'
+  | 'analytics'
+  | 'files'
   | 'operations';
 
 export type TeacherTab = 'schedule' | 'assess' | 'classes' | 'curriculum' | 'profile';
@@ -27,6 +32,8 @@ export type ParentTab =
 export type StudentTab =
   | 'studio'
   | 'speaking'
+  | 'vocabulary'
+  | 'reading'
   | 'vibe'
   | 'mindmap'
   | 'notes'
@@ -142,6 +149,8 @@ export function getStudentNavTabs(lang: LangCode): NavTabItem<StudentTab>[] {
   return [
     { id: 'studio', label: biText(lang, 'Animation Studio', 'Xưởng Hoạt Hình') },
     { id: 'speaking', label: biText(lang, 'Speaking Lab', 'Phòng Luyện Nói') },
+    { id: 'vocabulary', label: biText(lang, 'Vocabulary', 'Từ vựng') },
+    { id: 'reading', label: biText(lang, 'Reading', 'Đọc hiểu') },
     { id: 'vibe', label: biText(lang, 'Vibe Coding', 'Lập Trình Vibe') },
     { id: 'mindmap', label: biText(lang, 'Mind Map', 'Sơ đồ Tư duy') },
     { id: 'notes', label: biText(lang, 'Study Notes', 'Sổ Tay') },

@@ -14,7 +14,7 @@
     "narration:generate": "tsx scripts/generate-speaking-narration.ts",
     "migrate:sql-to-storage": "tsx scripts/migrate-postgres-to-storage.ts",
     "typecheck": "tsc --noEmit",
-    "test:rules": "npx --yes firebase-tools@14 emulators:exec --only firestore --project demo-lilab \"node --test tests/firestore-rules.test.mjs\""
+    "test:rules": "npx --yes firebase-tools@14 emulators:exec --only firestore --project demo-lilab \"node --test tests/firestore-rules.test.mjs tests/firestore-rules-v21.test.mjs\""
   },
   "dependencies": {
     "@google-cloud/firestore": "^9.1.0",

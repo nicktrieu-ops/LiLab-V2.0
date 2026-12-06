@@ -1,4 +1,5 @@
 import React, { lazy, Suspense, useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { buildClassColorMap, classColorFor, type ClassColor } from '../services/classColors';
 import {
   Calendar as CalendarIcon,
   ChevronLeft,
@@ -294,6 +295,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
   const isTeacherUser = Boolean(portalMode === 'teacher');
   const showMyClassesToggle = portalMode === 'teacher' || portalMode === 'parent_student';
   const isMyClassesActive = showMyClassesToggle && myClassesOnly;
+  // Teachers see every academy class (each in its own colour) until they press "My Classes".
+  const teacherSeesAll = portalMode === 'teacher' && !myClassesOnly;
   const canManageCalendar = isAdminUser;
 
   const toggleMyClassesOnly = () => {
@@ -390,7 +393,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
 
   // Subscribe to `schedules` if propSchedules not supplied
   useEffect(() => {
-    if (propSchedules !== undefined) {
+    if (propSchedules !== undefined && portalMode !== 'teacher') {
       setSchedulesLoaded(true);
       return;
     }
@@ -409,11 +412,11 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
       }
     );
     return () => unsub();
-  }, [propSchedules]);
+  }, [propSchedules, portalMode]);
 
   // Subscribe to `classes` if propClasses not supplied (used for parent/student & teacher class matching)
   useEffect(() => {
-    if (propClasses !== undefined) return;
+    if (propClasses !== undefined && portalMode !== 'teacher') return;
     const unsub = onSnapshot(
       collection(db, 'classes'),
       (snap) => {
@@ -428,16 +431,28 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
       }
     );
     return () => unsub();
-  }, [propClasses]);
+  }, [propClasses, portalMode]);
 
   const rawSchedules = useMemo(
-    () => (propSchedules !== undefined ? propSchedules : fetchedSchedules),
-    [propSchedules, fetchedSchedules]
+    () =>
+      teacherSeesAll && fetchedSchedules.length > 0
+        ? fetchedSchedules
+        : propSchedules !== undefined
+          ? propSchedules
+          : fetchedSchedules,
+    [propSchedules, fetchedSchedules, teacherSeesAll]
   );
 
   const classes = useMemo(
-    () => (propClasses !== undefined ? propClasses : fetchedClasses),
-    [propClasses, fetchedClasses]
+    () => {
+      if (portalMode === 'teacher' && fetchedClasses.length > 0) {
+        const byId = new Map(fetchedClasses.map((c) => [c.id, c]));
+        (propClasses || []).forEach((c) => byId.set(c.id, c));
+        return [...byId.values()];
+      }
+      return propClasses !== undefined ? propClasses : fetchedClasses;
+    },
+    [propClasses, fetchedClasses, portalMode]
   );
 
   // Auto-seed the 13 LiLab PDF group classes (26 weekly sessions) into Firestore once for Admins
@@ -526,6 +541,18 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
     };
   }, [portalMode, viewerEmail, viewerUid, classes, student, students]);
 
+  const isTeacherOwnSchedule = useCallback(
+    (s: { teacherEmail?: string; teacherUid?: string; classId: string }) => {
+      const schedTeacherEmail = (s.teacherEmail || '').trim().toLowerCase();
+      return (
+        (Boolean(viewerEmail) && schedTeacherEmail === viewerEmail) ||
+        (Boolean(viewerUid) && s.teacherUid === viewerUid) ||
+        viewerAssignmentScope.assignedTeacherClassIds.has(s.classId)
+      );
+    },
+    [viewerEmail, viewerUid, viewerAssignmentScope.assignedTeacherClassIds]
+  );
+
   const activeSchedules = useMemo(() => {
     // If Firestore schedules hasn't received the LiLab schedule yet and we are in admin view, show master slots immediately
     const sourceList =
@@ -536,14 +563,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
           : rawSchedules;
 
     if (portalMode === 'teacher') {
-      return sourceList.filter((s) => {
-        const schedTeacherEmail = (s.teacherEmail || '').trim().toLowerCase();
-        return (
-          (Boolean(viewerEmail) && schedTeacherEmail === viewerEmail) ||
-          (Boolean(viewerUid) && s.teacherUid === viewerUid) ||
-          viewerAssignmentScope.assignedTeacherClassIds.has(s.classId)
-        );
-      });
+      if (teacherSeesAll) return sourceList;
+      return sourceList.filter(isTeacherOwnSchedule);
     }
     if (portalMode === 'parent_student') {
       if (viewerAssignmentScope.enrolledClassIds.size === 0) return [];
@@ -557,6 +578,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
     viewerUid,
     viewerAssignmentScope.assignedTeacherClassIds,
     viewerAssignmentScope.enrolledClassIds,
+    isTeacherOwnSchedule,
+    teacherSeesAll,
     currentUser?.uid,
     safeEmail
   ]);
@@ -670,6 +693,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
           (e.parentEmails && e.parentEmails.length > 0);
 
         if (portalMode === 'teacher') {
+          if (teacherSeesAll && e.eventType === 'class_session') return true;
           if (assignedTeacher) {
             return (
               assignedTeacher === viewerEmail ||
@@ -859,6 +883,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
     selectedTypeFilter,
     selectedRoomFilter,
     isMyClassesActive,
+    teacherSeesAll,
     isEventStrictlyAssignedClass,
     viewerAssignmentScope,
     portalMode,
@@ -880,6 +905,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
     const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
     activeSchedules.forEach((sched) => {
       if (sched.status === 'cancelled') return;
+      if (portalMode === 'teacher' && !isTeacherOwnSchedule(sched)) return;
       const targetDow = WEEKDAY_MAP[(sched.dayOfWeek || '').trim().toLowerCase()];
       if (targetDow === undefined) return;
       for (let day = 1; day <= daysInMonth; day++) {
@@ -899,7 +925,9 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
     viewMonth,
     firestoreEvents,
     activeSchedules,
-    isEventStrictlyAssignedClass
+    isEventStrictlyAssignedClass,
+    portalMode,
+    isTeacherOwnSchedule
   ]);
 
   // Build 35 or 42 cell (Monday-first) calendar grid for viewYear & viewMonth
@@ -1659,6 +1687,28 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
     }
   };
 
+  const classColorMap = useMemo(() => buildClassColorMap(classes), [classes]);
+  const colorForEvent = useCallback(
+    (ev: DisplayCalendarEvent): ClassColor | null => {
+      if (ev.eventType !== 'class_session') return null;
+      return (ev.classId && classColorMap.get(ev.classId)) || classColorFor(ev.classId || ev.className || ev.titleEn);
+    },
+    [classColorMap]
+  );
+  // Classes on screen this month, for the colour legend.
+  const legendClasses = useMemo(() => {
+    const seen = new Map<string, { key: string; name: string; teacher?: string; color: ClassColor; mine: boolean }>();
+    monthEvents.forEach((ev) => {
+      const c = colorForEvent(ev);
+      if (!c) return;
+      const key = ev.classId || ev.className || ev.titleEn;
+      if (seen.has(key)) return;
+      const mine = Boolean(viewerEmail && (ev.teacherEmail || '').toLowerCase() === viewerEmail);
+      seen.set(key, { key, name: ev.className || ev.titleEn, teacher: ev.teacherName, color: c, mine });
+    });
+    return [...seen.values()].sort((a, b) => a.name.localeCompare(b.name));
+  }, [monthEvents, colorForEvent, viewerEmail]);
+
   const eventTypeStyle = (type: AcademyEventType) => {
     switch (type) {
       case 'class_session':
@@ -2016,6 +2066,22 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
           >
             {biText(lang, 'Cancel Move', 'Hủy dời ngày')}
           </button>
+        </div>
+      )}
+
+      {/* Class colour legend: every class has its own colour */}
+      {legendClasses.length > 0 && (
+        <div className="px-6 py-2.5 bg-white border-b border-ink-soft/10 flex flex-wrap items-center gap-x-3 gap-y-1.5" aria-label={biText(lang, 'Class colours', 'Màu của từng lớp')}>
+          <span className="text-[11px] font-bold uppercase tracking-wider text-ink/60">{biText(lang, 'Classes', 'Lớp')}</span>
+          {legendClasses.map((c) => (
+            <span key={c.key} className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink/80" title={c.teacher || ''}>
+              <span aria-hidden="true" className="w-3 h-3 rounded-sm shrink-0" style={{ backgroundColor: c.color.base }} />
+              <span className={c.mine ? 'underline decoration-2 underline-offset-2' : ''} style={c.mine ? { textDecorationColor: c.color.base } : undefined}>
+                {c.name}
+              </span>
+              {portalMode === 'teacher' && c.mine && <span className="text-[10px] text-ink/50">({biText(lang, 'you', 'bạn')})</span>}
+            </span>
+          ))}
         </div>
       )}
 
@@ -2451,6 +2517,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                       <div className="space-y-1 mt-1.5 flex-1">
                         {cell.events.slice(0, 4).map((ev) => {
                           const st = eventTypeStyle(ev.eventType);
+                          const cc = colorForEvent(ev);
                           const isBeingDragged = draggedEvent?.id === ev.id;
                           return (
                             <button
@@ -2477,7 +2544,8 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                                 }
                                 openEventPreview(ev);
                               }}
-                              className={`w-full text-left px-1.5 py-0.5 rounded text-[10px] font-semibold border truncate flex items-center gap-1 transition-all shadow-2xs ${st.pillBg} ${
+                              style={cc ? { backgroundColor: cc.soft, borderColor: cc.base, borderLeftWidth: 3, color: cc.text } : undefined}
+                              className={`w-full text-left px-1.5 py-0.5 rounded text-[10px] font-semibold border truncate flex items-center gap-1 transition-all shadow-2xs ${cc ? 'hover:brightness-95' : st.pillBg} ${
                                 canManageCalendar ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
                               } ${isBeingDragged ? 'opacity-35 scale-95' : ''}`}
                               title={biText(
@@ -2556,6 +2624,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
               selectedDate={selectedDate}
               todayStr={todayStr}
               events={monthEvents}
+              colorForEvent={colorForEvent}
               draggedEvent={draggedEvent}
               onSelectDate={(d) => syncDateSelection(d)}
               onDateDoubleClick={(d) => openDayViewPopup(d)}
@@ -2647,9 +2716,11 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                 {selectedDayEvents.map((ev) => {
                   const st = eventTypeStyle(ev.eventType);
                   const IconComp = st.icon;
+                  const cc = colorForEvent(ev);
                   return (
                     <div
                       key={ev.id}
+                      style={cc ? { borderLeftColor: cc.base, borderLeftWidth: 5 } : undefined}
                       draggable={canManageCalendar}
                       onDragStart={(e) => {
                         if (!canManageCalendar) return;
@@ -2841,7 +2912,10 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className={`w-2 h-2 rounded-full shrink-0 ${st.dotBg}`} />
+                          <span
+                            className={`w-2 h-2 rounded-full shrink-0 ${colorForEvent(ev) ? '' : st.dotBg}`}
+                            style={colorForEvent(ev) ? { backgroundColor: colorForEvent(ev)!.base } : undefined}
+                          />
                           <span className="font-mono-num text-[11px] font-bold text-ink-soft">
                             {ev.eventDate} · {ev.startTime}
                           </span>
@@ -3075,6 +3149,7 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                   selectedDate={dayPopupDate}
                   todayStr={todayStr}
                   events={monthEvents}
+                  colorForEvent={colorForEvent}
                   draggedEvent={draggedEvent}
                   onSelectDate={(d) => openDayViewPopup(d)}
                   onEventClick={openEventPreview}
@@ -3127,9 +3202,11 @@ export const AcademyEventCalendar: React.FC<AcademyEventCalendarProps> = ({
                   {dayPopupEvents.map((ev) => {
                     const st = eventTypeStyle(ev.eventType);
                     const IconComp = st.icon;
+                    const cc = colorForEvent(ev);
                     return (
                       <div
                         key={ev.id}
+                        style={cc ? { borderLeftColor: cc.base, backgroundColor: cc.soft } : undefined}
                         onClick={() => openEventPreview(ev)}
                         className={`p-4 rounded-2xl bg-white border border-stone-200 hover:border-ink/45 shadow-2xs transition-all cursor-pointer flex flex-col justify-between gap-2.5 ${st.cardBorder}`}
                       >

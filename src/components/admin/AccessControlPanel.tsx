@@ -13,7 +13,8 @@ import {
   type NonAdminRole,
 } from '../../services/accessControl';
 import { PanelCard, SectionHeader } from '../ui/Primitives';
-import type { LangCode, UserInvite, UserProfile } from '../../types';
+import type { Branch, LangCode, UserInvite, UserProfile } from '../../types';
+import { HQ_BRANCH_ID, subscribeBranches } from '../../services/branches';
 
 interface AccessControlPanelProps {
   lang: LangCode;
@@ -35,6 +36,7 @@ interface AuditEntry {
 const ROLE_LABEL: Record<string, { en: string; vi: string }> = {
   super_admin: { en: 'Super Admin', vi: 'Super Admin' },
   admin: { en: 'Admin', vi: 'Admin' },
+  branch_admin: { en: 'Branch Admin', vi: 'Quản trị chi nhánh' },
   teacher: { en: 'Teacher', vi: 'Giáo viên' },
   parent: { en: 'Parent', vi: 'Phụ huynh' },
   student: { en: 'Student', vi: 'Học viên' },
@@ -55,6 +57,10 @@ export const AccessControlPanel: React.FC<AccessControlPanelProps> = ({ lang, cu
   const [newEmail, setNewEmail] = useState('');
   const [newName, setNewName] = useState('');
   const [newLevel, setNewLevel] = useState<AdminLevel>('admin');
+  const [newBranch, setNewBranch] = useState<string>(HQ_BRANCH_ID);
+  const [branches, setBranches] = useState<Branch[]>([]);
+  useEffect(() => subscribeBranches(setBranches), []);
+  const branchName = (id?: string) => branches.find((b) => b.id === (id || HQ_BRANCH_ID))?.name || id || 'HQ';
 
   // Remove admin access: which person, and the role they keep
   const [revokeUid, setRevokeUid] = useState<string | null>(null);
@@ -83,13 +89,13 @@ export const AccessControlPanel: React.FC<AccessControlPanelProps> = ({ lang, cu
   const admins = useMemo(
     () =>
       users
-        .filter((u) => u.role === 'admin' || u.role === 'super_admin' || isSuperAdminEmail(u.email))
+        .filter((u) => u.role === 'admin' || u.role === 'super_admin' || u.role === 'branch_admin' || isSuperAdminEmail(u.email))
         .sort((a, b) => Number(isSuperAdminEmail(b.email)) - Number(isSuperAdminEmail(a.email)) || (a.email || '').localeCompare(b.email || '')),
     [users]
   );
 
   const pendingAdminInvites = useMemo(
-    () => invites.filter((i) => i.status === 'pending' && (i.role === 'admin' || i.role === 'super_admin')),
+    () => invites.filter((i) => i.status === 'pending' && (i.role === 'admin' || i.role === 'super_admin' || i.role === 'branch_admin')),
     [invites]
   );
 
@@ -116,7 +122,7 @@ export const AccessControlPanel: React.FC<AccessControlPanelProps> = ({ lang, cu
           onFlash(biText(lang, 'Unlock this account first.', 'Vui lòng mở khoá tài khoản này trước.'));
           return;
         }
-        await grantAdminLevel(existing, newLevel);
+        await grantAdminLevel(existing, newLevel, newBranch);
         onFlash(
           biText(
             lang,
@@ -129,7 +135,7 @@ export const AccessControlPanel: React.FC<AccessControlPanelProps> = ({ lang, cu
           onFlash(biText(lang, 'Add their name so the invite can be created.', 'Vui lòng nhập họ tên để tạo lời mời.'));
           return;
         }
-        await inviteAdmin({ email, displayName: newName, level: newLevel, createdByUid: currentUser.uid });
+        await inviteAdmin({ email, displayName: newName, level: newLevel, createdByUid: currentUser.uid, branchId: newBranch });
         onFlash(
           biText(
             lang,
@@ -147,10 +153,10 @@ export const AccessControlPanel: React.FC<AccessControlPanelProps> = ({ lang, cu
     }
   };
 
-  const handleChangeLevel = async (u: UserProfile, level: AdminLevel) => {
+  const handleChangeLevel = async (u: UserProfile, level: AdminLevel, branchId?: string) => {
     setBusy(`level_${u.uid}`);
     try {
-      await grantAdminLevel(u, level);
+      await grantAdminLevel(u, level, branchId || u.branchId || HQ_BRANCH_ID);
       onFlash(biText(lang, `${u.displayName || u.email} is now ${roleLabel('en', level)}.`, `${u.displayName || u.email} đã là ${roleLabel('vi', level)}.`));
     } catch (err) {
       handleFirestoreError(err, OperationType.UPDATE, `users/${u.uid}`);
@@ -243,7 +249,7 @@ export const AccessControlPanel: React.FC<AccessControlPanelProps> = ({ lang, cu
             {admins.map((u) => {
               const owner = isSuperAdminEmail(u.email);
               const isMe = u.uid === currentUser.uid;
-              const level: AdminLevel = owner || u.role === 'super_admin' ? 'super_admin' : 'admin';
+              const level: AdminLevel = owner || u.role === 'super_admin' ? 'super_admin' : u.role === 'branch_admin' ? 'branch_admin' : 'admin';
               return (
                 <li key={u.uid} className="py-3 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -255,6 +261,7 @@ export const AccessControlPanel: React.FC<AccessControlPanelProps> = ({ lang, cu
                       <div className="text-xs text-ink/60 truncate">
                         {u.email}
                         {u.status === 'locked' && <span className="text-lotus font-semibold"> · {biText(lang, 'locked', 'đã khoá')}</span>}
+                        {u.role === 'branch_admin' && <span className="text-ink/75"> · {branchName(u.branchId)}</span>}
                       </div>
                     </div>
                     {owner ? (
@@ -273,9 +280,23 @@ export const AccessControlPanel: React.FC<AccessControlPanelProps> = ({ lang, cu
                           onChange={(e) => void handleChangeLevel(u, e.target.value as AdminLevel)}
                           className="px-2 py-1 rounded-md border border-ink/15 text-xs bg-white disabled:opacity-60"
                         >
+                          <option value="branch_admin">{roleLabel(lang, 'branch_admin')}</option>
                           <option value="admin">Admin</option>
                           <option value="super_admin">Super Admin</option>
                         </select>
+                        {level === 'branch_admin' && (
+                          <select
+                            aria-label={biText(lang, 'Branch', 'Chi nhánh')}
+                            value={u.branchId || HQ_BRANCH_ID}
+                            disabled={busy === `level_${u.uid}`}
+                            onChange={(e) => void handleChangeLevel(u, 'branch_admin', e.target.value)}
+                            className="px-2 py-1 rounded-md border border-ink/15 text-xs bg-white max-w-[160px]"
+                          >
+                            {branches.map((b) => (
+                              <option key={b.id} value={b.id}>{b.name}</option>
+                            ))}
+                          </select>
+                        )}
                         {!isMe && (
                           <button
                             type="button"
@@ -323,6 +344,7 @@ export const AccessControlPanel: React.FC<AccessControlPanelProps> = ({ lang, cu
                   <li key={inv.id} className="flex items-center justify-between gap-2 text-xs p-2 rounded-lg bg-paper border border-ink/8">
                     <span className="truncate">
                       <span className="font-semibold">{inv.displayName}</span> · {inv.email} · {roleLabel(lang, inv.role)}
+                      {inv.role === 'branch_admin' && ` · ${branchName(inv.branchId)}`}
                     </span>
                     <button
                       type="button"
@@ -342,7 +364,7 @@ export const AccessControlPanel: React.FC<AccessControlPanelProps> = ({ lang, cu
           <form onSubmit={handleAddAdmin} className="space-y-3 pt-4 border-t border-ink/8">
             <div className="flex items-center gap-2 text-sm font-semibold text-ink">
               <UserPlus className="w-4 h-4 text-lantern" aria-hidden />
-              {biText(lang, 'Add an Admin or Super Admin', 'Thêm Admin hoặc Super Admin')}
+              {biText(lang, 'Add an Admin, Branch Admin or Super Admin', 'Thêm Admin, Quản trị chi nhánh hoặc Super Admin')}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
@@ -360,10 +382,21 @@ export const AccessControlPanel: React.FC<AccessControlPanelProps> = ({ lang, cu
               <div className="min-w-[160px]">
                 <label htmlFor="ac_level" className="block text-xs font-semibold text-ink/75 mb-1">{biText(lang, 'Access level', 'Cấp quyền')}</label>
                 <select id="ac_level" value={newLevel} onChange={(e) => setNewLevel(e.target.value as AdminLevel)} className={fieldClass}>
+                  <option value="branch_admin">{roleLabel(lang, 'branch_admin')}</option>
                   <option value="admin">Admin</option>
                   <option value="super_admin">Super Admin</option>
                 </select>
               </div>
+              {newLevel === 'branch_admin' && (
+                <div className="min-w-[180px]">
+                  <label htmlFor="ac_branch" className="block text-xs font-semibold text-ink/75 mb-1">{biText(lang, 'Branch', 'Chi nhánh')}</label>
+                  <select id="ac_branch" value={newBranch} onChange={(e) => setNewBranch(e.target.value)} className={fieldClass}>
+                    {branches.map((b) => (
+                      <option key={b.id} value={b.id}>{b.name}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
               <button
                 type="submit"
                 disabled={busy === 'add_admin'}

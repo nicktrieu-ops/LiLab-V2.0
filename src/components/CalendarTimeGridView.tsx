@@ -190,6 +190,8 @@ interface CalendarTimeGridViewProps {
   selectedDate: string;
   todayStr: string;
   events: DisplayCalendarEvent[];
+  /** Per-class colours; events it returns null for keep the colour of their type. */
+  colorForEvent?: (ev: DisplayCalendarEvent) => { base: string; soft: string; text: string } | null;
   draggedEvent: DisplayCalendarEvent | null;
   onSelectDate: (dateStr: string) => void;
   onDateDoubleClick?: (dateStr: string) => void;
@@ -226,6 +228,7 @@ export const CalendarTimeGridView: React.FC<CalendarTimeGridViewProps> = ({
   selectedDate,
   todayStr,
   events,
+  colorForEvent,
   draggedEvent,
   onSelectDate,
   onDateDoubleClick,
@@ -601,6 +604,7 @@ export const CalendarTimeGridView: React.FC<CalendarTimeGridViewProps> = ({
                     const widthPct = 100 / colCount;
                     const leftPct = colIndex * widthPct;
                     const st = blockStyleForType(ev.eventType);
+                    const cc = colorForEvent ? colorForEvent(ev) : null;
                     const isBeingDragged = draggedEvent?.id === ev.id;
 
                     return (
@@ -632,9 +636,10 @@ export const CalendarTimeGridView: React.FC<CalendarTimeGridViewProps> = ({
                           top: `${topPx}px`,
                           height: `${heightPx}px`,
                           left: `calc(${leftPct}% + 2px)`,
-                          width: `calc(${widthPct}% - 4px)`
+                          width: `calc(${widthPct}% - 4px)`,
+                          ...(cc ? { backgroundColor: cc.soft, borderColor: `${cc.base}55`, borderLeftColor: cc.base, color: cc.text } : {})
                         }}
-                        className={`group/ev absolute z-10 rounded-lg border border-l-[3px] px-1.5 py-1 overflow-hidden shadow-2xs transition-all flex flex-col justify-between ${st.bg} ${st.border} ${st.text} ${
+                        className={`group/ev absolute z-10 rounded-lg border border-l-[3px] px-1.5 py-1 overflow-hidden shadow-2xs transition-all flex flex-col justify-between ${cc ? 'hover:brightness-95' : `${st.bg} ${st.border} ${st.text}`} ${
                           canManageCalendar ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
                         } ${isBeingDragged ? 'opacity-35 scale-[0.98]' : ''} ${
                           isResizing ? 'z-30 ring-2 ring-ink shadow-md' : 'hover:z-20 hover:shadow-sm'

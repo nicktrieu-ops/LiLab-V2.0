@@ -1,4 +1,6 @@
 import { EnglishFuture } from './EnglishFuture';
+import { ZaloPayButton, useZaloPayReturn } from './ZaloPayButton';
+import { FamilyHomeworkList } from './shared/Homework';
 import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import {
   Area,
@@ -437,6 +439,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
     setBanner(msg);
     setTimeout(() => setBanner(null), 4000);
   };
+  useZaloPayReturn(lang, flash);
 
   const activeStudent = students.find((s) => s.id === selectedStudentId) || students[0] || null;
   const studentAssessments = sortAssessmentsChronological(
@@ -1648,6 +1651,9 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
       {/* TAB: STREAMLINED SCHEDULE & EVENT CALENDAR */}
       {activeTab === 'calendar' && (
         <div className="space-y-5">
+          <div className="no-print">
+            <FamilyHomeworkList lang={lang} classIds={activeStudent?.enrolledClassIds || []} />
+          </div>
           {upcomingEvents.length > 0 && (
             <div className="bg-white border border-ink/10 rounded-2xl p-5 space-y-3 no-print">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2546,6 +2552,7 @@ export const ParentStudentPortal: React.FC<ParentStudentPortalProps> = ({
                               <QrCode className="w-3.5 h-3.5" />
                               {biText(lang, 'Pay by LiLab QR', 'Thanh toán QR')}
                             </button>
+                            <ZaloPayButton lang={lang} invoiceId={inv.id} onError={flash} />
                             <button
                               type="button"
                               onClick={() => handlePayInvoice(inv, 'direct_debit', `ACH-${inv.invoiceNumber}`)}

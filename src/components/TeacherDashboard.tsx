@@ -1,4 +1,8 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
+import { MasterFilesPanel } from './admin/MasterFilesPanel';
+import { TeacherGrowthPanel } from './teacher/TeacherGrowthPanel';
+import { TeacherHomework } from './shared/Homework';
+import { AvailabilityGrid } from './shared/AvailabilityGrid';
 import {
   collection,
   deleteDoc,
@@ -136,6 +140,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   const [editBankName, setEditBankName] = useState('');
   const [editBankNum, setEditBankNum] = useState('');
   const [editBankHolder, setEditBankHolder] = useState('');
+  const [editAvailability, setEditAvailability] = useState<string[]>([]);
 
   useEffect(() => {
     const email = currentUser.email.toLowerCase();
@@ -160,6 +165,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             const data = { id: matched.id, ...matched.data() } as TeacherProfile;
             setTeacherDoc(data);
             setEditPhone(data.phone || '');
+            setEditAvailability(Array.isArray(data.availability) ? data.availability : []);
             setEditBioEn(data.bioEn || '');
             setEditBioVi(data.bioVi || '');
             setEditBankName(data.bankName || '');
@@ -608,6 +614,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         bankName: editBankName.trim(),
         bankAccountNumber: editBankNum.trim(),
         bankAccountHolder: editBankHolder.trim(),
+        availability: editAvailability.slice(0, 60),
       };
       await updateDoc(doc(db, 'teachers', teacherDoc.id), {
         ...updates,
@@ -875,6 +882,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       {/* TAB 1: ASSESSMENT & CEFR RATING STUDIO */}
       {activeTab === 'assess' && (
         <div className="space-y-6">
+          <div className="no-print">
+            <TeacherGrowthPanel lang={lang} currentUser={currentUser} />
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 no-print">
             <form onSubmit={handleSaveAssessment} className="lg:col-span-8 bg-white border border-ink-soft/12 rounded-xl p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1677,6 +1687,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       {/* TAB 2: MY CLASSES & STUDENTS */}
       {activeTab === 'classes' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="lg:col-span-2">
+            <TeacherHomework lang={lang} currentUser={currentUser} classes={classes} />
+          </div>
           <div className="bg-white border border-ink-soft/12 rounded-xl p-6 space-y-4">
             <h3 className="font-display text-lg font-bold text-ink-soft">
               {lang === 'vi' ? 'Lớp học phụ trách' : 'My Assigned Classes'} ({classes.length})
@@ -1912,7 +1925,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 type="text"
                 value={editPhone}
                 onChange={(e) => setEditPhone(e.target.value)}
-                placeholder="Phone"
+                placeholder={biText(lang, 'Phone', 'Số điện thoại')}
+                inputMode="tel"
                 className="px-3 py-2 rounded-lg border border-ink-soft/20 text-sm"
               />
               <input
@@ -1951,6 +1965,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               placeholder="Giới thiệu (Tiếng Việt)"
               className="w-full p-3 rounded-lg border border-ink-soft/20 text-sm"
             />
+            <div className="space-y-2 pt-1">
+              <div className="text-sm font-semibold text-ink-soft">{biText(lang, 'When I can teach', 'Thời gian có thể dạy')}</div>
+              <p className="text-xs text-ink/60">
+                {biText(lang, 'Tick the times you are free each week. Admins see this when they plan classes.', 'Đánh dấu các buổi bạn rảnh mỗi tuần. Quản trị viên sẽ thấy khi xếp lớp.')}
+              </p>
+              <AvailabilityGrid lang={lang} value={editAvailability} onChange={setEditAvailability} />
+            </div>
             <button
               type="submit"
               disabled={busy || !teacherDoc}
@@ -1965,6 +1986,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       {/* TAB 5: UNIFIED RESOURCE LIBRARY (Class Materials, Homework Assignment & Teacher Exercise Grading) */}
       {activeTab === 'curriculum' && (
         <div className="space-y-6">
+          <MasterFilesPanel lang={lang} mode="teacher" onFlash={flash} />
           <LearningResourceLibrary
             lang={lang}
             student={activeStudent}
