@@ -1,11 +1,11 @@
 export type PreviewRole = 'parent' | 'student' | 'teacher' | 'admin';
 
 /** Sample accounts for the clickable preview. Everything about them is made up. */
-export const PREVIEW_ACCOUNTS: Record<PreviewRole, { uid: string; email: string; displayName: string; role: PreviewRole }> = {
+export const PREVIEW_ACCOUNTS: Record<PreviewRole, { uid: string; email: string; displayName: string; role: PreviewRole | 'super_admin' }> = {
   parent: { uid: 'pv_parent', email: 'parent.preview@lilab.example', displayName: 'Chị Lan (sample parent)', role: 'parent' },
   student: { uid: 'pv_student', email: 'bao.preview@lilab.example', displayName: 'Bảo (sample student)', role: 'student' },
   teacher: { uid: 'pv_teacher', email: 'teacher.preview@lilab.example', displayName: 'Ms. Hannah (sample teacher)', role: 'teacher' },
-  admin: { uid: 'pv_admin', email: 'admin.preview@lilab.example', displayName: 'LiLab office (sample admin)', role: 'admin' },
+  admin: { uid: 'pv_admin', email: 'admin.preview@lilab.example', displayName: 'LiLab office (sample super admin)', role: 'super_admin' },
 };
 
 const ROLE_KEY = 'lilab_preview_role';

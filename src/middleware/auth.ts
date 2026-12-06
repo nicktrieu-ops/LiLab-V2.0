@@ -22,7 +22,8 @@ export async function getOptionalUser(req: Request): Promise<DecodedIdToken | nu
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith('Bearer ')) return null;
   try {
-    return await adminAuth.verifyIdToken(authHeader.slice('Bearer '.length));
+    // checkRevoked also refuses accounts a super admin locked (disabled, sessions revoked).
+    return await adminAuth.verifyIdToken(authHeader.slice('Bearer '.length), true);
   } catch {
     return null;
   }

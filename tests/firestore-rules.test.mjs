@@ -265,3 +265,90 @@ describe('LiLab official bank account & QR', () => {
     await assertFails(setDoc(doc(as(delegate, { verified: false }), 'academy_banking', 'lilab_primary'), bank()));
   });
 });
+
+describe('admin roles: only super admins grant them', () => {
+  const invite = (by, role) => ({
+    email: 'new.person@lilab.example',
+    displayName: 'New person',
+    role,
+    status: 'pending',
+    createdByUid: by.uid,
+    adminUids: [by.uid],
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+
+  test('an admin cannot make someone an admin or super admin', async () => {
+    const db = as(people.admin);
+    await assertFails(updateDoc(doc(db, 'users', people.teacher.uid), { role: 'admin', updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(doc(db, 'users', people.teacher.uid), { role: 'super_admin', updatedAt: serverTimestamp() }));
+    await assertFails(
+      setDoc(doc(db, 'admins', people.teacher.uid), { uid: people.teacher.uid, email: people.teacher.email, displayName: 't', level: 'admin', createdAt: serverTimestamp(), updatedAt: serverTimestamp() })
+    );
+    await assertFails(setDoc(doc(db, 'user_invites', 'inv_a'), invite(people.admin, 'admin')));
+    await assertFails(setDoc(doc(db, 'user_invites', 'inv_s'), invite(people.admin, 'super_admin')));
+  });
+  test('an admin can still invite teachers and parents and edit ordinary accounts', async () => {
+    const db = as(people.admin);
+    await assertSucceeds(setDoc(doc(db, 'user_invites', 'inv_t'), invite(people.admin, 'teacher')));
+    await assertSucceeds(updateDoc(doc(db, 'users', people.parentA.uid), { displayName: 'Lan N.', updatedAt: serverTimestamp() }));
+  });
+  test('a super admin can grant admin and super admin', async () => {
+    const db = as(people.superAdmin);
+    await assertSucceeds(updateDoc(doc(db, 'users', people.teacher.uid), { role: 'admin', updatedAt: serverTimestamp() }));
+    await assertSucceeds(
+      setDoc(doc(db, 'admins', people.teacher.uid), { uid: people.teacher.uid, email: people.teacher.email, displayName: 't', level: 'admin', createdAt: serverTimestamp(), updatedAt: serverTimestamp() })
+    );
+    await assertSucceeds(setDoc(doc(db, 'user_invites', 'inv_s2'), invite(people.superAdmin, 'super_admin')));
+  });
+});
+
+describe('locking accounts', () => {
+  const owner2 = { uid: 'owner2', email: 'lilabvietnam@gmail.com' };
+  const delegate = { uid: 'super3', email: 'deputy@lilab.example' };
+  const lockFields = () => ({ status: 'locked', lockedAt: '2026-12-06T00:00:00Z', lockedByEmail: 'x@lilab.example', updatedAt: serverTimestamp() });
+
+  beforeEach(async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const db = ctx.firestore();
+      await setDoc(doc(db, 'users', owner2.uid), userDoc(owner2, 'super_admin'));
+      await setDoc(doc(db, 'users', delegate.uid), userDoc(delegate, 'super_admin'));
+      await setDoc(doc(db, 'classes', 'cls1'), { name: 'Class 1' });
+    });
+  });
+
+  test('only a super admin can lock or unlock', async () => {
+    await assertFails(updateDoc(doc(as(people.admin), 'users', people.teacher.uid), lockFields()));
+    await assertSucceeds(updateDoc(doc(as(people.superAdmin), 'users', people.teacher.uid), lockFields()));
+    await assertFails(updateDoc(doc(as(people.admin), 'users', people.teacher.uid), { status: 'active', updatedAt: serverTimestamp() }));
+    await assertSucceeds(updateDoc(doc(as(delegate), 'users', people.teacher.uid), { status: 'active', updatedAt: serverTimestamp() }));
+  });
+  test('owners cannot be locked, and nobody can lock themselves', async () => {
+    await assertFails(updateDoc(doc(as(people.superAdmin), 'users', owner2.uid), lockFields()));
+    await assertFails(updateDoc(doc(as(delegate), 'users', owner2.uid), { role: 'admin', updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(doc(as(delegate), 'users', delegate.uid), lockFields()));
+  });
+  test('a locked teacher loses all access but can read their own profile', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await updateDoc(doc(ctx.firestore(), 'users', people.teacher.uid), { status: 'locked' });
+    });
+    const db = as(people.teacher);
+    await assertFails(getDoc(doc(db, 'students', 'kidA')));
+    await assertFails(getDoc(doc(db, 'classes', 'cls1')));
+    await assertSucceeds(getDoc(doc(db, 'users', people.teacher.uid)));
+    await assertFails(updateDoc(doc(db, 'users', people.teacher.uid), { displayName: 'still here', updatedAt: serverTimestamp() }));
+  });
+  test('a locked admin is no longer an admin', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await updateDoc(doc(ctx.firestore(), 'users', people.admin.uid), { status: 'locked' });
+    });
+    await assertFails(getDocs(collection(as(people.admin), 'users')));
+    await assertFails(getDoc(doc(as(people.admin), 'crm_contacts', 'c1')));
+  });
+  test('a locked super admin cannot grant roles', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await updateDoc(doc(ctx.firestore(), 'users', delegate.uid), { status: 'locked' });
+    });
+    await assertFails(updateDoc(doc(as(delegate), 'users', people.teacher.uid), { role: 'admin', updatedAt: serverTimestamp() }));
+  });
+});

@@ -5,7 +5,8 @@ import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import { getOptionalUser, isServerSuperAdmin, requireAuth, type AuthRequest } from './src/middleware/auth.ts';
-import { adminDb } from './src/lib/firebase-admin.ts';
+import { adminAuth, adminDb } from './src/lib/firebase-admin.ts';
+import { FieldValue } from 'firebase-admin/firestore';
 import { getAppCheck } from 'firebase-admin/app-check';
 import { loadMediaAsset, loadProtectedMaterial, saveProtectedMaterial } from './src/services/storageMaterials.ts';
 import { loadStoredNarration, narrationKey, storeNarration, synthesizeNarration } from './src/services/ttsNarration.ts';
@@ -222,10 +223,12 @@ async function resolveCallerRole(req: AuthRequest): Promise<{
   let role = superAdmin ? 'super_admin' : 'parent';
   if (uid && !superAdmin) {
     try {
-      // Firestore is the source of truth for roles (V2.0 retired the Cloud SQL copy)
+      // Firestore is the source of truth for roles (V2.0 retired the Cloud SQL copy).
+      // A locked or not-yet-active account gets the least-privileged role.
       const profile = await adminDb.collection('users').doc(uid).get();
       const storedRole = profile.exists ? String(profile.get('role') || '') : '';
-      if (storedRole) role = storedRole;
+      const status = profile.exists ? String(profile.get('status') || '') : '';
+      if (storedRole && status === 'active') role = storedRole;
     } catch {
       // Fall back to the least-privileged role
     }
@@ -1454,6 +1457,97 @@ app.post('/api/billing/send-reminder-email', requireAuth, async (req: AuthReques
     res.status(500).json({ error: 'Failed to send payment reminder email.' });
   }
 });
+
+// 6. Access control (Super Admin only): lock an account so a person who leaves can't get back in.
+// Locking marks the profile 'locked' (the Firestore rules then refuse every request from it),
+// turns off the person's sign-in and ends their open sessions. Unlocking reverses all three.
+const VALID_UID = /^[a-zA-Z0-9_-]{1,128}$/;
+
+async function writeSecurityAudit(entry: Record<string, unknown>) {
+  try {
+    await adminDb.collection('security_audit').add({ ...entry, at: new Date().toISOString() });
+  } catch (err) {
+    console.warn('security_audit write failed:', err);
+  }
+}
+
+async function setAccountLock(req: AuthRequest, res: express.Response, lock: boolean) {
+  try {
+    const caller = await resolveCallerRole(req);
+    if (!caller.isSuperAdmin) {
+      return res.status(403).json({ error: 'Only a Super Admin can lock or unlock accounts.' });
+    }
+    const targetUid = String(req.params.uid || '');
+    if (!VALID_UID.test(targetUid)) {
+      return res.status(400).json({ error: 'Unknown account.' });
+    }
+    if (targetUid === caller.uid) {
+      return res.status(400).json({ error: 'You cannot lock your own account.' });
+    }
+    const profileRef = adminDb.collection('users').doc(targetUid);
+    const profile = await profileRef.get();
+    if (!profile.exists) {
+      return res.status(404).json({ error: 'That account was not found.' });
+    }
+    const targetEmail = String(profile.get('email') || '').toLowerCase();
+    if (isServerSuperAdmin(targetEmail)) {
+      return res.status(400).json({ error: 'Owner accounts cannot be locked.' });
+    }
+    const reason = typeof req.body?.reason === 'string' ? req.body.reason.trim().slice(0, 300) : '';
+
+    if (lock) {
+      await profileRef.update({
+        status: 'locked',
+        lockedAt: new Date().toISOString(),
+        lockedByEmail: caller.email.slice(0, 160),
+        ...(reason ? { lockReason: reason } : { lockReason: FieldValue.delete() }),
+        updatedAt: FieldValue.serverTimestamp(),
+      });
+    } else {
+      await profileRef.update({
+        status: 'active',
+        lockedAt: FieldValue.delete(),
+        lockedByEmail: FieldValue.delete(),
+        lockReason: FieldValue.delete(),
+        updatedAt: FieldValue.serverTimestamp(),
+      });
+    }
+
+    // Sign-in switch and session revocation. The profile lock above already blocks all data,
+    // so a failure here is reported, not fatal.
+    let signInUpdated = false;
+    let sessionsEnded = false;
+    try {
+      await adminAuth.updateUser(targetUid, { disabled: lock });
+      signInUpdated = true;
+      if (lock) {
+        await adminAuth.revokeRefreshTokens(targetUid);
+        sessionsEnded = true;
+      }
+    } catch (err) {
+      console.warn(`Auth ${lock ? 'disable' : 'enable'} failed for ${targetUid}:`, err);
+    }
+
+    await writeSecurityAudit({
+      action: lock ? 'lock' : 'unlock',
+      targetUid,
+      targetEmail,
+      byUid: caller.uid,
+      byEmail: caller.email,
+      reason,
+      signInUpdated,
+      sessionsEnded,
+    });
+
+    return res.json({ ok: true, status: lock ? 'locked' : 'active', signInUpdated, sessionsEnded });
+  } catch (error) {
+    console.error('Account lock error:', error);
+    return res.status(500).json({ error: publicErrorMessage(error, 'Could not change this account. Try again.') });
+  }
+}
+
+app.post('/api/admin/users/:uid/lock', requireAuth, (req: AuthRequest, res) => setAccountLock(req, res, true));
+app.post('/api/admin/users/:uid/unlock', requireAuth, (req: AuthRequest, res) => setAccountLock(req, res, false));
 
 // 5c. Tuition Payment Due Reminder Zalo Dispatch (Admin only)
 app.post('/api/billing/send-reminder-zalo', requireAuth, async (req: AuthRequest, res) => {
