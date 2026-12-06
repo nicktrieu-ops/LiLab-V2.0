@@ -1,4 +1,4 @@
-export type UserRole = 'super_admin' | 'admin' | 'teacher' | 'parent' | 'student';
+export type UserRole = 'super_admin' | 'admin' | 'branch_admin' | 'teacher' | 'parent' | 'student';
 export type LangCode = 'vi' | 'en' | 'bi';
 
 export const CEFR_LEVELS = [
@@ -28,6 +28,8 @@ export interface UserProfile {
   phone?: string;
   photoUrl?: string;
   preferredLang: LangCode;
+  /** Branch for a Branch Admin (and optionally staff/families). Missing = HQ. */
+  branchId?: string;
   claimedInviteId?: string;
   /** pending = signed up and waiting for admin approval; declined = refused by an admin */
   status: 'active' | 'inactive' | 'pending' | 'declined' | 'locked';
@@ -46,7 +48,8 @@ export interface UserInvite {
   id: string;
   email: string;
   displayName: string;
-  role: 'super_admin' | 'admin' | 'teacher' | 'parent' | 'student';
+  role: 'super_admin' | 'admin' | 'branch_admin' | 'teacher' | 'parent' | 'student';
+  branchId?: string;
   phone?: string;
   status: 'pending' | 'claimed';
   createdByUid: string;
@@ -59,6 +62,9 @@ export interface TeacherProfile {
   id: string;
   teacherUid?: string;
   teacherEmail: string;
+  branchId?: string;
+  /** Weekly availability, e.g. ['Mon-AM', 'Sat-PM']. Missing = not set. */
+  availability?: string[];
   fullName: string;
   phone?: string;
   photoUrl?: string;
@@ -82,6 +88,7 @@ export interface TeacherProfile {
 export interface StudentProfile {
   id: string;
   fullName: string;
+  branchId?: string;
   studentEmail?: string;
   parentName: string;
   parentEmail: string;
@@ -132,6 +139,9 @@ export interface ProgramCourse {
 export interface AcademyClass {
   id: string;
   name: string;
+  branchId?: string;
+  /** Calendar colour key (see src/services/classColors.ts). */
+  color?: string;
   programId: string;
   programTitle: string;
   teacherUid?: string;
@@ -152,6 +162,7 @@ export interface AcademyClass {
 export interface ClassSchedule {
   id: string;
   classId: string;
+  branchId?: string;
   className: string;
   teacherUid?: string;
   teacherEmail: string;
@@ -172,6 +183,7 @@ export interface ClassSchedule {
 export interface StudentAssessment {
   id: string;
   studentId: string;
+  branchId?: string;
   studentName: string;
   classId: string;
   className: string;
@@ -223,6 +235,7 @@ export interface GeminiNote {
 export interface TuitionInvoice {
   id: string;
   invoiceNumber: string;
+  branchId?: string;
   studentId: string;
   studentName: string;
   parentEmail: string;
@@ -233,7 +246,9 @@ export interface TuitionInvoice {
   amountVnd: number;
   dueDate: string;
   status: 'pending' | 'paid' | 'overdue' | 'reminder_sent';
-  paymentMethod: 'unselected' | 'direct_debit' | 'credit_card' | 'qr_transfer';
+  paymentMethod: 'unselected' | 'direct_debit' | 'credit_card' | 'qr_transfer' | 'zalopay';
+  zaloPayAppTransId?: string;
+  zaloPayTransId?: string;
   paymentReference?: string;
   payerBankName?: string;
   payerAccountHolder?: string;
@@ -304,6 +319,7 @@ export interface PaymentReminderLog {
 
 export interface EnrollmentRequest {
   id: string;
+  branchId?: string;
   studentId: string;
   studentName: string;
   parentUid: string;
@@ -834,4 +850,174 @@ export interface CrmTask {
   createdByEmail: string;
   createdAt?: unknown;
   updatedAt?: unknown;
+}
+
+// ---------- V2.1 ----------
+
+export interface Branch {
+  id: string;
+  name: string;
+  code?: string;
+  address?: string;
+  phone?: string;
+  zaloPhone?: string;
+  email?: string;
+  isHq?: boolean;
+  status: 'active' | 'inactive';
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export type DemoRequestStatus = 'new' | 'contacted' | 'scheduled' | 'attended' | 'enrolled' | 'no_show' | 'cancelled';
+
+export interface DemoRequest {
+  id: string;
+  studentName: string;
+  studentAge?: number;
+  parentName: string;
+  parentEmail: string;
+  parentPhone: string;
+  courseDate: string;
+  programId?: string;
+  programTitle?: string;
+  branchId: string;
+  notes?: string;
+  lang?: LangCode;
+  status: DemoRequestStatus;
+  crmContactId?: string;
+  handledByEmail?: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export interface TeacherReview {
+  id: string;
+  teacherId: string;
+  teacherEmail: string;
+  teacherName: string;
+  branchId?: string;
+  reviewDate: string;
+  classId?: string;
+  className?: string;
+  reviewType?: 'observation' | 'monthly' | 'term' | 'parent_feedback';
+  scores: Record<string, number>;
+  overall: number;
+  strengths?: string;
+  improvements?: string;
+  notes?: string;
+  sharedWithTeacher?: boolean;
+  reviewerUid: string;
+  reviewerEmail: string;
+  reviewerName?: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export interface SelfAssessment {
+  id: string;
+  studentId: string;
+  studentName: string;
+  ownerUid: string;
+  studentEmail?: string;
+  parentEmail?: string;
+  teacherEmails?: string[];
+  branchId?: string;
+  weekNumber?: number;
+  answers: Record<string, number>;
+  feeling?: 'great' | 'good' | 'okay' | 'hard';
+  note?: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export interface AppNotification {
+  id: string;
+  recipientUid: string;
+  kind: 'class' | 'homework' | 'promo' | 'payment' | 'system';
+  titleVi: string;
+  titleEn?: string;
+  bodyVi: string;
+  bodyEn?: string;
+  link?: string;
+  createdAt?: string;
+  readAt?: string;
+}
+
+export interface NotificationPrefs {
+  classReminders?: boolean;
+  homeworkReminders?: boolean;
+  promotions?: boolean;
+  channelZalo?: boolean;
+  channelEmail?: boolean;
+}
+
+export interface HomeworkItem {
+  id: string;
+  classId: string;
+  className: string;
+  titleEn: string;
+  titleVi: string;
+  detailsEn?: string;
+  detailsVi?: string;
+  dueDate: string;
+  teacherEmail: string;
+  teacherName?: string;
+  branchId?: string;
+  createdByUid: string;
+  status?: 'open' | 'closed';
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export interface PromoCampaign {
+  id: string;
+  titleEn?: string;
+  titleVi: string;
+  messageEn?: string;
+  messageVi: string;
+  link?: string;
+  audience: 'all_parents' | 'active_parents' | 'leads' | 'demo_requests';
+  branchId?: string;
+  sendDate?: string;
+  status: 'draft' | 'scheduled' | 'sending' | 'sent' | 'cancelled';
+  sentCount?: number;
+  sentAt?: string;
+  createdByUid: string;
+  createdByEmail?: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export type MasterFileFolder = 'contracts' | 'curriculum' | 'policies' | 'marketing' | 'finance' | 'hr' | 'forms' | 'other';
+
+export interface MasterFile {
+  id: string;
+  title: string;
+  folder: MasterFileFolder;
+  description?: string;
+  storageKey: string;
+  fileName: string;
+  mimeType: string;
+  sizeBytes: number;
+  branchId: string;
+  visibleToTeachers?: boolean;
+  tags?: string[];
+  uploadedByUid: string;
+  uploadedByEmail?: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export interface BackupRun {
+  id: string;
+  startedAt: string;
+  finishedAt?: string;
+  status: 'running' | 'ok' | 'failed';
+  trigger: 'schedule' | 'manual';
+  objectKey?: string;
+  sizeBytes?: number;
+  docCount?: number;
+  collections?: number;
+  error?: string;
+  byEmail?: string;
 }

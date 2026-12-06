@@ -67,6 +67,16 @@ then is paging the admin lists (students, assessments, invoices) instead of load
    in the Gemini and OpenRouter dashboards.
 7. **App Check** (recommended once traffic grows): register a reCAPTCHA Enterprise key, set
    `VITE_RECAPTCHA_SITE_KEY` and `LILAB_REQUIRE_APP_CHECK=true`.
+8. **V2.1 automation, payments and files** (all optional, each feature switches itself off
+   until its keys are set; the admin "Nhắc lịch & Khuyến mãi" tab shows which channels are live):
+   - `CRON_SECRET` turns on the 18:00 reminders and the 02:00 daily backup (Vercel Cron).
+   - `RESEND_API_KEY` + `LILAB_EMAIL_FROM` (or `SMTP_WEBHOOK_URL`) for email reminders.
+   - `ZALO_OA_ACCESS_TOKEN` + `ZALO_ZNS_TEMPLATE_ID` (or `ZALO_WEBHOOK_URL`) for Zalo reminders.
+   - `ZALOPAY_APP_ID`, `ZALOPAY_KEY1`, `ZALOPAY_KEY2`, and `ZALOPAY_ENDPOINT=https://openapi.zalopay.vn`
+     once the merchant account is approved (sandbox is the default). Set the ZaloPay callback URL to
+     `https://lilab-v2.vercel.app/api/payments/zalopay/callback`.
+   - `LILAB_STORAGE_BUCKET` (and optionally `LILAB_BACKUP_BUCKET`) for Master Files and backups.
+     Only Super Admins can see, run or download backups.
 
 ## Known risks, decided for now
 

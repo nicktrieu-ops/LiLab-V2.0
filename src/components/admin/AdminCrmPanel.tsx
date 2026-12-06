@@ -9,6 +9,7 @@ import {
   serverTimestamp,
   setDoc,
   updateDoc,
+  where,
 } from 'firebase/firestore';
 import {
   Calendar,
@@ -27,6 +28,7 @@ import {
 } from 'lucide-react';
 import { db, handleFirestoreError, OperationType } from '../../firebase';
 import { biText } from '../../i18n';
+import { getActiveWriteBranch } from '../../services/branches';
 import { PanelCard, SegmentedControl } from '../ui/Primitives';
 import {
   ACTIVITY_TYPES,
@@ -93,6 +95,8 @@ interface AdminCrmPanelProps {
   enrollments: EnrollmentRequest[];
   invoices: TuitionInvoice[];
   onFlash: (msg: string) => void;
+  /** Branch Admins see and write only their branch's leads. */
+  scopedBranch?: string | null;
 }
 
 const APPROVABLE_ROLES: Array<{ id: Extract<UserRole, 'parent' | 'student' | 'teacher'>; en: string; vi: string }> = [
@@ -110,6 +114,7 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
   enrollments,
   invoices,
   onFlash,
+  scopedBranch = null,
 }) => {
   const me = (currentUser.email || '').toLowerCase();
   const [view, setView] = useState<CrmView>('dashboard');
@@ -125,45 +130,61 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
   const [busy, setBusy] = useState<string | null>(null);
 
   useEffect(() => {
+    // Branch Admins: only their branch, and only the record types they may read.
+    const scoped = (col: string) => (scopedBranch ? query(collection(db, col), where('branchId', '==', scopedBranch)) : collection(db, col));
     const unsubs = [
       onSnapshot(
-        collection(db, 'crm_contacts'),
+        scoped('crm_contacts'),
         (s) => setContacts(s.docs.map((d) => ({ id: d.id, ...d.data() }) as CrmContact)),
         (e) => handleFirestoreError(e, OperationType.LIST, 'crm_contacts')
       ),
       onSnapshot(
-        collection(db, 'crm_deals'),
+        scoped('crm_deals'),
         (s) => setDeals(s.docs.map((d) => ({ id: d.id, ...d.data() }) as CrmDeal)),
         (e) => handleFirestoreError(e, OperationType.LIST, 'crm_deals')
       ),
       onSnapshot(
-        query(collection(db, 'crm_activities'), orderBy('occurredAt', 'desc'), limit(500)),
+        scopedBranch
+          ? query(collection(db, 'crm_activities'), where('branchId', '==', scopedBranch), limit(500))
+          : query(collection(db, 'crm_activities'), orderBy('occurredAt', 'desc'), limit(500)),
         (s) => setActivities(s.docs.map((d) => ({ id: d.id, ...d.data() }) as CrmActivity)),
         (e) => handleFirestoreError(e, OperationType.LIST, 'crm_activities')
       ),
       onSnapshot(
-        collection(db, 'crm_tasks'),
+        scoped('crm_tasks'),
         (s) => setTasks(s.docs.map((d) => ({ id: d.id, ...d.data() }) as CrmTask)),
         (e) => handleFirestoreError(e, OperationType.LIST, 'crm_tasks')
       ),
-      onSnapshot(
-        collection(db, 'crm_organizations'),
-        (s) => setOrganizations(s.docs.map((d) => ({ id: d.id, tags: [], ...d.data() }) as unknown as CrmOrganization)),
-        (e) => handleFirestoreError(e, OperationType.LIST, 'crm_organizations')
-      ),
-      onSnapshot(
-        collection(db, 'crm_campaigns'),
-        (s) => setCampaigns(s.docs.map((d) => ({ id: d.id, channels: [], ...d.data() }) as unknown as CrmCampaign)),
-        (e) => handleFirestoreError(e, OperationType.LIST, 'crm_campaigns')
-      ),
-      onSnapshot(
-        collection(db, 'crm_content'),
-        (s) => setPosts(s.docs.map((d) => ({ id: d.id, ...d.data() }) as CrmContentPost)),
-        (e) => handleFirestoreError(e, OperationType.LIST, 'crm_content')
-      ),
+      ...(scopedBranch
+        ? []
+        : [
+            onSnapshot(
+            collection(db, 'crm_organizations'),
+            (s) => setOrganizations(s.docs.map((d) => ({ id: d.id, tags: [], ...d.data() }) as unknown as CrmOrganization)),
+            (e) => handleFirestoreError(e, OperationType.LIST, 'crm_organizations')
+          ),
+          ]),
+      ...(scopedBranch
+        ? []
+        : [
+            onSnapshot(
+            collection(db, 'crm_campaigns'),
+            (s) => setCampaigns(s.docs.map((d) => ({ id: d.id, channels: [], ...d.data() }) as unknown as CrmCampaign)),
+            (e) => handleFirestoreError(e, OperationType.LIST, 'crm_campaigns')
+          ),
+          ]),
+      ...(scopedBranch
+        ? []
+        : [
+            onSnapshot(
+            collection(db, 'crm_content'),
+            (s) => setPosts(s.docs.map((d) => ({ id: d.id, ...d.data() }) as CrmContentPost)),
+            (e) => handleFirestoreError(e, OperationType.LIST, 'crm_content')
+          ),
+          ]),
     ];
     return () => unsubs.forEach((u) => u());
-  }, []);
+  }, [scopedBranch]);
 
   const owners = useMemo(
     () =>
@@ -201,6 +222,7 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
     const occurredAt = a.occurredAt || new Date().toISOString();
     await setDoc(doc(db, 'crm_activities', id), {
       ...a,
+      branchId: getActiveWriteBranch(),
       occurredAt,
       authorEmail: me,
       createdAt: serverTimestamp(),
@@ -230,7 +252,7 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
         linkedUid: u.uid,
         ownerEmail: existing?.ownerEmail || me,
         createdByEmail: existing?.createdByEmail || me,
-        ...(existing ? {} : { createdAt: serverTimestamp() }),
+        ...(existing ? {} : { createdAt: serverTimestamp(), branchId: u.branchId || getActiveWriteBranch() }),
         updatedAt: serverTimestamp(),
       },
       { merge: true }
@@ -288,7 +310,7 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
         {
           ...data,
           tags: data.tags || [],
-          ...(id ? {} : { createdByEmail: me, createdAt: serverTimestamp() }),
+          ...(id ? {} : { createdByEmail: me, createdAt: serverTimestamp(), branchId: getActiveWriteBranch() }),
           updatedAt: serverTimestamp(),
         },
         { merge: true }
@@ -315,6 +337,7 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
     try {
       await setDoc(doc(db, 'crm_deals', id), {
         ...data,
+        branchId: getActiveWriteBranch(),
         createdByEmail: me,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
@@ -367,6 +390,7 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
         ...(data.contactId ? { contactId: data.contactId, contactName: data.contactName || '' } : {}),
         ownerEmail: data.ownerEmail || me,
         done: false,
+        branchId: getActiveWriteBranch(),
         createdByEmail: me,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
@@ -410,6 +434,7 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
             lifecycleStage: s.status === 'graduated' ? 'alumni' : 'customer',
             leadSource: 'roster',
             tags: [],
+            branchId: s.branchId || getActiveWriteBranch(),
             childNames: students
               .filter((x) => (x.parentEmail || '').toLowerCase() === pe)
               .map((x) => x.fullName)
@@ -479,7 +504,14 @@ export const AdminCrmPanel: React.FC<AdminCrmPanelProps> = ({
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[13.5rem_minmax(0,1fr)] gap-5 lg:gap-6 items-start">
-      <CrmNav lang={lang} value={view} onChange={setView} counts={counts} alerts={alerts} />
+      <CrmNav
+        lang={lang}
+        value={view}
+        onChange={setView}
+        counts={counts}
+        alerts={alerts}
+        hidden={scopedBranch ? ['organizations', 'signups', 'campaigns', 'content', 'data'] : []}
+      />
 
       <div className="space-y-5 min-w-0">
         {view === 'dashboard' && (

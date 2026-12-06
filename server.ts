@@ -14,6 +14,7 @@ import { loadStoredNarration, narrationKey, storeNarration, synthesizeNarration 
 // V2 cost control: small in-memory LRU for repeatable AI outputs (TTS audio, translations).
 // The same phrase narrated or translated twice is served from memory instead of a new paid call.
 import { createHash } from 'crypto';
+import { registerV21Routes } from './src/server/v21Routes.ts';
 class AiResponseCache<T> {
   private store = new Map<string, { value: T; expiresAt: number; bytes: number }>();
   private totalBytes = 0;
@@ -1638,6 +1639,9 @@ app.post('/api/billing/send-reminder-zalo', requireAuth, async (req: AuthRequest
     res.status(500).json({ error: 'Failed to dispatch Zalo payment reminder.' });
   }
 });
+
+// V2.1: branches, ZaloPay, reminders, master files, backups (see src/server/v21Routes.ts)
+registerV21Routes(app, () => (process.env.APP_URL || 'https://lilab-v2.vercel.app').replace(/\/+$/, ''));
 
 const VITE_CLIENT_NO_WS_SHIM = `
 const sheetsMap = new Map();

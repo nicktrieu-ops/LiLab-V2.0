@@ -1,7 +1,16 @@
 import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { AnalyticsPanel } from './admin/AnalyticsPanel';
+import { MasterFilesPanel } from './admin/MasterFilesPanel';
+import { MessagesPanel } from './admin/MessagesPanel';
+import { TeacherReviewsPanel } from './admin/TeacherReviewsPanel';
+import { ClassColorPicker } from './shared/ClassColorPicker';
+import { buildClassColorMap } from '../services/classColors';
+import { DemoRequestsPanel } from './admin/DemoRequestsPanel';
+import { AvailabilityGrid, describeAvailability, isAvailableAt } from './shared/AvailabilityGrid';
 import {
   collection,
   deleteDoc,
+  deleteField,
   doc,
   getDoc,
   getDocs,
@@ -15,6 +24,11 @@ import {
 } from 'firebase/firestore';
 import {
   Award,
+  Bell,
+  Building2,
+  ClipboardCheck,
+  FolderOpen,
+  PieChart,
   Handshake,
   Banknote,
   BellRing,
@@ -69,6 +83,15 @@ import { ProfileCompletionBar } from './ProfileCompletionBar';
 import { StudentVisualAnalytics, type QuadrantCohortPoint } from './StudentVisualAnalytics';
 import type { AdminTab } from '../config/portalNavigation';
 import { PortalLoader } from './ui/Primitives';
+import {
+  filterByBranch,
+  HQ_BRANCH_ID,
+  scopedBranchFor,
+  getActiveWriteBranch,
+  setActiveWriteBranch,
+  subscribeBranches,
+} from '../services/branches';
+import type { Branch } from '../types';
 
 const AcademyEventCalendar = lazy(() =>
   import('./AcademyEventCalendar').then((m) => ({ default: m.AcademyEventCalendar }))
@@ -184,18 +207,18 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
 
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [invites, setInvites] = useState<UserInvite[]>([]);
-  const [teachers, setTeachers] = useState<TeacherProfile[]>([]);
-  const [students, setStudents] = useState<StudentProfile[]>([]);
+  const [teachersAll, setTeachers] = useState<TeacherProfile[]>([]);
+  const [studentsAll, setStudents] = useState<StudentProfile[]>([]);
   const [programs, setPrograms] = useState<ProgramCourse[]>([]);
-  const [classes, setClasses] = useState<AcademyClass[]>([]);
-  const [schedules, setSchedules] = useState<ClassSchedule[]>([]);
-  const [assessments, setAssessments] = useState<StudentAssessment[]>([]);
+  const [classesAll, setClasses] = useState<AcademyClass[]>([]);
+  const [schedulesAll, setSchedules] = useState<ClassSchedule[]>([]);
+  const [assessmentsAll, setAssessments] = useState<StudentAssessment[]>([]);
   const [geminiNotes, setGeminiNotes] = useState<GeminiNote[]>([]);
-  const [invoices, setInvoices] = useState<TuitionInvoice[]>([]);
+  const [invoicesAll, setInvoices] = useState<TuitionInvoice[]>([]);
   const [payables, setPayables] = useState<PayableRecord[]>([]);
   const [paymentMethods, setPaymentMethods] = useState<ParentPaymentMethod[]>([]);
   const [academyBankConfigs, setAcademyBankConfigs] = useState<AcademyBankConfig[]>([]);
-  const [enrollments, setEnrollments] = useState<EnrollmentRequest[]>([]);
+  const [enrollmentsAll, setEnrollments] = useState<EnrollmentRequest[]>([]);
   const [studentsLoaded, setStudentsLoaded] = useState(false);
   const [assessmentsLoaded, setAssessmentsLoaded] = useState(false);
 
@@ -251,6 +274,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
     payStatus: 'active' as TeacherProfile['payStatus'],
     status: 'active' as TeacherProfile['status'],
     photoUrl: '',
+    availability: [] as string[],
   });
 
   const [editingStudentId, setEditingStudentId] = useState<string | null>(null);
@@ -347,6 +371,37 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
   const isFullAdmin =
     isSuperAdmin || safeCurrentUser.role === 'super_admin' || safeCurrentUser.role === 'admin';
 
+  // V2.1 multi-branch. A Branch Admin is locked to their branch (queries filter on it); full admins
+  // pick a branch in the header, or "All branches".
+  const myScopedBranch = isFullAdmin ? null : scopedBranchFor(safeCurrentUser);
+  const isBranchAdminUser = myScopedBranch !== null;
+  const [branches, setBranches] = useState<Branch[]>([]);
+  const [branchFilterState, setBranchFilter] = useState<string>(() => {
+    try {
+      return sessionStorage.getItem('lilab_admin_branch') || 'all';
+    } catch {
+      return 'all';
+    }
+  });
+  const branchFilter = myScopedBranch ?? branchFilterState;
+  useEffect(() => subscribeBranches(setBranches), []);
+  useEffect(() => {
+    setActiveWriteBranch(myScopedBranch ?? (branchFilterState === 'all' ? HQ_BRANCH_ID : branchFilterState));
+    try {
+      sessionStorage.setItem('lilab_admin_branch', branchFilterState);
+    } catch {
+      // storage blocked
+    }
+  }, [myScopedBranch, branchFilterState]);
+  const teachers = useMemo(() => filterByBranch(teachersAll, branchFilter), [teachersAll, branchFilter]);
+  const students = useMemo(() => filterByBranch(studentsAll, branchFilter), [studentsAll, branchFilter]);
+  const classes = useMemo(() => filterByBranch(classesAll, branchFilter), [classesAll, branchFilter]);
+  const classColorMap = useMemo(() => buildClassColorMap(classesAll), [classesAll]);
+  const schedules = useMemo(() => filterByBranch(schedulesAll, branchFilter), [schedulesAll, branchFilter]);
+  const assessments = useMemo(() => filterByBranch(assessmentsAll, branchFilter), [assessmentsAll, branchFilter]);
+  const invoices = useMemo(() => filterByBranch(invoicesAll, branchFilter), [invoicesAll, branchFilter]);
+  const enrollments = useMemo(() => filterByBranch(enrollmentsAll, branchFilter), [enrollmentsAll, branchFilter]);
+
   useEffect(() => {
     const unsubs: Array<() => void> = [];
 
@@ -381,13 +436,25 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
       );
     }
 
+    if (!isFullAdmin && myScopedBranch) {
+      unsubs.push(
+        onSnapshot(
+          query(collection(db, 'users'), where('branchId', '==', myScopedBranch)),
+          (snap) => setUsers(snap.docs.map((d) => d.data() as UserProfile)),
+          (err) => handleFirestoreError(err, OperationType.LIST, 'users')
+        )
+      );
+    }
+
     const listen = <T,>(
       colName: string,
       setter: React.Dispatch<React.SetStateAction<T[]>>,
-      opts?: { orderField?: string; adminScoped?: boolean; extraWhere?: ReturnType<typeof where> }
+      opts?: { orderField?: string; adminScoped?: boolean; branchScoped?: boolean; extraWhere?: ReturnType<typeof where> }
     ) => {
       const constraints = [];
-      if (opts?.adminScoped && !isFullAdmin) {
+      if (opts?.branchScoped && myScopedBranch) {
+        constraints.push(where('branchId', '==', myScopedBranch));
+      } else if (opts?.adminScoped && !isFullAdmin) {
         constraints.push(where('adminUids', 'array-contains', safeCurrentUser.uid));
       }
       if (opts?.extraWhere) {
@@ -415,12 +482,12 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
     };
 
     listen<UserInvite>('user_invites', setInvites, { adminScoped: true });
-    listen<TeacherProfile>('teachers', setTeachers, { adminScoped: true });
-    listen<StudentProfile>('students', setStudents, { adminScoped: true });
+    listen<TeacherProfile>('teachers', setTeachers, { adminScoped: true, branchScoped: true });
+    listen<StudentProfile>('students', setStudents, { adminScoped: true, branchScoped: true });
     listen<ProgramCourse>('programs', setPrograms);
-    listen<AcademyClass>('classes', setClasses, { adminScoped: true });
-    listen<ClassSchedule>('schedules', setSchedules, { adminScoped: true });
-    listen<StudentAssessment>('assessments', setAssessments, { adminScoped: true });
+    listen<AcademyClass>('classes', setClasses, { adminScoped: true, branchScoped: true });
+    listen<ClassSchedule>('schedules', setSchedules, { adminScoped: true, branchScoped: true });
+    listen<StudentAssessment>('assessments', setAssessments, { adminScoped: true, branchScoped: true });
     unsubs.push(
       onSnapshot(
         collection(db, 'gemini_notes'),
@@ -432,14 +499,14 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
         (err) => handleFirestoreError(err, OperationType.LIST, 'gemini_notes')
       )
     );
-    listen<TuitionInvoice>('invoices', setInvoices, { adminScoped: true });
+    listen<TuitionInvoice>('invoices', setInvoices, { adminScoped: true, branchScoped: true });
     listen<PayableRecord>('payables', setPayables, { adminScoped: true });
     listen<ParentPaymentMethod>('payment_methods', setPaymentMethods, { adminScoped: true });
     listen<AcademyBankConfig>('academy_banking', setAcademyBankConfigs);
-    listen<EnrollmentRequest>('enrollments', setEnrollments, { adminScoped: true });
+    listen<EnrollmentRequest>('enrollments', setEnrollments, { adminScoped: true, branchScoped: true });
 
     return () => unsubs.forEach((u) => u());
-  }, [isFullAdmin, safeCurrentUser.uid]);
+  }, [isFullAdmin, safeCurrentUser.uid, myScopedBranch]);
 
   const flash = (msg: string) => {
     setStatusBanner(msg);
@@ -481,6 +548,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
         status: 'pending',
         createdByUid: safeCurrentUser.uid,
         adminUids,
+        branchId: getActiveWriteBranch(),
       };
       await setDoc(doc(db, 'user_invites', id), {
         ...invitePayload,
@@ -502,6 +570,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           adminUids,
         };
         await setDoc(doc(db, 'teachers', tchId), {
+          branchId: getActiveWriteBranch(),
           ...tchPayload,
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
@@ -538,6 +607,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
         adminUids,
       };
       await setDoc(doc(db, 'teachers', id), {
+        branchId: getActiveWriteBranch(),
         ...payload,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
@@ -580,6 +650,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
         adminUids,
       };
       await setDoc(doc(db, 'students', id), {
+        branchId: getActiveWriteBranch(),
         ...payload,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
@@ -629,6 +700,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
       payStatus: tc.payStatus || 'active',
       status: tc.status || 'active',
       photoUrl: tc.photoUrl || '',
+      availability: Array.isArray(tc.availability) ? tc.availability : [],
     });
   };
 
@@ -649,6 +721,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
         payStatus: editTeacherForm.payStatus,
         status: editTeacherForm.status,
         photoUrl: editTeacherForm.photoUrl || '',
+        availability: editTeacherForm.availability.slice(0, 60),
       };
       await updateDoc(doc(db, 'teachers', tc.id), {
         ...updates,
@@ -966,6 +1039,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
         adminUids,
       };
       await setDoc(doc(db, 'classes', id), {
+        branchId: getActiveWriteBranch(),
         ...payload,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
@@ -974,6 +1048,18 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
       flash(biText(lang, 'Class cohort created.', 'Đã tạo lớp học mới.'));
     } catch (err) {
       handleFirestoreError(err, OperationType.CREATE, 'classes');
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  // Calendar colour for a class (null = automatic)
+  const handleSetClassColor = async (cls: AcademyClass, color: string | null) => {
+    setBusyAction(`color_${cls.id}`);
+    try {
+      await updateDoc(doc(db, 'classes', cls.id), { color: color ?? deleteField(), updatedAt: serverTimestamp() });
+    } catch (err) {
+      handleFirestoreError(err, OperationType.UPDATE, `classes/${cls.id}`);
     } finally {
       setBusyAction(null);
     }
@@ -1091,6 +1177,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
         adminUids,
       };
       await setDoc(doc(db, 'schedules', id), {
+        branchId: getActiveWriteBranch(),
         ...payload,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
@@ -1214,6 +1301,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
         adminUids,
       };
       await setDoc(doc(db, 'invoices', invId), {
+        branchId: getActiveWriteBranch(),
         ...invPayload,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
@@ -1245,7 +1333,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
     }
   };
 
-  const tabs: Array<{ id: AdminTab; label: string; icon: React.ReactNode }> = [
+  const allTabs: Array<{ id: AdminTab; label: string; icon: React.ReactNode }> = [
     {
       id: 'classes',
       label: biText(lang, 'Classes & Schedule', 'Lớp & Lịch Học'),
@@ -1294,11 +1382,41 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
       icon: <Award className="w-4 h-4 text-lantern" />,
     },
     {
+      id: 'demo',
+      label: biText(lang, 'Demo classes', 'Học thử'),
+      icon: <Sparkles className="w-4 h-4 text-lotus" />,
+    },
+    {
+      id: 'teacher_reviews',
+      label: biText(lang, 'Teacher reviews', 'Đánh giá GV'),
+      icon: <ClipboardCheck className="w-4 h-4" />,
+    },
+    {
+      id: 'messages',
+      label: biText(lang, 'Reminders & promos', 'Nhắc lịch & Khuyến mãi'),
+      icon: <Bell className="w-4 h-4" />,
+    },
+    {
+      id: 'analytics',
+      label: biText(lang, 'Analytics', 'Phân tích'),
+      icon: <PieChart className="w-4 h-4" />,
+    },
+    {
+      id: 'files',
+      label: biText(lang, 'Master files', 'Kho tài liệu'),
+      icon: <FolderOpen className="w-4 h-4" />,
+    },
+    {
       id: 'operations',
       label: biText(lang, 'Operations', 'Vận Hành & Dữ Liệu'),
       icon: <Database className="w-4 h-4" />,
     },
   ];
+  // Branch Admins manage their branch's people, classes and leads; academy-wide money, programmes,
+  // certificates and operations stay with full admins.
+  const BRANCH_ADMIN_TABS: AdminTab[] = ['classes', 'overview', 'reports', 'users', 'crm', 'gemini_notes', 'demo', 'teacher_reviews', 'messages', 'analytics', 'files'];
+  const tabs = isBranchAdminUser ? allTabs.filter((tb) => BRANCH_ADMIN_TABS.includes(tb.id)) : allTabs;
+  const currentBranch = branches.find((b) => b.id === branchFilter);
 
   const pendingPayments = useMemo(
     () => invoices.filter((i) => i.status !== 'paid'),
@@ -1776,6 +1894,30 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          {isBranchAdminUser ? (
+            <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-mist border border-ink/15 text-xs font-semibold text-ink">
+              <Building2 className="w-3.5 h-3.5" />
+              {currentBranch?.name || biText(lang, 'Your branch', 'Chi nhánh của bạn')}
+            </span>
+          ) : (
+            <label className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-ink/15 bg-white text-xs font-semibold text-ink">
+              <Building2 className="w-3.5 h-3.5" />
+              <span className="sr-only">{biText(lang, 'Branch', 'Chi nhánh')}</span>
+              <select
+                value={branchFilterState}
+                onChange={(e) => setBranchFilter(e.target.value)}
+                className="bg-transparent py-1 pr-1 text-xs font-semibold focus:outline-none cursor-pointer"
+                aria-label={biText(lang, 'Branch', 'Chi nhánh')}
+              >
+                <option value="all">{biText(lang, 'All branches', 'Tất cả chi nhánh')}</option>
+                {branches.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <button
             type="button"
             onClick={() => void handlePrintAdminPdf()}
@@ -3411,6 +3553,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           enrollments={enrollments}
           invoices={invoices}
           onFlash={flash}
+          scopedBranch={myScopedBranch}
         />
       )}
 
@@ -3707,6 +3850,9 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             {tc.cefrCertification ? ` · ${tc.cefrCertification}` : ''}
                             {tc.monthlyBaseVnd > 0 ? ` · ${formatVnd(tc.monthlyBaseVnd)}/mo` : ''}
                           </div>
+                          <div className="text-[11px] text-lagoon truncate">
+                            {biText(lang, 'Free', 'Rảnh')}: {describeAvailability(tc.availability, lang)}
+                          </div>
                         </div>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
@@ -3823,6 +3969,14 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             <option value="active">Status: active</option>
                             <option value="inactive">Status: inactive</option>
                           </select>
+                        </div>
+                        <div className="space-y-1">
+                          <div className="font-semibold text-ink/75">{biText(lang, 'Weekly availability', 'Lịch rảnh trong tuần')}</div>
+                          <AvailabilityGrid
+                            lang={lang}
+                            value={editTeacherForm.availability}
+                            onChange={(next) => setEditTeacherForm((p) => ({ ...p, availability: next }))}
+                          />
                         </div>
                         <div className="flex justify-end gap-2">
                           <button
@@ -4445,6 +4599,11 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   </option>
                 ))}
               </select>
+              {classTeacherId && (
+                <p className="text-xs text-lagoon">
+                  {biText(lang, 'Free', 'Rảnh')}: {describeAvailability(teachers.find((t) => t.id === classTeacherId)?.availability, lang)}
+                </p>
+              )}
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={classCefr}
@@ -4530,6 +4689,20 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   className="px-2.5 py-2 rounded-lg border border-ink-soft/20 text-sm font-mono-num"
                 />
               </div>
+              {(() => {
+                const cls = classes.find((c) => c.id === schedClassId);
+                const tc = cls && teachers.find((t) => t.teacherEmail === cls.teacherEmail);
+                if (!tc || isAvailableAt(tc.availability, schedDay, schedStart)) return null;
+                return (
+                  <p role="status" className="text-xs text-[#9A6700] bg-[#FFF8E1] border border-[#F5D58A] rounded-lg px-3 py-2">
+                    {biText(
+                      lang,
+                      `${tc.fullName} did not mark this time as free (${describeAvailability(tc.availability, lang)}). You can still save it.`,
+                      `${tc.fullName} chưa đánh dấu rảnh vào giờ này (${describeAvailability(tc.availability, lang)}). Bạn vẫn có thể lưu.`
+                    )}
+                  </p>
+                );
+              })()}
               <input
                 type="number"
                 min={1}
@@ -4573,12 +4746,24 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 <div key={cls.id} className="p-4 rounded-xl border border-ink-soft/12 bg-paper/50 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="font-bold text-ink-soft">{cls.name}</div>
+                      <div className="font-bold text-ink-soft flex items-center gap-2">
+                        <span aria-hidden="true" className="w-3 h-3 rounded-sm shrink-0" style={{ backgroundColor: classColorMap.get(cls.id)?.base }} />
+                        {cls.name}
+                      </div>
                       <div className="text-xs text-ink/70">
                         {cls.teacherName} · {cls.room} · {cls.scheduleText} ·{' '}
                         <span className="font-mono-num text-lotus">
                           {formatCefrLabel(cls.cefrLevel, cls.cefrModifier)}
                         </span>
+                      </div>
+                      <div className="mt-1.5">
+                        <ClassColorPicker
+                          lang={lang}
+                          currentId={classColorMap.get(cls.id)?.id || ''}
+                          isChosen={Boolean(cls.color)}
+                          disabled={busyAction === `color_${cls.id}`}
+                          onPick={(id) => void handleSetClassColor(cls, id)}
+                        />
                       </div>
                     </div>
                     <button
@@ -4873,6 +5058,59 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           }}
           onFlash={flash}
           onAfterResetAll={handleAfterResetAll}
+          branchStudentCounts={studentsAll.reduce<Record<string, number>>((acc, st) => {
+            const k = st.branchId || HQ_BRANCH_ID;
+            acc[k] = (acc[k] || 0) + 1;
+            return acc;
+          }, {})}
+        />
+      )}
+
+      {activeTab === 'teacher_reviews' && (
+        <TeacherReviewsPanel
+          lang={lang}
+          currentUser={safeCurrentUser}
+          teachers={teachers}
+          classes={classes}
+          scopedBranch={myScopedBranch}
+          branchFilter={branchFilter}
+          onFlash={flash}
+        />
+      )}
+
+      {activeTab === 'analytics' && (
+        <AnalyticsPanel
+          lang={lang}
+          scopedBranch={myScopedBranch}
+          branchFilter={branchFilter}
+          branches={branches}
+          students={students}
+          teachers={teachers}
+          classes={classes}
+          schedules={schedules}
+          assessments={assessments}
+          invoices={invoices}
+          enrollments={enrollments}
+          showMoney
+        />
+      )}
+
+      {activeTab === 'files' && (
+        <MasterFilesPanel lang={lang} mode="admin" scopedBranch={myScopedBranch} branchFilter={branchFilter} branches={branches} onFlash={flash} />
+      )}
+
+      {activeTab === 'messages' && (
+        <MessagesPanel lang={lang} currentUser={safeCurrentUser} scopedBranch={myScopedBranch} branchFilter={branchFilter} onFlash={flash} />
+      )}
+
+      {activeTab === 'demo' && (
+        <DemoRequestsPanel
+          lang={lang}
+          scopedBranch={myScopedBranch}
+          branchFilter={branchFilter}
+          branches={branches}
+          currentEmail={safeCurrentUser.email}
+          onFlash={flash}
         />
       )}
 

@@ -3,7 +3,7 @@ import { auth, db, getAppCheckHeader } from '../firebase';
 import { isSuperAdminEmail } from './seedData';
 import type { UserProfile } from '../types';
 
-export type AdminLevel = 'admin' | 'super_admin';
+export type AdminLevel = 'admin' | 'super_admin' | 'branch_admin';
 export type NonAdminRole = 'teacher' | 'parent' | 'student';
 
 export interface LockResult {
@@ -74,8 +74,17 @@ export async function setAccountLock(target: UserProfile, lock: boolean, reason 
   return { signInUpdated: false, sessionsEnded: false, viaServer: false };
 }
 
-/** Gives an existing account admin or super admin access. */
-export async function grantAdminLevel(target: UserProfile, level: AdminLevel): Promise<void> {
+/**
+ * Gives an existing account Admin, Super Admin or Branch Admin access. A Branch Admin needs a
+ * branch; they are not listed in /admins (that list means academy-wide admin).
+ */
+export async function grantAdminLevel(target: UserProfile, level: AdminLevel, branchId?: string): Promise<void> {
+  if (level === 'branch_admin') {
+    if (!branchId) throw new Error('Pick a branch for this Branch Admin.');
+    await updateDoc(doc(db, 'users', target.uid), { role: 'branch_admin', branchId, updatedAt: serverTimestamp() });
+    await deleteDoc(doc(db, 'admins', target.uid)).catch(() => {});
+    return;
+  }
   await updateDoc(doc(db, 'users', target.uid), { role: level, updatedAt: serverTimestamp() });
   await setDoc(doc(db, 'admins', target.uid), {
     uid: target.uid,
@@ -100,9 +109,12 @@ export async function inviteAdmin(params: {
   displayName: string;
   level: AdminLevel;
   createdByUid: string;
+  branchId?: string;
 }): Promise<void> {
+  if (params.level === 'branch_admin' && !params.branchId) throw new Error('Pick a branch for this Branch Admin.');
   const id = makeId('inv');
   await setDoc(doc(db, 'user_invites', id), {
+    ...(params.level === 'branch_admin' ? { branchId: params.branchId } : {}),
     email: params.email.trim().toLowerCase(),
     displayName: params.displayName.trim(),
     role: params.level,

@@ -1,4 +1,6 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { NotificationBell } from './components/NotificationBell';
+import { FloatingContact, HeaderHotline } from './components/HotlineButtons';
 import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
 import {
   collection,
@@ -37,6 +39,7 @@ import { PendingApprovalView } from './components/PendingApprovalView';
 import { ProfileAvatar } from './components/ProfileAvatar';
 import { LangSwitch, OfferStrip, PortalLoader, SegmentedControl } from './components/ui/Primitives';
 
+const DemoClassModal = lazy(() => import('./components/DemoClassModal').then((m) => ({ default: m.DemoClassModal })));
 const BigSkillsPromoModal = lazy(() =>
   import('./components/BigSkillsPromoModal').then((m) => ({ default: m.BigSkillsPromoModal }))
 );
@@ -81,6 +84,7 @@ export default function App() {
 
   // V2: the offer no longer covers the sign-in form. It opens once a day for parents after sign-in.
   const [promoOpen, setPromoOpen] = useState<boolean>(false);
+  const [demoOpen, setDemoOpen] = useState<boolean>(false);
   const promoAutoShownRef = useRef(false);
 
 
@@ -245,6 +249,7 @@ export default function App() {
       let assignedRole: UserRole =
         (sessionStorage.getItem('lilab_pending_role') as 'parent' | 'student') || 'parent';
       let claimedInviteId: string | undefined;
+      let inviteBranchId: string | undefined;
       let displayName =
         user.displayName || sessionStorage.getItem('lilab_pending_name') || email.split('@')[0];
 
@@ -258,6 +263,7 @@ export default function App() {
           claimedInviteId = invDoc.id;
           assignedRole = invData.role as UserRole;
           if (invData.displayName) displayName = invData.displayName;
+          if (typeof invData.branchId === 'string' && invData.branchId) inviteBranchId = invData.branchId;
         } else {
           const stuQ = query(collection(db, 'students'), where('studentEmail', '==', email));
           const stuSnap = await getDocs(stuQ);
@@ -301,6 +307,7 @@ export default function App() {
       };
       if (claimedInviteId) {
         profilePayload.claimedInviteId = claimedInviteId;
+        if (inviteBranchId) profilePayload.branchId = inviteBranchId;
       }
 
       await setDoc(userRef, profilePayload);
@@ -323,6 +330,7 @@ export default function App() {
         preferredLang: lang,
         status: initialStatus,
         ...(claimedInviteId ? { claimedInviteId } : {}),
+        ...(claimedInviteId && inviteBranchId ? { branchId: inviteBranchId } : {}),
       };
       rememberProfile(builtProfile);
     } catch (err) {
@@ -441,6 +449,7 @@ export default function App() {
           onToggleLang={handleToggleLang}
           onOpenAi={openAiDrawer}
           onOpenPromo={() => setPromoOpen(true)}
+          onOpenDemo={() => setDemoOpen(true)}
           pendingVerificationEmail={firebaseUser && !firebaseUser.emailVerified ? firebaseUser.email : null}
           onRefreshVerification={handleRefreshVerification}
           notice={accessNotice}
@@ -459,9 +468,23 @@ export default function App() {
         )}
         {promoOpen && (
           <Suspense fallback={null}>
-            <BigSkillsPromoModal isOpen={promoOpen} lang={lang} onClose={handleClosePromo} />
+            <BigSkillsPromoModal
+              isOpen={promoOpen}
+              lang={lang}
+              onClose={handleClosePromo}
+              onBookDemo={() => {
+                setPromoOpen(false);
+                setDemoOpen(true);
+              }}
+            />
           </Suspense>
         )}
+        {demoOpen && (
+          <Suspense fallback={null}>
+            <DemoClassModal isOpen={demoOpen} lang={lang} onClose={() => setDemoOpen(false)} />
+          </Suspense>
+        )}
+        <FloatingContact lang={lang} />
       </>
     );
   }
@@ -490,7 +513,7 @@ export default function App() {
       : effectiveRole;
 
   const activePortalKey: PortalKey =
-    showRole === 'super_admin' || showRole === 'admin'
+    showRole === 'super_admin' || showRole === 'admin' || showRole === 'branch_admin'
       ? 'admin'
       : showRole === 'teacher'
         ? 'teacher'
@@ -505,7 +528,9 @@ export default function App() {
   const studentNavTabs = getStudentNavTabs(lang);
 
   const roleTitle =
-    showRole === 'super_admin' || showRole === 'admin'
+    showRole === 'branch_admin'
+      ? biText(lang, 'Branch admin', 'Quản trị chi nhánh')
+      : showRole === 'super_admin' || showRole === 'admin'
       ? biText(lang, 'Academy admin', 'Quản trị học viện')
       : showRole === 'teacher'
         ? biText(lang, 'Teacher studio', 'Phòng giáo viên')
@@ -567,6 +592,8 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
+            <HeaderHotline lang={lang} />
+            {userProfile && <NotificationBell lang={lang} uid={firebaseUser.uid} />}
             <LangSwitch value={lang} onChange={handleToggleLang} tone="dark" className="hidden sm:inline-flex" />
             {userProfile && (
               <button
@@ -683,7 +710,7 @@ export default function App() {
               />
             }
           >
-            {userProfile && (showRole === 'super_admin' || showRole === 'admin') && (
+            {userProfile && (showRole === 'super_admin' || showRole === 'admin' || showRole === 'branch_admin') && (
               <AdminConsole
                 lang={lang}
                 currentUser={userProfile}
@@ -724,6 +751,12 @@ export default function App() {
       </main>
 
       <AcademyContactSection lang={lang} variant="footer" />
+      <FloatingContact lang={lang} />
+      {demoOpen && (
+        <Suspense fallback={null}>
+          <DemoClassModal isOpen={demoOpen} lang={lang} onClose={() => setDemoOpen(false)} />
+        </Suspense>
+      )}
 
       {promoOpen && (
         <Suspense fallback={null}>
@@ -732,6 +765,14 @@ export default function App() {
             lang={lang}
             onClose={handleClosePromo}
             highlightedProgramId={promoHighlightProgramId}
+            onBookDemo={
+              showRole === 'parent' || !userProfile
+                ? () => {
+                    setPromoOpen(false);
+                    setDemoOpen(true);
+                  }
+                : undefined
+            }
             canEnrollInPortal={Boolean(
               userProfile &&
                 (showRole === 'parent' || effectiveRole === 'super_admin' || effectiveRole === 'admin')

@@ -23,6 +23,8 @@ import { isSuperAdminEmail } from '../../services/seedData';
 import { PanelCard, SectionHeader } from '../ui/Primitives';
 import type { LangCode, UserInvite, UserProfile } from '../../types';
 import { AccessControlPanel } from './AccessControlPanel';
+import { BranchesPanel } from './BranchesPanel';
+import { BackupsPanel } from './BackupsPanel';
 
 const BACKUP_COLLECTIONS = [
   'users',
@@ -65,6 +67,7 @@ export interface AdminOperationsPanelProps {
   };
   onFlash: (msg: string) => void;
   onAfterResetAll: () => void;
+  branchStudentCounts?: Record<string, number>;
 }
 
 export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
@@ -76,6 +79,7 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
   counts,
   onFlash,
   onAfterResetAll,
+  branchStudentCounts,
 }) => {
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [confirmResetAll, setConfirmResetAll] = useState(false);
@@ -349,6 +353,15 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
         </div>
       )}
 
+      {isSuperAdmin && (
+        <>
+          <BranchesPanel lang={lang} users={users} counts={branchStudentCounts || {}} onFlash={onFlash} />
+          <BackupsPanel lang={lang} onFlash={onFlash} />
+        </>
+      )}
+
+      {isSuperAdmin ? (
+      <>
       <PanelCard padding="lg">
         <SectionHeader
           meta={biText(lang, 'Academy Data Operations', 'Vận hành & Sao lưu Dữ liệu')}
@@ -359,8 +372,8 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
           )}
           subtitle={biText(
             lang,
-            'Export complete timestamped JSON snapshots and restore records across Firestore and Cloud SQL. Full system reset is restricted to Super Admin accounts.',
-            'Xuất bản sao lưu JSON toàn hệ thống và khôi phục dữ liệu trên Firestore và Cloud SQL. Chức năng đặt lại toàn bộ hệ thống chỉ dành cho Super Admin.'
+            'Download a JSON copy you can keep offline, or restore one. This and the full reset are for Super Admins only.',
+            'Tải bản sao JSON để lưu ngoại tuyến hoặc khôi phục. Mục này và chức năng đặt lại toàn bộ chỉ dành cho Super Admin.'
           )}
           action={
             <div className="text-xs font-semibold text-ink/75 bg-paper border border-ink/10 rounded-lg px-3 py-2 flex items-center gap-2 whitespace-nowrap">
@@ -512,6 +525,15 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
           </div>
         </PanelCard>
       </div>
+      </>
+      ) : (
+        <div className="p-4 rounded-xl bg-white border border-ink/10 text-xs text-ink/70 flex items-center gap-2.5">
+          <Lock className="w-4 h-4 text-ink/50 shrink-0" />
+          <span>
+            {biText(lang, 'Backups, restores and data exports are restricted to Super Admin accounts.', 'Sao lưu, khôi phục và xuất dữ liệu chỉ dành cho tài khoản Super Admin.')}
+          </span>
+        </div>
+      )}
 
       {/* 3. RESET ALL APP DATA (Strictly Super Admin ONLY) */}
       {isSuperAdmin ? (

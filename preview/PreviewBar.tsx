@@ -7,6 +7,7 @@ const ROLES: Array<{ id: PreviewRole; label: string }> = [
   { id: 'student', label: 'Student' },
   { id: 'teacher', label: 'Teacher' },
   { id: 'admin', label: 'Admin' },
+  { id: 'branch', label: 'Branch' },
 ];
 
 /** Floating bar that only exists in the preview build: pick a role and jump into that portal. */

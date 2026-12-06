@@ -1,4 +1,8 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
+import { SelfCheckIn } from './student/SelfCheckIn';
+import { FamilyHomeworkList } from './shared/Homework';
+import { VocabularyModule } from './student/VocabularyModule';
+import { ComprehensionModule } from './student/ComprehensionModule';
 import {
   collection,
   onSnapshot,
@@ -317,6 +321,12 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         />
       )}
 
+      {/* TAB: VOCABULARY (flashcards + match game) */}
+      {activeTab === 'vocabulary' && <VocabularyModule lang={lang} learnerKey={activeStudent?.id || currentUser.uid} />}
+
+      {/* TAB: READING COMPREHENSION (levelled stories + questions) */}
+      {activeTab === 'reading' && <ComprehensionModule lang={lang} learnerKey={activeStudent?.id || currentUser.uid} />}
+
       {/* TAB: KIDS ANIMATION STUDIO */}
       {activeTab === 'studio' && (
         <KidsAnimationStudio
@@ -617,6 +627,10 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       {/* TAB 3: STUDENT REPORTS */}
       {activeTab === 'reports' && (
         <div className="space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 no-print">
+            <SelfCheckIn lang={lang} currentUser={currentUser} student={activeStudent} />
+            <FamilyHomeworkList lang={lang} classIds={activeStudent?.enrolledClassIds || []} />
+          </div>
           <StudentSummaryWidget
             lang={lang}
             student={activeStudent}

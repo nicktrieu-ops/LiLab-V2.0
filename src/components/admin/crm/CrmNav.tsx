@@ -78,8 +78,11 @@ export const CrmNav: React.FC<{
   onChange: (v: CrmView) => void;
   counts: Partial<Record<CrmView, number>>;
   alerts: Partial<Record<CrmView, boolean>>;
-}> = ({ lang, value, onChange, counts, alerts }) => {
-  const all = GROUPS.flatMap((g) => g.items);
+  /** Views to leave out (Branch Admins don't get academy-wide sections). */
+  hidden?: CrmView[];
+}> = ({ lang, value, onChange, counts, alerts, hidden = [] }) => {
+  const groups = GROUPS.map((g) => ({ ...g, items: g.items.filter((it) => !hidden.includes(it.id)) })).filter((g) => g.items.length > 0);
+  const all = groups.flatMap((g) => g.items);
   return (
     <>
       {/* Phones and tablets: one scrollable row */}
@@ -108,7 +111,7 @@ export const CrmNav: React.FC<{
 
       {/* Desktop: grouped sidebar */}
       <nav aria-label={biText(lang, 'CRM sections', 'Các mục CRM')} className="hidden lg:block sticky top-24 bg-white border border-ink/10 rounded-2xl p-2.5">
-        {GROUPS.map((g, gi) => (
+        {groups.map((g, gi) => (
           <div key={gi} className={gi ? 'mt-3' : ''}>
             {g.en && <p className="px-2.5 pb-1 text-[11px] font-bold text-muted uppercase tracking-wide">{biText(lang, g.en, g.vi)}</p>}
             <ul className="space-y-0.5">

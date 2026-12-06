@@ -42,6 +42,8 @@ interface LoginViewProps {
   onToggleLang: (lang: LangCode) => void;
   onOpenAi: (initialTab?: 'chat' | 'translate') => void;
   onOpenPromo: () => void;
+  /** Opens the free demo class booking form. */
+  onOpenDemo?: () => void;
   pendingVerificationEmail?: string | null;
   onRefreshVerification?: () => Promise<void>;
   onSignOutPending?: () => Promise<void>;
@@ -72,6 +74,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
   onToggleLang,
   onOpenAi,
   onOpenPromo,
+  onOpenDemo,
   pendingVerificationEmail,
   onRefreshVerification,
   onSignOutPending,
@@ -248,7 +251,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                 ))}
               </ul>
               <div className="flex flex-wrap gap-3 pt-2">
-                <CtaPill onClick={onOpenPromo}>{biText(lang, 'Book a free trial', 'Đăng ký học thử miễn phí')}</CtaPill>
+                <CtaPill onClick={onOpenDemo || onOpenPromo}>{biText(lang, 'Book a free trial', 'Đăng ký học thử miễn phí')}</CtaPill>
                 <button
                   type="button"
                   onClick={() => scrollToId('chuong-trinh')}
