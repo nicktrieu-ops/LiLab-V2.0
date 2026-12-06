@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useState } from 'react';
+import React, { useEffect, lazy, Suspense, useState } from 'react';
 import {
   createUserWithEmailAndPassword,
   sendEmailVerification,
@@ -45,6 +45,8 @@ interface LoginViewProps {
   pendingVerificationEmail?: string | null;
   onRefreshVerification?: () => Promise<void>;
   onSignOutPending?: () => Promise<void>;
+  /** A message to show on arrival, such as "this account was locked". */
+  notice?: string | null;
 }
 
 /** Plain-language messages for the Firebase Auth errors people actually hit. */
@@ -59,7 +61,7 @@ function friendlyAuthError(raw: string, lang: LangCode): string {
   if (has('auth/invalid-email'))
     return biText(lang, 'That email address doesn’t look right.', 'Địa chỉ email chưa đúng định dạng.');
   if (has('auth/user-disabled'))
-    return biText(lang, 'This account has been turned off. Contact LiLab to restore it.', 'Tài khoản này đã bị tạm khoá. Vui lòng liên hệ LiLab.');
+    return biText(lang, 'This account has been locked. Contact LiLab to restore it.', 'Tài khoản này đã bị khoá. Vui lòng liên hệ LiLab để mở lại.');
   if (has('auth/unauthorized-domain'))
     return biText(lang, 'Sign-in isn’t enabled for this web address yet. Contact LiLab.', 'Địa chỉ web này chưa được phép đăng nhập. Vui lòng liên hệ LiLab.');
   return biText(lang, 'Sign-in didn’t work. Try again, or contact LiLab if it keeps happening.', 'Đăng nhập chưa thành công. Vui lòng thử lại hoặc liên hệ LiLab nếu vẫn gặp lỗi.');
@@ -73,6 +75,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
   pendingVerificationEmail,
   onRefreshVerification,
   onSignOutPending,
+  notice,
 }) => {
   const t = TRANSLATIONS[lang];
   const [mode, setMode] = useState<'signin' | 'register'>('signin');
@@ -81,7 +84,10 @@ export const LoginView: React.FC<LoginViewProps> = ({
   const [fullName, setFullName] = useState('');
   const [regRole, setRegRole] = useState<'parent' | 'student'>('parent');
   const [loading, setLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(notice ?? null);
+  useEffect(() => {
+    if (notice) setErrorMsg(notice);
+  }, [notice]);
   const [infoMsg, setInfoMsg] = useState<string | null>(null);
   const [logoImgOk, setLogoImgOk] = useState(true);
   const [week01ViewerOpen, setWeek01ViewerOpen] = useState(false);

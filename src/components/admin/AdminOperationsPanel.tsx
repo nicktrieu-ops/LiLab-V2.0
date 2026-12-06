@@ -21,7 +21,8 @@ import { db, handleFirestoreError, OperationType } from '../../firebase';
 import { biText } from '../../i18n';
 import { isSuperAdminEmail } from '../../services/seedData';
 import { PanelCard, SectionHeader } from '../ui/Primitives';
-import type { LangCode, UserProfile } from '../../types';
+import type { LangCode, UserInvite, UserProfile } from '../../types';
+import { AccessControlPanel } from './AccessControlPanel';
 
 const BACKUP_COLLECTIONS = [
   'users',
@@ -50,6 +51,8 @@ export interface AdminOperationsPanelProps {
   lang: LangCode;
   currentUser: UserProfile;
   isSuperAdmin: boolean;
+  users: UserProfile[];
+  invites: UserInvite[];
   counts: {
     students: number;
     teachers: number;
@@ -68,6 +71,8 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
   lang,
   currentUser,
   isSuperAdmin,
+  users,
+  invites,
   counts,
   onFlash,
   onAfterResetAll,
@@ -329,6 +334,21 @@ export const AdminOperationsPanel: React.FC<AdminOperationsPanelProps> = ({
 
   return (
     <div className="space-y-6">
+      {isSuperAdmin ? (
+        <AccessControlPanel lang={lang} currentUser={currentUser} users={users} invites={invites} onFlash={onFlash} />
+      ) : (
+        <div className="p-4 rounded-xl bg-white border border-ink/10 text-xs text-ink/70 flex items-center gap-2.5">
+          <Lock className="w-4 h-4 text-ink/50 shrink-0" />
+          <span>
+            {biText(
+              lang,
+              'Adding Admins or Super Admins and locking accounts is restricted to Super Admin accounts.',
+              'Thêm Admin, Super Admin và khoá tài khoản chỉ dành cho tài khoản Super Admin.'
+            )}
+          </span>
+        </div>
+      )}
+
       <PanelCard padding="lg">
         <SectionHeader
           meta={biText(lang, 'Academy Data Operations', 'Vận hành & Sao lưu Dữ liệu')}

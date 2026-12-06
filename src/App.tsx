@@ -64,6 +64,7 @@ export default function App() {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [profileLoading, setProfileLoading] = useState(false);
   const [profileError, setProfileError] = useState<string | null>(null);
+  const [accessNotice, setAccessNotice] = useState<string | null>(null);
 
   const [lang, setLang] = useState<LangCode>('vi');
   const [aiOpen, setAiOpen] = useState(false);
@@ -105,6 +106,20 @@ export default function App() {
   const PROFILE_CACHE_PREFIX = 'lilab_profile_v2_';
   const [settingsOpen, setSettingsOpen] = useState(false);
   const rememberProfile = (profile: UserProfile) => {
+    if (profile.status === 'locked') {
+      // A super admin locked this account: drop the cached profile and sign out at once.
+      try {
+        sessionStorage.removeItem(PROFILE_CACHE_PREFIX + profile.uid);
+      } catch {
+        // storage unavailable
+      }
+      setUserProfile(null);
+      setAccessNotice(
+        biText(lang, 'This account has been locked. Contact LiLab to restore it.', 'Tài khoản này đã bị khoá. Vui lòng liên hệ LiLab để mở lại.')
+      );
+      void signOut(auth);
+      return;
+    }
     setUserProfile(profile);
     // Only approved profiles are cached, so an approval takes effect on the next load.
     if (profile.status !== 'active') return;
@@ -173,7 +188,7 @@ export default function App() {
             });
             loaded = { ...loaded, role: 'super_admin' };
           }
-        } else if (loaded.role === 'super_admin') {
+        } else if (loaded.role === 'super_admin' && loaded.status !== 'active') {
           try {
             const adminSnap = await getDoc(doc(db, 'admins', user.uid));
             const fallbackRole: UserRole =
@@ -258,12 +273,12 @@ export default function App() {
         console.warn('Invite lookup skipped:', err);
       }
 
-      if (assignedRole === 'admin' && claimedInviteId) {
+      if ((assignedRole === 'admin' || assignedRole === 'super_admin') && claimedInviteId) {
         await setDoc(doc(db, 'admins', user.uid), {
           uid: user.uid,
           email,
           displayName,
-          level: 'admin',
+          level: assignedRole,
           claimedInviteId,
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
@@ -374,16 +389,23 @@ export default function App() {
     }
   }, [userProfile?.role]);
 
-  // While an account waits for approval, watch it so the portal opens the moment an admin approves.
+  // Watch the signed-in account: the portal opens the moment an admin approves it, a role change
+  // applies at once, and a lock from a super admin signs the person out straight away.
   const awaitingReview = userProfile?.status === 'pending' || userProfile?.status === 'declined';
   useEffect(() => {
-    if (!awaitingReview || !firebaseUser) return;
-    return onSnapshot(doc(db, 'users', firebaseUser.uid), (snap) => {
-      if (!snap.exists()) return;
-      const next = snap.data() as UserProfile;
-      if (next.status !== userProfile?.status || next.role !== userProfile?.role) rememberProfile(next);
-    });
-  }, [awaitingReview, firebaseUser?.uid]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!firebaseUser || !userProfile) return;
+    return onSnapshot(
+      doc(db, 'users', firebaseUser.uid),
+      (snap) => {
+        if (!snap.exists()) return;
+        const next = snap.data() as UserProfile;
+        if (next.status !== userProfile?.status || next.role !== userProfile?.role) rememberProfile(next);
+      },
+      () => {
+        // Losing access to one's own profile only happens when signed out or locked; nothing to do here.
+      }
+    );
+  }, [firebaseUser?.uid, userProfile?.status, userProfile?.role]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const t = TRANSLATIONS[lang];
 
@@ -421,6 +443,7 @@ export default function App() {
           onOpenPromo={() => setPromoOpen(true)}
           pendingVerificationEmail={firebaseUser && !firebaseUser.emailVerified ? firebaseUser.email : null}
           onRefreshVerification={handleRefreshVerification}
+          notice={accessNotice}
           onSignOutPending={() => signOut(auth)}
         />
         {aiOpen && (

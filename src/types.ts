@@ -30,7 +30,10 @@ export interface UserProfile {
   preferredLang: LangCode;
   claimedInviteId?: string;
   /** pending = signed up and waiting for admin approval; declined = refused by an admin */
-  status: 'active' | 'inactive' | 'pending' | 'declined';
+  status: 'active' | 'inactive' | 'pending' | 'declined' | 'locked';
+  lockedAt?: string;
+  lockedByEmail?: string;
+  lockReason?: string;
   /** Set by the admin who approved or declined the account */
   reviewedByEmail?: string;
   reviewedAt?: string;
@@ -43,7 +46,7 @@ export interface UserInvite {
   id: string;
   email: string;
   displayName: string;
-  role: 'admin' | 'teacher' | 'parent' | 'student';
+  role: 'super_admin' | 'admin' | 'teacher' | 'parent' | 'student';
   phone?: string;
   status: 'pending' | 'claimed';
   createdByUid: string;

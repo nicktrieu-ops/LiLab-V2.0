@@ -23,7 +23,29 @@ export async function seedPreviewAcademy(): Promise<void> {
       status: 'active',
     });
   }
-  put('admins', A.admin.uid, { uid: A.admin.uid, email: A.admin.email, level: 'admin' });
+  put('admins', A.admin.uid, { uid: A.admin.uid, email: A.admin.email, level: 'super_admin' });
+
+  // Access control samples: a second admin and a locked former teacher.
+  put('users', 'pv_admin_2', {
+    uid: 'pv_admin_2',
+    email: 'office.manager@lilab.example',
+    displayName: 'Office manager (sample)',
+    role: 'admin',
+    preferredLang: 'vi',
+    status: 'active',
+  });
+  put('admins', 'pv_admin_2', { uid: 'pv_admin_2', email: 'office.manager@lilab.example', level: 'admin' });
+  put('users', 'pv_locked_1', {
+    uid: 'pv_locked_1',
+    email: 'former.teacher@lilab.example',
+    displayName: 'Former teacher (sample)',
+    role: 'teacher',
+    preferredLang: 'vi',
+    status: 'locked',
+    lockedAt: new Date(Date.now() - 3 * 86400000).toISOString(),
+    lockedByEmail: A.admin.email,
+    lockReason: 'Left LiLab (sample)',
+  });
 
   put('teachers', 'pv_t_hannah', {
     teacherUid: A.teacher.uid,

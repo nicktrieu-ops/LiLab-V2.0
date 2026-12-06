@@ -165,7 +165,10 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
   }, [currentUser, lang]);
 
   const userEmail = (safeCurrentUser.email || '').toLowerCase();
-  const isSuperAdmin = isSuperAdminEmail(userEmail);
+  // Owners are the fixed super admin emails; other super admins are people an existing super admin promoted.
+  const isOwnerAdmin = isSuperAdminEmail(userEmail);
+  const isSuperAdmin =
+    isOwnerAdmin || (currentUser?.role === 'super_admin' && currentUser?.status === 'active');
   const [internalTab, setInternalTab] = useState<AdminTab>('classes');
   const activeTab: AdminTab = controlledTab ?? internalTab;
   const setActiveTab = (next: AdminTab) => {
@@ -354,7 +357,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           (snap) => {
             const loadedUsers = snap.docs.map((d) => d.data() as UserProfile);
             setUsers(loadedUsers);
-            if (isSuperAdmin) {
+            if (isOwnerAdmin) {
               loadedUsers.forEach((u) => {
                 if (u.uid && isSuperAdminEmail(u.email) && u.role !== 'super_admin') {
                   void updateDoc(doc(db, 'users', u.uid), {
@@ -759,13 +762,21 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
   const handleSaveEditUser = async (u: UserProfile) => {
     setBusyAction(`edit_usr_${u.uid}`);
     try {
-      const nextRole = isSuperAdminEmail(u.email) ? 'super_admin' : editUserForm.role;
+      // Admin roles are changed only in Operations → Access control, so an admin role is kept as is here.
+      const nextRole: UserProfile['role'] = isSuperAdminEmail(u.email)
+        ? 'super_admin'
+        : u.role === 'admin' || u.role === 'super_admin'
+          ? u.role
+          : editUserForm.role === 'admin' || editUserForm.role === 'super_admin'
+            ? u.role
+            : editUserForm.role;
+      const nextStatus: UserProfile['status'] = u.status === 'locked' ? 'locked' : editUserForm.status;
       const updates = {
         displayName: editUserForm.displayName.trim() || u.displayName,
         phone: editUserForm.phone.trim(),
         role: nextRole,
         preferredLang: editUserForm.preferredLang,
-        status: editUserForm.status,
+        status: nextStatus,
         photoUrl: editUserForm.photoUrl || '',
       };
       await updateDoc(doc(db, 'users', u.uid), {
@@ -781,16 +792,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
         });
-      } else if (nextRole === 'admin' || nextRole === 'super_admin') {
-        await setDoc(doc(db, 'admins', u.uid), {
-          uid: u.uid,
-          email: u.email,
-          displayName: updates.displayName,
-          level: 'admin',
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
-      } else {
+      } else if (nextRole !== 'admin' && nextRole !== 'super_admin' && isSuperAdmin) {
         await deleteDoc(doc(db, 'admins', u.uid)).catch(() => {});
       }
       setEditingUserUid(null);
@@ -3663,11 +3665,17 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                 onChange={(e) => setInviteRole(e.target.value as typeof inviteRole)}
                 className="w-full px-3 py-2 rounded-lg border border-ink-soft/20 text-sm bg-white"
               >
-                {isSuperAdmin && <option value="admin">Admin (Academy Manager)</option>}
                 <option value="teacher">Teacher</option>
                 <option value="parent">Parent</option>
                 <option value="student">Student</option>
               </select>
+              <p className="text-[11px] text-ink/60">
+                {biText(
+                  lang,
+                  'Admins and Super Admins are added by a Super Admin in Operations → Access control.',
+                  'Admin và Super Admin chỉ do Super Admin thêm tại mục Vận hành → Quản lý truy cập.'
+                )}
+              </p>
               <button
                 type="submit"
                 disabled={busyAction === 'invite'}
@@ -4110,7 +4118,11 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             onChange={(e) => setEditInviteForm((p) => ({ ...p, role: e.target.value as UserInvite['role'] }))}
                             className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
                           >
-                            {isSuperAdmin && <option value="admin">admin</option>}
+                            {(editInviteForm.role === 'admin' || editInviteForm.role === 'super_admin') && (
+                              <option value={editInviteForm.role} disabled>
+                                {editInviteForm.role}
+                              </option>
+                            )}
                             <option value="teacher">teacher</option>
                             <option value="parent">parent</option>
                             <option value="student">student</option>
@@ -4171,16 +4183,6 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                           </button>
                           {!isSuperAdminEmail(u.email) && (
                             <>
-                              {(u.role === 'admin' || u.role === 'super_admin') && (
-                                <button
-                                  type="button"
-                                  onClick={() => handleUnlinkAdminAccount(u)}
-                                  className="px-2 py-1 text-xs font-semibold text-ink-soft bg-ink-soft/10 hover:bg-ink-soft/20 rounded-lg flex items-center gap-1 cursor-pointer"
-                                >
-                                  <Unlink className="w-3.5 h-3.5" />
-                                  Unlink
-                                </button>
-                              )}
                               <button
                                 type="button"
                                 onClick={() => handleDeleteDoc('users', u.uid)}
@@ -4227,12 +4229,17 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             />
                             <select
                               value={isSuperAdminEmail(u.email) ? 'super_admin' : editUserForm.role}
-                              disabled={isSuperAdminEmail(u.email)}
+                              disabled={isSuperAdminEmail(u.email) || u.role === 'admin' || u.role === 'super_admin'}
+                              title={
+                                u.role === 'admin' || u.role === 'super_admin'
+                                  ? biText(lang, 'Change admin roles in Operations → Access control', 'Đổi quyền quản trị tại Vận hành → Quản lý truy cập')
+                                  : undefined
+                              }
                               onChange={(e) => setEditUserForm((p) => ({ ...p, role: e.target.value as UserProfile['role'] }))}
                               className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white disabled:opacity-60"
                             >
-                              {isSuperAdminEmail(u.email) && <option value="super_admin">super_admin</option>}
-                              <option value="admin">admin</option>
+                              {(isSuperAdminEmail(u.email) || u.role === 'super_admin') && <option value="super_admin">super_admin</option>}
+                              {u.role === 'admin' && <option value="admin">admin</option>}
                               <option value="teacher">teacher</option>
                               <option value="parent">parent</option>
                               <option value="student">student</option>
@@ -4248,9 +4255,12 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             </select>
                             <select
                               value={editUserForm.status}
+                              disabled={u.status === 'locked'}
+                              title={u.status === 'locked' ? biText(lang, 'Unlock in Operations → Access control', 'Mở khoá tại Vận hành → Quản lý truy cập') : undefined}
                               onChange={(e) => setEditUserForm((p) => ({ ...p, status: e.target.value as UserProfile['status'] }))}
-                              className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white"
+                              className="px-2.5 py-1.5 rounded border border-ink-soft/20 bg-white disabled:opacity-60"
                             >
+                              {u.status === 'locked' && <option value="locked">locked</option>}
                               <option value="active">active</option>
                               <option value="inactive">inactive</option>
                             </select>
@@ -4849,6 +4859,8 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           lang={lang}
           currentUser={safeCurrentUser}
           isSuperAdmin={isSuperAdmin}
+          users={users}
+          invites={invites}
           counts={{
             students: students.length,
             teachers: teachers.length,

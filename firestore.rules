@@ -7,8 +7,22 @@ service cloud.firestore {
     }
 
     // 2. Hardened Global Helpers
+    // A signed-in caller whose account a super admin has not locked. A locked account keeps
+    // its sign-in token for up to an hour after it is disabled, so every check goes through here.
     function isSignedIn() {
-      return request.auth != null;
+      return request.auth != null && isNotLocked();
+    }
+
+    function callerProfile() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function isNotLocked() {
+      return !exists(callerProfile()) || get(callerProfile()).data.status != 'locked';
+    }
+
+    function ownerEmails() {
+      return ['nickmyriam@gmail.com', 'nicktrieu@gmail.com', 'lilabvietnam@gmail.com'];
     }
 
     function isVerified() {
@@ -27,20 +41,18 @@ service cloud.firestore {
       return resource.data;
     }
 
+    // Owner super admins (fixed list). They cannot be demoted or locked.
     function isSuperAdmin() {
-      return isVerified() && request.auth.token.email in [
-        'nickmyriam@gmail.com',
-        'nicktrieu@gmail.com',
-        'lilabvietnam@gmail.com'
-      ];
+      return isVerified() && request.auth.token.email in ownerEmails();
     }
 
-    // Super admins: the owner email list, or a user whose role a super admin set to super_admin.
-    function isBankingSuperAdmin() {
+    // Any super admin: an owner, or an active user an existing super admin promoted to super_admin.
+    function isAnySuperAdmin() {
       return isSuperAdmin() || (
         isVerified() &&
-        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'super_admin'
+        exists(callerProfile()) &&
+        get(callerProfile()).data.role == 'super_admin' &&
+        get(callerProfile()).data.status == 'active'
       );
     }
 
@@ -134,7 +146,7 @@ service cloud.firestore {
 
     function isValidUserProfile(data) {
       return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'preferredLang', 'status', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'phone', 'photoUrl', 'preferredLang', 'claimedInviteId', 'status', 'reviewedByEmail', 'reviewedAt', 'reviewNote', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'phone', 'photoUrl', 'preferredLang', 'claimedInviteId', 'status', 'reviewedByEmail', 'reviewedAt', 'reviewNote', 'lockedAt', 'lockedByEmail', 'lockReason', 'createdAt', 'updatedAt'])
         && isValidId(data.uid)
         && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
         && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
@@ -143,7 +155,10 @@ service cloud.firestore {
         && (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 250000))
         && data.preferredLang in ['en', 'vi', 'bi']
         && (!('claimedInviteId' in data) || isValidId(data.claimedInviteId))
-        && data.status in ['active', 'inactive', 'pending', 'declined']
+        && data.status in ['active', 'inactive', 'pending', 'declined', 'locked']
+        && (!('lockedAt' in data) || (data.lockedAt is string && data.lockedAt.size() <= 40))
+        && (!('lockedByEmail' in data) || (data.lockedByEmail is string && data.lockedByEmail.size() <= 160))
+        && (!('lockReason' in data) || (data.lockReason is string && data.lockReason.size() <= 300))
         && (!('reviewedByEmail' in data) || (data.reviewedByEmail is string && data.reviewedByEmail.size() <= 160))
         && (!('reviewedAt' in data) || (data.reviewedAt is string && data.reviewedAt.size() <= 40))
         && (!('reviewNote' in data) || (data.reviewNote is string && data.reviewNote.size() <= 300));
@@ -154,7 +169,7 @@ service cloud.firestore {
         && data.keys().hasOnly(['email', 'displayName', 'role', 'phone', 'status', 'createdByUid', 'adminUids', 'createdAt', 'updatedAt'])
         && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
         && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
-        && data.role in ['admin', 'teacher', 'parent', 'student']
+        && data.role in ['super_admin', 'admin', 'teacher', 'parent', 'student']
         && (!('phone' in data) || (data.phone is string && data.phone.size() <= 40))
         && data.status in ['pending', 'claimed']
         && isValidId(data.createdByUid)
@@ -665,47 +680,61 @@ service cloud.firestore {
     match /admins/{uid} {
       allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
       allow list: if isAdmin();
+      // Only a super admin grants admin access. Someone invited by a super admin may claim it.
       allow create: if isValidId(uid) && isValidAdminRecord(incoming()) && hasValidTimestampsOnCreate(incoming()) && (
-        (isSuperAdmin() && incoming().uid == uid) ||
-        (isVerified() && request.auth.uid == uid && incoming().uid == uid && incoming().email == request.auth.token.email && incoming().level == 'super_admin' && isSuperAdmin()) ||
-        (isVerified() && request.auth.uid == uid && incoming().uid == uid && incoming().email == request.auth.token.email && incoming().level == 'admin' && ('claimedInviteId' in incoming()) && hasValidPendingInvite(incoming().claimedInviteId, 'admin'))
+        (isAnySuperAdmin() && incoming().uid == uid) ||
+        (isVerified() && request.auth.uid == uid && incoming().uid == uid && incoming().email == request.auth.token.email && ('claimedInviteId' in incoming()) && hasValidPendingInvite(incoming().claimedInviteId, incoming().level))
       );
-      allow update: if isValidId(uid) && isAdmin() && isValidAdminRecord(incoming()) && hasValidTimestampsOnUpdate(incoming()) && incoming().uid == existing().uid;
-      allow delete: if isValidId(uid) && isSuperAdmin() && !(existing().email in ['nickmyriam@gmail.com', 'nicktrieu@gmail.com', 'lilabvietnam@gmail.com']);
+      allow update: if isValidId(uid) && isAnySuperAdmin() && isValidAdminRecord(incoming()) && hasValidTimestampsOnUpdate(incoming()) && incoming().uid == existing().uid
+        && (isSuperAdmin() || !(existing().email in ownerEmails()));
+      allow delete: if isValidId(uid) && isAnySuperAdmin() && !(existing().email in ownerEmails());
     }
 
     // /users/{uid} — Strict PII Isolation
     match /users/{uid} {
-      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      // A locked person may still read their own profile, so the app can tell them they are locked.
+      allow get: if isValidId(uid) && ((request.auth != null && request.auth.uid == uid) || isAdmin());
       allow list: if isAdmin();
-      allow create: if isValidId(uid) && isValidUserProfile(incoming()) && hasValidTimestampsOnCreate(incoming()) && (
-        (isAdmin() && incoming().uid == uid) ||
+      allow create: if isValidId(uid) && isValidUserProfile(incoming()) && hasValidTimestampsOnCreate(incoming()) && incoming().status != 'locked' && (
+        (isAnySuperAdmin() && incoming().uid == uid) ||
+        (isAdmin() && incoming().uid == uid && incoming().role in ['teacher', 'parent', 'student']) ||
         (
           isVerified() && request.auth.uid == uid && incoming().uid == uid && incoming().email == request.auth.token.email && (
             (isSuperAdmin() && incoming().role == 'super_admin') ||
             (incoming().role in ['parent', 'student'] && incoming().status == 'pending') ||
-            (('claimedInviteId' in incoming()) && incoming().role in ['admin', 'teacher', 'parent', 'student'] && hasValidPendingInvite(incoming().claimedInviteId, incoming().role))
+            (('claimedInviteId' in incoming()) && hasValidPendingInvite(incoming().claimedInviteId, incoming().role))
           )
         )
       );
-      allow update: if isValidId(uid) && isValidUserProfile(incoming()) && hasValidTimestampsOnUpdate(incoming()) && incoming().uid == existing().uid && (
-        (isSuperAdmin()) ||
-        (isAdmin() && existing().role != 'super_admin' && incoming().role != 'super_admin') ||
-        (isOwner(uid) && isVerified() && incoming().role == existing().role && incoming().email == existing().email && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'phone', 'photoUrl', 'preferredLang', 'updatedAt']))
+      // Admin and super admin roles, and locking, are super admin only. Owners can't be demoted or
+      // locked, and nobody can lock themselves.
+      allow update: if isValidId(uid) && isValidUserProfile(incoming()) && hasValidTimestampsOnUpdate(incoming()) && incoming().uid == existing().uid
+        && (!(existing().email in ownerEmails()) || (incoming().role == 'super_admin' && incoming().status == 'active'))
+        && (incoming().status != 'locked' || existing().status == 'locked' || uid != request.auth.uid)
+        && (
+          (isAnySuperAdmin() && (isSuperAdmin() || !(existing().email in ownerEmails()))) ||
+          (isAdmin() && !(existing().role in ['super_admin', 'admin']) && !(incoming().role in ['super_admin', 'admin']) && existing().status != 'locked' && incoming().status != 'locked') ||
+          (isOwner(uid) && isVerified() && incoming().role == existing().role && incoming().email == existing().email && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'phone', 'photoUrl', 'preferredLang', 'updatedAt']))
+        );
+      allow delete: if isValidId(uid) && !(existing().email in ownerEmails()) && (
+        isAnySuperAdmin() || (isAdmin() && !(existing().role in ['super_admin', 'admin']))
       );
-      allow delete: if isValidId(uid) && (isSuperAdmin() || (isAdmin() && existing().role != 'super_admin'));
     }
 
     // /user_invites/{inviteId}
     match /user_invites/{inviteId} {
       allow get: if isValidId(inviteId) && (isAdmin() || (isVerified() && existing().email == request.auth.token.email));
       allow list: if isListedAdmin() || (isVerified() && existing().email == request.auth.token.email);
-      allow create: if isValidId(inviteId) && isAdmin() && isValidUserInvite(incoming()) && hasValidTimestampsOnCreate(incoming()) && incoming().createdByUid == request.auth.uid;
+      // Invites for admin or super admin can only come from a super admin.
+      allow create: if isValidId(inviteId) && isValidUserInvite(incoming()) && hasValidTimestampsOnCreate(incoming()) && incoming().createdByUid == request.auth.uid && (
+        isAnySuperAdmin() || (isAdmin() && incoming().role in ['teacher', 'parent', 'student'])
+      );
       allow update: if isValidId(inviteId) && isValidUserInvite(incoming()) && hasValidTimestampsOnUpdate(incoming()) && (
-        isAdmin() ||
+        isAnySuperAdmin() ||
+        (isAdmin() && !(existing().role in ['super_admin', 'admin']) && !(incoming().role in ['super_admin', 'admin'])) ||
         (isVerified() && existing().email == request.auth.token.email && existing().status == 'pending' && incoming().status == 'claimed' && incoming().role == existing().role && incoming().email == existing().email && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
       );
-      allow delete: if isValidId(inviteId) && isAdmin();
+      allow delete: if isValidId(inviteId) && (isAnySuperAdmin() || (isAdmin() && !(existing().role in ['super_admin', 'admin'])));
     }
 
     // /teachers/{teacherId}
@@ -865,13 +894,19 @@ service cloud.firestore {
       allow delete: if isValidId(payableId) && isAdmin();
     }
 
+    // /security_audit/{id} — lock, unlock and access changes. Written only by the server; super admins read it.
+    match /security_audit/{id} {
+      allow get, list: if isAnySuperAdmin();
+      allow write: if false;
+    }
+
     // /academy_banking/{configId} — LiLab Official Bank & QR Code (signed-in read, super admin write only)
     match /academy_banking/{configId} {
       allow get: if isValidId(configId) && isSignedIn();
       allow list: if isSignedIn();
-      allow create: if isValidId(configId) && isBankingSuperAdmin() && isValidAcademyBankConfig(incoming()) && hasValidTimestampsOnCreate(incoming());
-      allow update: if isValidId(configId) && isBankingSuperAdmin() && isValidAcademyBankConfig(incoming()) && hasValidTimestampsOnUpdate(incoming());
-      allow delete: if isValidId(configId) && isBankingSuperAdmin();
+      allow create: if isValidId(configId) && isAnySuperAdmin() && isValidAcademyBankConfig(incoming()) && hasValidTimestampsOnCreate(incoming());
+      allow update: if isValidId(configId) && isAnySuperAdmin() && isValidAcademyBankConfig(incoming()) && hasValidTimestampsOnUpdate(incoming());
+      allow delete: if isValidId(configId) && isAnySuperAdmin();
     }
 
     // /reminder_logs/{logId} — Historical Automated Email & Zalo Payment Reminder Logs (Admin only)
