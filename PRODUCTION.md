@@ -60,7 +60,9 @@ then is paging the admin lists (students, assessments, invoices) instead of load
    (and any custom domain) under Authorized domains; the email templates (verification,
    password reset) translated to Vietnamese in Authentication > Templates.
 4. **Publish `firestore.rules`** after every change to it (Firebase console > Firestore > Rules,
-   or `npx firebase-tools deploy --only firestore:rules`).
+   or `npx firebase-tools deploy --only firestore:rules --project gen-lang-client-0900806695`).
+   LiLab uses the named database `ai-studio-70d289f5-...` (see `firebase-applet-config.json`);
+   `firebase.json` targets it, so the deploy never touches the unused `(default)` database.
 5. **Backups:** turn on point-in-time recovery and a daily scheduled backup for the database
    (Firestore > Disaster recovery). Both need billing enabled.
 6. **Budget alerts** in Google Cloud Billing (for example at $10, $25, $50) and spending limits
