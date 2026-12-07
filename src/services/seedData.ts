@@ -6,6 +6,9 @@ export const SUPER_ADMIN_EMAILS = [
   'nickmyriam@gmail.com',
   'nicktrieu@gmail.com',
   'lilabvietnam@gmail.com',
+  'thanhluan.pharma@gmail.com',
+  'xuannguyen2407@gmail.com',
+  'ngtkimloan@gmail.com',
 ] as const;
 
 export function isSuperAdminEmail(email: string | null | undefined): boolean {
