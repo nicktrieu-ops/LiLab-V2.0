@@ -4,6 +4,7 @@ import { MasterFilesPanel } from './admin/MasterFilesPanel';
 import { MessagesPanel } from './admin/MessagesPanel';
 import { TeacherReviewsPanel } from './admin/TeacherReviewsPanel';
 import { ClassColorPicker } from './shared/ClassColorPicker';
+import { ALL_STUDENT_MODULE_IDS, STUDENT_MODULES, resolveStudentModules, type StudentModuleId } from '../config/studentModules';
 import { buildClassColorMap } from '../services/classColors';
 import { DemoRequestsPanel } from './admin/DemoRequestsPanel';
 import { AvailabilityGrid, describeAvailability, isAvailableAt } from './shared/AvailabilityGrid';
@@ -291,6 +292,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
     status: 'active' as StudentProfile['status'],
     activitiesNote: '',
     photoUrl: '',
+    enabledModules: ALL_STUDENT_MODULE_IDS as StudentModuleId[],
   });
 
   const [editingInviteId, setEditingInviteId] = useState<string | null>(null);
@@ -751,6 +753,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
       status: st.status || 'active',
       activitiesNote: st.activitiesNote || '',
       photoUrl: st.photoUrl || '',
+      enabledModules: resolveStudentModules(st.enabledModules),
     });
   };
 
@@ -769,6 +772,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
         status: editStudentForm.status,
         activitiesNote: editStudentForm.activitiesNote.trim(),
         photoUrl: editStudentForm.photoUrl || '',
+        enabledModules: ALL_STUDENT_MODULE_IDS.filter((id) => editStudentForm.enabledModules.includes(id)),
       };
       if (editStudentForm.studentEmail.trim()) {
         updates.studentEmail = editStudentForm.studentEmail.trim().toLowerCase();
@@ -4070,6 +4074,14 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                           <div className="text-xs text-ink/65 truncate">
                             <span className="font-mono-num text-ink-soft">ID: {st.id}</span> · Parent: {st.parentName} ({st.parentEmail}{st.parentPhone ? ` · ${st.parentPhone}` : ''})
                           </div>
+                          <div className="text-[11px] text-ink/55 truncate">
+                            {biText(lang, 'Tools', 'Công cụ')}:{' '}
+                            {(() => {
+                              const mods = resolveStudentModules(st.enabledModules);
+                              if (mods.length === 0) return biText(lang, 'none', 'chưa chọn');
+                              return STUDENT_MODULES.filter((m) => mods.includes(m.id)).map((m) => m.emoji).join(' ');
+                            })()}
+                          </div>
                         </div>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
@@ -4184,6 +4196,65 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             <option value="+">+</option>
                           </select>
                         </div>
+                        <fieldset className="rounded-lg border border-ink-soft/15 bg-white p-3">
+                          <legend className="px-1 text-xs font-bold text-ink">
+                            {biText(lang, 'Learning tools for this student', 'Công cụ học tập của bé')}
+                          </legend>
+                          <p className="text-[11px] text-ink/60 mb-2">
+                            {biText(
+                              lang,
+                              'Only ticked tools appear in the student’s menu. Schedule, Reports, Library and Certificates are always there.',
+                              'Chỉ các công cụ được chọn mới hiện trên thanh menu của bé. Lịch học, Báo cáo, Học liệu và Chứng nhận luôn có sẵn.'
+                            )}
+                          </p>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                            {STUDENT_MODULES.map((m) => {
+                              const checked = editStudentForm.enabledModules.includes(m.id);
+                              return (
+                                <label
+                                  key={m.id}
+                                  className={`flex items-start gap-2 rounded-md border px-2.5 py-2 cursor-pointer ${checked ? 'border-ink-soft/40 bg-mist' : 'border-ink-soft/15 bg-white'}`}
+                                >
+                                  <input
+                                    type="checkbox"
+                                    checked={checked}
+                                    onChange={(e) =>
+                                      setEditStudentForm((p) => ({
+                                        ...p,
+                                        enabledModules: e.target.checked
+                                          ? [...p.enabledModules.filter((x) => x !== m.id), m.id]
+                                          : p.enabledModules.filter((x) => x !== m.id),
+                                      }))
+                                    }
+                                    className="mt-0.5 accent-ink-soft"
+                                  />
+                                  <span>
+                                    <span className="font-semibold text-ink">
+                                      {m.emoji} {biText(lang, m.labelEn, m.labelVi)}
+                                    </span>
+                                    <span className="block text-[11px] text-ink/60">{biText(lang, m.hintEn, m.hintVi)}</span>
+                                  </span>
+                                </label>
+                              );
+                            })}
+                          </div>
+                          <div className="flex gap-3 mt-2 text-[11px] font-semibold">
+                            <button
+                              type="button"
+                              onClick={() => setEditStudentForm((p) => ({ ...p, enabledModules: [...ALL_STUDENT_MODULE_IDS] }))}
+                              className="text-ink-soft hover:underline cursor-pointer"
+                            >
+                              {biText(lang, 'Select all', 'Chọn tất cả')}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setEditStudentForm((p) => ({ ...p, enabledModules: [] }))}
+                              className="text-ink-soft hover:underline cursor-pointer"
+                            >
+                              {biText(lang, 'Clear', 'Bỏ chọn')}
+                            </button>
+                          </div>
+                        </fieldset>
                         <div className="flex justify-end gap-2">
                           <button
                             type="button"

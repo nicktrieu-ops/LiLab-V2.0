@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { SelfCheckIn } from './student/SelfCheckIn';
 import { FamilyHomeworkList } from './shared/Homework';
 import { VocabularyModule } from './student/VocabularyModule';
@@ -18,6 +18,7 @@ import { db, handleFirestoreError, OperationType } from '../firebase';
 import { readCatalogue } from '../services/catalogueReads';
 import { biText } from '../i18n';
 import { isSuperAdminEmail } from '../services/seedData';
+import { isStudentModuleTab, resolveStudentModules, type StudentModuleId } from '../config/studentModules';
 import type { StudentTab } from '../config/portalNavigation';
 import { ErrorBoundary } from './ErrorBoundary';
 import { HistoricalProgress } from './HistoricalProgress';
@@ -74,6 +75,8 @@ interface StudentPortalProps {
   currentUser: UserProfile;
   activeTab?: StudentTab;
   onTabChange?: (tab: StudentTab) => void;
+  /** Tells the app bar which learning tools this student may see. */
+  onEnabledModulesChange?: (modules: StudentModuleId[]) => void;
 }
 
 export const StudentPortal: React.FC<StudentPortalProps> = ({
@@ -81,6 +84,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
   currentUser,
   activeTab: controlledTab,
   onTabChange,
+  onEnabledModulesChange,
 }) => {
   const [internalTab, setInternalTab] = useState<StudentTab>('studio');
   const activeTab: StudentTab = controlledTab ?? internalTab;
@@ -180,6 +184,23 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
   }, [currentUser.email, currentUser.role, currentUser.uid]);
 
   const activeStudent = students.find((s) => s.id === selectedStudentId) || students[0] || null;
+  // Learning tools chosen by an admin for this student (all tools when nothing is saved).
+  const enabledModules = useMemo(
+    () => resolveStudentModules(activeStudent?.enabledModules),
+    [activeStudent?.enabledModules]
+  );
+  const enabledModulesKey = enabledModules.join(',');
+  useEffect(() => {
+    onEnabledModulesChange?.(enabledModules);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enabledModulesKey]);
+  const tabBlocked = isStudentModuleTab(activeTab) && !enabledModules.includes(activeTab);
+  const fallbackTab: StudentTab = enabledModules[0] ?? 'calendar';
+  const renderTab: StudentTab = tabBlocked ? fallbackTab : activeTab;
+  useEffect(() => {
+    if (studentsLoaded && tabBlocked) setActiveTab(fallbackTab);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [studentsLoaded, tabBlocked, fallbackTab]);
   const studentAssessments = sortAssessmentsChronological(
     activeStudent ? assessments.filter((a) => a.studentId === activeStudent.id) : assessments,
     'desc'
@@ -301,7 +322,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       )}
 
       <ErrorBoundary
-        key={activeTab}
+        key={renderTab}
         variant="section"
         sectionLabel={biText(lang, 'Student Portal', 'Cổng Học viên')}
       >
@@ -313,7 +334,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
           }
         >
       {/* TAB: INTERACTIVE CEFR SPEAKING LAB */}
-      {activeTab === 'speaking' && (
+      {renderTab === 'speaking' && (
         <StudentSpeakingLab
           lang={lang}
           currentUser={currentUser}
@@ -322,13 +343,13 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       )}
 
       {/* TAB: VOCABULARY (flashcards + match game) */}
-      {activeTab === 'vocabulary' && <VocabularyModule lang={lang} learnerKey={activeStudent?.id || currentUser.uid} />}
+      {renderTab === 'vocabulary' && <VocabularyModule lang={lang} learnerKey={activeStudent?.id || currentUser.uid} />}
 
       {/* TAB: READING COMPREHENSION (levelled stories + questions) */}
-      {activeTab === 'reading' && <ComprehensionModule lang={lang} learnerKey={activeStudent?.id || currentUser.uid} />}
+      {renderTab === 'reading' && <ComprehensionModule lang={lang} learnerKey={activeStudent?.id || currentUser.uid} />}
 
       {/* TAB: KIDS ANIMATION STUDIO */}
-      {activeTab === 'studio' && (
+      {renderTab === 'studio' && (
         <KidsAnimationStudio
           lang={lang}
           currentUser={currentUser}
@@ -337,7 +358,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       )}
 
       {/* TAB: VIBE CODING LAB (BUILD REAL APPS) */}
-      {activeTab === 'vibe' && (
+      {renderTab === 'vibe' && (
         <KidsVibeCodingLab
           lang={lang}
           currentUser={currentUser}
@@ -346,7 +367,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       )}
 
       {/* TAB: INTERACTIVE MIND MAP STUDIO */}
-      {activeTab === 'mindmap' && (
+      {renderTab === 'mindmap' && (
         <StudentMindMapStudio
           lang={lang}
           currentUser={currentUser}
@@ -357,7 +378,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       )}
 
       {/* TAB: SLEEK LESSON NOTE-TAKING TOOL (MY STUDY NOTES) */}
-      {activeTab === 'notes' && (
+      {renderTab === 'notes' && (
         <StudentStudyNotes
           lang={lang}
           currentUser={currentUser}
@@ -370,7 +391,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       )}
 
       {/* Clean Compact Student Strip (shown on Resources / Calendar / Reports tabs only) */}
-      {(activeTab === 'resources' || activeTab === 'calendar' || activeTab === 'reports') && (
+      {(renderTab === 'resources' || renderTab === 'calendar' || renderTab === 'reports') && (
         <div className="bg-white border border-ink/10 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 no-print">
           <div className="flex items-center gap-4">
             <ProfileAvatar
@@ -419,7 +440,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       )}
 
       {/* TAB 1: RESOURCE LIBRARY & ASSIGNED HOMEWORK */}
-      {activeTab === 'resources' && (
+      {renderTab === 'resources' && (
         <div className="space-y-6">
           <LearningResourceLibrary
             lang={lang}
@@ -613,7 +634,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       )}
 
       {/* TAB 2: ACADEMY EVENT CALENDAR */}
-      {activeTab === 'calendar' && (
+      {renderTab === 'calendar' && (
         <AcademyEventCalendar
           lang={lang}
           portalMode="parent_student"
@@ -625,7 +646,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       )}
 
       {/* TAB 3: STUDENT REPORTS */}
-      {activeTab === 'reports' && (
+      {renderTab === 'reports' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 no-print">
             <SelfCheckIn lang={lang} currentUser={currentUser} student={activeStudent} />
@@ -808,7 +829,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         </div>
       )}
 
-      {activeTab === 'certificates' && (
+      {renderTab === 'certificates' && (
         <CertificatesTab
           lang={lang}
           roleMode="student"

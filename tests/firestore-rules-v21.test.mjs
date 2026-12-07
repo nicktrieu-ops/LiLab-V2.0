@@ -195,3 +195,16 @@ describe('backups', () => {
     await assertFails(setDoc(doc(as(people.owner), 'backup_runs', 'b2'), { status: 'ok' }));
   });
 });
+
+describe('student learning tools (enabledModules)', () => {
+  test('admin and own-branch admin can choose tools; parent cannot', async () => {
+    await assertSucceeds(updateDoc(doc(as(people.admin), 'students', 'kidHq'), { enabledModules: ['speaking', 'vocabulary'], updatedAt: serverTimestamp() }));
+    await assertSucceeds(updateDoc(doc(as(people.baHq), 'students', 'kidHq'), { enabledModules: [], updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(doc(as(people.baTd), 'students', 'kidHq'), { enabledModules: ['studio'], updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(doc(as(people.parentA), 'students', 'kidHq'), { enabledModules: ['studio'], updatedAt: serverTimestamp() }));
+  });
+  test('rejects an oversized or wrong-type list', async () => {
+    await assertFails(updateDoc(doc(as(people.admin), 'students', 'kidHq'), { enabledModules: 'studio', updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(doc(as(people.admin), 'students', 'kidHq'), { enabledModules: Array.from({ length: 13 }, (_, i) => `m${i}`), updatedAt: serverTimestamp() }));
+  });
+});
