@@ -262,7 +262,7 @@ service cloud.firestore {
 
     function isValidStudentProfile(data) {
       return data.keys().hasAll(['fullName', 'parentName', 'parentEmail', 'age', 'gender', 'cefrLevel', 'cefrModifier', 'enrolledClassIds', 'assignedTeacherEmails', 'status', 'adminUids', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['branchId', 'fullName', 'studentEmail', 'parentName', 'parentEmail', 'parentPhone', 'photoUrl', 'parentUid', 'studentUid', 'age', 'gender', 'cefrLevel', 'cefrModifier', 'enrolledClassIds', 'assignedTeacherEmails', 'activitiesNote', 'status', 'adminUids', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['branchId', 'fullName', 'studentEmail', 'parentName', 'parentEmail', 'parentPhone', 'photoUrl', 'parentUid', 'studentUid', 'age', 'gender', 'cefrLevel', 'cefrModifier', 'enrolledClassIds', 'assignedTeacherEmails', 'activitiesNote', 'enabledModules', 'status', 'adminUids', 'createdAt', 'updatedAt'])
         && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120
         && (!('studentEmail' in data) || (data.studentEmail is string && data.studentEmail.size() <= 160))
         && data.parentName is string && data.parentName.size() >= 1 && data.parentName.size() <= 120
@@ -278,6 +278,7 @@ service cloud.firestore {
         && data.enrolledClassIds is list && data.enrolledClassIds.size() <= 12
         && data.assignedTeacherEmails is list && data.assignedTeacherEmails.size() <= 12
         && (!('activitiesNote' in data) || (data.activitiesNote is string && data.activitiesNote.size() <= 800))
+        && (!('enabledModules' in data) || (data.enabledModules is list && data.enabledModules.size() <= 12))
         && data.status in ['active', 'paused', 'graduated']
         && isValidAdminUids(data.adminUids);
     }

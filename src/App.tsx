@@ -15,6 +15,7 @@ import {
   where,
 } from 'firebase/firestore';
 import { ChevronDown, LogOut, Mic, Settings } from 'lucide-react';
+import { ALL_STUDENT_MODULE_IDS, isStudentModuleTab, type StudentModuleId } from './config/studentModules';
 import { AccountSettings } from './components/AccountSettings';
 import { auth, db, handleFirestoreError, OperationType } from './firebase';
 import { biText, TRANSLATIONS } from './i18n';
@@ -81,6 +82,8 @@ export default function App() {
   const [teacherTab, setTeacherTab] = useState<TeacherTab>('schedule');
   const [parentTab, setParentTab] = useState<ParentTab>('dashboard');
   const [studentTab, setStudentTab] = useState<StudentTab>('studio');
+  const [studentModules, setStudentModules] = useState<StudentModuleId[]>(ALL_STUDENT_MODULE_IDS);
+  const [moreOpen, setMoreOpen] = useState(false);
 
   // V2: the offer no longer covers the sign-in form. It opens once a day for parents after sign-in.
   const [promoOpen, setPromoOpen] = useState<boolean>(false);
@@ -525,7 +528,10 @@ export default function App() {
 
   const teacherNavTabs = getTeacherNavTabs(lang);
   const parentNavTabs = getParentNavTabs(lang);
-  const studentNavTabs = getStudentNavTabs(lang);
+  // Students only see the learning tools an admin turned on for them.
+  const studentNavTabs = getStudentNavTabs(lang).filter(
+    (t) => !isStudentModuleTab(t.id) || studentModules.includes(t.id)
+  );
 
   const roleTitle =
     showRole === 'branch_admin'
@@ -538,7 +544,7 @@ export default function App() {
           ? biText(lang, 'My learning space', 'Góc học tập của em')
           : biText(lang, 'Family dashboard', 'Trang phụ huynh');
 
-  const roleNavTabs: Array<{ id: string; label: string }> =
+  const allRoleNavTabs: Array<{ id: string; label: string; group?: 'primary' | 'more' }> =
     activePortalKey === 'teacher'
       ? teacherNavTabs
       : activePortalKey === 'parent'
@@ -546,19 +552,22 @@ export default function App() {
         : activePortalKey === 'student'
           ? studentNavTabs
           : [];
+  const roleNavTabs = allRoleNavTabs.filter((t) => t.group !== 'more');
+  const moreNavTabs = allRoleNavTabs.filter((t) => t.group === 'more');
   const activeRoleTab =
     activePortalKey === 'teacher' ? teacherTab : activePortalKey === 'parent' ? parentTab : studentTab;
   const selectRoleTab = (id: string) => {
     if (activePortalKey === 'teacher') setTeacherTab(id as TeacherTab);
     else if (activePortalKey === 'parent') setParentTab(id as ParentTab);
     else setStudentTab(id as StudentTab);
+    setMoreOpen(false);
   };
 
   return (
     <div className="min-h-screen bg-paper text-ink flex flex-col">
       {/* V2 app bar: ink navy, one row of role tabs, sun-yellow marker on the active tab */}
       <header className="bg-ink text-white sticky top-0 z-30 no-print">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 h-16 flex items-center gap-4 sm:gap-6">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 min-h-16 lg:h-16 flex flex-wrap lg:flex-nowrap items-center gap-x-4 sm:gap-x-6 py-2 lg:py-0">
           <span className="bg-white rounded-xl px-2.5 py-1.5 shrink-0 inline-flex">
             <img
               src="/assets/lilab_logo.png"
@@ -568,11 +577,11 @@ export default function App() {
             />
           </span>
 
-          <span className={`${roleNavTabs.length > 6 ? "hidden 2xl:inline" : "hidden lg:inline"} text-sm font-bold text-white whitespace-nowrap`}>{roleTitle}</span>
+          <span className={`${roleNavTabs.length > 0 ? "hidden 2xl:inline" : "hidden lg:inline"} text-sm font-bold text-white whitespace-nowrap`}>{roleTitle}</span>
 
           <nav
             aria-label={biText(lang, 'Portal sections', 'Các mục trong cổng')}
-            className="flex-1 flex items-center gap-1 overflow-x-auto no-scrollbar min-w-0 h-full"
+            className={`${allRoleNavTabs.length === 0 ? 'hidden lg:flex' : 'flex'} order-last basis-full lg:order-none lg:basis-auto lg:flex-initial items-center gap-1 overflow-x-auto no-scrollbar min-w-0 h-11 lg:h-full`}
           >
             {roleNavTabs.map((tab) => {
               const isActive = activeRoleTab === tab.id;
@@ -589,10 +598,55 @@ export default function App() {
                 </button>
               );
             })}
+            {/* Small screens: the "More" items scroll with the other tabs instead of a menu. */}
+            {moreNavTabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                aria-current={activeRoleTab === tab.id ? 'page' : undefined}
+                onClick={() => selectRoleTab(tab.id)}
+                className="lg:hidden lilab-tab px-3 py-2 text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                {tab.label}
+              </button>
+            ))}
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <HeaderHotline lang={lang} />
+          {moreNavTabs.length > 0 && (
+            <div className="hidden lg:block relative shrink-0" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setMoreOpen(false); }}>
+              <button
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded={moreOpen}
+                aria-current={moreNavTabs.some((t) => t.id === activeRoleTab) ? 'page' : undefined}
+                onClick={() => setMoreOpen((o) => !o)}
+                className="lilab-tab px-3 py-2 text-[13px] font-semibold whitespace-nowrap cursor-pointer inline-flex items-center gap-1"
+              >
+                {moreNavTabs.find((t) => t.id === activeRoleTab)?.label || biText(lang, 'More', 'Thêm')}
+                <ChevronDown className="w-3.5 h-3.5" />
+              </button>
+              {moreOpen && (
+                <div role="menu" className="absolute right-0 top-full mt-1 min-w-[180px] rounded-xl bg-white text-ink shadow-lg border border-ink/10 py-1 z-40">
+                  {moreNavTabs.map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      role="menuitem"
+                      onClick={() => selectRoleTab(t.id)}
+                      className={`w-full text-left px-3.5 py-2 text-sm font-semibold hover:bg-mist cursor-pointer ${activeRoleTab === t.id ? 'text-ink-soft' : 'text-ink'}`}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className="hidden lg:block flex-1" aria-hidden="true" />
+
+          <div className="flex items-center gap-2 shrink-0 ml-auto lg:ml-0">
+            <HeaderHotline lang={lang} compact={roleNavTabs.length > 0} />
             {userProfile && <NotificationBell lang={lang} uid={firebaseUser.uid} />}
             <LangSwitch value={lang} onChange={handleToggleLang} tone="dark" className="hidden sm:inline-flex" />
             {userProfile && (
@@ -744,6 +798,7 @@ export default function App() {
                 currentUser={userProfile}
                 activeTab={studentTab}
                 onTabChange={setStudentTab}
+                onEnabledModulesChange={setStudentModules}
               />
             )}
           </Suspense>

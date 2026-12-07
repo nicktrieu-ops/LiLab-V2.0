@@ -118,6 +118,8 @@ export async function seedPreviewAcademy(): Promise<void> {
       assignedTeacherEmails: [A.teacher.email],
       status: 'active',
       adminUids,
+      // Bảo shows the per-student tool picker: an admin chose three tools for him.
+      ...(s.id === 'pv_s_bao' ? { enabledModules: ['speaking', 'vocabulary', 'reading'] } : {}),
     });
   }
 

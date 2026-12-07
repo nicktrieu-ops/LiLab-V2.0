@@ -103,6 +103,8 @@ export interface StudentProfile {
   enrolledClassIds: string[];
   assignedTeacherEmails: string[];
   activitiesNote?: string;
+  /** Learning tools this student sees. Missing means all tools. */
+  enabledModules?: string[];
   status: 'active' | 'paused' | 'graduated';
   adminUids: string[];
   createdAt?: unknown;

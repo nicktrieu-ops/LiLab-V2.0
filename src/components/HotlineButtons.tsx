@@ -5,7 +5,8 @@ import { LILAB_CONTACT } from './AcademyContactSection';
 import type { LangCode } from '../types';
 
 /** Hotline and Zalo chat for the dark portal header. */
-export const HeaderHotline: React.FC<{ lang: LangCode }> = ({ lang }) => (
+/** compact: show only the phone icon until very wide screens, so portal tabs have room. */
+export const HeaderHotline: React.FC<{ lang: LangCode; compact?: boolean }> = ({ lang, compact = false }) => (
   <div className="hidden md:flex items-center gap-1.5">
     <a
       href={`tel:${LILAB_CONTACT.hotlineTel}`}
@@ -13,7 +14,7 @@ export const HeaderHotline: React.FC<{ lang: LangCode }> = ({ lang }) => (
       aria-label={biText(lang, `Call LiLab hotline ${LILAB_CONTACT.hotlineDisplay}`, `Gọi hotline LiLab ${LILAB_CONTACT.hotlineDisplay}`)}
     >
       <Phone className="w-3.5 h-3.5 text-sun" />
-      <span className="font-mono-num">{LILAB_CONTACT.hotlineDisplay}</span>
+      <span className={`font-mono-num ${compact ? 'hidden 2xl:inline' : ''}`}>{LILAB_CONTACT.hotlineDisplay}</span>
     </a>
     <a
       href={LILAB_CONTACT.zaloUrl}

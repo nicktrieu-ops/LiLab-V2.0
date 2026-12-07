@@ -155,8 +155,8 @@ export function getStudentNavTabs(lang: LangCode): NavTabItem<StudentTab>[] {
     { id: 'mindmap', label: biText(lang, 'Mind Map', 'Sơ đồ Tư duy') },
     { id: 'notes', label: biText(lang, 'Study Notes', 'Sổ Tay') },
     { id: 'calendar', label: biText(lang, 'Schedule', 'Lịch Học') },
-    { id: 'resources', label: biText(lang, 'Library', 'Học liệu') },
     { id: 'reports', label: biText(lang, 'Reports', 'Báo cáo') },
-    { id: 'certificates', label: biText(lang, 'Certificates', 'Chứng nhận') },
+    { id: 'resources', label: biText(lang, 'Library', 'Học liệu'), group: 'more' },
+    { id: 'certificates', label: biText(lang, 'Certificates', 'Chứng nhận'), group: 'more' },
   ];
 }
