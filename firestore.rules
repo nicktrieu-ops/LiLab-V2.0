@@ -22,7 +22,8 @@ service cloud.firestore {
     }
 
     function ownerEmails() {
-      return ['nickmyriam@gmail.com', 'nicktrieu@gmail.com', 'lilabvietnam@gmail.com'];
+      return ['nickmyriam@gmail.com', 'nicktrieu@gmail.com', 'lilabvietnam@gmail.com',
+              'thanhluan.pharma@gmail.com', 'xuannguyen2407@gmail.com', 'ngtkimloan@gmail.com'];
     }
 
     function isVerified() {
